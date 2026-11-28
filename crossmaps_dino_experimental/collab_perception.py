@@ -17,6 +17,7 @@ from types import SimpleNamespace
 
 import cv2
 import numpy as np
+from collab_pose_audit import anchor_comparison, checked_chain
 
 
 MODEL_KEYS = (
@@ -138,6 +139,9 @@ class PoseConsistencyGuard:
         self.visual_tracking_active = False
         self.recovery_hits = 0
         self.recovery_candidate = None
+        self.session_from_map = None
+        self.pending_map_rebase = None
+        self.previous_chain = None
         self.orb = cv2.ORB_create(nfeatures=900)
 
     def _features(self, rgb, depth, K, T):
@@ -194,6 +198,10 @@ class PoseConsistencyGuard:
                         rgbd_nonplanarity_ratio=ratio)
         if extent[0] < .65 or extent[1] < .4 or cells < 6 or depth_range < .25 or ratio < .02:
             return {**evidence, "recovery_reason": "support_not_distributed_at_multiple_depths"}
+        return PoseConsistencyGuard._dense_evidence(reference, current, visual, depth, K, evidence)
+
+    @staticmethod
+    def _dense_evidence(reference, current, visual, depth, K, evidence):
         # Validate on a regular depth grid not used by the feature fit. This
         # rejects a moving textured foreground whose background disagrees.
         dense = reference["dense_points"]
@@ -220,6 +228,53 @@ class PoseConsistencyGuard:
         if joint < .70 or np.mean(photo_agrees) < .85:
             return {**evidence, "recovery_reason": "background_or_dense_geometry_conflict"}
         return {**evidence, "recovery_validated": True, "recovery_reason": "distributed_rgbd_and_background_support"}
+
+    def _try_map_rebase(self, reference, current, visual, depth, K, result, proposed_gauge):
+        """A map-frame correction is not body motion. Keep the old mapping
+        gauge only if continuous wheel odometry, independent visual motion,
+        and held-out depth/appearance all support it on two fresh captures.
+        This is not global relocalization; earlier absolute drift remains.
+        """
+        candidate = proposed_gauge @ current['raw_T']
+        expected = np.linalg.inv(candidate) @ reference['T']
+        jump = np.linalg.inv(current['T']) @ candidate
+        dt = (current['stamp_ns']-reference['stamp_ns'])*1e-9
+        if (not 0 < dt <= 45. or self.visual_tracking_active
+                or _rotation_angle(jump) > 25. or np.linalg.norm(jump[:3,3]) > .65
+                or _rotation_angle(expected) > min(35., 1.+self.max_yaw_rate_deg_s*dt)
+                or np.linalg.norm(expected[:3,3]) > min(.85, .03+self.max_speed_m_s*dt)):
+            result['map_rebase_reason'] = 'outside_bounded_anchor_or_motion_window'
+            self.pending_map_rebase = None
+            return None
+        wheel_test = self.compare(reference['T'], candidate, visual, min(2.,self.rotation_deg), min(.05,self.translation_m))
+        result['wheel_visual_error_deg'] = wheel_test['rotation_disagreement_deg']
+        result['wheel_visual_error_m'] = wheel_test['translation_disagreement_m']
+        if not wheel_test['integration_allowed']:
+            result['map_rebase_reason'] = 'wheel_and_rgbd_disagree'
+            self.pending_map_rebase = None
+            return None
+        support = self._dense_evidence(reference, current, expected, depth, K, {})
+        if not support['recovery_validated']:
+            result['map_rebase_reason'] = support['recovery_reason']
+            self.pending_map_rebase = None
+            return None
+        last = self.pending_map_rebase
+        stamp = current['stamp_ns']
+        if last is None or (stamp-last[0])*1e-9 > 12. or not self.compare(
+                last[1], proposed_gauge, np.eye(4), 1., .05)['integration_allowed']:
+            self.pending_map_rebase = (stamp, proposed_gauge.copy())
+            return dict(result, status='map_frame_rebase_pending', integration_allowed=False)
+        if stamp <= last[0]:
+            return dict(result, status='map_frame_rebase_pending', integration_allowed=False)
+        self.session_from_map = proposed_gauge
+        current['T'] = candidate.copy()
+        self.anchor = current
+        self.recovery_hits, self.recovery_candidate = 0, None
+        self.pending_map_rebase = None
+        return dict(result, integration_allowed=True, status='map_frame_rebased',
+                    pose_source='map_correction_with_rgbd_and_odom_support',
+                    rebase_dense_agreement=support['rgbd_dense_agreement'],
+                    rebase_confirmations=2, anchor_stamp_ns=reference['stamp_ns'])
 
     def _recover(self, reference, current, matches, ids, visual, depth, K, T, stamp_ns, result):
         evidence = self._recovery_evidence(reference, current, matches, ids, visual, depth, K)
@@ -289,12 +344,15 @@ class PoseConsistencyGuard:
                 "rotation_disagreement_deg": rotation, "translation_disagreement_m": translation,
                 "is_localization_fix": False}
 
-    def check(self, rgb, depth, K, T, stamp_ns=None):
+    def check(self, rgb, depth, K, T, stamp_ns=None, *, capture_chain=None):
         unvalidated = {"integration_allowed": True, "status": "external_tf_not_validated",
                        "is_localization_fix": False, "guard_enabled": self.enabled,
                        "rgbd_recovery_enabled": self.rgbd_recovery}
         if not self.enabled:
             return unvalidated
+        raw_T = T
+        if self.session_from_map is not None:
+            T = self.session_from_map @ raw_T
         blocked = self.revalidation_required or self.visual_tracking_active
         if blocked:
             unvalidated.update(integration_allowed=False, status="pose_revalidation_required")
@@ -303,7 +361,7 @@ class PoseConsistencyGuard:
             previous_stamp, previous_T = self.previous_external_pose
             dt = (int(stamp_ns) - previous_stamp) * 1e-9
             if dt > 0.:
-                delta = np.linalg.inv(previous_T) @ T
+                delta = np.linalg.inv(previous_T) @ raw_T
                 speed = float(np.linalg.norm(delta[:3, 3])) / dt
                 rotation_rate = _rotation_angle(delta) / dt
                 if speed > self.max_speed_m_s or rotation_rate > self.max_yaw_rate_deg_s:
@@ -313,12 +371,61 @@ class PoseConsistencyGuard:
                                      "rotation_rate_deg_s": rotation_rate}
                     unvalidated.update(integration_allowed=False, status="external_pose_discontinuity", **discontinuity)
         if stamp_ns is not None and (self.previous_external_pose is None or int(stamp_ns) > self.previous_external_pose[0]):
-            self.previous_external_pose = int(stamp_ns), T.copy()
+            self.previous_external_pose = int(stamp_ns), raw_T.copy()
         current = self._features(rgb, depth, K, T)
         current["stamp_ns"] = None if stamp_ns is None else int(stamp_ns)
+        # Keep diagnostic evidence with the actual visual reference. A
+        # replacement anchor or a new session must not inherit its predecessor.
+        anchor_before = self.anchor
+        checked = checked_chain(capture_chain, current['stamp_ns'])
+        if checked is not None:
+            current['capture_chain'] = checked
+        previous_chain = self.previous_chain
+        odom_jump = False
+        if checked and checked['status'] == 'available':
+            if previous_chain and previous_chain['base_frame'] == checked['base_frame']:
+                elapsed = (checked['stamp_ns']-previous_chain['stamp_ns'])*1e-9
+                body_step = np.linalg.inv(previous_chain['T_odom_base']) @ checked['T_odom_base']
+                odom_jump = (elapsed <= 0 or np.linalg.norm(body_step[:3,3]) > .03+self.max_speed_m_s*elapsed
+                             or _rotation_angle(body_step) > 1.+self.max_yaw_rate_deg_s*elapsed)
+            if not previous_chain or previous_chain['stamp_ns'] < checked['stamp_ns']:
+                self.previous_chain = checked
+        current['raw_T'] = raw_T
+        proposed_gauge = None
+        ref_chain = anchor_before.get('capture_chain') if anchor_before is not None else None
+        if (ref_chain and checked and ref_chain['status'] == checked['status'] == 'available'
+                and ref_chain['base_frame'] == checked['base_frame']
+                and ref_chain['stamp_ns'] < checked['stamp_ns']):
+            # Express this observation through the anchor's map←odom link
+            # rather than today's map←odom. Evaluate the step at the *rover*,
+            # not at a potentially distant odometry origin.
+            gauge = (anchor_before['T'] @ np.linalg.inv(anchor_before['raw_T']) @
+                     ref_chain['T_map_odom'] @ np.linalg.inv(checked['T_map_odom']))
+            change = np.linalg.inv(T) @ gauge @ raw_T
+            if _rotation_angle(change) > self.rotation_deg or np.linalg.norm(change[:3,3]) > self.translation_m:
+                proposed_gauge = gauge
+        if self.session_from_map is not None and (proposed_gauge is not None or
+                                                  not checked or checked['status'] != 'available'):
+            # After rebasing, lost overlap cannot silently let a *second*
+            # correction through. Before any rebase, an ordinary scan update
+            # after turning out of view is not a visual contradiction.
+            blocked = self.revalidation_required = True
+            unvalidated.update(integration_allowed=False, status="pose_revalidation_required")
         def accepted(value):
+            if 'capture_chain' in current:
+                diagnostic = dict(current['capture_chain'])
+                if anchor_before is not None:
+                    diagnostic['visual_anchor_stamp_ns'] = anchor_before.get('stamp_ns')
+                    diagnostic['anchor_delta'] = anchor_comparison(anchor_before.get('capture_chain'), diagnostic)
+                value['capture_chain'] = diagnostic
             value["rgbd_recovery_active"] = self.visual_tracking_active
             value.setdefault("recovery_confirmations", self.recovery_hits)
+            if self.session_from_map is not None and value['integration_allowed']:
+                if not value.get('mapping_pose_corrected'):
+                    value['corrected_T_local_camera'] = (self.session_from_map @ raw_T).tolist()
+                value.update(mapping_pose_corrected=True, external_T_local_camera=raw_T.tolist(),
+                             session_map_gauge_applied=True)
+                value.setdefault('pose_source', 'capture_time_map_in_continuous_session_frame')
             if stamp_ns is not None and value["integration_allowed"]:
                 pose = np.asarray(value["corrected_T_local_camera"]) if value.get("mapping_pose_corrected") else T
                 self.previous_pose = int(stamp_ns), pose.copy()
@@ -327,7 +434,23 @@ class PoseConsistencyGuard:
             # A weak intervening frame cannot contribute to three consecutive
             # independent confirmations or release a previously latched guard.
             self.recovery_hits, self.recovery_candidate = 0, None
+            self.pending_map_rebase = None
             return accepted(unvalidated)
+        # Once a rebase exists, it is unsafe to apply a cached change of
+        # coordinates to an unaudited map frame, even if loose single-frame
+        # PnP would pass. Likewise simultaneous fast odometry motion and a
+        # map shift can cancel out in raw map←camera. Do not let either case
+        # fall through to the ordinary PnP acceptance path on this capture.
+        missing_chain = (not checked or checked['status'] != 'available' or
+                         (self.session_from_map is not None and
+                          (not ref_chain or ref_chain['status'] != 'available' or
+                           ref_chain['base_frame'] != checked['base_frame'])))
+        if ((self.session_from_map is not None and missing_chain) or odom_jump):
+            self.revalidation_required = True
+            unvalidated.update(integration_allowed=False, status='pose_revalidation_required',
+                               revalidation_reason=('odom_body_discontinuity' if odom_jump
+                                                    else 'rebased_map_chain_unavailable'))
+            return unknown()
         if self.anchor is None:
             self.anchor = current
             return accepted(unvalidated)
@@ -376,17 +499,38 @@ class PoseConsistencyGuard:
             return unknown()
         result = self.compare(reference["T"], T, visual, self.rotation_deg, self.translation_m)
         result["visual_inliers"] = len(ids)
+        result["visual_matches"] = len(matches)
+        result["visual_unique_inlier_targets"] = len({matches[i].trainIdx for i in ids})
         result["guard_enabled"] = True
         result["rgbd_recovery_enabled"] = self.rgbd_recovery
         if discontinuity:
             result.update(discontinuity, integration_allowed=False, status="external_pose_discontinuity")
-        if not result["integration_allowed"] or self.visual_tracking_active:
+        # A second map correction can be canceled by equally large *plausibly
+        # slow* slip in wheel odometry: raw map pose and PnP then agree despite
+        # disagreeing with the old trusted wheel frame. Don't propagate the
+        # old gauge into this new map or change it without fresh evidence.
+        needs_new_gauge = self.session_from_map is not None and proposed_gauge is not None
+        if not result["integration_allowed"] or self.visual_tracking_active or needs_new_gauge:
+            if proposed_gauge is not None and self.rgbd_recovery and not odom_jump:
+                rebase = self._try_map_rebase(reference, current, visual, depth, K, result, proposed_gauge)
+                if rebase is not None:
+                    self.revalidation_required = not rebase['integration_allowed']
+                    return accepted(rebase)
+            else:
+                self.pending_map_rebase = None
+            if needs_new_gauge:
+                self.revalidation_required = True
+                self.recovery_hits, self.recovery_candidate = 0, None
+                result.update(integration_allowed=False, status='pose_revalidation_required',
+                              revalidation_reason='new_map_correction_not_supported')
+                return accepted(result)
             if self.rgbd_recovery:
                 result = self._recover(reference, current, matches, ids, visual, depth, K, T, stamp_ns, result)
             else:
                 result.update(integration_allowed=False)
         else:
             self.recovery_hits, self.recovery_candidate = 0, None
+            self.pending_map_rebase = None
         self.revalidation_required = not result["integration_allowed"]
         if (result["integration_allowed"] and not self.visual_tracking_active
                 and (np.linalg.norm(visual[:3, 3]) > .4 or _rotation_angle(visual) > 15.)):
@@ -596,7 +740,8 @@ class PerceptionFleet:
             pose = dict(provided) if isinstance(provided, dict) else {"status": provided or "timestamped_tf_unavailable"}
             pose.update(integration_allowed=False, is_localization_fix=False, guard_evaluated=False)
         else:
-            pose = self._guards[robot].check(bgr, depth, K, T, stamp)
+            pose = self._guards[robot].check(bgr, depth, K, T, stamp,
+                                             capture_chain=observation.get('capture_chain'))
             pose["guard_evaluated"] = True
         if pose["integration_allowed"] and pose.get("mapping_pose_corrected"):
             # This is a validated camera-to-local transform, never a change to

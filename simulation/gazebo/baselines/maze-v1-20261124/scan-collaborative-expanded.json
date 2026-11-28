@@ -1,0 +1,705 @@
+{
+  "enabled": true,
+  "schema": 1,
+  "status": "ready",
+  "reason": "Trial completed. Frozen at first terminal evaluation sample. Capture-time retained-keyframe evaluation; inspect sample coverage",
+  "run_id": "20261124-171618-28806",
+  "updated_unix": 1795537319.689806,
+  "coverage": {
+    "keyframes": 114,
+    "associated": 114,
+    "missing": 0,
+    "truth_age_s": 0.03527426719665527
+  },
+  "local": [
+    {
+      "robot_id": "rover_b",
+      "samples": 57,
+      "position_rmse_m": 0.022343188959387472,
+      "rotation_rmse_deg": 0.6996270161633382,
+      "rpe_pairs": 56,
+      "rpe_translation_rmse_m": 0.013857456921361207,
+      "rpe_rotation_rmse_deg": 0.5860751640812841,
+      "rpe_interval_s": {
+        "min": 3.332,
+        "max": 12
+      },
+      "turn_yaw": {
+        "left": {
+          "pairs": 10,
+          "rmse_deg": 0.28270755173517326,
+          "bias_deg": 0.18872530829673054
+        },
+        "right": {
+          "pairs": 10,
+          "rmse_deg": 0.8504498486305943,
+          "bias_deg": -0.5449953998227415
+        }
+      }
+    },
+    {
+      "robot_id": "rover_a",
+      "samples": 57,
+      "position_rmse_m": 0.044235091925006645,
+      "rotation_rmse_deg": 2.012154816602755,
+      "rpe_pairs": 56,
+      "rpe_translation_rmse_m": 0.02190596814386557,
+      "rpe_rotation_rmse_deg": 2.2385492065540347,
+      "rpe_interval_s": {
+        "min": 3.334,
+        "max": 11
+      },
+      "turn_yaw": {
+        "left": {
+          "pairs": 12,
+          "rmse_deg": 4.8027364974312325,
+          "bias_deg": 0.06028344162613072
+        },
+        "right": {
+          "pairs": 8,
+          "rmse_deg": 0.40870828572980067,
+          "bias_deg": -0.2168705870949168
+        }
+      }
+    }
+  ],
+  "shared": {
+    "confirmed": {
+      "pairs": 0,
+      "translation_rmse_m": null,
+      "rotation_rmse_deg": null,
+      "capture_skew_s": null
+    },
+    "provisional": {
+      "pairs": 0,
+      "translation_rmse_m": null,
+      "rotation_rmse_deg": null,
+      "capture_skew_s": null
+    }
+  },
+  "optimization": {
+    "samples": 57,
+    "raw_position_rmse_m": 0.022343188959387472,
+    "optimized_position_rmse_m": 0.022343188959386803,
+    "raw_rotation_rmse_deg": 0.6996270161633382,
+    "optimized_rotation_rmse_deg": 0.6996270161633017,
+    "label": "Local odometry with current first-keyframe alignment vs optimized"
+  },
+  "loops": {
+    "evaluated": 4,
+    "correct": 3,
+    "precision": 0.75,
+    "translation_rmse_m": 2.002885581850848,
+    "rotation_rmse_deg": 0.27511605253650734,
+    "accepted_evaluated": 0,
+    "accepted_correct": 0,
+    "accepted_precision": null,
+    "translation_threshold_m": 0.1,
+    "rotation_threshold_deg": 5
+  },
+  "unsupported": [
+    "Full-surface IoU/F-score",
+    "Loop-closure recall",
+    "Single-rover SLAM Toolbox accuracy"
+  ],
+  "notes": [
+    "Ground truth is evaluation-only; never supplied to perception, matching, TF or optimization.",
+    "Local error is first-pose anchored, not a fitted TUM ATE; RPE uses variable retained-keyframe intervals.",
+    "Shared pose errors compare asynchronous retained camera capture pairs, not instantaneous rover separation.",
+    "Optimization comparison uses one fixed reference gauge and the same keyframes; it is not a captured before/after solve.",
+    "Loop correctness uses explicit 0.10 m / 5 degree thresholds; no overlap oracle means no recall.",
+    "Simulator calibration and physics are approximate; simulation accuracy is not hardware validation."
+  ],
+  "benchmark": {
+    "schema": 1,
+    "scenario_id": "rendezvous_maze_v1",
+    "appearance": "distinct",
+    "run_id": "20261124-171618-28806",
+    "experiment": {
+      "appearance": "distinct",
+      "retrieval_mode": "multicue",
+      "local_pose": "scan",
+      "alignment_mode": "automatic",
+      "noise_seed": 2026,
+      "sensor_profile": "clean",
+      "camera_width": 960,
+      "protocol_hash": "46e629adedd09bc7c6be397c768b64af94569a6b9c255a5cc6decedb71b44890",
+      "code_hash": "72d963dc97aaf15fe5caac8cbc8815f92af8d76009a2babe69392b31baa8b410",
+      "git_head": "3d8e0c0b081af75c5eafa6410437614da42af432",
+      "scene_geometry_hash": "6361f403618cf62848ea1345c7624023085e056aa70083703572fc9db987f2b7",
+      "renderer": "ogre2",
+      "platform": "macOS-26.5.2-arm64-arm-64bit",
+      "grid_size_m": 48,
+      "max_submaps": 128
+    },
+    "status": "completed",
+    "phase_id": "tile_atrium",
+    "reason": "All phases completed; rovers parked",
+    "planned_phases": [
+      {
+        "id": "separate_starts",
+        "kind": "separate_start"
+      },
+      {
+        "id": "through_stack_and_loading_bays",
+        "kind": "transit"
+      },
+      {
+        "id": "reading_nook",
+        "kind": "rendezvous",
+        "place_id": "reading_nook"
+      },
+      {
+        "id": "service_chicanes",
+        "kind": "transit"
+      },
+      {
+        "id": "pump_gallery",
+        "kind": "rendezvous",
+        "place_id": "pump_gallery"
+      },
+      {
+        "id": "through_winter_garden_doors",
+        "kind": "transit"
+      },
+      {
+        "id": "tile_atrium",
+        "kind": "rendezvous",
+        "place_id": "tile_atrium"
+      }
+    ],
+    "complete_telemetry": true,
+    "dropped_events": 0,
+    "windows": [
+      {
+        "counts": {
+          "proposed": 6,
+          "checked": 6,
+          "verified": 0,
+          "auto_accepted": 0,
+          "correct_verified": 0,
+          "wrong_verified": 0,
+          "unscored_verified": 0,
+          "correct_auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "unscored_auto_accepted": 0
+        },
+        "first_wall_s": {
+          "proposed": 9.57271487498656,
+          "checked": 9.754568832926452,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "first_capture_sim_s": {
+          "proposed": 7.968,
+          "checked": 7.968,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "retained_captures": {
+          "rover_a": 3,
+          "rover_b": 2
+        },
+        "proposal_receipt_latency_s": {
+          "samples": 6,
+          "p50": 1.7636201255954802,
+          "p95": 1.8883361769840121
+        },
+        "id": "separate_starts",
+        "kind": "separate_start",
+        "place_id": null,
+        "revisit_prior_rendezvous": null,
+        "status": "closed",
+        "start_ns": 5700000000,
+        "end_ns": 30900000000
+      },
+      {
+        "counts": {
+          "proposed": 1,
+          "checked": 1,
+          "verified": 0,
+          "auto_accepted": 0,
+          "correct_verified": 0,
+          "wrong_verified": 0,
+          "unscored_verified": 0,
+          "correct_auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "unscored_auto_accepted": 0
+        },
+        "first_wall_s": {
+          "proposed": 4.027936500031501,
+          "checked": 4.152663083048537,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "first_capture_sim_s": {
+          "proposed": 1.8,
+          "checked": 1.8,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "retained_captures": {
+          "rover_a": 1,
+          "rover_b": 1
+        },
+        "proposal_receipt_latency_s": {
+          "samples": 1,
+          "p50": 2.2420421671122313,
+          "p95": 2.2420421671122313
+        },
+        "id": "through_stack_and_loading_bays",
+        "kind": "transit",
+        "place_id": null,
+        "revisit_prior_rendezvous": null,
+        "status": "closed",
+        "start_ns": 63200000000,
+        "end_ns": 65200000000
+      },
+      {
+        "counts": {
+          "proposed": 9,
+          "checked": 7,
+          "verified": 0,
+          "auto_accepted": 0,
+          "correct_verified": 0,
+          "wrong_verified": 0,
+          "unscored_verified": 0,
+          "correct_auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "unscored_auto_accepted": 0
+        },
+        "first_wall_s": {
+          "proposed": 12.192044416908175,
+          "checked": 12.451043374836445,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "first_capture_sim_s": {
+          "proposed": 9.534,
+          "checked": 9.534,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "retained_captures": {
+          "rover_a": 3,
+          "rover_b": 3
+        },
+        "proposal_receipt_latency_s": {
+          "samples": 9,
+          "p50": 2.913104207953438,
+          "p95": 3.2344016672112046
+        },
+        "id": "reading_nook",
+        "kind": "rendezvous",
+        "place_id": "reading_nook",
+        "revisit_prior_rendezvous": null,
+        "status": "closed",
+        "start_ns": 77800000000,
+        "end_ns": 108000000000
+      },
+      {
+        "counts": {
+          "proposed": 0,
+          "checked": 0,
+          "verified": 0,
+          "auto_accepted": 0,
+          "correct_verified": 0,
+          "wrong_verified": 0,
+          "unscored_verified": 0,
+          "correct_auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "unscored_auto_accepted": 0
+        },
+        "first_wall_s": {
+          "proposed": null,
+          "checked": null,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "first_capture_sim_s": {
+          "proposed": null,
+          "checked": null,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "retained_captures": {
+          "rover_a": 0,
+          "rover_b": 0
+        },
+        "proposal_receipt_latency_s": {
+          "samples": 0,
+          "p50": null,
+          "p95": null
+        },
+        "id": "service_chicanes",
+        "kind": "transit",
+        "place_id": null,
+        "revisit_prior_rendezvous": null,
+        "status": "closed",
+        "start_ns": 166700000000,
+        "end_ns": 168700000000
+      },
+      {
+        "counts": {
+          "proposed": 12,
+          "checked": 6,
+          "verified": 0,
+          "auto_accepted": 0,
+          "correct_verified": 0,
+          "wrong_verified": 0,
+          "unscored_verified": 0,
+          "correct_auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "unscored_auto_accepted": 0
+        },
+        "first_wall_s": {
+          "proposed": 10.249643249902874,
+          "checked": 10.384802332846448,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "first_capture_sim_s": {
+          "proposed": 7.434,
+          "checked": 7.434,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "retained_captures": {
+          "rover_a": 3,
+          "rover_b": 4
+        },
+        "proposal_receipt_latency_s": {
+          "samples": 12,
+          "p50": 2.788031854084693,
+          "p95": 3.1105614267638884
+        },
+        "id": "pump_gallery",
+        "kind": "rendezvous",
+        "place_id": "pump_gallery",
+        "revisit_prior_rendezvous": null,
+        "status": "closed",
+        "start_ns": 183900000000,
+        "end_ns": 214200000000
+      },
+      {
+        "counts": {
+          "proposed": 0,
+          "checked": 0,
+          "verified": 0,
+          "auto_accepted": 0,
+          "correct_verified": 0,
+          "wrong_verified": 0,
+          "unscored_verified": 0,
+          "correct_auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "unscored_auto_accepted": 0
+        },
+        "first_wall_s": {
+          "proposed": null,
+          "checked": null,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "first_capture_sim_s": {
+          "proposed": null,
+          "checked": null,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "retained_captures": {
+          "rover_a": 0,
+          "rover_b": 1
+        },
+        "proposal_receipt_latency_s": {
+          "samples": 0,
+          "p50": null,
+          "p95": null
+        },
+        "id": "through_winter_garden_doors",
+        "kind": "transit",
+        "place_id": null,
+        "revisit_prior_rendezvous": null,
+        "status": "closed",
+        "start_ns": 287000000000,
+        "end_ns": 289000000000
+      },
+      {
+        "counts": {
+          "proposed": 4,
+          "checked": 3,
+          "verified": 0,
+          "auto_accepted": 0,
+          "correct_verified": 0,
+          "wrong_verified": 0,
+          "unscored_verified": 0,
+          "correct_auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "unscored_auto_accepted": 0
+        },
+        "first_wall_s": {
+          "proposed": 14.102774249855429,
+          "checked": 14.237307082861662,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "first_capture_sim_s": {
+          "proposed": 10.634,
+          "checked": 10.634,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "retained_captures": {
+          "rover_a": 2,
+          "rover_b": 2
+        },
+        "proposal_receipt_latency_s": {
+          "samples": 4,
+          "p50": 3.272213166463189,
+          "p95": 3.4392484587151557
+        },
+        "id": "tile_atrium",
+        "kind": "rendezvous",
+        "place_id": "tile_atrium",
+        "revisit_prior_rendezvous": null,
+        "status": "closed",
+        "start_ns": 303700000000,
+        "end_ns": 334000000000
+      }
+    ],
+    "overall": {
+      "counts": {
+        "proposed": 946,
+        "checked": 224,
+        "verified": 4,
+        "auto_accepted": 0,
+        "correct_verified": 3,
+        "wrong_verified": 1,
+        "unscored_verified": 0,
+        "correct_auto_accepted": 0,
+        "wrong_auto_accepted": 0,
+        "unscored_auto_accepted": 0
+      },
+      "first_wall_s": {
+        "proposed": 11.624513500137255,
+        "checked": 11.806367458077148,
+        "verified": 58.106375500094146,
+        "auto_accepted": null,
+        "correct_verified": 304.91877783299424,
+        "wrong_verified": 58.106375500094146,
+        "unscored_verified": null,
+        "correct_auto_accepted": null,
+        "wrong_auto_accepted": null,
+        "unscored_auto_accepted": null
+      },
+      "first_capture_sim_s": {
+        "proposed": null,
+        "checked": null,
+        "verified": null,
+        "auto_accepted": null,
+        "correct_verified": null,
+        "wrong_verified": null,
+        "unscored_verified": null,
+        "correct_auto_accepted": null,
+        "wrong_auto_accepted": null,
+        "unscored_auto_accepted": null
+      },
+      "proposal_receipt_latency_s": {
+        "samples": 946,
+        "p50": 2.716211936902255,
+        "p95": 3.367543386062607
+      }
+    },
+    "protocol_clean": true,
+    "separation": {
+      "cap_per_window": 256,
+      "frames_outside_scored_holds": 92,
+      "windows": [
+        {
+          "id": "separate_starts",
+          "kind": "separate_start",
+          "frames": {
+            "rover_a": 3,
+            "rover_b": 2
+          },
+          "possible_pairs": 6,
+          "sampled": 6,
+          "capped_out": 0,
+          "scored_common": 6,
+          "unknown_pairs": {},
+          "available_multicue_components": {
+            "appearance,clip,dino,geometry": 6
+          }
+        },
+        {
+          "id": "reading_nook",
+          "kind": "rendezvous",
+          "frames": {
+            "rover_a": 3,
+            "rover_b": 3
+          },
+          "possible_pairs": 9,
+          "sampled": 9,
+          "capped_out": 0,
+          "scored_common": 9,
+          "unknown_pairs": {},
+          "available_multicue_components": {
+            "appearance,clip,dino,geometry": 9
+          }
+        },
+        {
+          "id": "pump_gallery",
+          "kind": "rendezvous",
+          "frames": {
+            "rover_a": 3,
+            "rover_b": 4
+          },
+          "possible_pairs": 12,
+          "sampled": 12,
+          "capped_out": 0,
+          "scored_common": 12,
+          "unknown_pairs": {},
+          "available_multicue_components": {
+            "appearance,clip,dino,geometry": 12
+          }
+        },
+        {
+          "id": "tile_atrium",
+          "kind": "rendezvous",
+          "frames": {
+            "rover_a": 2,
+            "rover_b": 2
+          },
+          "possible_pairs": 4,
+          "sampled": 4,
+          "capped_out": 0,
+          "scored_common": 4,
+          "unknown_pairs": {},
+          "available_multicue_components": {
+            "appearance,clip,dino,geometry": 4
+          }
+        }
+      ],
+      "warnings": [],
+      "scores": {
+        "multicue": {
+          "aliases": {
+            "n": 6,
+            "p10": 0.8470723405480385,
+            "median": 0.8497088365256786,
+            "p90": 0.8515956401824951
+          },
+          "shared_views": {
+            "n": 25,
+            "p10": 0.925880466401577,
+            "median": 0.9589283987879753,
+            "p90": 0.966547492146492
+          },
+          "auc": 1
+        },
+        "geometry": {
+          "aliases": {
+            "n": 6,
+            "p10": 0.797082245349884,
+            "median": 0.797082245349884,
+            "p90": 0.797082245349884
+          },
+          "shared_views": {
+            "n": 25,
+            "p10": 0.9303218126296997,
+            "median": 0.9340350031852722,
+            "p90": 0.9722632169723511
+          },
+          "auc": 1
+        }
+      },
+      "interpretation": "Same deterministic cross-rover pairs scored by both current backend cue formulas. AUC measures separation between shared-view vs separate-room captures (ties count one half). Not query rank, general recall, latency, or a text-only effect; scene content, viewpoint and correlated repeated captures matter. No verification or schedule penalties.",
+      "status": "ready",
+      "reason": "Both cues scored on identical labeled pairs"
+    }
+  },
+  "terminal_sample": true
+}

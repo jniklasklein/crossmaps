@@ -24,7 +24,7 @@ import uuid
 import cv2
 import numpy as np
 
-from collab_backend import Backend
+from collab_backend import Backend, revision_summary
 from collab_config import CLIP_PRESETS, ROOT, configure_shared_clip, load_config, owned_run_directory
 from collab_dashboard import CollaborativeDashboard
 from collab_log_budget import ScopedLogBudget
@@ -62,6 +62,8 @@ class FleetApplication:
                 backend_options.pop('shadow_mode', None)
             self.backend = Backend(backend_options, self.run_dir / 'evidence',
                                    evidence_budget=storage.check_write if storage else None)
+            if evaluation is not None:
+                self.backend.match_events = evaluation.match_events
         self.backend_lock = threading.RLock()
         self.state_lock = threading.RLock()
         self.cached = self.backend.snapshot()
@@ -416,7 +418,19 @@ class FleetApplication:
             # pose. Don't render a cached preview against either old endpoint.
             # Keep the recorded, confirmed map history and backend untouched.
             if replaced:
+                review = snapshot.get('alignment_revision')
+                if review:
+                    stale = {indexed[robot].get('source_id') for robot in replaced}
+                    snapshot['alignment_revision'] = revision_summary(
+                        [p for p in review['pairs'] if not stale.intersection(p['sessions'])],
+                        [h for h in review['history'] if not stale.intersection(h['sessions'])])
                 evidence = snapshot['alignment_evidence']
+                # This aggregate and last check were computed for the cached
+                # sessions, not the replacement adapter's new local origin.
+                evidence.pop('eligible_loop_count', None)
+                check = evidence.get('latest_corroboration') or {}
+                if replaced.intersection((check.get('source_robot'), check.get('target_robot'))):
+                    evidence.pop('latest_corroboration', None)
                 for field in ('provisional', 'provisional_diagnostics'):
                     evidence[field] = [r for r in evidence.get(field, [])
                                        if not replaced.intersection((r['source_robot'], r['target_robot']))]

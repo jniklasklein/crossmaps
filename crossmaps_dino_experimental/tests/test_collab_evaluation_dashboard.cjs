@@ -20,6 +20,27 @@ function snapshot(overrides = {}) {
 }
 const content = (s = snapshot(), connected = true) => simulationEvaluationContent(simulationEvaluationModel(s, connected));
 
+test("maze identifies three different stops, pending phases and scan-local pose arm", () => {
+  const names=["reading_nook","pump_gallery","tile_atrium"];
+  const phases=[{id:"start",kind:"separate_start"}, ...names.map(id=>({id,kind:"rendezvous",place_id:id}))];
+  const html=content(snapshot({benchmark:{schema:1,scenario_id:"rendezvous_maze_v1",status:"dwelling",
+    experiment:{local_pose:"scan",alignment_mode:"shadow"},planned_phases:phases,windows:[{...phases[0],status:"closed"}]}}));
+  for (const t of ["Rendezvous maze benchmark","Laser SLAM + wheel odometry","Local-only trial","negative control","not reached",...names]) assert.ok(html.includes(t),t);
+  assert.doesNotMatch(html,/Twin-room|vs earlier rendezvous/);
+});
+
+test("benchmark distinguishes unobserved candidates from fast matches and wrong automatic constraints", () => {
+  const benchmark = {schema:1, status:"dwelling", appearance:"distinct", phase_id:"<untrusted>",
+    experiment:{retrieval_mode:"geometry", noise_seed:2026}, complete_telemetry:false,
+    windows:[{id:"twins", kind:"alias_negative", status:"open", retained_captures:{rover_a:2,rover_b:1},
+      counts:{proposed:3, checked:2, verified:0, wrong_auto_accepted:0},first_wall_s:{proposed:.125, verified:null}}]};
+  const html=content(snapshot({benchmark}));
+  for(const text of ["Different rooms · negative control","125 ms","geometry retrieval","not zero","Incomplete telemetry","&lt;untrusted&gt;"])
+    assert.ok(html.includes(text),text);
+  assert.doesNotMatch(content(snapshot({benchmark}),false),/125 ms|<untrusted>/);
+  assert.doesNotMatch(content(),/Twin-room benchmark/);
+});
+
 test("physical snapshots and disabled evaluation hide the entire panel", () => {
   assert.equal(simulationEvaluationModel({}), null);
   assert.equal(simulationEvaluationModel({ simulation_evaluation: null }), null);
@@ -27,6 +48,34 @@ test("physical snapshots and disabled evaluation hide the entire panel", () => {
   const panel = {}, body = {};
   renderSimulationEvaluation(panel, body, snapshot()); assert.equal(panel.hidden, false);
   renderSimulationEvaluation(panel, body, {}); assert.equal(panel.hidden, true); assert.equal(body.innerHTML, "");
+});
+
+test("a closed meeting with an absent rover capture is not a matcher miss", () => {
+  const render = (status, retained_captures) => content(snapshot({benchmark:{schema:1, status:"completed",
+    windows:[{id:"pump", kind:"rendezvous", status, retained_captures, counts:{verified:0}}]}}));
+  assert.match(render("closed", {rover_a:0,rover_b:3}), /Not testable: no retained capture from A\./);
+  assert.doesNotMatch(render("open", {rover_a:0,rover_b:2}), /Not testable/);
+  assert.doesNotMatch(render("closed", {rover_a:1,rover_b:3}), /Not testable/);
+  assert.doesNotMatch(render("closed", {}), /Not testable/);
+});
+
+test("routing control and false verification are visible without implying a false merge", () => {
+  const html = content(snapshot({benchmark:{schema:1,scenario_id:"rendezvous_maze_v1",status:"completed",
+    experiment:{route_variant:"parallel-view"}, overall:{counts:{proposed:982,checked:226,verified:1,
+      correct_verified:0,wrong_verified:1,unscored_verified:0,correct_auto_accepted:0,wrong_auto_accepted:0,unscored_auto_accepted:0}}}}));
+  for (const label of ["Side-by-side views","226 checked","0 correct / 1 incorrect / 0 unscored against ground truth",
+    "0 correct / 0 incorrect / 0 unscored automatic constraints"]) assert.ok(html.includes(label), label);
+});
+
+test("a correct verification, a revisit, and a correct accepted transform are distinct milestones", () => {
+  const benchmark = {schema:1, status:"completed", appearance:"distinct", protocol_clean:false,
+    windows:[{id:"first",kind:"rendezvous",first_wall_s:{verified:1,correct_verified:7}},
+      {id:"return",kind:"rendezvous",revisit_prior_rendezvous:{counts:{proposed:4,verified:2},
+        first_wall_s:{correct_verified:2.5,correct_auto_accepted:null}}}]};
+  const html=content(snapshot({benchmark}));
+  for(const note of ["First GT-correct: 7.0 s","first GT-correct verification: 2.5 s",
+    "first correct automatic constraint: —","Operator intervention","small candidate pool"])
+    assert.ok(html.includes(note), note);
 });
 
 test("available metrics have explicit units, counts, capture association and distinct states", () => {
@@ -37,7 +86,7 @@ test("available metrics have explicit units, counts, capture association and dis
 
 test("local anchored error and variable-interval RPE are not called fitted ATE or simultaneous robot error", () => {
   const html = content();
-  for (const text of ["First-pose anchored RMSE", "7.8–8.4 s", "5 pairs", "not a simultaneous live robot-position measurement", "not a controlled PGO on/off experiment", "not a fixed one-second benchmark"])
+  for (const text of ["First-pose anchored RMSE", "7.8–8.4 s", "5 pairs", "not a simultaneous live robot-position measurement", "not a controlled PGO on/off experiment", "not fixed time intervals", "Turn yaw error RMSE"])
     assert.ok(html.includes(text), text);
   assert.equal(evaluationInterval(null), "interval unavailable");
   assert.equal(evaluationInterval({ min: 0, max: 8 }), "interval unavailable");
@@ -113,4 +162,20 @@ test("recorded reports show captured time and historical truth age, never a live
   assert.match(offline, /Recorded evaluation · unavailable/);
   assert.match(offline, /Truth age at recording/);
   assert.doesNotMatch(offline, /Ground truth connected|0\.032 m/);
+});
+
+test("frozen terminal results in a live dashboard are not live truth", () => {
+  const html=content(snapshot({terminal_sample:true}));
+  assert.match(html,/Frozen trial evaluation/); assert.match(html,/Truth age at trial end/);
+  assert.doesNotMatch(html,/Ground truth connected/);
+});
+
+test("a zero discrimination score is not missing, and offline probe warnings are escaped", () => {
+  const benchmark={schema:1,status:"completed",separation:{status:"ready",scores:{
+    multicue:{auc:0,aliases:{n:12,median:.995},shared_views:{n:24,median:.987}},
+    geometry:{auc:null,aliases:{n:0},shared_views:{n:0}}},warnings:["<sampled>"]}};
+  const html=content(snapshot({benchmark}));
+  for(const s of ["Separation AUROC","0.995 (12)","0.987 (24)",">0.000<","&lt;sampled&gt;"]) assert.ok(html.includes(s),s);
+  assert.doesNotMatch(content(snapshot({benchmark}),false),/0\.995|Separation AUROC/);
+  assert.match(content(snapshot({benchmark:{...benchmark,separation:{status:"unavailable",reason:"unclean"}}})),/separation unavailable: unclean/);
 });

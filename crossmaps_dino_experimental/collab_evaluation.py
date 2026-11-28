@@ -5,6 +5,7 @@ keyframe graph, not ROS localization or instantaneous asynchronous rover poses.
 No transform, threshold, acceptance decision or robot command is modified here.
 """
 from collections import OrderedDict
+from copy import deepcopy
 import bisect
 import json
 import math
@@ -13,6 +14,8 @@ import time
 
 import cv2
 import numpy as np
+
+from collab_benchmark import BenchmarkReport, TERMINAL
 
 
 def rigid(value):
@@ -53,6 +56,17 @@ def interval(values):
     return dict(min=min(values), max=max(values)) if values else None
 
 
+def wrapped(degrees):
+    return (degrees + 180.) % 360. - 180.
+
+
+def heading(camera, camera_base):
+    # Optical-frame yaw is not rover yaw. Project the calibrated base's
+    # forward axis into the independent Gazebo world's horizontal plane.
+    forward = camera[:3,:3] @ camera_base[:3,0]
+    return math.degrees(math.atan2(forward[1], forward[0])) if math.hypot(*forward[:2]) > 1e-6 else None
+
+
 def associate(samples, stamp, max_gap_ns=200_000_000):
     """Linear translation / shortest-arc SO(3) interpolation; no extrapolation."""
     stamps = [row[0] for row in samples]
@@ -82,9 +96,20 @@ class SimulationEvaluator:
             raise ValueError('Evaluation requires the generated CrossMaps simulation scene')
         self.mounts = {robot: mount(scene['robots'][robot]['camera_optical'])
                        for robot in ('rover_a', 'rover_b')}
+        self.benchmark = None
         self.reset()
+        if 'benchmark' in scene:
+            route = self.truth_path.with_name('route.json')
+            self.benchmark = BenchmarkReport(scene['benchmark'], route, run_id=self.truth_path.parent.name)
+
+    @property
+    def match_events(self):
+        return self.benchmark.log if self.benchmark is not None and not self.benchmark.interrupted else None
 
     def reset(self):
+        if self.benchmark is not None:
+            self.benchmark.interrupt()
+        self._terminal_sample = None
         self.run_id = None
         self.cache = OrderedDict()
         self.latest_truth = {}
@@ -168,6 +193,55 @@ class SimulationEvaluator:
 
     def snapshot(self, backend):
         """Caller holds the backend lock; reads backend state but never mutates it."""
+        if self._terminal_sample is not None:
+            return deepcopy(self._terminal_sample)
+        if self.benchmark is not None and self.benchmark.interrupted:
+            report = self._empty('invalid', 'Map rebuilt; a fresh experiment run is required')
+            report['benchmark'] = self.benchmark.snapshot({}, error, self.run_id)
+            return report
+        report = self._snapshot_poses(backend)
+        if self.benchmark is not None:
+            gt = {key: v[1] for key, v in self.cache.items()} if report['status'] == 'ready' else {}
+            report['benchmark'] = self.benchmark.snapshot(gt, error, self.run_id, backend.keyframes.values())
+            terminal = report['benchmark']['status']
+            if terminal in TERMINAL:
+                # No solver-at-cutoff state exists. Record this first
+                # terminal-observing poll instead of substituting a later,
+                # potentially better graph while the simulator remains open.
+                # Event latencies have their separate exact decision cutoff.
+                report['terminal_sample'] = True
+                if terminal == 'completed':
+                    report['benchmark']['separation'] = self._separation_probe(backend, report)
+                report['reason'] = f'Trial {terminal}. Frozen at first terminal evaluation sample. ' + report['reason']
+                self._terminal_sample = deepcopy(report)
+        return report
+
+    @staticmethod
+    def _separation_probe(backend, report):
+        """Diagnostic only, isolated from pose/closure scoring and executed once."""
+        benchmark = report['benchmark']
+        if (benchmark['scenario_id'] not in ('twin_rooms_v1','rendezvous_maze_v1') or report['status'] != 'ready'
+                or benchmark.get('protocol_clean') is not True or not benchmark['complete_telemetry']):
+            return dict(status='unavailable', reason='Requires a clean, completed labeled trial with ground truth')
+        if (set(backend.robots) != {'rover_a', 'rover_b'}
+                or set(backend.sessions) != set(backend.robots.values())):
+            return dict(status='unavailable', reason='Requires one source session per rover')
+        try:
+            from collab_separation import score_separation
+            # Only retained descriptors, same deterministic cap/pairing as the
+            # offline probe. No I/O, model inference, graph edits or verifier.
+            result = score_separation(backend.keyframes.values(), benchmark['windows'], limit=256)
+            valid = all(number is not None and math.isfinite(number) for number in
+                        (result['scores'][arm]['auc'] for arm in ('geometry','multicue')))
+            return dict(result, status='ready' if valid else 'unavailable',
+                        reason='Both cues scored on identical labeled pairs' if valid else
+                               'Insufficient comparable positive and negative pairs')
+        except Exception as exc:
+            # A corrupt/missing optional descriptor must never discard an
+            # otherwise valid benchmark or poison the saved evaluation JSON.
+            return dict(status='unavailable', reason=f'Descriptor probe unavailable: {exc}'[:200])
+
+    def _snapshot_poses(self, backend):
         try:
             truth, age = self._truth()
         except FileNotFoundError:
@@ -206,7 +280,9 @@ class SimulationEvaluator:
         for source_frames in by_source.values():
             first = source_frames[0]
             measurements, rpe, spans = [], [], []
+            turns = {'left':[], 'right':[]}
             if first['id'] in gt:
+                camera_base = np.linalg.inv(self.mounts[first['robot_id']])
                 gauge = gt[first['id']] @ np.linalg.inv(first['T_local_camera'])
                 valid = [frame for frame in source_frames if frame['id'] in gt]
                 measurements = [error(gauge @ frame['T_local_camera'], gt[frame['id']]) for frame in valid]
@@ -217,11 +293,19 @@ class SimulationEvaluator:
                     estimated = np.linalg.inv(previous['T_local_camera']) @ frame['T_local_camera']
                     actual = np.linalg.inv(gt[previous['id']]) @ gt[frame['id']]
                     rpe.append(error(estimated, actual)); spans.append(span)
+                    a, b = (heading(gt[f['id']], camera_base) for f in (previous, frame))
+                    c, d = (heading(gauge @ f['T_local_camera'], camera_base) for f in (previous, frame))
+                    if None not in (a,b,c,d):
+                        true_turn = wrapped(b-a)
+                        if abs(true_turn) >= 15. and abs(true_turn) < 179.999:
+                            turns['left' if true_turn > 0 else 'right'].append(wrapped((d-c)-true_turn))
             report['local'].append(dict(robot_id=first['robot_id'], samples=len(measurements),
                                        position_rmse_m=rmse([v[0] for v in measurements]),
                                        rotation_rmse_deg=rmse([v[1] for v in measurements]),
                                        rpe_pairs=len(rpe), rpe_translation_rmse_m=rmse([v[0] for v in rpe]),
-                                       rpe_rotation_rmse_deg=rmse([v[1] for v in rpe]), rpe_interval_s=interval(spans)))
+                                       rpe_rotation_rmse_deg=rmse([v[1] for v in rpe]), rpe_interval_s=interval(spans),
+                                       turn_yaw={k:dict(pairs=len(v), rmse_deg=rmse(v),
+                                           bias_deg=float(np.mean(v)) if v else None) for k,v in turns.items()}))
         estimated, states = {}, {}
         preview = getattr(backend, '_preview_cache', ([], {}))[1]
         for frame in frames:

@@ -47,7 +47,12 @@ IoU alone is a poor headline metric for a sparse, segmented surface map.
   wheel slip and inertias are not calibrated to the physical rover, so simulator
   accuracy is not a real-world accuracy guarantee.
 
-## Reproducible experiments to add next
+## Reproducible experiments
+
+The [twin-room benchmark](BENCHMARK.md) now implements a separate-start
+negative control, first encounter, split exploration and second encounter.
+It scores event timing on labeled holds and across the whole trial. The
+other designs below are follow-up experiments, not current measurements.
 
 Use the same world, spawn poses, camera settings, sensor profile, random seed
 and route in each comparison. Keep independent truth outside the pipeline.

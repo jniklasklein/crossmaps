@@ -1,0 +1,92 @@
+{
+  "enabled": true,
+  "schema": 1,
+  "status": "ready",
+  "reason": "Capture-time retained-keyframe evaluation; inspect sample coverage",
+  "run_id": "20261124-140331-3218",
+  "updated_unix": 1795525565.218045,
+  "coverage": {
+    "keyframes": 18,
+    "associated": 18,
+    "missing": 0,
+    "truth_age_s": 0.28588294982910156
+  },
+  "local": [
+    {
+      "robot_id": "rover_a",
+      "samples": 12,
+      "position_rmse_m": 0.0012804922227913546,
+      "rotation_rmse_deg": 0.09218945036925145,
+      "rpe_pairs": 11,
+      "rpe_translation_rmse_m": 0.0005459669605187173,
+      "rpe_rotation_rmse_deg": 0.03930972085184239,
+      "rpe_interval_s": {
+        "min": 8.334,
+        "max": 20.332
+      }
+    },
+    {
+      "robot_id": "rover_b",
+      "samples": 6,
+      "position_rmse_m": 1.5956918029498023e-11,
+      "rotation_rmse_deg": 0,
+      "rpe_pairs": 5,
+      "rpe_translation_rmse_m": 5.278031975733085e-12,
+      "rpe_rotation_rmse_deg": 0,
+      "rpe_interval_s": {
+        "min": 9,
+        "max": 9.334
+      }
+    }
+  ],
+  "shared": {
+    "confirmed": {
+      "pairs": 12,
+      "translation_rmse_m": 0.0038818677320585884,
+      "rotation_rmse_deg": 0.056834340626064975,
+      "capture_skew_s": {
+        "min": 1.334,
+        "max": 59.334
+      }
+    },
+    "provisional": {
+      "pairs": 0,
+      "translation_rmse_m": null,
+      "rotation_rmse_deg": null,
+      "capture_skew_s": null
+    }
+  },
+  "optimization": {
+    "samples": 18,
+    "raw_position_rmse_m": 0.003341762714319617,
+    "optimized_position_rmse_m": 0.004207704128641676,
+    "raw_rotation_rmse_deg": 0.08619838198214863,
+    "optimized_rotation_rmse_deg": 0.06251955776324025,
+    "label": "Local odometry with current first-keyframe alignment vs optimized"
+  },
+  "loops": {
+    "evaluated": 32,
+    "correct": 32,
+    "precision": 1,
+    "translation_rmse_m": 0.004730789363508352,
+    "rotation_rmse_deg": 0.06536304061929092,
+    "accepted_evaluated": 32,
+    "accepted_correct": 32,
+    "accepted_precision": 1,
+    "translation_threshold_m": 0.1,
+    "rotation_threshold_deg": 5
+  },
+  "unsupported": [
+    "Full-surface IoU/F-score",
+    "Loop-closure recall",
+    "Single-rover SLAM Toolbox accuracy"
+  ],
+  "notes": [
+    "Ground truth is evaluation-only; never supplied to perception, matching, TF or optimization.",
+    "Local error is first-pose anchored, not a fitted TUM ATE; RPE uses variable retained-keyframe intervals.",
+    "Shared pose errors compare asynchronous retained camera capture pairs, not instantaneous rover separation.",
+    "Optimization comparison uses one fixed reference gauge and the same keyframes; it is not a captured before/after solve.",
+    "Loop correctness uses explicit 0.10 m / 5 degree thresholds; no overlap oracle means no recall.",
+    "Simulator calibration and physics are approximate; simulation accuracy is not hardware validation."
+  ]
+}

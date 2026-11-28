@@ -130,6 +130,25 @@ class WorldTests(unittest.TestCase):
             self.assertEqual(world.findtext("plugin[@name='gz::sim::systems::Sensors']/render_engine"), "ogre2")
             self.assertEqual(world.findtext("model[@name='rover_a']/link/sensor/update_rate"), "1.5")
 
+    def test_render_distant_paint_without_extending_metric_depth(self):
+        # Exercise all world paths, not only the maze. Verify physical ranges
+        # rather than comparing to imported constants (that would be tautological).
+        for scenario in ("lab", "maze", "benchmark"):
+            with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as folder:
+                path = build(Path(folder), scenario=scenario)
+                world = ET.parse(path).getroot().find("world")
+                for name in ("rover_a", "rover_b"):
+                    sensors = world.findall(f"model[@name='{name}']/link/sensor[@type='rgbd_camera']")
+                    self.assertEqual(len(sensors), 1)
+                    rgbd = sensors[0]
+                    self.assertEqual(rgbd.findtext("topic"), f"/{name}/rgbd")
+                    self.assertEqual(float(rgbd.findtext("camera/clip/near")), .1)
+                    self.assertEqual(float(rgbd.findtext("camera/clip/far")), 50.)
+                    self.assertEqual(float(rgbd.findtext("camera/depth_camera/clip/near")), .1)
+                    self.assertEqual(float(rgbd.findtext("camera/depth_camera/clip/far")), 8.)
+                ranges = json.loads(path.with_name("scene.json").read_text())["camera_ranges_m"]
+                self.assertEqual(ranges, dict(rgb_render_far=50., depth_near=.1, depth_far=8.))
+
 
 if __name__ == "__main__":
     unittest.main()

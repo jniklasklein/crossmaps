@@ -12,6 +12,7 @@ import signal
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = Path(__file__).resolve().parent
@@ -159,6 +160,15 @@ def navigation_ready(path, robot, domain, pid):
         return False
 
 
+def final_score(recording, tag):
+    try:
+        report = json.loads((recording/'evidence/evaluation.json').read_text())['benchmark']
+        return (report.get('run_id') == tag and
+                report.get('status') in ('completed', 'failed', 'cancelled'))
+    except (OSError, ValueError, TypeError, KeyError):
+        return False
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-gui", action="store_true", help="Camera rendering stays enabled; omit Gazebo's editor window")
@@ -170,16 +180,65 @@ def main():
     parser.add_argument("--sensor-profile", choices=("clean", "noisy"), default="clean",
                         help="Clean baseline or deterministic uncalibrated sensor-noise stress test")
     parser.add_argument("--noise-seed", type=int, default=2026)
+    parser.add_argument("--benchmark", action="store_true", help="Run an automatic two-rover experiment")
+    parser.add_argument("--course", choices=("maze", "twin-rooms"),
+                        help="Scripted course; the Finder launcher selects maze. Bare --benchmark retains the historical twins.")
+    parser.add_argument("--maze-furnishings", choices=("original", "detailed"),
+                        help="Maze only: original rooms or detailed low furniture (default); route is selected separately.")
+    from maze_world import ROUTE_VARIANTS
+    parser.add_argument("--maze-route", choices=ROUTE_VARIANTS,
+                        help="Maze only: single stop, wide-baseline two-view (default), or side-by-side parallel-view control.")
+    parser.add_argument("--local-pose", choices=("wheel", "scan"),
+                        help="Source of local camera poses: wheel odometry or independent per-rover laser SLAM")
+    parser.add_argument("--local-only", action="store_true",
+                        help="Measure local mapping with automatic cross-rover merges disabled")
+    parser.add_argument("--appearance", choices=("text-and-paint", "paint-only", "text-only", "identical", "distinct"),
+                        help="Twin-room appearance treatment; benchmark default: text-and-paint (geometry stays fixed)")
+    parser.add_argument("--retrieval-mode", choices=("multicue", "geometry"), default="multicue",
+                        help="Benchmark candidate cues; RGB-D verification remains unchanged")
+    parser.add_argument("--perspective-checks", action=argparse.BooleanOptionalAction, default=False,
+                        help="Benchmark treatment: enable calibrated perspective proposals on at most one in three checked pairs")
+    parser.add_argument("--witness-search", action=argparse.BooleanOptionalAction, default=False,
+                        help="Benchmark treatment: spend an existing check on a predicted overlapping independent viewpoint")
+    parser.add_argument("--exit-after-route", action="store_true",
+                        help="Stop the stack after the scored route ends (for repeated trials)")
+    parser.add_argument("--open-dashboard", action="store_true", help="Open the local dashboard when available (macOS)")
     parser.add_argument("--camera-width", type=int, choices=(640, 960, 1280), default=960,
                         help="16:9 camera render width; 640 is lighter, 1280 shows more detail")
     parser.add_argument("--nav2", action="store_true", help="Start laser SLAM and Nav2 for both simulated rovers")
     parser.add_argument("--rviz", choices=("none", "rover_a", "rover_b", "both"), default="none",
                         help="Open Nav2 click-to-drive windows (requires --nav2)")
     args = parser.parse_args()
+    if not args.benchmark and (args.course or args.local_pose or args.local_only):
+        parser.error('--course, --local-pose and --local-only require --benchmark')
+    if (args.perspective_checks or args.witness_search) and not args.benchmark:
+        parser.error('--perspective-checks and --witness-search require --benchmark')
+    args.course = args.course or ("twin-rooms" if args.benchmark else "lab")
+    if args.course != "maze" and (args.maze_furnishings or args.maze_route):
+        parser.error("--maze-furnishings and --maze-route require --benchmark --course maze")
+    if args.course == "maze" and args.appearance is not None:
+        parser.error('--appearance is a twin-room treatment; the maze has distinct permanent landmarks')
+    if args.appearance is None:
+        args.appearance = "text-and-paint" if args.course == "twin-rooms" else "distinct"
+    args.local_pose = args.local_pose or ("scan" if args.course == "maze" else "wheel")
     if args.duration is not None and (not math.isfinite(args.duration) or args.duration <= 0):
         parser.error("--duration must be finite and positive")
     if args.rviz != 'none' and not args.nav2:
         parser.error('--rviz requires --nav2')
+    if args.benchmark and (args.nav2 or args.sensors_only):
+        parser.error('--benchmark owns simulated motion and requires CrossMaps; omit --nav2 / --sensors-only')
+    if not args.benchmark and (args.appearance != 'distinct' or args.retrieval_mode != 'multicue' or args.exit_after_route):
+        parser.error('Experiment controls require --benchmark')
+    if not 0 <= args.noise_seed <= 2147483647:
+        parser.error('--noise-seed must be in [0,2147483647]')
+    if args.check:
+        return prepare(args)
+    from sim_control import owner
+    with owner(HERE/'.runtime'):
+        return prepare(args)
+
+
+def prepare(args):
     validate_simulation_config()
     python = ros_python()
     tag = datetime.datetime.now().strftime("%Y%m%d-%H%M%S") + f"-{os.getpid()}"
@@ -190,23 +249,26 @@ def main():
     if not gz or not cmake:
         raise RuntimeError("Install Gazebo first: brew tap osrf/simulation && brew trust osrf/simulation && brew install gz-harmonic")
     print(f"ROS Python: {python}\nGazebo: {gz}\nDomains: 80 / 81 (loopback only); central: 82", flush=True)
-    run_bounded([python, str(APP / "crossmaps_collaborative.py"), "--config", str(CONFIG), "--check"], ros, 120.)
-    if args.nav2:
+    def check_config(path):
+        run_bounded([python, str(APP / "crossmaps_collaborative.py"), "--config", str(path), "--check"], ros, 120.)
+    if getattr(args, 'benchmark', False):
+        from benchmark_manifest import coordinator_config
+        # Check the real arm (including each camera's map/odom frame), without
+        # generating a scene or consuming a managed recording slot.
+        with tempfile.TemporaryDirectory(prefix='crossmaps-sim-config-') as scratch:
+            profile = Path(scratch)/'config.json'
+            profile.write_text(json.dumps(coordinator_config(args, CONFIG)))
+            validate_simulation_config(profile)
+            check_config(profile)
+    else:
+        check_config(CONFIG)
+    if getattr(args, 'local_pose', 'wheel') == 'scan':
+        run_bounded([python, str(HERE / 'navigation.py'), '--slam-only', '--check'], ros, 60.)
+    elif args.nav2:
         run_bounded([python, str(HERE / 'navigation.py'), '--check'], ros, 60.)
     if args.check:
         return 0
-    import fcntl
-    HERE.joinpath(".runtime").mkdir(exist_ok=True)
-    lock = (HERE / ".runtime/simulator.lock").open("a+")
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
-        lock.close()
-        raise RuntimeError("A simulator launched by run.py is already running; stop its terminal with Ctrl-C.")
-    try:
-        return launch(args, python, logs, native, ros, gz, cmake)
-    finally:
-        lock.close()
+    return launch(args, python, logs, native, ros, gz, cmake)
 
 
 def launch(args, python, logs, native, ros, gz, cmake):
@@ -226,10 +288,26 @@ def launch(args, python, logs, native, ros, gz, cmake):
     if not helper.is_file():
         raise RuntimeError("Gazebo bridge helper is missing; run without --skip-build")
     from generate_world import build
-    world = build(logs / "world", render_engine=args.render_engine, camera_width=args.camera_width)
+    benchmark = getattr(args, 'benchmark', False)
+    course = getattr(args, 'course', 'twin-rooms')
+    scan_pose = benchmark and getattr(args, 'local_pose', 'wheel') == 'scan'
+    options = dict(scenario='maze' if course == 'maze' else 'benchmark', appearance=args.appearance) if benchmark else {}
+    if benchmark and course == 'maze':
+        options.update(maze_furnishings=getattr(args, 'maze_furnishings', None), maze_route=getattr(args, 'maze_route', None))
+    world = build(logs / "world", render_engine=args.render_engine, camera_width=args.camera_width, **options)
+    config, recording_args = CONFIG, []
+    if benchmark:
+        from benchmark_manifest import experiment
+        config = experiment(args, world.parent/'scene.json', CONFIG, ROOT, logs)
+        recording = APP/'.runtime'/'collaboration'/('benchmark-'+logs.name)
+        recording_args = ['--run-dir', str(recording)]
+        print(f"Benchmark: {course} · {getattr(args, 'local_pose', 'wheel')} poses · {args.retrieval_mode} retrieval"
+              f" · {'local only' if getattr(args, 'local_only', False) else 'collaborative'}\nRecording: {recording}", flush=True)
     children, files = [], []
     log_budget = ScopedLogBudget(logs)
     stopping = False
+    route_ended = route_process = None
+    route_code = None
 
     def stop(signum, frame):
         nonlocal stopping
@@ -245,14 +323,22 @@ def launch(args, python, logs, native, ros, gz, cmake):
         return process
 
     def check_children():
+        nonlocal route_ended, route_code
         log_budget.tick()
         for name, process in children:
-            if process.poll() is not None:
+            code = process.poll()
+            if name == 'route' and code is not None:
+                if route_ended is None:
+                    route_ended, route_code = time.monotonic(), code
+                    print(f"Route exited ({code}). Rovers parked; see route.json and Simulation evaluation.", flush=True)
+                continue
+            if code is not None:
                 raise RuntimeError(f"{name} exited ({process.returncode}); inspect {logs / (name + '.log')}")
 
     old = {sig: signal.signal(sig, stop) for sig in (signal.SIGINT, signal.SIGTERM)}
     try:
-        start("gazebo", [gz, "sim", "--force-version", "8", "-s", "-r", "-v", "3", str(world)], native)
+        seed_args = ["--seed", str(args.noise_seed)] if benchmark else []
+        start("gazebo", [gz, "sim", "--force-version", "8", "-s", "-r", "-v", "3", *seed_args, str(world)], native)
         bridges = {}
         for robot, domain in (("rover_a", 80), ("rover_b", 81)):
             bridges[robot] = start(robot, [python, str(HERE / "ros_bridge.py"), "--robot", robot, "--domain", str(domain),
@@ -269,6 +355,22 @@ def launch(args, python, logs, native, ros, gz, cmake):
             if time.monotonic() > deadline:
                 raise RuntimeError(f"Cameras did not become ready within 120s. Check {logs}; try the other --render-engine.")
             time.sleep(.25)
+        if not stopping and scan_pose:
+            scan_nodes = {}
+            for robot in bridges:
+                scan_nodes[robot] = start('scan_' + robot, [python, str(HERE/'navigation.py'), '--slam-only',
+                       '--robot', robot, '--log-dir', str(logs/('scan_'+robot)),
+                       '--ready-file', str(logs/f'scan_{robot}.ready.json')], ros)
+            deadline = time.monotonic() + 120.
+            print('Waiting for independent laser maps and capture-time camera poses on both rovers…', flush=True)
+            while not stopping:
+                check_children()
+                if all(navigation_ready(logs/f'scan_{robot}.ready.json', robot, domain, scan_nodes[robot].pid)
+                       for robot, domain in (('rover_a', 80), ('rover_b', 81))):
+                    break
+                if time.monotonic() > deadline:
+                    raise RuntimeError('Local laser SLAM did not become ready on both rovers; not starting the route.')
+                time.sleep(.25)
         if not stopping:
             if not args.no_gui:
                 start("gui", [gz, "sim", "--force-version", "8", "-g", "-v", "2"], native)
@@ -276,9 +378,12 @@ def launch(args, python, logs, native, ros, gz, cmake):
                 truth_path = logs / 'truth.json'
                 start('ground_truth', [python, str(HERE / 'ground_truth.py'), '--helper', str(helper),
                                        '--output', str(truth_path)], native)
-                start("crossmaps", [python, str(APP / "crossmaps_collaborative.py"), "--config", str(CONFIG),
+                start("crossmaps", [python, str(APP / "crossmaps_collaborative.py"), "--config", str(config), *recording_args,
                                      '--simulation-truth', str(truth_path),
                                      '--simulation-scene', str(world.parent / 'scene.json')], ros)
+            if benchmark:
+                route_process = start('route', [python, str(HERE/'benchmark_route.py'), '--scene', str(world.parent/'scene.json'),
+                                                '--execute'], ros)
             if args.nav2:
                 navigation = {}
                 for robot, domain in (("rover_a", 80), ("rover_b", 81)):
@@ -300,22 +405,57 @@ def launch(args, python, logs, native, ros, gz, cmake):
                     time.sleep(.25)
             print("Sensors ready. " + ("CrossMaps: http://127.0.0.1:8767" if not args.sensors_only else "Sensors-only mode."), flush=True)
             print("Ctrl-C stops this simulation and its coordinator, not the real robots.\n"
-                  + ("Drive: RViz Nav2 Goal; Cancel in Navigation 2 stops a goal." if args.nav2 else
+                  + ("Scripted route owns the simulated rovers. Do not teleoperate." if benchmark else
+                     "Drive: RViz Nav2 Goal; Cancel in Navigation 2 stops a goal." if args.nav2 else
                      "Drive: python simulation/gazebo/teleop.py --robot rover_a"), flush=True)
         started = time.monotonic()
+        open_dashboard = getattr(args, 'open_dashboard', False) and not args.sensors_only
         while not stopping and (args.duration is None or time.monotonic() - started < args.duration):
             check_children()
+            if route_ended is not None and (route_code or args.exit_after_route):
+                if final_score(recording, logs.name) or time.monotonic()-route_ended >= 12:
+                    break
+            if open_dashboard:
+                try:
+                    with socket.create_connection(('127.0.0.1', 8767), timeout=.2):
+                        pass
+                except OSError:
+                    pass
+                else:
+                    open_dashboard = False
+                    if sys.platform == 'darwin':
+                        subprocess.run(['/usr/bin/open', 'http://127.0.0.1:8767'], check=False, timeout=8)
             time.sleep(.25)
     finally:
         print("Stopping owned simulation processes…", flush=True)
         try:
-            stop_owned(children)
+            try:
+                if route_process is not None:
+                    # Stop motion FIRST. Give the still-live scorer a chance
+                    # to persist the terminal/cancelled window before teardown.
+                    if route_process.poll() is None:
+                        route_process.send_signal(signal.SIGINT)
+                        try:
+                            route_process.wait(timeout=2.)
+                        except subprocess.TimeoutExpired:
+                            pass
+                    deadline = time.monotonic()+4.
+                    while not final_score(recording, logs.name) and time.monotonic() < deadline:
+                        time.sleep(.15)
+                    if not final_score(recording, logs.name):
+                        print('Final benchmark report unavailable; treat this trial as incomplete.', file=sys.stderr)
+                        route_code = 1
+                    elif args.exit_after_route:
+                        status = json.loads((recording/'evidence/evaluation.json').read_text())['benchmark']['status']
+                        route_code = int(status != 'completed' or bool(route_process.poll()))
+            finally:
+                stop_owned(children)
         finally:
             for stream in files:
                 stream.close()
             for sig, handler in old.items():
                 signal.signal(sig, handler)
-    return 0
+    return int(bool(route_code))
 
 
 if __name__ == "__main__":

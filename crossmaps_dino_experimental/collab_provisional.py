@@ -88,6 +88,9 @@ def _pair(backend, source, target):
     report = dict(source_robot=source['robot_id'], target_robot=target['robot_id'],
                   source_session=sid, target_session=tid, required_count=REQUIRED,
                   status='waiting', support_count=0, reason='Waiting for three strong RGB-D pairs with separate captures on both rovers.')
+    if backend._revision_pairs.get(backend._revision_key((sid, tid)), {}).get('hold'):
+        return dict(report, status='withheld',
+                    reason='Automatic alignment withdrawn; competing verified poses remain unresolved.'), None
     recent_src, recent_dst = set(source['keyframe_ids'][-WINDOW:]), set(target['keyframe_ids'][-WINDOW:])
     rows, rejected = [], []
     inspected = 0

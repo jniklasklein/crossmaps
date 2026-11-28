@@ -53,30 +53,99 @@ function evaluationInterval(value) {
   if (!finite(low) || !finite(high) || low <= 0 || high < low) return "interval unavailable";
   return `${low.toFixed(1)}–${high.toFixed(1)} s between retained captures`;
 }
+function separationContent(result, completed, maze) {
+  if (!result) return completed ? "" : "<p>Descriptor score separation is evaluated when the route completes.</p>";
+  if (!result.scores || result.status === "unavailable")
+    return `<p>Descriptor score separation unavailable: ${escapeText(result.reason || "missing labeled capture pairs")}.</p>`;
+  const value = n => finite(n) ? n.toFixed(3) : "—", n = v => evaluationCount(v) ?? "—";
+  const rows = [["multicue","Multi-cue"],["geometry","Geometry"]].map(([key,label]) => {
+    const s = result.scores[key] || {}, a = s.aliases || {}, g = s.shared_views || {};
+    return `<tr><th scope="row">${label}</th><td>${value(a.median)} (${n(a.n)})</td><td>${value(g.median)} (${n(g.n)})</td><td>${finite(s.auc) && s.auc >= 0 && s.auc <= 1 ? value(s.auc) : "—"}</td></tr>`;
+  }).join("");
+  const warnings = (Array.isArray(result.warnings) ? result.warnings : []).map(w => `<p>${escapeText(w)}</p>`).join("");
+  return `<h4>Can the descriptors distinguish the rooms?</h4><div class="evaluation-table-wrap"><table><thead><tr><th>Same-frame probe</th><th>${maze ? "Distinct starts" : "Twin rooms"} · median (pairs)</th><th>Shared views · median (pairs)</th><th>Separation AUROC</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>Both formulas scored the same capture pairs. An AUROC of 1 means every shared-view score beat every separate-room score; 0 means the reverse, and ties count half. This tests descriptor scores, not pose accuracy or the chance of retrieving a place in a larger map.</p>${warnings}`;
+}
+function benchmarkContent(model) {
+  const b = model.benchmark;
+  if (!b || b.schema !== 1) return "";
+  const cfg = b.experiment || {}, total = b.overall || {}, counts = total.counts || {};
+  const maze = b.scenario_id === "rendezvous_maze_v1";
+  const title = maze ? "Rendezvous maze benchmark" : !b.scenario_id || b.scenario_id === "twin_rooms_v1" ? "Twin-room benchmark" : "Route benchmark";
+  const poseLabel = cfg.local_pose === "scan" ? "Laser SLAM + wheel odometry" : "Wheel odometry";
+  const routeLabel = maze && new Map([["parallel-view","Side-by-side views"],["two-view","Wide-angle views · two stops per gallery"],["single-view","Wide-angle views · one stop per gallery"]]).get(cfg.route_variant);
+  const conditions = new Map([["text-and-paint","Different sign wording and wall paint"], ["text-only","Different sign wording; identical wall paint"],
+    ["paint-only","Different wall paint; identical signs"], ["identical","Identical finishes and signs"], ["distinct","Different signs and furniture finishes"]]);
+  const count = n => evaluationCount(n) ?? "—";
+  const sec = n => finite(n) && n >= 0 ? n < 1 ? `${Math.round(n*1000)} ms` : `${n.toFixed(1)} s` : "—";
+  const available = model.status !== "disconnected" && model.status !== "invalid" && b.status !== "invalid";
+  const reached = new Map((Array.isArray(b.windows) ? b.windows : []).filter(Boolean).map(w => [w.id,w]));
+  const phases = Array.isArray(b.planned_phases) ? b.planned_phases.map(p => reached.get(p.id) || {...p,status:"not reached"}) : [...reached.values()];
+  const rows = available ? phases.filter(w => w && w.kind !== "transit").map(w => {
+    const times = w.first_wall_s || {}, c = w.counts || {}, captures = w.retained_captures || {};
+    const missing = ["rover_a", "rover_b"].filter(robot => captures[robot] === 0);
+    const censored = w.status === "closed" && missing.length
+      ? `<small>Not testable: no retained capture from ${missing.map(r => r === "rover_a" ? "A" : "B").join(" or ")}.</small>` : "";
+    return `<tr><th scope="row">${escapeText(w.id)}<small>${["alias_negative","separate_start"].includes(w.kind) ? "Different rooms · negative control" : "Designated overlap"} · ${escapeText(w.status)}</small></th>
+      <td>${count(captures.rover_a)} / ${count(captures.rover_b)}${censored}</td><td>${sec(times.proposed)}<small>${count(c.proposed)} pairs</small></td>
+      <td>${sec(times.verified)}<small>${count(c.verified)} verified / ${count(c.checked)} checked<br>First GT-correct: ${sec(times.correct_verified)}</small></td>
+      <td>${sec(times.correct_auto_accepted)}<small>${count(c.wrong_auto_accepted)} incorrect · ${count(c.unscored_auto_accepted)} unscored</small></td></tr>`;
+  }).join("") : "";
+  const returns = available && Array.isArray(b.windows) ? b.windows.filter(w => w?.kind === "rendezvous").slice(1)
+    .filter(w => w.revisit_prior_rendezvous).map(w => {
+      const r = w.revisit_prior_rendezvous;
+      return `<p><strong>${escapeText(w.id)} vs earlier rendezvous:</strong> ${count(r.counts?.proposed)} proposed · ${count(r.counts?.verified)} verified · first GT-correct verification: ${sec(r.first_wall_s?.correct_verified)} · first correct automatic constraint: ${sec(r.first_wall_s?.correct_auto_accepted)}.</p>`;
+    }).join("") : "";
+  const lag = total.proposal_receipt_latency_s || {};
+  return `<section class="evaluation-local benchmark-results"><div class="evaluation-status"><h3>${title}</h3>
+    <span class="badge reference">${escapeText(model.recorded ? "Recorded · " + b.status : b.status)}</span></div>
+    <p><strong>${maze ? "Distinct starts · three different meeting places" : escapeText(conditions.get(b.appearance) || b.appearance || "Unknown appearance")} · ${escapeText(cfg.retrieval_mode || "unknown")} retrieval</strong>
+      · ${poseLabel} · ${cfg.alignment_mode === "shadow" ? "Local-only trial (no automatic merge)" : "Automatic alignment"}
+      ${routeLabel ? "· " + routeLabel : ""} · Seed ${count(cfg.noise_seed)} · Phase: ${escapeText(b.phase_id || "warm-up")}<br>${escapeText(b.reason)}</p>
+    ${!available ? "<p>Benchmark measurements unavailable.</p>" : `<div class="evaluation-table-wrap"><table><thead><tr><th>Dwell window</th><th>Captures A / B</th><th>First candidate</th><th>First verified</th><th>First correct automatic constraint</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="5">No scored dwell window yet.</td></tr>'}</tbody></table></div>
+    <p>Table times are wall seconds from both rovers reaching their designated views. Both captures must belong to that window; the decision can come later. A dash means not observed, not zero.</p>${returns}
+    <p><strong>Whole trial, including warm-up and transit:</strong> ${count(counts.proposed)} proposed · ${count(counts.checked)} checked · ${count(counts.verified)} verified
+      (${count(counts.correct_verified)} correct / ${count(counts.wrong_verified)} incorrect / ${count(counts.unscored_verified)} unscored against ground truth) ·
+      ${count(counts.correct_auto_accepted)} correct / ${count(counts.wrong_auto_accepted)} incorrect / ${count(counts.unscored_auto_accepted)} unscored automatic constraints.
+      First candidate: ${sec(total.first_wall_s?.proposed)} from observer startup.</p>
+    <p>Later laptop receipt to candidate: median ${sec(lag.p50)} · 95th percentile ${sec(lag.p95)} (${count(lag.samples)} pairs). This includes scheduling and inference, not just matcher CPU time.</p>`}
+    ${available ? separationContent(b.separation, b.status === "completed", maze) : ""}
+    ${b.complete_telemetry === false ? '<p class="error">Incomplete telemetry. Do not count this as a clean trial.</p>' : ""}
+    ${b.protocol_clean === false ? '<p class="error">Operator intervention: exclude this trial from unattended comparisons.</p>' : ""}
+    <p>Proposals are retrieval leads, not false merges. A small candidate pool can nominate even a poor match.
+    Correctness is scored at 0.10 m / 5°. Both retrieval modes use the same RGB-D verifier.</p></section>`;
+}
 function simulationEvaluationContent(model) {
   if (!model) return "";
   const measured = model.measured, coverage = model.coverage;
   const count = value => evaluationCount(value) ?? "—";
   const metric = (value, units, n, digits = 3) => measured && evaluationCount(n) > 0 && finite(value) && value >= 0 ? `${value.toFixed(digits)} ${units}` : "Unavailable";
   const pairMetric = row => `${metric(row.translation_rmse_m, "m", row.pairs)} / ${metric(row.rotation_rmse_deg, "°", row.pairs, 2)}`;
-  const state = model.recorded ? `Recorded evaluation${model.status === "ready" ? "" : " · unavailable"}` : {ready:"Ground truth connected", waiting:"Waiting for evaluation", stale:"Ground truth stale", invalid:"Evaluation unavailable", disconnected:"Evaluation disconnected"}[model.status];
+  const frozen = !model.recorded && model.terminal_sample === true && model.status !== "disconnected";
+  const state = model.recorded ? `Recorded evaluation${model.status === "ready" ? "" : " · unavailable"}` : frozen ? "Frozen trial evaluation" : {ready:"Ground truth connected", waiting:"Waiting for evaluation", stale:"Ground truth stale", invalid:"Evaluation unavailable", disconnected:"Evaluation disconnected"}[model.status];
   const captured = finite(model.updated_unix) && Math.abs(model.updated_unix) <= 8.64e12 ? new Date(model.updated_unix * 1000).toISOString() : "time unavailable";
   const reason = model.recorded ? `Snapshot captured: ${captured}. Saved measurements, not a live ground-truth connection. ${model.reason}` : model.reason || "Capture-time ground truth is used only for scoring, never for mapping or alignment.";
   const confirmed = model.shared.confirmed || {}, provisional = model.shared.provisional || {}, opt = model.optimization, loops = model.loops;
   const percentage = (value, n) => measured && evaluationCount(n) > 0 && finite(value) && value >= 0 && value <= 1 ? `${(100*value).toFixed(1)}%` : "Unavailable";
   const precision = percentage(loops.precision, loops.evaluated), acceptedPrecision = percentage(loops.accepted_precision, loops.accepted_evaluated);
+  const turnStats = row => ["left","right"].map(side => {
+    const y = row.turn_yaw?.[side];
+    return y ? `${side}: ${metric(y.rmse_deg,"°",y.pairs,2)} (${count(y.pairs)} pairs)` : `${side}: unavailable`;
+  }).join(" · ");
   const rows = model.local.filter(row => row && typeof row === "object").map(row => `<tr><th scope="row">${escapeText(row.robot_id || "Unknown rover")}<small>${count(row.samples)} associated keyframes</small></th>
     <td>${metric(row.position_rmse_m, "m", row.samples)}<small>${metric(row.rotation_rmse_deg, "°", row.samples, 2)} rotation</small></td>
     <td>${metric(row.rpe_translation_rmse_m, "m", row.rpe_pairs)}<small>${metric(row.rpe_rotation_rmse_deg, "°", row.rpe_pairs, 2)} rotation · ${count(row.rpe_pairs)} pairs</small></td>
-    <td>${escapeText(evaluationInterval(row.rpe_interval_s))}</td></tr>`).join("");
-  return `<div class="evaluation-status"><span class="badge ${model.recorded ? "reference" : model.status === "ready" ? "healthy" : "pending"}">${state}</span><p title="${escapeText(reason)}">${escapeText(reason)}</p></div>
-    <p class="panel-note evaluation-coverage">${model.recorded ? "Truth age at recording" : "Truth age"}: ${ageLabel(coverage.truth_age_s)} · Associated retained keyframes: ${count(coverage.associated)} / ${count(coverage.keyframes)} · Missing truth: ${count(coverage.missing)}</p>
+    <td>${escapeText(evaluationInterval(row.rpe_interval_s))}</td><td>${turnStats(row)}</td></tr>`).join("");
+  return `<div class="evaluation-status"><span class="badge ${model.recorded || frozen ? "reference" : model.status === "ready" ? "healthy" : "pending"}">${state}</span><p title="${escapeText(reason)}">${escapeText(reason)}</p></div>
+    <p class="panel-note evaluation-coverage">${model.recorded ? "Truth age at recording" : frozen ? "Truth age at trial end" : "Truth age"}: ${ageLabel(coverage.truth_age_s)} · Associated retained keyframes: ${count(coverage.associated)} / ${count(coverage.keyframes)} · Missing truth: ${count(coverage.missing)}</p>
+    ${benchmarkContent(model)}
     <div class="evaluation-grid">
       <article class="evaluation-card"><h3>Cross-rover keyframe relative pose</h3><p class="evaluation-label">Translation / rotation RMSE</p><dl><div><dt>Confirmed</dt><dd>${pairMetric(confirmed)}<small>${count(confirmed.pairs)} scored pairs</small></dd></div><div><dt>Provisional</dt><dd>${pairMetric(provisional)}<small>${count(provisional.pairs)} scored pairs</small></dd></div></dl><p>Compared at each keyframe’s own capture time; not a simultaneous live robot-position measurement.</p></article>
       <article class="evaluation-card"><h3>Local baseline vs optimized map</h3><p class="evaluation-label">Same reference · ${count(opt.samples)} keyframes</p><dl><div><dt>Raw local poses</dt><dd>${metric(opt.raw_position_rmse_m, "m", opt.samples)}<small>${metric(opt.raw_rotation_rmse_deg, "°", opt.samples, 2)} rotation RMSE</small></dd></div><div><dt>Optimized poses</dt><dd>${metric(opt.optimized_position_rmse_m, "m", opt.samples)}<small>${metric(opt.optimized_rotation_rmse_deg, "°", opt.samples, 2)} rotation RMSE</small></dd></div></dl><p>Raw local poses use the current first-keyframe alignment. These are ground-truth errors, not graph solver cost; this is not a controlled PGO on/off experiment.</p></article>
       <article class="evaluation-card"><h3>Cross-rover closure measurements</h3><p class="evaluation-label">Geometric correctness of scored constraints</p><dl><div><dt>Verified / accepted</dt><dd>${precision}<small>${count(loops.correct)} / ${count(loops.evaluated)} within tolerance</small></dd></div><div><dt>Accepted only</dt><dd>${acceptedPrecision}<small>${count(loops.accepted_correct)} / ${count(loops.accepted_evaluated)} within tolerance</small></dd></div><div><dt>Measurement RMSE</dt><dd>${metric(loops.translation_rmse_m, "m", loops.evaluated)}<small>${metric(loops.rotation_rmse_deg, "°", loops.evaluated, 2)} rotation</small></dd></div></dl><p>Tolerance: ${finite(loops.translation_threshold_m) ? `${loops.translation_threshold_m.toFixed(2)} m` : "unavailable"} and ${finite(loops.rotation_threshold_deg) ? `${loops.rotation_threshold_deg.toFixed(1)}°` : "unavailable"}. This is not loop-detection recall.</p></article>
     </div>
-    <div class="evaluation-local"><h3>Per-rover local odometry</h3><div class="evaluation-table-wrap"><table><thead><tr><th scope="col">Rover</th><th scope="col">First-pose anchored RMSE</th><th scope="col">Relative pose error RMSE</th><th scope="col">RPE sampling interval</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Waiting for timestamp-associated captures.</td></tr>'}</tbody></table></div><p>Local baselines are anchored independently at each rover’s first pose. They do not measure cross-rover alignment. RPE uses adjacent retained captures with the intervals shown, not a fixed one-second benchmark.</p></div>
+    <div class="evaluation-local"><h3>Per-rover local pose</h3><div class="evaluation-table-wrap"><table><thead><tr><th scope="col">Rover</th><th scope="col">First-pose anchored RMSE</th><th scope="col">Relative pose error RMSE</th><th scope="col">RPE sampling interval</th><th scope="col">Turn yaw error RMSE</th></tr></thead><tbody>${rows || '<tr><td colspan="5">Waiting for timestamp-associated captures.</td></tr>'}</tbody></table></div><p>Each rover is anchored independently at its first pose. Relative errors use successive truth-associated captures, not fixed time intervals. Turn errors compare estimated and actual changes in base heading, split by left/right net turns of at least 15° (excluding ambiguous 180° turns). These are sampled intervals, not all driven corners.</p></div>
     <div class="panel-note evaluation-limits"><strong>Not yet measured:</strong> observed-surface IoU / F-score, loop-detection recall, and SLAM Toolbox’s single-rover loop closures. Sparse-map overlap alone is not localization accuracy.${model.notes.length ? `<ul>${model.notes.map(note => `<li>${escapeText(note)}</li>`).join("")}</ul>` : ""}</div>`;
 }
 function renderSimulationEvaluation(panel, content, snapshot, connected = true) {
@@ -86,32 +155,49 @@ function renderSimulationEvaluation(panel, content, snapshot, connected = true) 
 }
 const byteLabel = value => !finite(value) || value < 0 ? "Unknown" : value < 1024 ? `${Math.round(value)} B` : value < 1024 ** 2 ? `${(value / 1024).toFixed(1)} KiB` : value < 1024 ** 3 ? `${(value / 1024 ** 2).toFixed(1)} MiB` : `${(value / 1024 ** 3).toFixed(2)} GiB`;
 const storageRunId = value => typeof value === "string" && /^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$/.test(value);
+function evidenceUsage(stats = {}) {
+  const used = stats.evidence_capacity?.used || stats, limits = stats.evidence_capacity?.limits || stats.limits || {};
+  return { keyframes: used.keyframes, max_keyframes: limits.max_keyframes, submaps: used.submaps, max_submaps: limits.max_submaps,
+    evidence_bytes: used.store_bytes, max_evidence_bytes: limits.max_store_bytes };
+}
+const countLabel = value => Number.isSafeInteger(value) && value >= 0 ? value : "—";
 function storageModel(snapshot, connected = true) {
-  const data = snapshot.storage || {}, stats = snapshot.stats || {}, limits = stats.limits || {};
+  const data = snapshot.storage || {}, stats = snapshot.stats || {};
   const current = storageRunId(data.current_run_id) ? data.current_run_id : null;
   const runs = (Array.isArray(data.runs) ? data.runs : []).filter(run => run && storageRunId(run.id));
   const enabled = connected && snapshot.mode !== "recorded_replay" && data.readonly !== true && snapshot._dashboard?.commands_enabled === true && Boolean(current);
   return { ...data, free_bytes: data.free_bytes ?? data.disk_free_bytes, reason: data.reason || stats.capacity_reason,
     current_run_id: current, map_generation: snapshot.map_generation, enabled, runs: runs.map(run => ({ ...run, reason: run.reason || run.protected_reason,
     deletable: run.deletable === true && run.active !== true && run.id !== current })),
-    keyframes: finite(stats.keyframes) ? stats.keyframes : null, max_keyframes: limits.max_keyframes,
-    evidence_bytes: stats.store_bytes, max_evidence_bytes: limits.max_store_bytes,
+    ...evidenceUsage(stats),
     unavailable: !current ? "Storage information is not available from this coordinator." : !connected ? "Reconnect to the coordinator before changing storage."
       : snapshot.mode === "recorded_replay" || data.readonly === true ? "Recorded replay is read-only. Open a live coordinator to manage storage."
       : !snapshot._dashboard?.commands_enabled ? "Storage changes require a local dashboard session." : "" };
 }
 function storageOverview(model) {
-  const count = finite(model.keyframes) ? model.keyframes : "—", limit = finite(model.max_keyframes) ? model.max_keyframes : "—";
   return `<p class="storage-current">Current run: <code>${escapeText(model.current_run_id || "Unavailable")}</code></p><div class="storage-summary">
-    <div><span>Retained keyframes</span><strong>${count} / ${limit}</strong></div>
+    <div><span>Retained keyframes</span><strong>${countLabel(model.keyframes)} / ${countLabel(model.max_keyframes)}</strong>
+    <span>Submaps in this run</span><strong>${countLabel(model.submaps)} / ${countLabel(model.max_submaps)}</strong></div>
     <div><span>Current evidence / limit</span><strong>${byteLabel(model.evidence_bytes)} / ${byteLabel(model.max_evidence_bytes)}</strong></div>
     <div><span>All recordings / budget</span><strong>${byteLabel(model.total_bytes)} / ${byteLabel(model.max_total_bytes)}</strong></div></div>
     <p class="storage-current">Current recording: ${byteLabel(model.current_bytes)} · Disk free: ${byteLabel(model.free_bytes)} · Reserved free space: ${byteLabel(model.min_free_bytes)}.</p>
     ${finite(model.managed_runs) && finite(model.max_runs) ? `<p class="storage-current">Managed recordings: ${model.managed_runs} / ${model.max_runs}. No automatic deletion.${finite(model.reserved_bytes) && model.reserved_bytes > 0 ? ` In-flight write reservations: ${byteLabel(model.reserved_bytes)}.` : ""}</p>` : ""}`;
 }
 function storageRunsContent(model, selected) {
-  return model.runs.map(run => `<label class="storage-run"><input type="checkbox" data-storage-run="${escapeText(run.id)}" ${selected.has(run.id) ? "checked" : ""} ${!model.enabled || !run.deletable ? "disabled" : ""}>
-    <span>${escapeText(run.id)}<small>${escapeText(run.id === model.current_run_id ? "Current run — use Rebuild current map" : run.active ? "Active — protected" : !run.deletable ? run.reason || "Protected recording" : run.managed === false ? "Recognized legacy recording — explicit removal only" : "Inactive recording")}</small></span><span class="storage-bytes">${byteLabel(run.bytes)}</span></label>`).join("") || '<p class="empty-list">No recordings listed.</p>';
+  const row = run => {
+    const note = run.id === model.current_run_id ? "Current run — use Rebuild current map"
+      : !run.deletable ? run.reason || (run.active ? "Active — protected" : "Protected recording")
+      : run.managed === false ? "Recognized legacy recording — frees space only" : "Inactive managed recording — frees a recording slot and disk space";
+    return `<label class="storage-run"><input type="checkbox" data-storage-run="${escapeText(run.id)}" ${selected.has(run.id) && run.deletable ? "checked" : ""} ${!model.enabled || !run.deletable ? "disabled" : ""}>
+      <span>${escapeText(run.id)}<small>${escapeText(note)}</small></span><span class="storage-bytes">${byteLabel(run.bytes)}</span></label>`;
+  };
+  const managed = model.runs.filter(r => r.deletable && r.managed !== false);
+  const eligible = managed.concat(model.runs.filter(r => r.deletable && r.managed === false));
+  const protectedRuns = model.runs.filter(r => !r.deletable);
+  const choices = eligible.length ? `<p><strong>${eligible.length} inactive recording${eligible.length === 1 ? "" : "s"}</strong> · ${managed.length} managed. ${model.enabled ? "Select recordings to review before removal." : "Selection is unavailable in this session."}</p><div class="storage-run-list" data-storage-eligible>${eligible.map(row).join("")}</div>`
+    : `<p>No inactive recordings are available to select.</p>`;
+  const protectedGroup = protectedRuns.length ? `<details data-storage-protected><summary>Current and protected recordings (${protectedRuns.length})</summary><div class="storage-run-list">${protectedRuns.map(row).join("")}</div></details>` : "";
+  return choices + protectedGroup;
 }
 function storagePlanContent(plan) {
   return `<p>${escapeText(plan.description || (plan.operation === "rebuild_current" ? "Permanently discard current CrossMaps map evidence and rebuild from new observations." : "Permanently delete the selected old CrossMaps recordings."))}</p>
@@ -201,8 +287,12 @@ function installStorageDialog($, getSnapshot, isConnected, send) {
     $("storage-overview").innerHTML = storageOverview(model);
     const nextRuns = JSON.stringify([model.current_run_id, model.enabled, model.runs.map(({ id, active, managed, deletable, reason }) => [id, active, managed, deletable, reason])]);
     if (runsKey !== nextRuns && !plan && !busy) {
-      const scroll = $("storage-runs").scrollTop;
-      $("storage-runs").innerHTML = storageRunsContent(model, state.selected); $("storage-runs").scrollTop = scroll; runsKey = nextRuns;
+      const list = $("storage-runs"), eligible = "[data-storage-eligible]", protectedGroup = "[data-storage-protected]";
+      const scroll = list.querySelector(eligible)?.scrollTop || 0, expanded = list.querySelector(protectedGroup)?.open || false;
+      list.innerHTML = storageRunsContent(model, state.selected); runsKey = nextRuns;
+      const nextList = list.querySelector(eligible), nextGroup = list.querySelector(protectedGroup);
+      if (nextList) nextList.scrollTop = scroll;
+      if (nextGroup) nextGroup.open = expanded;
     }
     for (const input of $("storage-runs").querySelectorAll("[data-storage-run]")) {
       input.checked = state.selected.has(input.dataset.storageRun);
@@ -213,6 +303,7 @@ function installStorageDialog($, getSnapshot, isConnected, send) {
     if (planKey !== nextPlan) { $("storage-plan").innerHTML = plan ? storagePlanContent(plan) : ""; planKey = nextPlan; }
     $("storage-rebuild").disabled = busy || !model.enabled;
     $("storage-delete").disabled = busy || !model.enabled || !state.selected.size;
+    $("storage-delete").textContent = state.selected.size ? `Review ${state.selected.size} selected recording${state.selected.size === 1 ? "" : "s"}…` : "Free selected old recordings…";
     $("storage-confirm").disabled = busy || !model.enabled || !plan;
     $("storage-confirm").textContent = plan?.operation === "rebuild_current" ? "Delete current evidence & rebuild" : "Permanently delete recordings";
     $("storage-cancel").disabled = busy;
@@ -417,7 +508,31 @@ function mappingPaused(robot) {
     || robot.pose_quality?.integration_allowed === false || perception.pose_quality?.integration_allowed === false
     || [robot.status, robot.mapping_status, perception.status].some((value) => ["pose_rejected", "pose_inconsistent", "mapping_paused"].includes(value));
 }
-function healthPresentation(robot) {
+function capacityNotice(robot, stats) {
+  const used = evidenceUsage(stats);
+  // The rover's actual rejection reason is authoritative. Being at some other
+  // limit is not proof that it rejected this frame (e.g. an existing submap can grow).
+  switch (robot.evidence?.reason) {
+    case "max_submaps": case "max_keyframes": {
+      const submaps = robot.evidence.reason === "max_submaps", field = submaps ? "submaps" : "keyframes";
+      const counts = countLabel(used[field]), limit = countLabel(used["max_" + field]);
+      const tally = counts !== "—" && limit !== "—" ? ` (${counts} / ${limit})` : "";
+      return { label: submaps ? "Submap limit" : "Keyframe limit",
+        summary: `This run reached its ${submaps ? "submap" : "keyframe"} limit${tally}. Existing evidence is kept.`,
+        detail: "This is a count limit across rovers in this run. Deleting old recordings does not free slots in the current map." };
+    }
+    case "max_store_bytes":
+      return { label: "Evidence byte limit", summary: "The next keyframe exceeds this run’s byte budget. Existing evidence is kept.",
+        detail: `This run’s retained evidence: ${byteLabel(used.evidence_bytes)} / ${byteLabel(used.max_evidence_bytes)}. This is not a disk-full signal.` };
+    case "external_storage_budget":
+      return { label: "Storage safeguard", summary: "A storage safeguard blocked the write. See Storage & maps.",
+        detail: stats?.capacity_reason || "The recording manager blocked this write; existing evidence is kept." };
+    default:
+      return { label: "Evidence store full", summary: "Shared evidence limit reached. Open Storage & maps to manage it.",
+        detail: "New retained keyframes are paused; existing evidence is preserved." };
+  }
+}
+function healthPresentation(robot, stats) {
   const transport = currentComponent(robot, "health"), perception = currentComponent(robot, "perception");
   const inputStatus = transport.status || "", status = robot.status || "";
   const pose = perception.pose_quality || robot.pose_quality;
@@ -477,7 +592,7 @@ function healthPresentation(robot) {
     return { ...result, state: inputStatus || status, style: "pending", label: (inputStatus || status).replaceAll("_", " "), detail: transport.last_error || "" };
   }
   if (mappingPaused(robot)) return { ...result, state: "mapping_paused", style: "pending", label: "Mapping paused", detail: String(poseReason || "Pose evidence is not currently safe to integrate.").replaceAll("_", " ") };
-  if ([status, robot.mapping_status].includes("capacity_reached")) return { ...result, state: "capacity_reached", style: "pending", label: "Evidence store full", detail: "New retained keyframes are paused; existing evidence is preserved." };
+  if ([status, robot.mapping_status].includes("capacity_reached")) return { ...result, state: "capacity_reached", style: "pending", ...capacityNotice(robot, stats) };
   if (status === "recorded") return { ...result, state: "recorded", style: "supplied", label: "Recorded", mapping: "recorded evidence" };
   if (!finite(robot.frame_age_s)) return { ...result, state: status || "waiting", style: "pending", label: (status || "Waiting").replaceAll("_", " ") };
   if (status === "processing" || perception.status === "processing") return { ...result, state: "processing", style: "reference", label: "Processing" };
@@ -487,8 +602,8 @@ function healthState(robot) { return healthPresentation(robot).state; }
 
 // Upstream errors can contain ROS frame names, timestamps and multiline text.
 // Keep the overview short; preserve the original message in the disclosure.
-function roverHealthCard(robot) {
-  const health = healthPresentation(robot), sensor = currentComponent(robot, "health");
+function roverHealthCard(robot, stats) {
+  const health = healthPresentation(robot, stats), sensor = currentComponent(robot, "health");
   const pose = currentComponent(robot, "perception").pose_quality || robot.pose_quality;
   const timing = robot.timing || {}, relay = sensor.camera_relay || {};
   const cycle = timing.cycle_avg_s ?? timing.cycle_s ?? (finite(timing.average_ms) ? timing.average_ms / 1000 : finite(timing.cycle_ms) ? timing.cycle_ms / 1000 : null);
@@ -516,7 +631,7 @@ function roverHealthCard(robot) {
       break;
     case "input_rejected": summary = "Frame failed input checks; see diagnostics."; break;
     case "mapping_paused": summary = "Pose check blocked map integration."; break;
-    case "capacity_reached": summary = "Shared evidence limit reached. Open Storage & maps to manage it."; break;
+    case "capacity_reached": summary = health.summary; break;
     case "error": summary = health.label === "Adapter stopped" ? "Input adapter stopped; see diagnostics." : "Processing failed; see diagnostics."; break;
     case "recorded": summary = "Stored observations; not a live source."; break;
     case "simulation_waiting_for_clock": summary = "Waiting for Gazebo's simulation clock."; break;
@@ -557,7 +672,7 @@ function roverCardRenderer(container) {
   const labels = ["Camera age", "Perception completed", "Shared evidence saved", "Mean cycle", "Keyframes / submaps"];
   let key, cards = [];
   const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
-  return (robots) => {
+  return (robots, stats) => {
     const next = JSON.stringify(robots.map(robotId));
     if (next !== key) {
       key = next;
@@ -573,7 +688,7 @@ function roverCardRenderer(container) {
       });
     }
     robots.forEach((r,i) => {
-      const c = cards[i], model = roverHealthCard(r);
+      const c = cards[i], model = roverHealthCard(r, stats);
       // Close diagnostics for a replaced source session; retain the DOM/focus on
       // ordinary polls. While open, freeze the diagnostic snapshot for reading.
       if (c.session !== r.session_id) { c.details.open = false; c.session = r.session_id; }
@@ -640,6 +755,74 @@ function previewRecords(snapshot) {
   const records = snapshot.alignment_evidence?.provisional;
   return snapshot.shadow_mode === false && Array.isArray(records) ? records.filter(r => r?.status === "provisional") : [];
 }
+const revisionTitles = Object.freeze({
+  waiting: "Awaiting evidence", stable: "Current placement retained", challenged: "Competing placement under review",
+  withdrawn: "Automatic placement withdrawn", switched: "Automatic placement replaced", pinned: "Operator decision in effect",
+});
+const revisionReasons = Object.freeze({
+  no_incumbent: "No automatic placement is active yet.",
+  operator_pin: "An operator supplied or accepted this placement; automatic revision will not replace it.",
+  operator_pinned_alignment: "An operator supplied or accepted this placement; automatic revision will not replace it.",
+  independent_graph_path_present: "Other active links connect these rover sessions. A decision about this pair alone cannot replace that graph path.",
+  unscorable_active_measurement: "The active measurement cannot be compared with the retained evidence.",
+  incumbent_retained: "There is not enough independent evidence to change the current placement.",
+  waiting_for_new_evidence: "Waiting for comparable measurements from both rover sessions.",
+  independent_dominant_alignment: "A group of independent measurements now supports one placement more strongly than its rivals.",
+  competing_independent_alignments: "Independent observations support incompatible placements; the automatic connection was removed.",
+  awaiting_dominant_alignment: "The connections remain withdrawn until independent observations distinguish the alternatives.",
+  awaiting_fresh_prediction_check: "A replacement is plausible. Waiting for new captures to test its predicted alignment.",
+  pending_reset_by_contradiction: "New evidence contradicted the pending replacement. Its prediction must be tested again.",
+  prospectively_confirmed_alignment: "Fresh captures at a new viewpoint agreed with the predicted replacement alignment.",
+});
+function revisionPhrase(value) {
+  return typeof value === "string" ? value.slice(0, 400).replaceAll("_", " ").trim() : "";
+}
+function revisionReason(value) {
+  return typeof value === "string" && Object.hasOwn(revisionReasons, value) ? revisionReasons[value] : revisionPhrase(value);
+}
+function alignmentDecision(snapshot) {
+  const record = snapshot.alignment_revision;
+  if (typeof record?.status !== "string" || !Object.hasOwn(revisionTitles, record.status)) return null; // Older recordings have no decision log.
+  const sources = new Map((snapshot.robots || []).map(r => [r.source_id, robotId(r)]));
+  const sessionPair = sessions => Array.isArray(sessions) && sessions.length === 2 && sessions.every(s => sources.has(s))
+    ? sessions.map(s => sources.get(s)).join(" ↔ ") : "";
+  const label = record.reason === "independent_graph_path_present" && record.status === "pinned" ? "Placement supported by other graph links" : revisionTitles[record.status];
+  const active = ["stable", "switched", "challenged", "pinned"].includes(record.status);
+  const map = active ? "Combined uses the active constraints. A competing placement is not drawn as confirmed geometry."
+    : "No confirmed automatic connection for this pair. The local rover maps are preserved.";
+  const history = (Array.isArray(record.history) ? record.history.slice(-20) : []).filter(e => e && revisionPhrase(e.action))
+    .reverse().map(e => ({ action: e.action === "switch" ? "Placement replaced" : e.action === "withdraw" ? "Placement withdrawn" : revisionPhrase(e.action),
+      reason: revisionReason(e.reason), revision: evaluationCount(e.revision), pair: sessionPair(e.sessions) }));
+  return { label, status: record.status, pair: sessionPair(record.sessions), map, reason: revisionReason(record.reason),
+    incumbent: evaluationCount(record.incumbent_support), challenger: evaluationCount(record.challenger_support), history };
+}
+function decisionHistoryContent(model) {
+  if (!model) return "";
+  const counts = [["Incumbent at review", model.incumbent], ["Strongest alternative at review", model.challenger]]
+    .filter(([, n]) => n !== null).map(([label, n]) => `<div><dt>${label}</dt><dd>${n}</dd></div>`).join("");
+  const rows = model.history.map(entry => `<li><strong>${escapeText(entry.action)}</strong>${entry.pair ? ` · ${escapeText(entry.pair)}` : ""}${entry.revision === null ? "" : ` · revision ${entry.revision}`}${entry.reason ? `<p>${escapeText(entry.reason)}</p>` : ""}</li>`).join("");
+  return `<h3>${escapeText(model.label)}${model.pair ? ` · ${escapeText(model.pair)}` : ""}</h3><p>${escapeText(model.map)}</p>${model.reason ? `<p><strong>Reason:</strong> ${escapeText(model.reason)}</p>` : ""}
+    ${counts ? `<h3>Independent support</h3><dl class="revision-counts">${counts}</dl><p class="muted">These are counts, not probabilities.</p>` : ""}
+    <h3>Recent decisions · newest first</h3>${rows ? `<ol class="revision-events">${rows}</ol>` : "<p>No decisions recorded yet.</p>"}`;
+}
+function installDecisionHistory($) {
+  const row = $("alignment-decision"), summary = $("alignment-decision-label"), dialog = $("alignment-history"), body = $("alignment-history-content");
+  let current = null;
+  function reset() { if (dialog.open) dialog.close(); body.replaceChildren(); }
+  $("alignment-history-open").addEventListener("click", () => {
+    if (!current) return;
+    body.innerHTML = decisionHistoryContent(current); dialog.showModal();
+  });
+  $("alignment-history-close").addEventListener("click", () => dialog.close());
+  return { reset, update(snapshot) {
+    current = alignmentDecision(snapshot); row.hidden = !current;
+    if (!current) { reset(); return; }
+    const label = `Shared alignment · ${current.label}`;
+    if (summary.textContent !== label) summary.textContent = label;
+    summary.title = current.reason || current.map;
+    row.dataset.status = current.status;
+  } };
+}
 function alignmentEvidence(snapshot) {
   const candidates = snapshot.candidates || [], constraints = snapshot.constraints || [];
   const supplied = snapshot.alignment_evidence || {};
@@ -647,6 +830,7 @@ function alignmentEvidence(snapshot) {
   const retrieved = count("retrieved", candidates.length);
   const checked = count("checked", candidates.filter((candidate) => candidate.verification && typeof candidate.verification.ok === "boolean").length);
   const verified = count("verified", candidates.filter((candidate) => candidate.verification?.ok === true || ["verified", "corroborated", "accepted"].includes(candidate.state)).length);
+  const eligible = evaluationCount(supplied.eligible_loop_count);
   const active = count("active", constraints.filter((constraint) => constraint.kind === "loop" && constraint.active).length);
   const anchors = constraints.filter((constraint) => constraint.kind === "anchor" && constraint.active).length;
   const failed = candidates.filter((candidate) => candidate.verification?.ok === false)
@@ -663,21 +847,34 @@ function alignmentEvidence(snapshot) {
   } else if (active > 0 || anchors > 0) {
     title = anchors > 0 && active === 0 ? "Supplied alignment active" : "Cross-rover alignment active";
     next = "Object identity still needs its own aligned geometric and appearance evidence; alignment does not merge every segment.";
-  } else if (verified === 0) {
+  } else if (verified === 0 && !eligible) {
     title = retrieved ? "First verified pair still needed" : "Waiting for overlapping keyframes";
     next = "Retrieval similarity is not alignment confidence. First establish a geometrically verified overlapping pair; repeated stationary frames do not replace that check.";
   } else if (snapshot.shadow_mode !== false) {
     title = "Verified evidence awaiting a decision";
     next = "Shadow mode prevents automatic previews and acceptance. Disable shadow to allow a tentative overlay from agreeing matches, or accept a verified constraint explicitly. One rover changing viewpoint is sufficient for automatic confirmation.";
+  } else if (eligible === 0) {
+    title = "No eligible verified match";
+    next = "The candidate list includes past verifications, but none is eligible for confirmation in the current rover sessions.";
   } else {
     title = "Distinct-view corroboration still needed";
     next = "Moving one rover is sufficient for a distinct-view confirmation. Stationary repeats cannot confirm alignment; a provisional overlay may appear if enough strong frame pairs agree.";
+  }
+  const check = supplied.latest_corroboration;
+  let comparison = "";
+  if (snapshot.shadow_mode === false && active === 0 && anchors === 0 && check && !check.shadow_mode &&
+      typeof check.trigger_edge === "string" && check.trigger_edge &&
+      [check.compared, check.disagree, check.same_view, check.distinct].every(v => evaluationCount(v) !== null) &&
+      check.compared === check.disagree + check.same_view + check.distinct) {
+    const scope = `Latest comparison · ${check.source_robot} ↔ ${check.target_robot} · match ${check.trigger_edge.slice(0, 10)}: `;
+    comparison = scope + (check.compared === 0 ? "there was no earlier eligible verified match between these sessions."
+      : `of ${check.compared} earlier eligible matches, ${check.disagree} disagreed on the relative pose, ${check.same_view} agreed without a distinct view, and ${check.distinct} agreed from a distinct view.`);
   }
   const reasons = { insufficient_distinctive_mutual_matches: "too few distinctive visual matches", insufficient_correspondences: "too few matches with valid depth", insufficient_geometric_inliers: "too few consistent 3D matches", localized_or_ambiguous_correspondences: "correspondences are too localized or ambiguous", insufficient_depth_overlap: "insufficient depth overlap or excessive residual", icp_disagrees_with_visual_geometry: "depth refinement disagrees with visual geometry" };
   const beforeFit = ["visual_features", "distinctive_matching", "depth_correspondences"].includes(best?.verification_stage);
   const support = beforeFit ? ` · ${best.visual_matches ?? 0} visual matches; 3D fit not run` : finite(best?.inliers) ? ` · ${best.inliers} inliers` : "";
   const rejection = best ? `${reasons[best.reason] || String(best.reason || "verification failed").replaceAll("_", " ")}${support}` : "";
-  return { retrieved, checked, verified, active, previews, diagnostics, unchecked: Math.max(0, retrieved - checked), title, next, rejection,
+  return { retrieved, checked, verified, eligible, active, previews, diagnostics, comparison, unchecked: Math.max(0, retrieved - checked), title, next, rejection,
     scope: snapshot.alignment_evidence ? "Retained candidate pairs" : "Displayed candidate pairs" };
 }
 function candidateReason(candidate) {
@@ -922,6 +1119,7 @@ function startDashboard() {
   let snapshot = normalizeSnapshot({}), snapshotAt = null, source = "combined", preview = true, connected = false, pollBusy = false, sequence = 0, robotKey = "", lastRenderKey = "";
   const cameraState = new Map();
   const inspector = installIdentityInspector($, () => snapshot);
+  const decisionHistory = installDecisionHistory($);
   let viewer;
   try { viewer = new WorldViewer($("world"), $("map-poses")); } catch (error) { notify(error.message, true); }
   function notify(message, error = false) { $("notice").hidden = false; $("notice").textContent = message; $("notice").classList.toggle("error", error); }
@@ -1049,12 +1247,12 @@ function startDashboard() {
     $("candidate-count").textContent = alignment.retrieved;
     const previewRows = alignment.previews.map(r => `<p><strong>Preview: ${escapeText(r.source_robot)} ↔ ${escapeText(r.target_robot)}</strong> · ${escapeText(r.support_count)} agreeing frame pairs.</p>`).join("");
     const pendingRows = alignment.diagnostics.map(r => `<p>Provisional preview ${escapeText(r.status)} · ${escapeText(r.source_robot)} ↔ ${escapeText(r.target_robot)}: ${escapeText(r.reason)}${finite(r.support_count) && finite(r.required_count) ? ` (${r.support_count}/${r.required_count} pairs)` : ""}.</p>`).join("");
-    $("alignment-evidence").innerHTML = `<div class="evidence-metrics"><span>${escapeText(alignment.scope)}: <strong>${alignment.retrieved}</strong></span><span>Checked: <strong>${alignment.checked}</strong></span><span>Verified: <strong>${alignment.verified}</strong></span><span>Active constraints (confirmed): <strong>${alignment.active}</strong></span></div><h3>${escapeText(alignment.title)}</h3><p>${escapeText(alignment.next)}</p>${previewRows}${pendingRows}${alignment.rejection ? `<p>Best failed verification: ${escapeText(alignment.rejection)}.</p>` : ""}${alignment.unchecked ? `<p class="muted">${alignment.unchecked} pair(s) not checked within the verification budget. A high retrieval score alone cannot activate them.</p>` : ""}`;
+    $("alignment-evidence").innerHTML = `<div class="evidence-metrics"><span>${escapeText(alignment.scope)}: <strong>${alignment.retrieved}</strong></span><span>Checked: <strong>${alignment.checked}</strong></span><span>Verified in candidate list: <strong>${alignment.verified}</strong></span>${alignment.eligible !== null ? `<span>Eligible verified loops in graph: <strong>${alignment.eligible}</strong></span>` : ""}<span>Active constraints (confirmed): <strong>${alignment.active}</strong></span></div><h3>${escapeText(alignment.title)}</h3><p>${escapeText(alignment.next)}</p>${alignment.comparison ? `<p>${escapeText(alignment.comparison)}</p>` : ""}${previewRows}${pendingRows}${alignment.rejection ? `<p>Best failed verification: ${escapeText(alignment.rejection)}.</p>` : ""}${alignment.unchecked ? `<p class="muted">${alignment.unchecked} pair(s) not checked within the verification budget. A high retrieval score alone cannot activate them.</p>` : ""}`;
     const anchorCards = snapshot.constraints.filter((constraint) => constraint.kind === "anchor" && constraint.active).map((constraint) => `<article class="evidence-card"><div class="evidence-title"><strong>Rover ${escapeText(constraint.robot_id || constraint.source)} → ${escapeText(constraint.reference_robot_id || constraint.target)}</strong><span class="badge supplied">Supplied anchor</span></div><p>Operator-provided alignment. This is not an automatic geometric match.</p><details data-key="${escapeText(constraint.id)}"><summary>Inspect supplied transform</summary><pre>${escapeText(JSON.stringify({ T_reference_local: constraint.T_reference_local, T_target_source: constraint.T_target_source }, null, 2))}</pre></details><div class="evidence-actions"><button data-action="reject_constraint" data-id="${escapeText(constraint.id)}">Undo supplied anchor</button></div></article>`).join("");
     const candidateCards = orderedCandidates(snapshot).slice(0, 100).map((candidate) => {
       const verification = candidate.verification || {}, constraint = candidateConstraint(candidate, snapshot), transform = candidate.transform || constraint?.T_target_source || verification.T_target_source;
       const state = constraint?.active ? constraint.state || "accepted" : candidate.state || "proposed";
-      return `<article class="evidence-card"><div class="evidence-title"><strong>${escapeText(candidate.source_robot ? `Rover ${candidate.source_robot}` : candidate.source)} ↔ ${escapeText(candidate.target_robot ? `Rover ${candidate.target_robot}` : candidate.target)}</strong><span class="badge ${escapeText(state)}">${escapeText(state)}</span></div><p>${escapeText(candidateReason(candidate))}</p><div class="evidence-metrics"><span>Retrieval score ${numberLabel(candidate.score)} · not confidence</span><span>Inliers ${escapeText(verification.inliers ?? verification.inlier_count ?? candidate.inliers ?? "—")}</span><span>RMSE ${numberLabel(verification.rmse ?? candidate.rmse, 3)} m</span><span>Corroborations ${escapeText(constraint?.corroborations ?? 0)}</span></div><details data-key="${escapeText(candidate.id)}"><summary>Inspect evidence and transform</summary><pre>${escapeText(JSON.stringify({ source: candidate.source, target: candidate.target, cues: candidate.cues, verification, T_target_source: transform }, null, 2))}</pre></details>${constraint ? `<div class="evidence-actions">${!constraint.active && !["rejected", "invalid"].includes(constraint.state) ? `<button data-action="accept_constraint" data-id="${escapeText(constraint.id)}">Accept verified constraint</button>` : ""}<button data-action="reject_constraint" data-id="${escapeText(constraint.id)}">${constraint.active ? "Undo constraint" : "Reject constraint"}</button></div>` : ""}</article>`;
+      return `<article class="evidence-card"><div class="evidence-title"><strong>${escapeText(candidate.source_robot ? `Rover ${candidate.source_robot}` : candidate.source)} ↔ ${escapeText(candidate.target_robot ? `Rover ${candidate.target_robot}` : candidate.target)}</strong><span class="badge ${escapeText(state)}">${escapeText(state)}</span></div><p>${escapeText(candidateReason(candidate))}</p><div class="evidence-metrics"><span>Retrieval score ${numberLabel(candidate.score)} · not confidence</span><span>Inliers ${escapeText(verification.inliers ?? verification.inlier_count ?? candidate.inliers ?? "—")}</span><span>RMSE ${numberLabel(verification.rmse ?? candidate.rmse, 3)} m</span><span>Corroborations ${escapeText(constraint?.corroborations ?? 0)}</span></div><details data-key="${escapeText(candidate.id)}"><summary>Inspect evidence and transform</summary><pre>${escapeText(JSON.stringify({ source: candidate.source, target: candidate.target, cues: candidate.cues, verification, T_target_source: transform }, null, 2))}</pre></details>${constraint ? `<div class="evidence-actions">${!constraint.active && ["verified", "corroborated", "accepted"].includes(constraint.state) ? `<button data-action="accept_constraint" data-id="${escapeText(constraint.id)}">Accept verified constraint</button>` : ""}<button data-action="reject_constraint" data-id="${escapeText(constraint.id)}">${constraint.active ? "Undo constraint" : "Reject constraint"}</button></div>` : ""}</article>`;
     });
     $("candidates").innerHTML = candidateCards.slice(0, 8).join("") || '<div class="empty-list">No cross-rover candidates yet.<br>Distinct keyframes and overlapping places are needed before verification.</div>';
     const schedule = snapshot.stats?.verification_scheduler;
@@ -1094,7 +1292,7 @@ $("entities").insertAdjacentHTML("beforeend", proposedLinks.map((link) => `<arti
       const previousGeneration = snapshot.map_generation;
       snapshot = normalizeSnapshot(await response.json()); connected = true; snapshotAt = performance.now();
       if (previousGeneration && snapshot.map_generation !== previousGeneration) {
-        lastEvidenceKey = null; lastRenderKey = ""; inspector.reset();
+        lastEvidenceKey = null; lastRenderKey = ""; inspector.reset(); decisionHistory.reset();
         for (const camera of cameraState.values()) invalidateCamera(camera, "Map rebuilt · waiting for a fresh view…");
         if (viewer) viewer.autoFit = true;
       }
@@ -1102,7 +1300,7 @@ $("entities").insertAdjacentHTML("beforeend", proposedLinks.map((link) => `<arti
       const mode = modePresentation(snapshot); $("mode-badge").textContent = mode.label; $("mode-badge").className = `badge ${mode.style}`;
       $("shadow").checked = snapshot.shadow_mode !== false; $("shadow").disabled = !snapshot._dashboard?.commands_enabled;
       $("shadow-explanation").textContent = shadowDescription(snapshot.shadow_mode);
-      renderRobots(snapshot.robots); ensureCameras(); renderEvidence(); inspector.checkSnapshot(); storage.refresh();
+      renderRobots(snapshot.robots, snapshot.stats); ensureCameras(); renderEvidence(); inspector.checkSnapshot(); decisionHistory.update(snapshot); storage.refresh();
       renderSimulationEvaluation($("simulation-evaluation"), $("simulation-evaluation-content"), snapshot, connected);
       const key = JSON.stringify([snapshot.revision, snapshot.shadow_mode, source, $("color-mode").value, $("budget").value,
         snapshot.robots.map(r => [r.session_id, r.trajectory?.latest?.seq, r.trajectory?.tracking_lost, mappingPaused(r), r.map_observation_age_s > 8]),
@@ -1128,5 +1326,5 @@ $("entities").insertAdjacentHTML("beforeend", proposedLinks.map((link) => `<arti
   const images = () => { refreshCameraCaptions(); for (const [id, camera] of cameraState) refreshCamera(id, camera); setTimeout(images, 1000); }; images();
 }
 
-if (typeof module !== "undefined" && module.exports) module.exports = { robotId, escapeText, ageLabel, matrix, transformPoint, inverseRigid, matrixProduct, anchorTransform, normalizeSnapshot, buildCloud, buildRoverOverlay, projectMarker, drawRoverOverlay, roverPoseLegend, candidateConstraint, activeEntityLink, modePresentation, imageAge, orderedCandidates, currentComponent, mappingPaused, healthPresentation, healthState, roverHealthCard, roverCardRenderer, displayedImageAge, receivedImageAge, abortableDecode, frameWarning, imageCaption, shadowDescription, alignmentEvidence, candidateReason, evidenceRenderKey, identityUrl, selectedWitness, witnessImage, identityContent, identityRequestReader, identityLinkSignature, identityFromHash, installIdentityInspector, byteLabel, storageModel, storageOverview, storageRunsContent, storagePlanContent, storageResult, storageController, installStorageDialog, simulationEvaluationModel, simulationEvaluationContent, evaluationInterval, renderSimulationEvaluation };
+if (typeof module !== "undefined" && module.exports) module.exports = { robotId, escapeText, ageLabel, matrix, transformPoint, inverseRigid, matrixProduct, anchorTransform, normalizeSnapshot, buildCloud, buildRoverOverlay, projectMarker, drawRoverOverlay, roverPoseLegend, candidateConstraint, activeEntityLink, modePresentation, imageAge, orderedCandidates, currentComponent, mappingPaused, healthPresentation, healthState, roverHealthCard, roverCardRenderer, displayedImageAge, receivedImageAge, abortableDecode, frameWarning, imageCaption, shadowDescription, alignmentDecision, decisionHistoryContent, installDecisionHistory, alignmentEvidence, candidateReason, evidenceRenderKey, identityUrl, selectedWitness, witnessImage, identityContent, identityRequestReader, identityLinkSignature, identityFromHash, installIdentityInspector, byteLabel, storageModel, storageOverview, storageRunsContent, storagePlanContent, storageResult, storageController, installStorageDialog, simulationEvaluationModel, simulationEvaluationContent, evaluationInterval, renderSimulationEvaluation };
 if (typeof document !== "undefined") { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startDashboard); else startDashboard(); }

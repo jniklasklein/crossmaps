@@ -77,6 +77,8 @@ class ApplicationTests(unittest.TestCase):
         cached = self.app.cached
         cached['alignment_evidence']['provisional'] = [dict(source_robot='rover_b', target_robot='rover_a')]
         cached['alignment_evidence']['provisional_diagnostics'] = cached['alignment_evidence']['provisional']
+        cached['alignment_evidence'].update(eligible_loop_count=3,
+            latest_corroboration=dict(source_robot='rover_b', target_robot='rover_a'))
         b = next(r for r in cached['robots'] if r['robot_id'] == 'rover_b')
         sub = next(m for m in cached['submaps'] if m['robot_id'] == 'rover_b')
         b['alignment_state'] = sub['alignment_state'] = 'provisional'
@@ -85,6 +87,9 @@ class ApplicationTests(unittest.TestCase):
         snap = self.app.snapshot()
         self.assertEqual(snap['alignment_evidence']['provisional'], [])
         self.assertEqual(snap['alignment_evidence']['provisional_diagnostics'], [])
+        self.assertNotIn('latest_corroboration', snap['alignment_evidence'])
+        self.assertNotIn('eligible_loop_count', snap['alignment_evidence'])
+        self.assertEqual(snap['alignment_revision'], dict(status='waiting', pairs=[], history=[]))
         self.assertNotIn('provisional', [r['alignment_state'] for r in snap['robots']])
         self.assertNotIn('provisional', [m['alignment_state'] for m in snap['submaps']])
         self.assertIsNone(next(m for m in snap['submaps'] if m['robot_id'] == 'rover_b')['T_preview_world_submap'])

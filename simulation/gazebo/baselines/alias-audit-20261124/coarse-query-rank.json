@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "runs": [
+    {
+      "run_id": "20261124-145751-10174",
+      "conditions": {
+        "appearance": "text-and-paint",
+        "retrieval_mode": "multicue",
+        "noise_seed": 2026,
+        "sensor_profile": "clean",
+        "camera_width": 960,
+        "protocol_hash": "887ee16ddd56070c39a94e61424e6b21d57d168029650b55c7f3eb066551f6f0",
+        "code_hash": "11074e05673c5ab6dfd8c40bee8b9c97b0645b3d68505e168e2eaa6588c4aaf3",
+        "git_head": "3d8e0c0b081af75c5eafa6410437614da42af432",
+        "scene_geometry_hash": "ed057f3ba1aec9c334d2b25c9ba42a02f94a560de35a3a295d56a8febbb9e0d9",
+        "renderer": "ogre2",
+        "platform": "macOS-26.5.2-arm64-arm-64bit"
+      },
+      "labeled_frames": {
+        "twin_rooms": 7,
+        "gallery_encounter": 7,
+        "gallery_return": 8
+      },
+      "results": {
+        "gallery_encounter": {
+          "eligible_queries": 6,
+          "eligible_positives": 12,
+          "eligible_negatives": 21,
+          "positives_per_query": [
+            1,
+            3
+          ],
+          "negatives_per_query": [
+            3,
+            4
+          ],
+          "omitted": {
+            "queries_without_positive": 1
+          },
+          "hits": {
+            "surface_dino": {
+              "top1": 2,
+              "top3": 2
+            },
+            "surface_clip": {
+              "top1": 4,
+              "top3": 4
+            },
+            "semantic_dino_clip": {
+              "top1": 4,
+              "top3": 4
+            },
+            "deployed_multicue_content": {
+              "top1": 6,
+              "top3": 6
+            },
+            "geometry": {
+              "top1": 6,
+              "top3": 6
+            }
+          }
+        },
+        "gallery_return": {
+          "eligible_queries": 8,
+          "eligible_positives": 44,
+          "eligible_negatives": 28,
+          "positives_per_query": [
+            4,
+            7
+          ],
+          "negatives_per_query": [
+            3,
+            4
+          ],
+          "omitted": {},
+          "hits": {
+            "surface_dino": {
+              "top1": 8,
+              "top3": 8
+            },
+            "surface_clip": {
+              "top1": 4,
+              "top3": 4
+            },
+            "semantic_dino_clip": {
+              "top1": 7,
+              "top3": 7
+            },
+            "deployed_multicue_content": {
+              "top1": 8,
+              "top3": 8
+            },
+            "geometry": {
+              "top1": 8,
+              "top3": 8
+            }
+          }
+        }
+      }
+    },
+    {
+      "run_id": "20261124-151001-12301",
+      "conditions": {
+        "appearance": "text-and-paint",
+        "retrieval_mode": "multicue",
+        "noise_seed": 7331,
+        "sensor_profile": "noisy",
+        "camera_width": 960,
+        "protocol_hash": "00ad507afbba2e9ee0814270141647c0f373e12a3c7c628cd87d145b5957ac26",
+        "code_hash": "11074e05673c5ab6dfd8c40bee8b9c97b0645b3d68505e168e2eaa6588c4aaf3",
+        "git_head": "3d8e0c0b081af75c5eafa6410437614da42af432",
+        "scene_geometry_hash": "ed057f3ba1aec9c334d2b25c9ba42a02f94a560de35a3a295d56a8febbb9e0d9",
+        "renderer": "ogre2",
+        "platform": "macOS-26.5.2-arm64-arm-64bit"
+      },
+      "labeled_frames": {
+        "twin_rooms": 7,
+        "gallery_encounter": 8,
+        "gallery_return": 8
+      },
+      "results": {
+        "gallery_encounter": {
+          "eligible_queries": 7,
+          "eligible_positives": 16,
+          "eligible_negatives": 24,
+          "positives_per_query": [
+            1,
+            4
+          ],
+          "negatives_per_query": [
+            3,
+            4
+          ],
+          "omitted": {
+            "queries_without_positive": 1
+          },
+          "hits": {
+            "surface_dino": {
+              "top1": 4,
+              "top3": 4
+            },
+            "surface_clip": {
+              "top1": 4,
+              "top3": 5
+            },
+            "semantic_dino_clip": {
+              "top1": 4,
+              "top3": 5
+            },
+            "deployed_multicue_content": {
+              "top1": 7,
+              "top3": 7
+            },
+            "geometry": {
+              "top1": 7,
+              "top3": 7
+            }
+          }
+        },
+        "gallery_return": {
+          "eligible_queries": 8,
+          "eligible_positives": 48,
+          "eligible_negatives": 28,
+          "positives_per_query": [
+            4,
+            8
+          ],
+          "negatives_per_query": [
+            3,
+            4
+          ],
+          "omitted": {},
+          "hits": {
+            "surface_dino": {
+              "top1": 8,
+              "top3": 8
+            },
+            "surface_clip": {
+              "top1": 8,
+              "top3": 8
+            },
+            "semantic_dino_clip": {
+              "top1": 8,
+              "top3": 8
+            },
+            "deployed_multicue_content": {
+              "top1": 8,
+              "top3": 8
+            },
+            "geometry": {
+              "top1": 8,
+              "top3": 8
+            }
+          }
+        }
+      }
+    }
+  ],
+  "scoring": "DINO and CLIP are top-3 mean pairwise surface similarities; semantic_dino_clip applies 0.5*max+0.5*mean to those two. Deployed multicue uses the same aggregation over all available cues, before coverage penalties. Geometry is the deployed shape score.",
+  "scope": "Top-k hit: at least one other-rover gallery positive in first k. Only strictly earlier captured stationary frames from the other rover: twin rooms are gallery-query negatives; either gallery encounter gives positives. Both classes required; equal scores sort by ID. These are repeated held captures with few negative distractors; transit, ingest timing, exploration, verification, and decisions are excluded. Does not measure cross-twin false positives for start-room queries, deployment recall or ordinary-room generalization."
+}

@@ -368,19 +368,38 @@ def _verify_ordered(source, target, min_inliers, min_overlap, max_rmse, matcher_
     not keep searching for a transform that happens to pass. No latest-pose,
     semantic-similarity, or uninitialized ICP fallback.
     """
-    if matcher_mode not in ('auto', 'orb'):
-        raise ValueError("matcher_mode must be 'auto' or 'orb'")
+    if matcher_mode not in ('auto', 'orb', 'perspective'):
+        raise ValueError("matcher_mode must be 'auto', 'orb' or 'perspective'")
     from collab_visual_matches import visual_matches
     from collab_pnp import reprojection_partition
     attempts = []
-    for proposals in ([_orb_matches] if matcher_mode == 'orb' else [_orb_matches, visual_matches]):
-        a, b, meta = proposals(source, target)
+    families = [_orb_matches]
+    if matcher_mode != 'orb':
+        families.append(visual_matches)
+    extra_family = None
+    if matcher_mode == 'perspective':
+        from collab_perspective import perspective_matches
+        extra_family = perspective_matches
+        families.append(extra_family)
+    native = None
+    for proposals in families:
+        if proposals is extra_family:
+            # At most one extra proposal, only when there were enough native
+            # pixel correspondences to make this a plausible overlapping pair.
+            # Reaching this point means neither prior family established a seed.
+            if native is None or len(native[0]) < 2*min_inliers:
+                continue
+            a, b, meta = proposals(source, target, native)
+        else:
+            a, b, meta = proposals(source, target)
+            if proposals is visual_matches:
+                native = a, b, meta
         train, hold = reprojection_partition(source, target, a, b)
         evidence, seed = _seed_from_matches(source, target, a[train], b[train], meta, min_inliers)
         if seed is not None:
             seed['_seed_indices'] = train[seed['_seed_indices']]
         evidence.update(visual_matches=len(a), fit_matches=len(train), holdout_matches=len(hold))
-        if seed is None and proposals is visual_matches and min(
+        if seed is None and proposals is not _orb_matches and min(
                 evidence.get('source_matches_with_depth', 0), evidence.get('target_matches_with_depth', 0)) >= min_inliers:
             from collab_pnp import bidirectional_pnp_seed
             pnp = bidirectional_pnp_seed(source, target, a[train], b[train], min_inliers=min_inliers)
@@ -393,7 +412,7 @@ def _verify_ordered(source, target, min_inliers, min_overlap, max_rmse, matcher_
                                 visual_inliers=pnp['visual_inliers'], image_cells=pnp['image_cells'])
         if seed is not None:
             result = _verify_seed(source, target, evidence, seed, min_overlap, max_rmse,
-                                  (a, b), hold, min_inliers, refine_pixels=proposals is visual_matches)
+                                  (a, b), hold, min_inliers, refine_pixels=proposals is not _orb_matches)
             attempts.append(result)
             break
         attempts.append(evidence)

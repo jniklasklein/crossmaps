@@ -194,6 +194,24 @@ class CollaborativeBackendTests(unittest.TestCase):
         self.assertEqual(snapshot['stats']['accepted_loops'], 0)
         json.dumps(snapshot, allow_nan=False)
 
+    def test_first_map_rejection_checkpoint_survives_diagnostic_event_rollover(self):
+        with tempfile.TemporaryDirectory() as folder:
+            backend = Backend(dict(verifications_per_keyframe=0), store_dir=folder)
+            backend.ingest(observation())
+            def reject(seq, reason):
+                bad = observation(seq=seq)
+                bad.update(integration_allowed=False, pose_quality=dict(status=reason,
+                           capture_chain={'status':'chain_unavailable','stamp_ns':bad['stamp_ns']}))
+                backend.ingest(bad)
+            reject(2,'visual_odometry_contradiction')
+            reject(3,'pose_revalidation_required')
+            checkpoint = json.loads((Path(folder)/'state.json').read_text())
+            source = checkpoint['sessions'][checkpoint['robots']['A']]
+            self.assertEqual(source['last_rejection_onset']['seq'],2)
+            self.assertEqual(source['last_rejection_onset']['pose_quality']['status'],'visual_odometry_contradiction')
+            self.assertEqual(len(source['keyframe_ids']),1)
+            self.assertEqual(backend.sessions[checkpoint['robots']['A']]['last_rejection_onset']['seq'],2)
+
     def test_anchor_convention_clear_and_source_evidence_unchanged(self):
         backend = self.backend()
         backend.ingest(observation('A'))
@@ -289,6 +307,19 @@ class CollaborativeBackendTests(unittest.TestCase):
         self.assertEqual([call.args[1]['seq'] for call in check.call_args_list], [1, 3])
         self.assertTrue(all(not edge['active'] for edge in backend.constraints.values() if edge['kind'] == 'loop'))
 
+    def test_opt_in_perspective_lane_spends_existing_slots_and_never_promotes_a_rejection(self):
+        for enabled in (False, True):
+            backend = Backend(dict(verifications_per_keyframe=2, perspective_checks=enabled))
+            with patch('collab_backend.verify_rgbd', return_value=dict(ok=False, reason='no_seed', inliers=0)) as check:
+                for robot in ('A', 'B'):
+                    for seq in range(1, 6):
+                        backend.ingest(observation(robot, seq=seq))
+                modes = [c.kwargs.get('matcher_mode', 'auto') for c in check.call_args_list]
+                self.assertGreater(len(modes), 3)
+                self.assertLessEqual(len(modes), 10)
+                self.assertEqual(modes, ['perspective' if enabled and i%3 == 2 else 'auto' for i in range(len(modes))])
+                self.assertFalse(any(e['kind']=='loop' for e in backend.constraints.values()))
+
     def test_partial_masks_can_propose_same_entity_without_segment_merging(self):
         backend = self.backend()
         first, second = observation('A'), observation('B')
@@ -307,6 +338,34 @@ class CollaborativeBackendTests(unittest.TestCase):
         backend.ingest(observation('A')); backend.ingest(observation('B'))
         backend.ingest(observation('B', seq=2))
         self.assertTrue(all(edge['state']=='verified' for edge in backend.constraints.values() if edge['kind']=='loop'))
+
+    def test_comparison_records_only_eligible_prior_edges_and_survives_replay(self):
+        with tempfile.TemporaryDirectory() as temp:
+            b = Backend(dict(shadow_mode=False, verifications_per_keyframe=1), temp)
+            b.ingest(observation('A')); b.ingest(observation('B'))
+            original, = [e for e in b.constraints.values() if e['kind'] == 'loop']
+            self.assertEqual(b.snapshot()['alignment_evidence']['latest_corroboration']['compared'], 0)
+            # The helper compares only non-rejected loops from these exact
+            # sessions. Include one incompatible transform and one agreeing
+            # parked view; odometry, operator rejection and old sessions don't count.
+            for name, changed in [('rejected',dict(state='rejected')), ('old',dict(target_session='previous')),
+                                  ('conflict',dict(T_targetlocal_sourcelocal=pose(1.)))]:
+                b.constraints[name] = dict(original, id=name, **changed)
+            current = dict(original, id='latest')
+            b.constraints['latest'] = current
+            b._corroborate(current)
+            b.candidates.clear()  # retained graph may outlive the review queue
+            expected = b.snapshot()['alignment_evidence']
+            self.assertEqual((expected['verified'], expected['eligible_loop_count'], expected['active']), (0,3,0))
+            audit = expected['latest_corroboration']
+            self.assertEqual((audit['trigger_edge'], audit['compared'], audit['disagree'], audit['same_view'], audit['distinct']),
+                             ('latest',2,1,1,0))
+            with patch.object(b, '_distinct_views', side_effect=AssertionError("poll rechecked geometry")):
+                self.assertEqual(b.snapshot()['alignment_evidence']['latest_corroboration'], audit)
+            b._persist_state()
+            self.assertEqual(Backend.replay(temp).snapshot()['alignment_evidence']['latest_corroboration'], audit)
+            current.pop('corroboration_check')  # legacy or handled by alignment revision instead
+            self.assertNotIn('latest_corroboration', b.snapshot()['alignment_evidence'])
 
     def test_moving_only_target_rover_corroborates_in_either_match_order(self):
         for reverse in (False, True):
@@ -327,6 +386,8 @@ class CollaborativeBackendTests(unittest.TestCase):
                 backend.constraints.update(prior=prior, current=current)
                 backend._corroborate(current)
                 self.assertEqual(current['state'], 'corroborated')
+                self.assertEqual(current['corroboration_check']['distinct'], 1)
+                self.assertEqual(current['corroboration_check']['compared'], 1)
 
     def test_capacity_is_explicit_preserves_existing_evidence(self):
         backend = self.backend(max_keyframes=1)

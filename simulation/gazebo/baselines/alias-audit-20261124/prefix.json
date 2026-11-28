@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "scope": "Both loop endpoint captures and all local poses available to the selector strictly precede the indicated cutoff. Full-route local odometry only propagates the selected alignment; no held-out loop is active. Scoring is independent rolling-tail truth within the second gallery dwell, not full-route localization. Terminal retained loops can include verification or acceptance decisions made after the capture cutoff. This is not a decision-time replay. Zero selected = abstention, not a successful map; reported tolerance applies to return RMS (0.10 m and 5 degrees).",
+  "runs": [
+    {
+      "run_id": "20261124-145751-10174",
+      "seed": 2026,
+      "profile": "clean",
+      "stored_frames": 86,
+      "loops": 49,
+      "truth_source": "saved_rolling_tail_only",
+      "retained_truth_frames": 6,
+      "truth_intervals_ns": {"rover_a":[225400000000,255300000000],"rover_b":[225400000000,255300000000]},
+      "return_start_ns": 218700000000,
+      "return_end_ns": 254000000000,
+      "prefixes": {
+        "through_first_gallery": {
+          "capture_cutoff_exclusive_ns": 152600000001,
+          "retained_frames": 51,
+          "eligible_loops": 35,
+          "withheld_loops": 14,
+          "appearance_no_veto": 13,
+          "arms": {
+            "recorded_active": {"ids":["05a2e64c292e5964a2d9","294282f4e91585424445","2a0277c0af005b07743a","2ef7fcdd28cb7877be8b","2fb34ed487109eb9025b","34be90b9ab0652de422d","3c53023cfb2a860a548b","40ace409b933869e3efb","43f3b1584c245193fd75","7f8e5375cba8aa702d67","81b7aeeb0772271b70e8","860db352a7b51448d5cc","9d0f69e3f33b49816f85","a1a91e9fa05abeeff576","a9d32fcc6c2c815f3fb5","c63798f51ef0eaa5f10f","cf8dd1ba3bc41798ea85","d6069b52620261ffbebe"],"reason":"terminal_activity_of_prefix_edges","outcome":"outside_return_RMSE_tolerance","selected":18,"final_return":{"pairs":3,"translation_rmse_m":8.13317738976635,"rotation_rmse_deg":7.18135833911391}},
+            "independent_consensus": {"ids":["05a2e64c292e5964a2d9","1e97abfb32691789dc0e","2a0277c0af005b07743a","88a6c00ba78dc683e0e8","bc7411097d5411178914"],"reason":"independent_consensus","eligible":35,"best_witness_count":5,"tied_witness_sets":20,"outcome":"outside_return_RMSE_tolerance","selected":5,"final_return":{"pairs":3,"translation_rmse_m":9.017106663681771,"rotation_rmse_deg":2.315264645080492}},
+            "appearance_and_consensus": {"ids":["2a0277c0af005b07743a","2ef7fcdd28cb7877be8b"],"reason":"independent_consensus","eligible":13,"best_witness_count":2,"tied_witness_sets":3,"outcome":"outside_return_RMSE_tolerance","selected":2,"final_return":{"pairs":3,"translation_rmse_m":8.150477842154094,"rotation_rmse_deg":6.48168644840647}}
+          }
+        },
+        "strictly_before_return": {
+          "capture_cutoff_exclusive_ns": 218700000000,
+          "retained_frames": 78,
+          "eligible_loops": 35,
+          "withheld_loops": 14,
+          "appearance_no_veto": 13,
+          "arms": {
+            "recorded_active": {"ids":["05a2e64c292e5964a2d9","294282f4e91585424445","2a0277c0af005b07743a","2ef7fcdd28cb7877be8b","2fb34ed487109eb9025b","34be90b9ab0652de422d","3c53023cfb2a860a548b","40ace409b933869e3efb","43f3b1584c245193fd75","7f8e5375cba8aa702d67","81b7aeeb0772271b70e8","860db352a7b51448d5cc","9d0f69e3f33b49816f85","a1a91e9fa05abeeff576","a9d32fcc6c2c815f3fb5","c63798f51ef0eaa5f10f","cf8dd1ba3bc41798ea85","d6069b52620261ffbebe"],"reason":"terminal_activity_of_prefix_edges","outcome":"outside_return_RMSE_tolerance","selected":18,"final_return":{"pairs":3,"translation_rmse_m":8.13317738976635,"rotation_rmse_deg":7.18135833911391}},
+            "independent_consensus": {"ids":["05a2e64c292e5964a2d9","1e97abfb32691789dc0e","2a0277c0af005b07743a","88a6c00ba78dc683e0e8","bc7411097d5411178914"],"reason":"independent_consensus","eligible":35,"best_witness_count":5,"tied_witness_sets":20,"outcome":"outside_return_RMSE_tolerance","selected":5,"final_return":{"pairs":3,"translation_rmse_m":9.017106663681771,"rotation_rmse_deg":2.315264645080492}},
+            "appearance_and_consensus": {"ids":["2a0277c0af005b07743a","2ef7fcdd28cb7877be8b"],"reason":"independent_consensus","eligible":13,"best_witness_count":2,"tied_witness_sets":3,"outcome":"outside_return_RMSE_tolerance","selected":2,"final_return":{"pairs":3,"translation_rmse_m":8.150477842154094,"rotation_rmse_deg":6.48168644840647}}
+          }
+        }
+      }
+    },
+    {
+      "run_id": "20261124-151001-12301",
+      "seed": 7331,
+      "profile": "noisy",
+      "stored_frames": 82,
+      "loops": 47,
+      "truth_source": "saved_rolling_tail_only",
+      "retained_truth_frames": 6,
+      "truth_intervals_ns": {"rover_a":[225400000000,255300000000],"rover_b":[225400000000,255300000000]},
+      "return_start_ns": 219300000000,
+      "return_end_ns": 254500000000,
+      "prefixes": {
+        "through_first_gallery": {
+          "capture_cutoff_exclusive_ns": 153600000001,
+          "retained_frames": 50,
+          "eligible_loops": 33,
+          "withheld_loops": 14,
+          "appearance_no_veto": 14,
+          "arms": {
+            "recorded_active": {"ids":["1b4f2f15db6f067038f1","1dd5b0778594a1673e6d","3fc071aa2b2841a67ea1","448c1548c2ff0bdbb383","52122912709759724471","5fd06644aec3b07392b3","61f45b8d33ecd84b2b14","6b42701a755f80861b0d","737596ceb7a30165a677","84ba61611d8fd477fe7b","8525dc1bcd0d23a907ec","abf76e791052bc38cf09","c3d253490f7baf7f5344","d827e11ffc37e3082ed6","e9482f767991a22947b4"],"reason":"terminal_activity_of_prefix_edges","outcome":"outside_return_RMSE_tolerance","selected":15,"final_return":{"pairs":3,"translation_rmse_m":11.51693543836382,"rotation_rmse_deg":18.4944683063199}},
+            "independent_consensus": {"ids":[],"reason":"tied_incompatible_hypotheses","eligible":33,"best_witness_count":4,"tied_witness_sets":3,"outcome":"abstained","selected":0,"final_return":{"pairs":0,"translation_rmse_m":null,"rotation_rmse_deg":null}},
+            "appearance_and_consensus": {"ids":[],"reason":"insufficient_independent_evidence","eligible":14,"best_witness_count":1,"tied_witness_sets":14,"outcome":"abstained","selected":0,"final_return":{"pairs":0,"translation_rmse_m":null,"rotation_rmse_deg":null}}
+          }
+        },
+        "strictly_before_return": {
+          "capture_cutoff_exclusive_ns": 219300000000,
+          "retained_frames": 74,
+          "eligible_loops": 34,
+          "withheld_loops": 13,
+          "appearance_no_veto": 15,
+          "arms": {
+            "recorded_active": {"ids":["1b4f2f15db6f067038f1","1dd5b0778594a1673e6d","3fc071aa2b2841a67ea1","448c1548c2ff0bdbb383","52122912709759724471","5fd06644aec3b07392b3","61f45b8d33ecd84b2b14","6b42701a755f80861b0d","737596ceb7a30165a677","84ba61611d8fd477fe7b","8525dc1bcd0d23a907ec","abf76e791052bc38cf09","c3d253490f7baf7f5344","d827e11ffc37e3082ed6","e9482f767991a22947b4"],"reason":"terminal_activity_of_prefix_edges","outcome":"outside_return_RMSE_tolerance","selected":15,"final_return":{"pairs":3,"translation_rmse_m":11.51693543836382,"rotation_rmse_deg":18.4944683063199}},
+            "independent_consensus": {"ids":[],"reason":"tied_incompatible_hypotheses","eligible":34,"best_witness_count":4,"tied_witness_sets":3,"outcome":"abstained","selected":0,"final_return":{"pairs":0,"translation_rmse_m":null,"rotation_rmse_deg":null}},
+            "appearance_and_consensus": {"ids":[],"reason":"insufficient_independent_evidence","eligible":15,"best_witness_count":1,"tied_witness_sets":15,"outcome":"abstained","selected":0,"final_return":{"pairs":0,"translation_rmse_m":null,"rotation_rmse_deg":null}}
+          }
+        }
+      }
+    }
+  ]
+}

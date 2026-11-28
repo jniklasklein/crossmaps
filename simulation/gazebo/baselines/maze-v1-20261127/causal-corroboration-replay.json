@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "recording": "20261127-134313-38163",
+  "scope": "Retained-arrival counterfactual on the wide route, development recording; not an independent live benchmark.",
+  "protocol": "Start with zero loop edges. Time-ordered frozen 115 retained frames, native RGB-D verifier and paired-session corroboration. Two checks per eligible arrival, one in three checks eligible for perspective proposals; no idle backfill, simulated poses, phase labels or historical graph decisions in scheduling. Use capture-time Gazebo camera poses only afterwards; correct = <=0.10 m and <=5 degrees. By default arms stop at first graph confirmation; terminal arm additionally runs the native keyframe graph solver after each admitted frame. Does not replay keyframe admission, point-cloud rendering or entities.",
+  "arms": [
+    {
+      "arm": "baseline",
+      "received": 115,
+      "checks": 226,
+      "perspective_slots": 75,
+      "follow_checks": 0,
+      "full_verifier_wall_s": 106.24,
+      "active": 0,
+      "verified_correct": 1,
+      "verified_wrong": 1
+    },
+    {
+      "arm": "overlap_window_only",
+      "received": 115,
+      "checks": 226,
+      "perspective_slots": 75,
+      "follow_checks": 26,
+      "full_verifier_wall_s": 103.011,
+      "active": 0,
+      "verified_correct": 2,
+      "verified_wrong": 1
+    },
+    {
+      "arm": "counterexample_pose_only_negative_control",
+      "received": 98,
+      "checks": 192,
+      "perspective_slots": 64,
+      "follow_checks": 23,
+      "full_verifier_wall_s": 99.309,
+      "active": 2,
+      "verified_correct": 2,
+      "verified_wrong": 3
+    },
+    {
+      "arm": "counterexample_unconstrained_visual_negative_control",
+      "received": 96,
+      "checks": 187,
+      "perspective_slots": 62,
+      "follow_checks": 20,
+      "full_verifier_wall_s": 94.5,
+      "active": 2,
+      "verified_correct": 1,
+      "verified_wrong": 3
+    },
+    {
+      "arm": "overlap_with_one_slot_carry_over_to_first_confirmation",
+      "received": 44,
+      "checks": 84,
+      "perspective_slots": 28,
+      "follow_checks": 6,
+      "full_verifier_wall_s": 36.7,
+      "active": 2,
+      "verified_correct": 2,
+      "verified_wrong": 0
+    }
+  ],
+  "protected_slot_decision": {
+    "query": "74c78e64c51448f9942a",
+    "query_rover": "rover_a",
+    "query_sensor_s": 130,
+    "receipt": 43,
+    "retrieval_turn": 42,
+    "history_slot_protected": true,
+    "target_sensor_s": 74,
+    "overlap_rank": 1,
+    "overlap_score": 0.2735,
+    "previous_without_carry_over": "Did not check this pair that turn or subsequently within the frozen run.",
+    "carry_over": "Checked by the native verifier one receipt later at #44; verified independently and confirmed both loops.",
+    "recorded_receipt_elapsed_s_from_first": {
+      "first_correct_verification": 92.83,
+      "first_correct_confirmation": 128.1
+    }
+  },
+  "negative_control_activated_false_loops": {
+    "camera_frame_order": "rover_a, rover_b",
+    "relative_measurement_agreement": {
+      "translation_m": 0.05685,
+      "rotation_deg": 0.3253
+    },
+    "local_endpoint_changes": {
+      "rover_a": {
+        "distance_m": 2.6542,
+        "rotation_deg": 25.3703
+      },
+      "rover_b": {
+        "distance_m": 1.4953,
+        "rotation_deg": 3.3326
+      }
+    },
+    "pairs": [
+      {
+        "frame_ids": [
+          "3506af5b6d501f451e7e",
+          "609c0d6e12d83dd819e7"
+        ],
+        "actual_baseline_m": 9.905,
+        "estimated_baseline_m": 1.428,
+        "visual_inliers": 17,
+        "heldout_inliers": 4,
+        "heldout_cell_counts": [
+          2,
+          3
+        ],
+        "overlap": [
+          0.268,
+          0.863
+        ],
+        "free_space_conflict": 0.149
+      },
+      {
+        "frame_ids": [
+          "3db3a367f168cb1b8788",
+          "8ed35fdf4bb44a1ec44b"
+        ],
+        "actual_baseline_m": 9.88,
+        "estimated_baseline_m": 0.761,
+        "visual_inliers": 12,
+        "heldout_inliers": 3,
+        "heldout_cell_counts": [
+          3,
+          3
+        ],
+        "overlap": [
+          0.9,
+          0.331
+        ],
+        "free_space_conflict": 0
+      }
+    ]
+  },
+  "through_terminal": {
+    "arm": "production-witness",
+    "received": 115,
+    "checks": 226,
+    "full_verifier_wall_s": 103.63,
+    "replay_wall_s": 111.492,
+    "perspective_eligible_checks": 75,
+    "independent_overlap_jobs": 6,
+    "verified": {
+      "correct": 2,
+      "wrong": 1
+    },
+    "ever_active": {
+      "correct": 2,
+      "wrong": 0
+    },
+    "final_active": {
+      "correct": 2,
+      "wrong": 0
+    },
+    "decisions": [
+      {
+        "receipt_index": 44,
+        "checks": 84,
+        "added": [
+          "5127f81eac2cb5ed779c",
+          "6f161ca19b43896612ea"
+        ],
+        "removed": []
+      }
+    ],
+    "verified_loops": [
+      {
+        "id": "6f161ca19b43896612ea",
+        "source": "fd2739b9f1153ede255a",
+        "target": "a4e36904a60217c0f8ea",
+        "source_stamp_s": 97.334,
+        "target_stamp_s": 87,
+        "receipt": 35,
+        "basis": "diverse_retrieval",
+        "mode": "perspective",
+        "error_m": 0.006611,
+        "error_deg": 0.06873,
+        "ever_active": true,
+        "final_active": true
+      },
+      {
+        "id": "5127f81eac2cb5ed779c",
+        "source": "74c78e64c51448f9942a",
+        "target": "c59b151b669e37f8a900",
+        "source_stamp_s": 130,
+        "target_stamp_s": 74,
+        "receipt": 44,
+        "basis": "independent_overlap_search",
+        "mode": "perspective",
+        "error_m": 0.005271,
+        "error_deg": 0.068057,
+        "ever_active": true,
+        "final_active": true
+      },
+      {
+        "id": "b496a26b5ba18882f38e",
+        "source": "bae02c6162acc650077c",
+        "target": "3db3a367f168cb1b8788",
+        "source_stamp_s": 294.668,
+        "target_stamp_s": 158,
+        "receipt": 97,
+        "basis": "diverse_retrieval",
+        "mode": "perspective",
+        "error_m": 9.703749,
+        "error_deg": 0.030556,
+        "ever_active": false,
+        "final_active": false
+      }
+    ]
+  }
+}

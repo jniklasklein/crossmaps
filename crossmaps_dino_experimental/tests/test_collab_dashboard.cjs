@@ -101,6 +101,19 @@ check("verified-but-unaccepted alignment calls for one rover's distinct view", (
   const summary = alignmentEvidence({ shadow_mode: false, alignment_evidence: { retrieved: 10, checked: 8, verified: 1, active: 0 } });
   assert.equal(summary.title, "Distinct-view corroboration still needed"); assert.match(summary.next, /Moving one rover is sufficient/); assert.match(summary.next, /Stationary repeats/);
 });
+check("the latest comparison is match-scoped and remains meaningful after its candidate card ages out", () => {
+  const latest = {trigger_edge:"abcd1234567890", source_robot:"B", target_robot:"A", compared:3, disagree:2, same_view:1, distinct:0};
+  const evidence = {retrieved:300, checked:20, verified:0, active:0, eligible_loop_count:4, latest_corroboration:latest};
+  const result = (overrides = {}, mode = {}) => alignmentEvidence({shadow_mode:false, ...mode, alignment_evidence:{...evidence, ...overrides}});
+  assert.match(result().title, /corroboration/);
+  assert.match(result().comparison, /B ↔ A · match abcd123456: of 3 earlier.*2 disagreed.*1 agreed without a distinct view.*0 agreed from a distinct view/);
+  assert.match(result({latest_corroboration:{...latest, compared:0, disagree:0, same_view:0}}).comparison, /no earlier eligible/);
+  assert.equal(result({latest_corroboration:null}).comparison, "");
+  assert.equal(result({latest_corroboration:{...latest, compared:8}}).comparison, "");
+  assert.equal(result({active:1}).comparison, "");
+  assert.equal(result({}, {shadow_mode:true}).comparison, "");
+  assert.equal(result({eligible_loop_count:0, verified:3, latest_corroboration:null}).title, "No eligible verified match");
+});
 check("shadow decision and supplied anchor are not mistaken for failed verification", () => {
   const shadow = alignmentEvidence({ shadow_mode: true, alignment_evidence: { retrieved: 1, checked: 1, verified: 1, active: 0 } });
   assert.match(shadow.title, /awaiting a decision/); assert.match(shadow.next, /Shadow mode prevents/);

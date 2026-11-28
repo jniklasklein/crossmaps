@@ -426,6 +426,117 @@ class DescriptorAndPoseTests(unittest.TestCase):
         self.assertFalse(result["integration_allowed"])
         self.assertAlmostEqual(result["rotation_disagreement_deg"], 12.)
 
+    def test_map_frame_correction_keeps_existing_gauge_only_with_wheel_and_visual_support(self):
+        rgb, depth, K = self.nonplanar_scene()
+        # True camera looks at the same scene, wheel odometry is steady;
+        # map registration alone changes. Do not stamp old evidence into the
+        # new frame or introduce a 12 degree rotation at the next sample.
+        guard = PoseConsistencyGuard()
+        def check(seq, map_odom, odom, image=rgb):
+            stamp = seq * 10**9
+            audit = dict(stamp_ns=stamp, base_frame='base', status='available',
+                         T_map_odom=map_odom.tolist(), T_odom_base=odom.tolist())
+            return guard.check(image,depth,K,map_odom@odom,stamp,capture_chain=audit)
+        I, changed = np.eye(4), self.yaw(12)
+        check(1,I,I)
+        first = check(2,changed,I)
+        self.assertEqual(first['status'],'map_frame_rebase_pending')
+        self.assertFalse(first['integration_allowed'])
+        self.assertEqual(first['capture_chain']['anchor_delta']['anchor_stamp_ns'],10**9)
+        self.assertAlmostEqual(first['capture_chain']['anchor_delta']['map_odom']['yaw_deg'],12.)
+        self.assertAlmostEqual(first['capture_chain']['anchor_delta']['odom_base']['yaw_deg'],0.)
+        rebased = check(3,changed,I)
+        self.assertEqual(rebased['status'],'map_frame_rebased')
+        self.assertTrue(rebased['integration_allowed'])
+        for accepted in (rebased,check(4,changed,I)):
+            np.testing.assert_allclose(accepted['corrected_T_local_camera'],I,atol=1e-8)
+            np.testing.assert_allclose(accepted['external_T_local_camera'],changed)
+        # A perfectly matching image should NOT unlock the missing raw-frame
+        # provenance: the session gauge could now refer to a different map.
+        missing = guard.check(rgb,depth,K,changed,5*10**9)
+        self.assertFalse(missing['integration_allowed'])
+        self.assertEqual(missing['revalidation_reason'],'rebased_map_chain_unavailable')
+        self.assertTrue(check(6,changed,I)['integration_allowed'])
+        bad = check(7,self.yaw(25),I,np.zeros_like(rgb))
+        self.assertFalse(bad['integration_allowed'], 'unsupported second map jump must not pass')
+        # Both wheel and map changes are below speed limits, but cancel in the
+        # external map pose. A sharp static scene passes ordinary PnP; it does
+        # *not* corroborate the wheel-predicted motion or justify a new gauge.
+        for seq in (8,9,10):
+            canceled = check(seq,self.yaw(25),self.yaw(-13))
+            self.assertFalse(canceled['integration_allowed'])
+            self.assertEqual(canceled['revalidation_reason'],'new_map_correction_not_supported')
+            self.assertEqual(canceled['map_rebase_reason'],'wheel_and_rgbd_disagree')
+        np.testing.assert_allclose(guard.session_from_map,np.linalg.inv(changed))
+        self.assertEqual(check(11,self.yaw(25),I)['status'],'map_frame_rebase_pending')
+        rerebased = check(12,self.yaw(25),I)
+        self.assertTrue(rerebased['integration_allowed'])
+        np.testing.assert_allclose(rerebased['corrected_T_local_camera'],I,atol=1e-8)
+
+    def test_wheel_slip_or_pose_jump_is_not_a_map_rebase(self):
+        rgb, depth, K = self.textured_scene()
+        for map_yaw in (0,10):
+            guard = PoseConsistencyGuard()
+            for i in (1,2,3,4):
+                M, O = (self.yaw(map_yaw),self.yaw(12)) if i>1 else (np.eye(4),np.eye(4))
+                stamp = i*10**9
+                audit = dict(stamp_ns=stamp, base_frame='base', status='available',
+                             T_map_odom=M.tolist(), T_odom_base=O.tolist())
+                state = guard.check(rgb,depth,K,M@O,stamp,capture_chain=audit)
+            self.assertIsNone(guard.session_from_map)
+            self.assertFalse(state['integration_allowed'])
+
+    def test_initial_scan_update_during_unobservable_turn_is_not_a_visual_contradiction(self):
+        # Live regression: 37.334 s, after leaving the first parked reference:
+        # wheel/body turned ~100deg, scan mapping corrected wheel yaw ~-10deg.
+        # No common image evidence: preserve the normal fresh-view policy;
+        # do not invent a permanent latch solely from map←odom changing.
+        rgb, depth, K = self.textured_scene()
+        guard = PoseConsistencyGuard()
+        for seq, (M,O,img) in enumerate([(np.eye(4), np.eye(4), rgb),
+                                         (self.yaw(-9.8), self.yaw(99.9), np.zeros_like(rgb))],1):
+            stamp = seq*10**9
+            audit = dict(stamp_ns=stamp,base_frame='base',status='available',
+                         T_map_odom=M.tolist(),T_odom_base=O.tolist())
+            state = guard.check(img,depth,K,M@O,stamp,capture_chain=audit)
+        self.assertEqual(state['status'],'external_tf_not_validated')
+        self.assertTrue(state['integration_allowed'])
+        self.assertFalse(guard.revalidation_required)
+        self.assertIsNone(guard.session_from_map)
+
+    def test_real_body_translation_after_rebase_continues_in_original_frame(self):
+        rgb, depth, K = self.textured_scene()  # 3 m plane, fx=300
+        guard = PoseConsistencyGuard()
+        M = self.yaw(-12.)
+        for seq, m in [(1,np.eye(4)),(2,M),(3,M),(4,M)]:
+            O = np.eye(4)
+            image = rgb
+            if seq == 4:
+                O[0,3] = .5
+                image = cv2.warpAffine(rgb, np.array([[1.,0.,-50.],[0.,1.,0.]]),(640,480))
+            stamp = seq*10**9
+            audit = dict(stamp_ns=stamp,base_frame='base',status='available',
+                         T_map_odom=m.tolist(),T_odom_base=O.tolist())
+            result = guard.check(image,depth,K,m@O,stamp,capture_chain=audit)
+        self.assertTrue(result['integration_allowed'])
+        self.assertTrue(result['session_map_gauge_applied'])
+        self.assertEqual(result['status'],'visual_pose_consistent')
+        np.testing.assert_allclose(result['corrected_T_local_camera'],O,atol=1e-6)
+        np.testing.assert_allclose(result['external_T_local_camera'],M@O,atol=1e-6)
+
+    def test_fast_body_jump_masked_by_opposite_map_jump_cannot_pass_visual_check(self):
+        rgb, depth, K = self.nonplanar_scene()
+        guard = PoseConsistencyGuard(max_speed_m_s=1.)
+        for stamp, x in [(10**9,0.), (2*10**9,2.)]:
+            M, O = np.eye(4), np.eye(4)
+            M[0,3], O[0,3] = -x, x
+            audit = dict(stamp_ns=stamp,base_frame='base',status='available',
+                         T_map_odom=M.tolist(),T_odom_base=O.tolist())
+            state = guard.check(rgb,depth,K,M@O,stamp,capture_chain=audit)
+        self.assertFalse(state['integration_allowed'])
+        self.assertEqual(state['revalidation_reason'],'odom_body_discontinuity')
+        self.assertIsNone(guard.session_from_map)
+
     def test_real_orb_depth_pnp_catches_slow_cumulative_yaw_drift(self):
         rgb, depth, K = self.textured_scene()
         guard = PoseConsistencyGuard(rotation_deg=5.)

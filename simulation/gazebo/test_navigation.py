@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 from types import ModuleType, SimpleNamespace
 import unittest
+from collections import deque
 from unittest.mock import Mock, patch
 
 import yaml
@@ -69,6 +70,69 @@ class NavigationConfigTests(unittest.TestCase):
 
 
 class SupervisorTests(unittest.TestCase):
+    def test_scan_benchmark_arm_has_only_one_sensor_mapper_per_domain(self):
+        for robot in ("rover_a", "rover_b"):
+            plan = navigation.commands("/env/bin/python3", robot, slam_only=True)
+            self.assertEqual([name for name, _ in plan], ["slam"])
+            _, cmd = plan[0]
+            self.assertIn("use_sim_time:=true", cmd)
+            self.assertIn("online_async_launch.py", cmd)
+        with self.assertRaises(ValueError):
+            navigation.commands("/env/bin/python3", "rover_a", rviz_only=True, slam_only=True)
+
+    def test_scan_supervisor_neither_claims_motion_nor_issues_a_stop(self):
+        # The benchmark driver owns motion even while the mapper is stopping.
+        # Exercise the actual supervisor path without any ROS graph or children.
+        with tempfile.TemporaryDirectory() as directory:
+            here = Path(directory)
+            (here / ".runtime").mkdir()
+            args = SimpleNamespace(robot="rover_b", slam_only=True, rviz_only=False, no_rviz=False,
+                                   startup_timeout=120.0, ready_file=None, duration=0.01)
+            probe, child = Mock(), Mock()
+            child.poll.return_value = None
+            probe.health.clock_reset = False
+            with patch.object(navigation, "HERE", here), patch.object(navigation, "NavigationProbe", return_value=probe), \
+                    patch.object(navigation.subprocess, "Popen", return_value=child) as popen, \
+                    patch.object(navigation, "stop_owned") as stop, patch.object(navigation, "publish_health"), \
+                    patch.object(navigation.time, "monotonic", side_effect=(i * 0.3 for i in range(1000))), \
+                    patch("builtins.print"):
+                self.assertEqual(navigation.supervise(args, "/env/bin/python3", here / "logs", {}), 0)
+            self.assertEqual(popen.call_count, 1)
+            self.assertEqual(popen.call_args.args[0][1:4], ["launch", "slam_toolbox", "online_async_launch.py"])
+            probe.capture_pose_ready.assert_called()
+            probe.lifecycle_ready.assert_not_called()
+            probe.close.assert_called_once_with(stop_robot=False)
+            stop.assert_called_once_with([("slam", child)], grace=5.0)
+
+    def test_capture_time_readiness_is_never_inferred_from_latest_base_tf(self):
+        rclpy, ros_time = ModuleType("rclpy"), ModuleType("rclpy.time")
+        ros_time.Time = SimpleNamespace(from_msg=lambda stamp: (stamp.sec, stamp.nanosec))
+        rclpy.time = ros_time
+        probe = navigation.NavigationProbe.__new__(navigation.NavigationProbe)
+        probe.map_received, probe.buffer, probe.capture_frames = True, Mock(), deque(maxlen=12)
+        probe.health = navigation.InputHealth()
+        def camera(ns):
+            sec, nanosec = divmod(ns, 10**9)
+            probe.camera(SimpleNamespace(header=SimpleNamespace(stamp=SimpleNamespace(sec=sec, nanosec=nanosec),
+                                                               frame_id="oak_rgb_camera_optical_frame")))
+        with patch.dict("sys.modules", {"rclpy": rclpy, "rclpy.time": ros_time}):
+            probe.health.stamps["clock"] = 20_000_000_000
+            self.assertFalse(probe.capture_pose_ready())
+            camera(1_000_000_000)
+            self.assertFalse(probe.capture_pose_ready())  # stale sample
+            camera(19_000_000_000)
+            camera(20_000_000_000)
+            camera(20_000_000_000)
+            self.assertEqual(len(probe.capture_frames), 3)
+            probe.buffer.lookup_transform.side_effect = [RuntimeError("future extrapolation"), object()]
+            self.assertTrue(probe.capture_pose_ready())
+            self.assertEqual(probe.buffer.lookup_transform.call_args_list[-1].args,
+                             ("map", "oak_rgb_camera_optical_frame", (19, 0)))
+            probe.buffer.lookup_transform.side_effect = RuntimeError("no map->odom coverage")
+            self.assertFalse(probe.capture_pose_ready())
+            probe.map_received = False
+            self.assertFalse(probe.capture_pose_ready())
+
     def test_lifecycle_pause_resume_reset_and_startup_preserve_stack(self):
         policy = navigation.LifecyclePolicy()
         active = {name: 3 for name in navigation.LIFECYCLE_NODES}

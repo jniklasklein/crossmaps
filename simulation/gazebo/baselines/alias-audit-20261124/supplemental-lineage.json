@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "completed_trial": {
+    "run": "benchmark-20261124-151001-12301",
+    "sessions": {
+      "rover_a": {
+        "session_id": "a122d8bc-ad93-4725-b64a-0cdafa5cbd6f",
+        "frames": 41,
+        "submaps": 30
+      },
+      "rover_b": {
+        "session_id": "205bcf6a-6dc1-4735-9318-cce0df9d64d2",
+        "frames": 41,
+        "submaps": 28
+      }
+    },
+    "constraints": {
+      "loop": 47,
+      "odometry": 56
+    },
+    "checkpoint_frames": 82,
+    "scored_frames": 81,
+    "scored_with_truth": 81,
+    "post_route_frames": [],
+    "coverage_check": "consistent_with_frames_persisted_after_frozen_sample",
+    "terminal_poll_unix": 1795529661.648596,
+    "route_capture_cutoff_ns": 254500000000,
+    "post_poll_files": [
+      {
+        "robot": "rover_a",
+        "sequence": 361,
+        "stamp_ns": 252668000000,
+        "file_mtime_after_terminal_poll_s": 1.545464
+      }
+    ]
+  },
+  "source_reference_list": "lineage.json",
+  "groups": [
+    {
+      "label": "26 earlier recordings",
+      "reference_pattern": "????????T??????Z-??????",
+      "reference_count": 26,
+      "identity_overlap": {
+        "frames": {
+          "target_unique": 82,
+          "reference_unique": 2492,
+          "between_trials_pairwise_collisions": 0,
+          "shared_with_references": 0
+        },
+        "sessions": {
+          "target_unique": 2,
+          "reference_unique": 49,
+          "between_trials_pairwise_collisions": 0,
+          "shared_with_references": 0
+        },
+        "submaps": {
+          "target_unique": 58,
+          "reference_unique": 332,
+          "between_trials_pairwise_collisions": 0,
+          "shared_with_references": 0
+        }
+      }
+    },
+    {
+      "label": "5 original benchmark trials",
+      "reference_pattern": "benchmark-20261124-14*",
+      "reference_count": 5,
+      "identity_overlap": {
+        "frames": {
+          "target_unique": 82,
+          "reference_unique": 444,
+          "between_trials_pairwise_collisions": 0,
+          "shared_with_references": 0
+        },
+        "sessions": {
+          "target_unique": 2,
+          "reference_unique": 10,
+          "between_trials_pairwise_collisions": 0,
+          "shared_with_references": 0
+        },
+        "submaps": {
+          "target_unique": 58,
+          "reference_unique": 297,
+          "between_trials_pairwise_collisions": 0,
+          "shared_with_references": 0
+        }
+      }
+    }
+  ],
+  "failed_acquisition": {
+    "run": "benchmark-20261124-151711-13846",
+    "seed": 7332,
+    "end_state": "cancelled",
+    "reason": "Run stopped before the route completed",
+    "retained_frames": 0,
+    "scored_frames": 0,
+    "ground_truth_associated": 0,
+    "checkpoint_exists": true,
+    "checkpoint_capacity_reason": "Recording count limit reached (10); free inactive recordings",
+    "managed_recording": "benchmark-20261124-151711-13846",
+    "live_storage_diagnostic": {
+      "observed_utc": "2026-11-24T14:18Z",
+      "stats_keyframes": 0,
+      "max_runs": 10,
+      "managed_runs": 11,
+      "reason": "Recording count limit reached (10); free inactive recordings"
+    },
+    "excluded_from_scored_trials": true
+  },
+  "notes": [
+    "Scored 7331 against the exact original five and 26 earlier recording names in lineage.json. The two reference groups may contain shared IDs with one another; their cardinalities should not be added.",
+    "Atomic frame write mtimes are consistent with the last rover A frame persisting after frozen score observation even though its capture preceded route end. Stored scorecards contain counts, not frame ID lists.",
+    "7332 is an unavailable outcome, not a negative result or a clean benchmark: the live coordinator hit its retention-count limit and never admitted a frame."
+  ]
+}

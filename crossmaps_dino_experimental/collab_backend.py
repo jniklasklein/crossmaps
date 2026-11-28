@@ -24,6 +24,7 @@ from collab_geometry import (depth_points, geometry_descriptor, nearest, optimiz
 from collab_identity_inspector import inspect_link, render_witness
 from collab_provisional import derive_previews, quality_summary
 from collab_retrieval import VerificationSchedule, pair_key
+from collab_revision import decide_revision
 
 
 # Display history, not graph constraints or an odometry product. Keep at most
@@ -33,7 +34,7 @@ TRAIL_STEP_M = .04
 TRAIL_GAP_NS = 10_000_000_000
 
 
-DEFAULTS = dict(shadow_mode=True, provisional_enabled=True, keyframe_seconds=8., keyframe_translation=.15,
+DEFAULTS = dict(shadow_mode=True, provisional_enabled=True, perspective_checks=False, witness_search=False, retrieval_mode='multicue', keyframe_seconds=8., keyframe_translation=.15,
                 keyframe_rotation_deg=8., submap_translation=1., submap_rotation_deg=20.,
                 submap_seconds=90., submap_keyframes=10, stationary_bootstrap_keyframes=6,
                 max_keyframes=256, max_submaps=64,
@@ -78,12 +79,20 @@ def identifier(*parts):
     return hashlib.sha256(json.dumps(parts, separators=(',', ':')).encode()).hexdigest()[:20]
 
 
+def revision_summary(pairs, history):
+    order = ('withdrawn', 'challenged', 'switched', 'pinned', 'stable', 'waiting')
+    focus = min(pairs, key=lambda p: order.index(p['status'])) if pairs else dict(status='waiting')
+    return dict(focus, pairs=pairs, history=history)
+
+
 def validate_config(config):
     unknown = set(config)-set(DEFAULTS)
     if unknown:
         raise ValueError(f"Unknown collaborative backend options: {', '.join(sorted(unknown))}")
     values = dict(DEFAULTS, **config)
-    for key in ('shadow_mode', 'provisional_enabled'):
+    if values['retrieval_mode'] not in ('multicue', 'geometry'):
+        raise ValueError('retrieval_mode must be multicue or geometry')
+    for key in ('shadow_mode', 'provisional_enabled', 'perspective_checks', 'witness_search'):
         if type(values[key]) is not bool:
             raise ValueError(f'{key} must be a JSON boolean')
     integers = dict(submap_keyframes=(1, 64), stationary_bootstrap_keyframes=(1, 32),
@@ -122,6 +131,9 @@ class Backend:
         # Optional run-wide disk/free-space admission guard. It must not mutate
         # the graph and is called with the exact prospective compressed size.
         self.evidence_budget = evidence_budget
+        # Optional bounded, write-only decision timestamps. No scenario, phase
+        # labels, expected answers, or simulator poses enter the matcher.
+        self.match_events = None
         self.revision = 0
         self.sessions = {}
         self.robots = {}
@@ -130,10 +142,15 @@ class Backend:
         self.constraints = {}
         self.candidates = {}
         self.verification_schedule = VerificationSchedule()
+        # One transient lead, not a graph edge. Losing it on restart is safe.
+        self._deferred_witness = None
         self.entity_links = {}
         self.entity_exclusions = set()
         self.entity_registry = {}
         self.entity_aliases = {}
+        self._revision_pairs = {}
+        self._revision_history = deque(maxlen=32)
+        self._revision_view = None
         self.events = deque(maxlen=80)
         self.reference_session = None
         self.pending_anchors = []
@@ -430,6 +447,13 @@ class Backend:
                 last_seq=-1, last_stamp_ns=-1, keyframe_ids=[], submap_ids=[], status='observing', rejected_poses=0)
             previous = self.robots.get(robot)
             self.robots[robot] = source_id
+            if previous:
+                self._revision_pairs = {k: d for k, d in self._revision_pairs.items()
+                                        if previous not in d['sessions']}
+            # Decisions about an old odometry origin cannot govern a new session.
+            if previous:
+                self._revision_pairs = {k: v for k, v in self._revision_pairs.items()
+                                        if previous not in v['sessions']}
             self._event('session', f'{robot}: new source session; local IDs are not inherited', previous_session=previous, source=source_id)
             if self.reference_session is None:
                 self.reference_session = source_id
@@ -438,12 +462,23 @@ class Backend:
         source.update(last_seq=obs['seq'], last_stamp_ns=obs['stamp_ns'], frames=source['frames']+1,
                       last_received=time.time(), pose_quality=plain(obs.get('pose_quality', 'external_tf_not_validated')))
         if not obs.get('integration_allowed', True):
+            first_diagnostic = (source['status'] != 'pose_inconsistent'
+                                and isinstance(source['pose_quality'], dict)
+                                and 'capture_chain' in source['pose_quality'])
+            if first_diagnostic:
+                # The rolling events and last pose are quickly overwritten by
+                # generic "revalidation required". Keep ONE onset per session,
+                # even if neither rover later manages to retain another frame.
+                source['last_rejection_onset'] = dict(stamp_ns=obs['stamp_ns'], seq=obs['seq'],
+                                                      pose_quality=source['pose_quality'])
             source['status'] = 'pose_inconsistent'
             source['rejected_poses'] += 1
             self._evidence_outcome(source, 'pose_rejected', 'pose_check')
             self.mark_trajectory_gap(robot, session)
             self._event('pose_rejected', f'{robot}: observation excluded from mapping', pose_quality=source['pose_quality'])
             self.revision += 1
+            if first_diagnostic:
+                self._persist_state()
             return self.snapshot()
         source['status'] = 'observing'
         last = self.keyframes.get(source['keyframe_ids'][-1]) if source['keyframe_ids'] else None
@@ -533,12 +568,16 @@ class Backend:
 
     def _scores(self, first, second):
         scores = {}
-        appearance = cosine(first.get('global_descriptor'), second.get('global_descriptor'))
-        if appearance is not None:
-            scores['appearance'] = max(0., appearance)
         a, b = first.get('geometry_descriptor'), second.get('geometry_descriptor')
         if a is not None and b is not None:
             scores['geometry'] = float(np.exp(-np.linalg.norm(a-b)/max(.3, np.linalg.norm(a)+np.linalg.norm(b))))
+        # Candidate-stage ablation only: point-cloud shape is the sole descriptor.
+        # The verification budget, exploration scheduler and RGB-D verifier stay fixed.
+        if self.config['retrieval_mode'] == 'geometry':
+            return scores
+        appearance = cosine(first.get('global_descriptor'), second.get('global_descriptor'))
+        if appearance is not None:
+            scores['appearance'] = max(0., appearance)
         for field in ('dino', 'clip'):
             a, b = first['_surface_features'][field], second['_surface_features'][field]
             if a is not None and b is not None and a.shape[1] == b.shape[1]:
@@ -546,6 +585,69 @@ class Backend:
                 count = min(3, len(similarities))
                 scores[field] = float(np.partition(similarities, -count)[-count:].mean())
         return scores
+
+    def _witness_nomination(self, observation, pool):
+        """Spend at most one retrieval slot looking for *new* support of a
+        measured, unconfirmed edge. A predicted pose is never passed to verification."""
+        from collab_witness_search import rank_witnesses
+        source = observation['source_id']
+        # Don't use withdrawn hypotheses, manually decided pairs, or keep
+        # probing for a first confirmation when this pair is already aligned.
+        retired = set()
+        usable = []
+        for edge in reversed(self.constraints.values()):
+            if edge['kind'] != 'loop':
+                continue
+            s, t = edge.get('source_session'), edge.get('target_session')
+            if source not in (s, t):
+                continue
+            other = t if s == source else s
+            if edge.get('active') or edge.get('operator_decision'):
+                retired.add(other)
+            if (edge.get('state') == 'verified' and not edge.get('operator_decision')
+                    and other in self.robots.values() and not self._revision_pairs.get(
+                        self._revision_key((source, other)), {}).get('hold')):
+                usable.append((edge, other, s == source))
+        retired.update(other for other in {item[1] for item in usable} - retired
+                       if self._revision_pin((source, other)))
+        usable = [item for item in usable if item[1] not in retired][:8]
+        if not usable:
+            return None
+        edge, other, forward = usable[(self.verification_schedule.turn // 3) % len(usable)]
+        old_q, old_t = (self.keyframes[edge[k]] for k in ('source_frame','target_frame'))
+        transform = edge['T_targetlocal_sourcelocal']
+        if not forward:
+            old_q, old_t, transform = old_t, old_q, np.linalg.inv(transform)
+        changed = self._distinct_views(old_q, observation)
+        eligible = [frame for frame, _ in pool if frame['source_id'] == other
+                    and (changed or self._distinct_views(old_t, frame))]
+        for target, _ in rank_witnesses(observation, eligible, transform, target_source_id=other):
+            scores = self._scores(observation, target)
+            if scores:
+                candidate = self._proposal(observation, target, scores, 'predicted_overlap_for_independent_check')
+                candidate['witness_seed_id'] = edge['id']
+                return candidate
+        return None
+
+    def _consume_deferred_witness(self):
+        c, self._deferred_witness = self._deferred_witness, None
+        if c is None or pair_key(c['source'], c['target']) in self.verification_schedule.checked:
+            return None
+        seed = self.constraints.get(c.get('witness_seed_id'))
+        if not seed or seed.get('kind') != 'loop' or seed['state'] != 'verified' or seed.get('operator_decision'):
+            return None
+        a,b = (self.keyframes.get(c[k]) for k in ('source','target'))
+        if (not a or not b or a['robot_id'] == b['robot_id'] or a['feature_space_id'] != b['feature_space_id']
+                or any(self.robots.get(f['robot_id']) != f['source_id'] for f in (a,b))):
+            return None
+        pair = {a['source_id'], b['source_id']}
+        if (pair != {seed['source_session'], seed['target_session']}
+                or self._revision_pairs.get(self._revision_key(pair), {}).get('hold')
+                or self._revision_pin(sorted(pair))
+                or any(e.get('kind') == 'loop' and {e.get('source_session'),e.get('target_session')} == pair
+                       and (e.get('active') or e.get('operator_decision')) for e in self.constraints.values())):
+            return None
+        return c
 
     def _retrieve(self, observation):
         schedule = self.verification_schedule
@@ -611,9 +713,23 @@ class Backend:
             nearest = next((c for c in live[1:] if c['target'] == recent_id), None)
             jobs = ([older] if budget == 1 and older is not None else
                     [live[0]] + [c for c in (older, nearest) if c is not None] + live[1:])
+            # Preserve the primary retrieval slot and the historical lane.
+            # For budget=1 never displace the only discovery check.
+            witness = None
+            if self.config['witness_search'] and budget >= 2:
+                if schedule.turn % 3 == 0:
+                    # A moving rover may see the landmark for just this one
+                    # capture. Reserve the lead, not today's historical slot.
+                    self._deferred_witness = self._witness_nomination(observation, pool) if pool else None
+                else:
+                    witness = self._consume_deferred_witness()
+                    if witness is None and pool:
+                        witness = self._witness_nomination(observation, pool)
+                    if witness is not None:
+                        jobs.insert(1, witness)
             used = 0
             for c in jobs:
-                if self._check_candidate(c, 'historical_backfill' if c is older else
+                if self._check_candidate(c, 'independent_overlap_search' if c is witness else 'historical_backfill' if c is older else
                                          'recent_capture' if c['target'] == recent_id else 'diverse_retrieval'):
                     used += 1
                 if used >= budget:
@@ -633,6 +749,8 @@ class Backend:
             if previous is not None:
                 return previous
         times = [f.get('received_monotonic') for f in (source, target)]
+        if self.match_events is not None:
+            self.match_events.mark('proposed', source, target)
         return dict(id=identifier('candidate', source['id'], target['id']), source=source['id'], target=target['id'],
                     source_robot=source['robot_id'], target_robot=target['robot_id'],
                     source_submap=source['submap_id'], target_submap=target['submap_id'],
@@ -663,8 +781,17 @@ class Backend:
                 or observation['robot_id'] == target['robot_id']
                 or observation['feature_space_id'] != target['feature_space_id']):
             return False
+        # Every third unique check is eligible for one perspective-aware proposal
+        # pass, only after the cheap native proposals have failed to seed a fit.
+        # checked is persisted: dashboard polls, duplicates and replay do not
+        # reset this budget. This changes neither the pair quota nor the gates.
+        mode = 'perspective' if self.config['perspective_checks'] and len(schedule.checked) % 3 == 2 else 'auto'
         verification = verify_rgbd(observation, target, min_inliers=self.config['min_visual_inliers'],
-                                   min_overlap=self.config['min_overlap'], max_rmse=self.config['max_registration_rmse'])
+                                   min_overlap=self.config['min_overlap'], max_rmse=self.config['max_registration_rmse'],
+                                   **({'matcher_mode': mode} if mode != 'auto' else {}))
+        candidate['verification_mode'] = mode
+        if self.match_events is not None:
+            self.match_events.mark('checked', observation, target)
         schedule.mark(observation, target)
         if basis == 'historical_backfill':
             schedule.backfilled += 1
@@ -688,6 +815,8 @@ class Backend:
                     matcher=verification.get('matcher'), source_session=observation['source_id'], target_session=target['source_id'])
         self.constraints[candidate_id] = edge
         candidate.update(state='verified', constraint_id=candidate_id)
+        if self.match_events is not None:
+            self.match_events.mark('verified', observation, target, verification['T_target_source'])
         self._corroborate(edge)
         return True
 
@@ -712,9 +841,16 @@ class Backend:
         return True
 
     def _corroborate(self, edge):
+        # Check alternative explanations *before* comparing this measurement with
+        # the incumbent. Otherwise every genuine challenger is lost at the gate.
+        if not self.config['shadow_mode'] and self._reconsider_alignment(edge):
+            return
         first = self.keyframes[edge['source_frame']]
         second = self.keyframes[edge['target_frame']]
         witnesses = [edge]
+        # Count outcomes of this comparison, not a recomputation on dashboard
+        # polls. The trigger alone is never an independent witness.
+        disagree = same_view = 0
         for previous in self.constraints.values():
             if previous is edge or previous.get('kind') != 'loop' or previous.get('state') == 'rejected':
                 continue
@@ -727,6 +863,7 @@ class Backend:
                 relation = np.linalg.inv(relation)
             distance, angle = pose_delta(relation, edge['T_targetlocal_sourcelocal'])
             if distance > self.config['transform_agreement_translation'] or angle > math.radians(self.config['transform_agreement_rotation_deg']):
+                disagree += 1
                 continue
             old_source, old_target = previous['source_frame'], previous['target_frame']
             if reverse:
@@ -735,20 +872,134 @@ class Backend:
             # observation, independent of which rover triggered retrieval.
             if not (self._distinct_views(self.keyframes[old_source], first) or
                     self._distinct_views(self.keyframes[old_target], second)):
+                same_view += 1
                 continue
             witnesses.append(previous)
+        distinct = len(witnesses) - 1
+        edge['corroboration_check'] = dict(trigger_edge=edge['id'], source_robot=first['robot_id'],
+            target_robot=second['robot_id'], source_session=edge['source_session'], target_session=edge['target_session'],
+            shadow_mode=self.config['shadow_mode'], compared=disagree+same_view+distinct,
+            disagree=disagree, same_view=same_view, distinct=distinct)
         if len(witnesses) >= 2:
             for witness in witnesses:
                 witness.update(corroborations=max(witness.get('corroborations', 1), len(witnesses)))
+                if witness.get('active') or witness.get('operator_decision'):
+                    continue  # Only a group decision may retire a live automatic edge.
                 if witness.get('state') != 'accepted':
                     witness['state'] = 'corroborated'
                 if not self.config['shadow_mode'] and not witness.get('operator_decision'):
                     if self._alignment_compatible(witness):
+                        if self.match_events is not None and not witness.get('active'):
+                            self.match_events.mark('auto_accepted', self.keyframes[witness['source_frame']],
+                                                   self.keyframes[witness['target_frame']],
+                                                   witness['T_targetcamera_sourcecamera'])
                         witness.update(active=True, state='accepted')
                     else:
                         witness.update(active=False, state='conflicting', reason='disagrees_with_accepted_alignment')
                 if witness['id'] in self.candidates:
                     self.candidates[witness['id']]['state'] = witness['state']
+
+    @staticmethod
+    def _revision_key(sessions):
+        return ':'.join(sorted(sessions))
+
+    def _revision_pin(self, sessions):
+        """Do not overrule an operator or an independent graph path with a two-rover vote."""
+        pair = set(sessions)
+        neighbors = {}
+        for e in self.constraints.values():
+            if not e.get('active') or e['kind'] not in ('loop', 'anchor'):
+                continue
+            if e['kind'] == 'anchor':
+                left, right = (self.submaps[e[k]]['source_id'] for k in ('source', 'target'))
+            else:
+                left, right = e.get('source_session'), e.get('target_session')
+                if not left or not right:
+                    continue
+            if {left, right} == pair:
+                if e['kind'] == 'anchor' or e.get('operator_decision'):
+                    return 'operator_pinned_alignment'
+                continue
+            neighbors.setdefault(left,set()).add(right)
+            neighbors.setdefault(right,set()).add(left)
+        visited, todo = set(), [sessions[0]]
+        while todo:
+            n = todo.pop()
+            if n == sessions[1]:
+                return 'independent_graph_path_present'
+            if n not in visited:
+                visited.add(n)
+                todo.extend(neighbors.get(n, set())-visited)
+        return None
+
+    def _reconsider_alignment(self, edge):
+        """Update a single session pair, under the ingest lock; snapshots never vote."""
+        sessions = sorted((edge['source_session'], edge['target_session']))
+        if not set(sessions) <= set(self.robots.values()):
+            return False
+        key = self._revision_key(sessions)
+        prior = self._revision_pairs.get(key)
+        pin = self._revision_pin(sessions)
+        if pin:
+            # An explicit anchor may be cleared later. Preserve any unresolved hold.
+            return False
+        loops = {k: e for k, e in self.constraints.items() if e['kind']=='loop' and
+                 {e['source_session'], e['target_session']} == set(sessions)}
+        old = {k for k, e in loops.items() if e.get('active')}
+        if not old and not (prior and prior['hold']):
+            return False  # First-time promotion is still handled by corroboration.
+        decision = decide_revision(self.keyframes, loops, sessions, prior)
+        self._revision_pairs[key] = decision
+        action = decision['action']
+        if action == 'keep':
+            return decision['hold']
+        selected = set(decision['selected']) if action == 'switch' else set()
+        if action not in ('switch', 'withdraw') or not selected <= loops.keys() or any(
+                loops[k].get('operator_decision') or loops[k]['state']=='rejected' for k in selected):
+            raise ValueError('Invalid revision of a source-owned verified alignment')
+        for k in sorted((old - selected) | selected):
+            active = k in selected
+            e = loops[k]
+            e.update(active=active, state='accepted' if active else 'conflicting',
+                     reason='selected_by_alignment_revision' if active else 'superseded_by_alignment_revision')
+            if k in self.candidates:
+                self.candidates[k].update(state=e['state'], reason=e['reason'])
+            if active and k not in old and self.match_events is not None:
+                self.match_events.mark('auto_accepted', self.keyframes[e['source_frame']],
+                                       self.keyframes[e['target_frame']], e['T_targetcamera_sourcecamera'])
+        entry = dict(action=action, reason=decision['reason'], sessions=sessions,
+                     incumbent_support=decision['incumbent_support'], challenger_support=decision['challenger_support'],
+                     removed=len(old-selected), added=len(selected-old), trigger_edge=edge['id'],
+                     revision=self.revision+1, time=time.time())
+        self._revision_history.append(entry)
+        self._event('alignment_revision', 'Automatic alignment '+('withdrawn' if action=='withdraw' else 'replaced'),
+                    **{k:v for k,v in entry.items() if k != 'time'})
+        self._preview_key = None
+        return True  # Do not re-activate the losing family in this verification pass.
+
+    def _revision_summary(self):
+        if self._revision_view and self._revision_view[0] == self.revision:
+            return self._revision_view[1]
+        current = sorted(self.robots.values())
+        pairs = []
+        for i, left in enumerate(current):
+            for right in current[i+1:]:
+                s = [left, right]
+                decision = self._revision_pairs.get(self._revision_key(s), {})
+                pin = self._revision_pin(s)
+                active = any(e['kind']=='loop' and e.get('active') and
+                             {e.get('source_session'),e.get('target_session')}==set(s) for e in self.constraints.values())
+                status = ('pinned' if pin else 'withdrawn' if decision.get('hold') else
+                          'switched' if active and decision.get('action')=='switch' else
+                          'challenged' if active and decision.get('challenged') else
+                          'stable' if active else 'waiting')
+                pairs.append(dict(sessions=s, status=status, reason=pin or decision.get('reason', ''),
+                    incumbent_support=decision.get('incumbent_support'),
+                    challenger_support=decision.get('challenger_support')))
+        history = [h for h in self._revision_history if set(h['sessions']) <= set(current)]
+        summary = revision_summary(pairs, history)
+        self._revision_view = self.revision, summary
+        return summary
 
     def _alignment_compatible(self, edge):
         for previous in self.constraints.values():
@@ -770,6 +1021,7 @@ class Backend:
         return True
 
     def _optimize(self):
+        self._revision_view = None
         self._preview_key = None  # Graph changes, including reject/undo, can leave edge count unchanged.
         reference = self.sessions.get(self.reference_session, {})
         roots = reference.get('keyframe_ids', [])
@@ -1022,6 +1274,8 @@ class Backend:
             self._event('mode', f"Automatic acceptance {'disabled' if self.config['shadow_mode'] else 'enabled for future corroborated evidence'}")
         elif action not in ('save', 'snapshot'):
             raise ValueError(f'Unknown backend command: {action}')
+        if self.match_events is not None:
+            self.match_events.operator_command(action)
         self._optimize()
         self._update_entities()
         self.revision += 1
@@ -1078,17 +1332,26 @@ class Backend:
         failed = [v for v in checked if not v['ok']]
         best = max(failed, key=lambda v: (v.get('visual_inliers', v.get('inliers', 0)),
                                           v.get('depth_correspondences', 0), v.get('visual_matches', 0)), default=None)
-        active = sum(e['kind']=='loop' and e['active'] for e in self.constraints.values()
-                     if e.get('source_session') in current and e.get('target_session') in current)
+        loops = [e for e in self.constraints.values() if e['kind']=='loop'
+                 and e.get('source_session') in current and e.get('target_session') in current]
+        active = sum(e['active'] for e in loops)
         evidence = dict(retrieved=len(candidates), checked=len(checked), verified=sum(v['ok'] for v in checked),
                         provisional=[r for r in audits if r['status'] == 'provisional'],
                         provisional_diagnostics=audits,
                         active=active, best_rejection=None if best is None else dict(
                             reason=best['reason'], inliers=best.get('visual_inliers', best.get('inliers', 0)),
                             **{k: best[k] for k in ('visual_matches', 'verification_stage', 'matcher') if k in best}))
+        if not self.config['shadow_mode']:
+            evidence['eligible_loop_count'] = sum(e.get('state') != 'rejected' for e in loops)
+            # The newest loop may have been handled by the revision gate, or
+            # restored from an older checkpoint. Neither implies a comparison.
+            latest = loops[-1] if loops else {}
+            check = latest.get('corroboration_check')
+            if check and not check.get('shadow_mode') and latest.get('state') != 'rejected':
+                evidence['latest_corroboration'] = check
         return plain(dict(schema='crossmaps_collaborative_v1', revision=self.revision, shadow_mode=self.config['shadow_mode'],
             reference_session=self.reference_session, robots=robots, submaps=maps,
-            alignment_evidence=evidence,
+            alignment_evidence=evidence, alignment_revision=self._revision_summary(),
             candidates=list(self.candidates.values())[-100:], constraints=list(self.constraints.values()),
             global_entities=self._entity_cache, entity_links=list(self.entity_links.values()), entity_aliases=self.entity_aliases,
             pending_anchors=self.pending_anchors, events=list(self.events),
@@ -1163,6 +1426,7 @@ class Backend:
                                        turn=self.verification_schedule.turn, backfilled=self.verification_schedule.backfilled,
                                        cursor=self.verification_schedule.cursor),
             entity_registry=self.entity_registry,
+            alignment_revision_pairs=self._revision_pairs, alignment_revision_history=list(self._revision_history),
             entity_exclusions=sorted(self.entity_exclusions), pending_anchors=self.pending_anchors,
             events=list(self.events), capacity_reason=self.capacity_reason)
         temporary = self.store_dir/'state.json.tmp'
@@ -1183,6 +1447,8 @@ class Backend:
             setattr(self, key, state[key])
         self.entity_exclusions = set(state.get('entity_exclusions', []))
         self.entity_registry = state.get('entity_registry', {})
+        self._revision_pairs = state.get('alignment_revision_pairs', {})
+        self._revision_history = deque(state.get('alignment_revision_history', []), maxlen=32)
         self.events = deque(state.get('events', []), maxlen=80)
         self.submaps = state['submaps']
         for submap in self.submaps.values():

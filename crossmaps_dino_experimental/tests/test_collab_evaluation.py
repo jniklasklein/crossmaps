@@ -6,6 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -71,6 +72,25 @@ class SimulationEvaluationTests(unittest.TestCase):
         self.assertIsNone(associate(samples, -1))
         self.assertIsNone(associate(samples, 100_000_001))
         self.assertIsNone(associate([(0, pose()), (1_000_000_000, pose())], 500_000_000))
+
+    def test_signed_turns_use_base_not_optical_axes_and_wrap_through_north(self):
+        scene = json.loads(self.scene.read_text())
+        for r in scene['robots'].values():
+            r['camera_optical']['quaternion_xyzw'] = [0, math.sqrt(.5), 0, math.sqrt(.5)]
+        self.scene.write_text(json.dumps(scene))
+        evaluator = SimulationEvaluator(self.truth,self.scene,clock=lambda:self.now)
+        graph = backend(times=(1.,5.,9.))
+        for r, rows in self.payload['robots'].items():
+            for t, truth_deg, est_deg in [(1,170,-100),(5,-150,-78),(9,160,-106)]:
+                rows[t*10]['T_world_base'] = pose(angle=truth_deg).tolist()
+                key = graph.sessions[graph.robots[r]]['keyframe_ids'][[1,5,9].index(t)]
+                graph.keyframes[key]['T_local_camera'] = pose(angle=est_deg) @ evaluator.mounts[r]
+        self.save_truth()
+        for result in evaluator.snapshot(graph)['local']:
+            turns = result['turn_yaw']
+            self.assertEqual((turns['left']['pairs'],turns['right']['pairs']), (1,1))
+            self.assertAlmostEqual(turns['left']['bias_deg'],-18.)
+            self.assertAlmostEqual(turns['right']['rmse_deg'],22.)
 
     def test_perfect_graph_has_zero_error_despite_unknown_global_origin(self):
         result = self.evaluator.snapshot(backend())
@@ -212,6 +232,96 @@ class SimulationEvaluationTests(unittest.TestCase):
         evaluator = SimulationEvaluator(self.truth, self.scene, clock=lambda: self.now)
         evaluator.snapshot(backend())
         self.assertEqual(evaluator.cache['a0'][1][2, 3], .5)
+
+
+    def benchmark_evaluator(self, terminal):
+        scene = json.loads(self.scene.read_text())
+        scene['benchmark'] = dict(id='suite', phases=[dict(id='start', kind='alias_negative')])
+        self.scene.write_text(json.dumps(scene))
+        self.write_truth(run=self.root.name)
+        (self.root/'route.json').write_text(json.dumps(dict(schema=1, run_id=self.root.name, scenario_id='suite',
+            status=terminal, reason='terminal test', windows=[], finished_monotonic_s=101.)))
+        return SimulationEvaluator(self.truth, self.scene, clock=lambda:self.now)
+
+    def test_terminal_freezes_first_complete_report_including_coverage_and_graph(self):
+        for terminal in ('completed', 'failed', 'cancelled'):
+            with self.subTest(terminal=terminal):
+                evaluator = self.benchmark_evaluator(terminal)
+                final = evaluator.snapshot(backend())
+                self.assertTrue(final['terminal_sample'])
+                self.assertEqual(final['benchmark']['status'], terminal)
+                self.assertEqual(final['coverage']['associated'], 4)
+                expected = deepcopy(final)
+                final['loops']['correct'] = -100  # caller must not mutate the recording
+                self.truth.unlink()
+                self.assertEqual(evaluator.snapshot(backend(times=(1.,), b_y=12)), expected)
+                evaluator.reset()
+                rebuilt = evaluator.snapshot(backend())
+                self.assertEqual(rebuilt['status'], 'invalid')
+                self.assertEqual(rebuilt['benchmark']['status'], 'invalid')
+                self.assertIsNone(rebuilt['optimization']['optimized_position_rmse_m'])
+                self.assertNotIn('terminal_sample', rebuilt)
+
+    def test_terminal_unavailable_gt_is_not_replaced_by_a_better_post_trial_sample(self):
+        evaluator = self.benchmark_evaluator('cancelled')
+        self.write_truth(run=self.root.name, valid=False)
+        first = evaluator.snapshot(backend())
+        self.assertTrue(first['terminal_sample'])
+        self.assertEqual(first['status'], 'invalid')
+        self.write_truth(run=self.root.name)
+        self.assertEqual(evaluator.snapshot(backend()), first)
+
+    def test_non_benchmark_recomputes_each_pose_snapshot(self):
+        first = self.evaluator.snapshot(backend())
+        self.assertNotIn('terminal_sample', first)
+        second = self.evaluator.snapshot(backend(times=(1.,)))
+        self.assertEqual((first['coverage']['associated'], second['coverage']['associated']), (4,2))
+
+    def twin_fixture(self, scenario='twin_rooms_v1'):
+        graph = backend()
+        for f in graph.keyframes.values():
+            direction = -1 if f['robot_id'] == 'rover_a' and f['stamp_ns'] == 10**9 else 1
+            f.update(feature_space_id='synthetic', global_descriptor=np.array([direction,0.]),
+                     geometry_descriptor=np.array([.5,.5]), _surface_features={'dino': None,'clip':None})
+        scene = json.loads(self.scene.read_text())
+        phases = [dict(id='start',kind='separate_start' if scenario=='rendezvous_maze_v1' else 'alias_negative'), dict(id='meet',kind='rendezvous')]
+        scene['benchmark'] = dict(id=scenario, phases=phases)
+        self.scene.write_text(json.dumps(scene))
+        self.write_truth(run=self.root.name)
+        windows = [dict(p, start_ns=int(t*1e9), end_ns=int((t+1)*1e9),
+                        start_monotonic_s=t, end_monotonic_s=t+1, completed=True)
+                   for p,t in zip(phases,[1,9])]
+        (self.root/'route.json').write_text(json.dumps(dict(schema=1,run_id=self.root.name,
+            scenario_id=scenario, status='completed', windows=windows, finished_monotonic_s=100.)))
+        return SimulationEvaluator(self.truth,self.scene,clock=lambda:self.now), graph
+
+    def test_live_probe_matches_offline_scoring_and_freezes(self):
+        from collab_separation import score_separation
+        evaluator, graph = self.twin_fixture()
+        final = evaluator.snapshot(graph)
+        probe = final['benchmark']['separation']
+        self.assertEqual(probe['status'],'ready')
+        direct = score_separation(graph.keyframes.values(),final['benchmark']['windows'],limit=256)
+        self.assertEqual(probe['scores'], direct['scores'])
+        self.assertEqual(probe['windows'], direct['windows'])
+        graph.keyframes.clear()
+        self.assertEqual(evaluator.snapshot(graph),final)
+
+    def test_distinct_maze_start_scores_separation_without_twin_assumption(self):
+        evaluator, graph = self.twin_fixture('rendezvous_maze_v1')
+        probe = evaluator.snapshot(graph)['benchmark']['separation']
+        self.assertEqual(probe['status'],'ready')
+        self.assertEqual(probe['windows'][0]['kind'],'separate_start')
+        self.assertEqual(probe['scores']['geometry']['aliases']['n'],1)
+
+    def test_probe_failure_does_not_hide_terminal_metrics(self):
+        evaluator, graph = self.twin_fixture()
+        with patch('collab_separation.score_separation', side_effect=ValueError('bad vectors')):
+            final = evaluator.snapshot(graph)
+        self.assertEqual(final['status'],'ready')
+        self.assertTrue(final['terminal_sample'])
+        self.assertEqual(final['coverage']['associated'],4)
+        self.assertEqual(final['benchmark']['separation']['status'],'unavailable')
 
 
 if __name__ == '__main__':

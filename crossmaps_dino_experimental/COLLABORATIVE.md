@@ -341,7 +341,7 @@ geometric support and compatible appearance. A changed alignment can suspend an
 identity link without deleting the original decision or either rover's source
 observations. Keyframe/submap/source-local IDs are preserved through correction.
 
-**When does a better match change the result?** There are two independent decisions:
+**When does a better match change the result?**
 
 - **Provisional map pose (display only):** with shadow off, three strong verified
   RGB-D pairs can place one unaligned session directly against a confirmed
@@ -363,6 +363,20 @@ observations. Keyframe/submap/source-local IDs are preserved through correction.
   rotation, **and** a change in the brightness-normalized image. Additional accepted
   constraints refine the joint keyframe solution; a higher retrieval score by itself
   does not replace an accepted constraint. This never updates either robot's TF.
+- **Revising a confirmed automatic pose:** each new verified measurement can
+  also support a rival placement, even when it disagrees with the current map.
+  Repeated images at one site are not independent votes: both captures must
+  differ, and at least one rover must translate 45 cm between witnesses.
+  Two independent contrary witnesses can withdraw a weak automatic alignment.
+  A replacement needs a group of at least three independent witnesses, a lead
+  of two over rival explanations, and **then** an independent match on newly
+  captured frames from both rovers that agrees with its prediction. Delayed
+  verification of old captures cannot confirm it. While unresolved, the pair
+  supplies neither confirmed nor preview placement. The history under
+  **Combined** explains the decision; independent graph paths and operator
+  pins are protected, and shadow mode makes no automatic changes.
+  [Recovery and stability results](../simulation/gazebo/baselines/reversible-merges-20261124/README.md)
+  distinguish a successful correction from simply remaining unaligned.
 - **Object identity:** once aligned, the default proposal gates include DINO cosine
   ≥ 0.80, CLIP cosine ≥ 0.50 when available, and ≥ 25% measured overlap in
   **each** direction (points within 12 cm). Automatic acceptance needs distinct
@@ -565,7 +579,16 @@ When odometry disagrees with the camera, local mapping can resume if multiple
 RGB-D observations register reliably to the same trusted view. The checkpoint
 records both the supplied and recovered poses for those observations. Set
 `pose_guard.rgbd_recovery` to `false` for the original pause-on-contradiction
-behavior. The guard operates on the laptop. Upstream RF2O/base heading issues
+behavior. In simulator **scan/map mode**, the adapter also records capture-time
+`map←odom` and `odom←base` if they compose to the observed body pose. If the
+map frame shifts, two fresh captures with wheel, visual pose and held-out
+RGB-D agreement can preserve the original mapping coordinates without
+misinterpreting that shift as body motion. This does **not** fix absolute
+drift or update the robot's TF. An unobservable change can still pause
+integration. Inspect the recording's `sessions.*.last_rejection_onset` and
+its `capture_chain.anchor_delta` to distinguish frame correction from
+odometry movement; unavailable diagnostics are marked, never filled from
+latest TF or simulator truth. The guard operates on the laptop. Upstream RF2O/base heading issues
 still affect the rovers' own localization. Accepted visual
 constraints can correct retained keyframe poses and rebuild internal submap
 geometry, but only where valid evidence constrains the trajectory. Short submaps

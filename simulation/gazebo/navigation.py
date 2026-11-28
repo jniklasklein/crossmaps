@@ -8,6 +8,7 @@ cancel it. The two rovers have independent local maps and navigation domains.
 from __future__ import annotations
 
 import argparse
+from collections import deque
 from contextlib import ExitStack
 import datetime
 import json
@@ -42,20 +43,21 @@ def isolated_environment(python, logs, robot):
     return environment
 
 
-def commands(python, robot, *, rviz_only=False, no_rviz=False, rviz_config=None, rviz_executable=None):
+def commands(python, robot, *, rviz_only=False, no_rviz=False, slam_only=False, rviz_config=None, rviz_executable=None):
     """Pure command construction, also used by dependency/unit checks."""
     domain_for(robot)
     ros2 = str(Path(python).parent / "ros2")
     result = []
+    if slam_only and rviz_only:
+        raise ValueError("Headless laser SLAM and viewer-only are distinct modes")
     if not rviz_only:
-        result.extend([
-            ("slam", [ros2, "launch", "slam_toolbox", "online_async_launch.py",
-                      f"slam_params_file:={HERE / 'slam_params.yaml'}", "use_sim_time:=true"]),
-            ("nav2", [ros2, "launch", "nav2_bringup", "navigation_launch.py",
-                      f"params_file:={HERE / 'nav2_params.yaml'}", "use_sim_time:=true",
-                      "autostart:=true", "use_composition:=False", "use_respawn:=False"]),
-        ])
-    if not no_rviz:
+        result.append(("slam", [ros2, "launch", "slam_toolbox", "online_async_launch.py",
+                                f"slam_params_file:={HERE / 'slam_params.yaml'}", "use_sim_time:=true"]))
+        if not slam_only:
+            result.append(("nav2", [ros2, "launch", "nav2_bringup", "navigation_launch.py",
+                                    f"params_file:={HERE / 'nav2_params.yaml'}", "use_sim_time:=true",
+                                    "autostart:=true", "use_composition:=False", "use_respawn:=False"]))
+    if not no_rviz and not slam_only:
         result.append(("rviz", [str(rviz_executable or Path(python).parent / "rviz2"), "-d", str(rviz_config or HERE / "navigation.rviz"),
                                  "--ros-args", "-p", "use_sim_time:=true", "-r", f"__node:=rviz_{robot}"]))
     return result
@@ -76,13 +78,12 @@ def write_rviz_config(logs, robot):
     return path
 
 
-def dependency_check(python):
+def dependency_check(python, *, slam_only=False):
     from ament_index_python.packages import get_package_prefix, get_package_share_directory
-    expected = {
-        "slam_toolbox": ("launch/online_async_launch.py",),
-        "nav2_bringup": ("launch/navigation_launch.py",),
-        "nav2_rviz_plugins": ("plugins_description.xml",),
-    }
+    expected = {"slam_toolbox": ("launch/online_async_launch.py",)}
+    if not slam_only:
+        expected.update(nav2_bringup=("launch/navigation_launch.py",),
+                        nav2_rviz_plugins=("plugins_description.xml",))
     found = {}
     for package, relative_paths in expected.items():
         share = Path(get_package_share_directory(package))
@@ -91,27 +92,31 @@ def dependency_check(python):
             if not path.is_file():
                 raise RuntimeError(f"Missing native navigation dependency: {path}")
         found[package] = str(share)
-    for package, executable in (("slam_toolbox", "async_slam_toolbox_node"),
-                                ("nav2_controller", "controller_server"),
-                                ("nav2_planner", "planner_server"),
-                                ("nav2_bt_navigator", "bt_navigator")):
+    executables = [("slam_toolbox", "async_slam_toolbox_node")]
+    if not slam_only:
+        executables += [("nav2_controller", "controller_server"), ("nav2_planner", "planner_server"),
+                        ("nav2_bt_navigator", "bt_navigator")]
+    for package, executable in executables:
         path = Path(get_package_prefix(package)) / "lib" / package / executable
         if not os.access(path, os.X_OK):
             raise RuntimeError(f"Missing navigation executable: {path}")
-    for executable in ("ros2", "rviz2"):
+    for executable in (("ros2",) if slam_only else ("ros2", "rviz2")):
         if not os.access(Path(python).parent / executable, os.X_OK):
             raise RuntimeError(f"Missing {executable} in the ROS environment")
-    for name in ("nav2_params.yaml", "slam_params.yaml", "navigation.rviz"):
+    for name in (("slam_params.yaml",) if slam_only else ("nav2_params.yaml", "slam_params.yaml", "navigation.rviz")):
         if not (HERE / name).is_file():
             raise RuntimeError(f"Missing navigation configuration: {name}")
     import yaml
-    nav = yaml.safe_load((HERE / "nav2_params.yaml").read_text())
-    slam = yaml.safe_load((HERE / "slam_params.yaml").read_text())
-    for name in LIFECYCLE_NODES:
-        if nav[name]["ros__parameters"].get("use_sim_time") is not True:
-            raise RuntimeError(f"{name} must use simulation time")
-    if slam["slam_toolbox"]["ros__parameters"].get("use_sim_time") is not True:
-        raise RuntimeError("slam_toolbox must use simulation time")
+    if not slam_only:
+        nav = yaml.safe_load((HERE / "nav2_params.yaml").read_text())
+        for name in LIFECYCLE_NODES:
+            if nav[name]["ros__parameters"].get("use_sim_time") is not True:
+                raise RuntimeError(f"{name} must use simulation time")
+    slam = yaml.safe_load((HERE / "slam_params.yaml").read_text())["slam_toolbox"]["ros__parameters"]
+    if (slam.get("use_sim_time") is not True or slam.get("scan_topic") != "/scan" or slam.get("mode") != "mapping"
+            or slam.get("base_frame") != "base_footprint" or slam.get("odom_frame") != "odom"
+            or slam.get("map_frame") != "map" or slam.get("use_scan_matching") is not True or slam.get("map_file_name")):
+        raise RuntimeError("Expected fresh online laser mapping from local /scan + odom on simulation time")
     return found
 
 
@@ -184,7 +189,7 @@ def publish_health(path, robot, ready, phase, probe=None):
 
 class NavigationProbe:
     """ROS imports are delayed so pure configuration tests require no ROS runtime."""
-    def __init__(self, robot):
+    def __init__(self, robot, *, slam_only=False):
         import rclpy
         from rclpy.context import Context
         from rclpy.executors import SingleThreadedExecutor
@@ -193,7 +198,7 @@ class NavigationProbe:
         from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy, qos_profile_sensor_data
         from rosgraph_msgs.msg import Clock
         from nav_msgs.msg import Odometry, OccupancyGrid
-        from sensor_msgs.msg import LaserScan
+        from sensor_msgs.msg import CameraInfo, LaserScan
         from lifecycle_msgs.srv import GetState
         import tf2_ros
         self.robot, self.health = robot, InputHealth()
@@ -206,13 +211,21 @@ class NavigationProbe:
         self.node.create_subscription(Clock, "/clock", lambda m: self.record("clock", m.clock), qos_profile_sensor_data)
         self.node.create_subscription(Odometry, "/odom", lambda m: self.record("odom", m.header.stamp), qos_profile_sensor_data)
         self.node.create_subscription(LaserScan, "/scan", self.scan, qos_profile_sensor_data)
+        self.slam_only = slam_only
+        self.capture_frames = deque(maxlen=12)
+        if slam_only:
+            # CameraInfo and RGB-D share one capture stamp in this simulator.
+            # Do not start the script on a /map message alone: the exact-time
+            # map->optical chain consumed by CrossMaps must already be usable.
+            self.node.create_subscription(CameraInfo, "/oak/rgb/camera_info", self.camera, qos_profile_sensor_data)
         map_qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL,
                              reliability=ReliabilityPolicy.RELIABLE)
         self.node.create_subscription(OccupancyGrid, "/map", self.mapping, map_qos)
         self.buffer = tf2_ros.Buffer(node=self.node)
         self.listener = tf2_ros.TransformListener(self.buffer, self.node)
         self.map_received = False
-        self.clients = {name: self.node.create_client(GetState, f"/{name}/get_state") for name in LIFECYCLE_NODES}
+        self.clients = {} if slam_only else {
+            name: self.node.create_client(GetState, f"/{name}/get_state") for name in LIFECYCLE_NODES}
         self.states, self.pending = {}, {}
         self.state_replies = {}
         self.last_query = -math.inf
@@ -228,6 +241,28 @@ class NavigationProbe:
     def mapping(self, msg):
         self.map_received = (msg.header.frame_id == "map" and msg.info.width > 0 and
                              msg.info.height > 0 and len(msg.data) == msg.info.width * msg.info.height)
+
+    def camera(self, msg):
+        stamp = msg.header.stamp
+        ns = stamp.sec * 1_000_000_000 + stamp.nanosec
+        frame = msg.header.frame_id
+        if frame and ns > 0 and (not self.capture_frames or ns > self.capture_frames[-1][0]):
+            self.capture_frames.append((ns, frame, stamp))
+
+    def capture_pose_ready(self):
+        from rclpy.time import Time
+        clock = self.health.stamps.get("clock")
+        if clock is None or not self.map_received:
+            return False
+        for ns, frame, stamp in reversed(self.capture_frames):
+            if not 0 <= clock - ns <= 1_500_000_000:
+                continue
+            try:
+                self.buffer.lookup_transform("map", frame, Time.from_msg(stamp))
+                return True
+            except Exception:
+                continue  # An older, still-fresh image may already have TF coverage.
+        return False
 
     def spin(self, timeout=.05):
         self.executor.spin_once(timeout_sec=timeout)
@@ -245,8 +280,9 @@ class NavigationProbe:
 
     def correct_source(self):
         expected = "crossmaps_gazebo_" + self.robot
+        topics = ("/clock", "/odom", "/scan", "/oak/rgb/camera_info") if self.slam_only else ("/clock", "/odom", "/scan")
         return all(any(pub.node_name == expected for pub in self.node.get_publishers_info_by_topic(topic))
-                   for topic in ("/clock", "/odom", "/scan"))
+                   for topic in topics)
 
     def lifecycle_ready(self):
         from lifecycle_msgs.srv import GetState
@@ -335,7 +371,7 @@ def supervise(args, python, logs, environment):
             raise RuntimeError(f"A navigation supervisor already owns {args.robot}; use --rviz-only to open its map")
     children, streams, probe = [], [], None
     log_budget = ScopedLogBudget(logs)
-    stopping, started_stack = False, False
+    stopping, started_controller = False, False
     phase = "starting"
 
     def stop(signum, frame):
@@ -361,17 +397,17 @@ def supervise(args, python, logs, environment):
     try:
         publish_health(args.ready_file, args.robot, False, phase)
         rviz_config, rviz_executable = None, None
-        if not args.no_rviz:
+        if not args.no_rviz and not args.slam_only:
             from macos_rviz import prepare_rviz_app
             rviz_config = write_rviz_config(logs, args.robot)
             rviz_executable = prepare_rviz_app(python, args.robot)
-        plan = commands(python, args.robot, rviz_only=args.rviz_only, no_rviz=args.no_rviz,
+        plan = commands(python, args.robot, rviz_only=args.rviz_only, no_rviz=args.no_rviz, slam_only=args.slam_only,
                         rviz_config=rviz_config, rviz_executable=rviz_executable)
         if args.rviz_only:
             for name, command in plan:
                 start(name, command)
         else:
-            probe = NavigationProbe(args.robot)
+            probe = NavigationProbe(args.robot, slam_only=args.slam_only)
             phase = "waiting_for_simulated_scan_odometry_clock"
             deadline = time.monotonic() + args.startup_timeout
             # Allow DDS discovery to settle before testing exclusive ownership.
@@ -389,18 +425,20 @@ def supervise(args, python, logs, environment):
             for name, command in plan:
                 if name != "rviz":
                     start(name, command)
-                    started_stack = True
-            phase = "waiting_for_slam_map_and_nav2_lifecycle"
+                    started_controller = started_controller or name == "nav2"
+            phase = "waiting_for_capture_time_laser_slam" if args.slam_only else "waiting_for_slam_map_and_nav2_lifecycle"
             deadline = time.monotonic() + args.startup_timeout
             while not stopping:
                 probe.spin()
                 check_children()
                 if probe.health.clock_reset:
                     raise RuntimeError("Simulation clock reset; restart the navigation stack")
-                if probe.health.fresh(time.monotonic()) and probe.lifecycle_ready() and probe.geometry_ready():
+                geometry = (probe.capture_pose_ready() if args.slam_only
+                            else probe.lifecycle_ready() and probe.geometry_ready())
+                if probe.health.fresh(time.monotonic()) and geometry:
                     break
                 if time.monotonic() > deadline:
-                    raise RuntimeError(f"SLAM/Nav2 did not become ready; states={probe.states}, map={probe.map_received}; see {logs}")
+                    raise RuntimeError(f"{phase}: timed out; states={probe.states}, map={probe.map_received}; see {logs}")
                 publish_health(args.ready_file, args.robot, False, phase, probe)
             if stopping:
                 return 0
@@ -408,11 +446,11 @@ def supervise(args, python, logs, environment):
                 if name == "rviz":
                     start(name, command)
         phase = "ready"
-        print(f"SIMULATION ONLY: {args.robot}, domain {domain_for(args.robot)}. "
-              f"{'RViz viewer opened' if args.rviz_only else 'Laser SLAM and Nav2 active'}.\n"
-              "Use Nav2 Goal: click mapped free space, drag the desired heading, release. "
-              f"No goal is sent automatically. Logs: {logs}", flush=True)
+        mode = ("Capture-time laser SLAM ready; no navigation or motion publisher."
+                if args.slam_only else ("RViz viewer opened." if args.rviz_only else "Laser SLAM and Nav2 active."))
+        print(f"SIMULATION ONLY: {args.robot}, domain {domain_for(args.robot)}. {mode} Logs: {logs}", flush=True)
         began, last_health = time.monotonic(), -math.inf
+        last_pose_coverage = began
         lifecycle_policy = LifecyclePolicy()
         while not stopping:
             check_children()
@@ -432,10 +470,18 @@ def supervise(args, python, logs, environment):
                 # Pause/Reset in the native Navigation 2 panel intentionally
                 # changes lifecycle state. Keep those stacks alive for Resume or
                 # Startup while still rejecting stale state replies and TF.
-                probe.lifecycle_ready()
-                phase, ready = lifecycle_policy.evaluate(probe.states, now)
-                if not probe.geometry_ready():
-                    raise RuntimeError("Laser SLAM map-to-rover transform is unavailable or stale; navigation stopped safely")
+                if args.slam_only:
+                    ready = probe.capture_pose_ready()
+                    if ready:
+                        last_pose_coverage = now
+                    elif now - last_pose_coverage > 5:
+                        raise RuntimeError("Laser SLAM stopped covering camera capture times; end this trial")
+                    phase = "ready" if ready else "waiting_for_capture_time_laser_slam"
+                else:
+                    probe.lifecycle_ready()
+                    phase, ready = lifecycle_policy.evaluate(probe.states, now)
+                    if not probe.geometry_ready():
+                        raise RuntimeError("Laser SLAM map-to-rover transform is unavailable or stale; navigation stopped safely")
             if now - last_health >= .5:
                 publish_health(args.ready_file, args.robot, ready, phase, probe)
                 last_health = now
@@ -445,7 +491,7 @@ def supervise(args, python, logs, environment):
         raise
     finally:
         cleanup_navigation(children, streams, probe, lock, old_handlers, args.ready_file, args.robot,
-                           phase if phase == "failed" else "stopped", started_stack)
+                           phase if phase == "failed" else "stopped", started_controller)
 
 
 def main(argv=None):
@@ -454,6 +500,8 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--no-rviz", action="store_true", help="Run laser SLAM/Nav2 without a viewer")
     mode.add_argument("--rviz-only", action="store_true", help="Open another viewer for an already-running stack")
+    mode.add_argument("--slam-only", action="store_true",
+                      help="Benchmark local-pose arm: fresh per-rover laser SLAM, no Nav2, RViz or velocity commands")
     parser.add_argument("--duration", type=float, help="Stop owned children N seconds after readiness")
     parser.add_argument("--startup-timeout", type=float, default=120.0)
     parser.add_argument("--ready-file", type=Path, help="Periodically written lifecycle/input health JSON for the parent launcher")
@@ -472,7 +520,7 @@ def main(argv=None):
     logs = args.log_dir or HERE / ".runtime" / f"navigation-{args.robot}-{tag}"
     environment = isolated_environment(python, logs, args.robot)
     apply_environment(environment)
-    found = dependency_check(python)
+    found = dependency_check(python, slam_only=args.slam_only)
     if args.check:
         print(json.dumps(dict(robot=args.robot, domain=domain_for(args.robot), packages=found,
                               simulation_only=True, goal_sent=False), indent=2))

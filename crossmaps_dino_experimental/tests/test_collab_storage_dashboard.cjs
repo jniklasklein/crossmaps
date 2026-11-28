@@ -23,6 +23,30 @@ test("storage overview shows real quota/count information without calling absent
   assert.match(storageOverview(storageModel({})), /Unavailable/);
 });
 
+test("submap cap uses both rovers' run totals rather than a rover count or disk usage", () => {
+  const stats = { evidence_capacity: { used: {keyframes:95, submaps:64, store_bytes:38869302},
+    limits:{max_submaps:64, max_keyframes:256, max_store_bytes:2147483648} } };
+  const robot = {mapping_status:"capacity_reached", submaps:30, evidence:{outcome:"capacity_reached",reason:"max_submaps"}};
+  const card = roverHealthCard(robot, stats);
+  assert.equal(card.label, "Submap limit");
+  assert.match(card.summary, /64 \/ 64/); assert.doesNotMatch(card.summary, /30|disk|store full/i);
+  assert.match(card.diagnostics, /Deleting old recordings does not free slots/);
+  const panel = storageOverview(storageModel(snapshot({stats})));
+  assert.match(panel, /Submaps in this run<\/span><strong>64 \/ 64/);
+  assert.match(panel, /95 \/ 256/); assert.match(panel, /37.1 MiB \/ 2.00 GiB/);
+  assert.doesNotMatch(roverHealthCard({...robot,mapping_status:"observing",frame_age_s:0.2},stats).summary, /limit/i);
+});
+
+test("count, byte, and storage guards stay distinct; unknown legacy reasons remain generic", () => {
+  const robot = reason => ({mapping_status:"capacity_reached",evidence:{reason}});
+  const info = {keyframes:95,submaps:64,limits:{max_keyframes:95,max_submaps:64},capacity_reason:"Free disk reserve reached"};
+  assert.match(roverHealthCard(robot("max_keyframes"), info).summary, /keyframe limit \(95 \/ 95\)/);
+  assert.doesNotMatch(roverHealthCard(robot("max_submaps")).summary, /—|undefined|null/);
+  assert.equal(roverHealthCard(robot("max_store_bytes"), info).label, "Evidence byte limit");
+  assert.match(roverHealthCard(robot("external_storage_budget"), info).diagnostics, /Free disk reserve reached/);
+  assert.equal(roverHealthCard(robot("unknown"), info).label, "Evidence store full");
+});
+
 test("only server-authorized inactive IDs are eligible; current and active cannot be selected even if flagged deletable", () => {
   const model = storageModel(snapshot());
   assert.deepEqual(model.runs.filter(r => r.deletable).map(r => r.id), ["old", "legacy"]);
@@ -49,6 +73,22 @@ test("native inventory names and protection reasons remain visible", () => {
   assert.match(storageOverview(model), /Managed recordings: 4 \/ 10/);
   assert.match(storageOverview(model), /In-flight write reservations: 500 B/);
   assert.match(storageRunsContent(model, new Set()), /locked by another coordinator/);
+});
+
+test("long inventories put managed cleanup choices above legacy choices and outside the collapsed locked list", () => {
+  const s = snapshot(), locked = Array.from({length:17}, (_, i) => ({id:`older-${i}`, active:true, managed:false,
+    deletable:false, protected_reason:"An older coordinator or replay may still use this recording"}));
+  s.storage.runs = [...locked, s.storage.runs[2], s.storage.runs[1], s.storage.runs[0]];
+  const html = storageRunsContent(storageModel(s), new Set());
+  assert.match(html, /2 inactive recordings.*1 managed/);
+  const [eligible, protectedList] = html.split("<details data-storage-protected>");
+  assert.match(eligible, /data-storage-run="old".*data-storage-run="legacy"/s);
+  assert.doesNotMatch(eligible, /checked|disabled|data-storage-run="older-/);
+  assert.match(protectedList, /Current and protected recordings \(18\)/);
+  assert.match(protectedList, /An older coordinator or replay may still use this recording/);
+  assert.match(protectedList, /data-storage-run="older-0"\s+disabled/);
+  s.storage.runs = locked;
+  assert.match(storageRunsContent(storageModel(s), new Set()), /No inactive recordings are available to select/);
 });
 
 test("committed rebuild with incomplete disk cleanup is explicit and warning survives the new-generation poll", async () => {
@@ -150,7 +190,7 @@ test("shared evidence age never borrows a recent local fusion time; both meaning
 
 test("dialog has explicit destructive labels, a cancel step and keeps its reviewed plan across polls", async () => {
   function element() { return Object.assign(new EventTarget(), { innerHTML:"", textContent:"", className:"", scrollTop:0,
-    querySelectorAll:()=>[], showModal(){this.open=true;}, close(){this.open=false;this.dispatchEvent(new Event("close"));} }); }
+    querySelector:()=>null, querySelectorAll:()=>[], showModal(){this.open=true;}, close(){this.open=false;this.dispatchEvent(new Event("close"));} }); }
   const els = new Map(), $ = id => { if (!els.has(id)) els.set(id, element()); return els.get(id); };
   let current = snapshot(); const sends = [];
   const ui = installStorageDialog($, () => current, () => true, async command => { sends.push(command); return plan("rebuild_current", ["current"]); });
@@ -162,4 +202,25 @@ test("dialog has explicit destructive labels, a cancel step and keeps its review
   const html = $("storage-plan").innerHTML; current = snapshot(); current.storage.total_bytes += 1000; ui.refresh();
   assert.equal($("storage-plan").innerHTML, html);
   $("storage-cancel").dispatchEvent(new Event("click")); assert.equal($("storage-confirmation").hidden, true); assert.equal(sends.length, 1);
+});
+
+test("a checkbox change enables review, survives a normal poll and is revoked when the recording becomes locked", async () => {
+  const els = new Map(), current = snapshot(), calls = [];
+  const input = { dataset:{storageRun:"old"}, checked:false, disabled:false, closest:s => s === "[data-storage-run]" ? input : null };
+  const $ = id => {
+    if (!els.has(id)) els.set(id, Object.assign(new EventTarget(), { innerHTML:"", querySelector:()=>null,
+      querySelectorAll:()=>id === "storage-runs" ? [input] : [], showModal(){this.open=true;} }));
+    return els.get(id);
+  };
+  const ui = installStorageDialog($, () => current, () => true, async c => { calls.push(c); return plan(c.operation, c.run_ids); });
+  $("storage-open").dispatchEvent(new Event("click"));
+  assert.equal(input.disabled, false); assert.equal($("storage-delete").disabled, true);
+  input.checked = true;
+  const change = new Event("change"); Object.defineProperty(change, "target", {value:input});
+  $("storage-runs").dispatchEvent(change);
+  current.storage.runs[1].bytes += 25; ui.refresh();
+  assert.equal(input.checked, true); assert.equal($("storage-delete").disabled, false);
+  assert.equal($("storage-delete").textContent, "Review 1 selected recording…"); assert.deepEqual(calls, []);
+  current.storage.runs[1].active = true; ui.refresh();
+  assert.equal(input.checked, false); assert.equal(input.disabled, true); assert.equal($("storage-delete").disabled, true);
 });

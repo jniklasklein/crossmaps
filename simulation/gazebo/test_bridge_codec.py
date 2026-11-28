@@ -87,6 +87,17 @@ class BridgeCodecTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             encode_depth(message)
 
+    def test_distant_visible_surfaces_cannot_become_depth_returns(self):
+        depth = np.repeat(np.array([[.099, .1, 1., 8., 8.001, 12., np.inf]], np.float32), 256, axis=0)
+        for profile in ("clean", "noisy"):
+            _, packet = encode_depth(image_message(depth, "R_FLOAT32"), profile)
+            mm = cv2.imdecode(np.frombuffer(packet[12:], np.uint8), cv2.IMREAD_UNCHANGED)
+            self.assertFalse(mm[:, [0, 4, 5, 6]].any())
+            self.assertTrue(((mm == 0) | ((mm >= 100) & (mm <= 8000))).all())
+            self.assertGreater(np.count_nonzero(mm[:, 2]), 180)
+            if profile == "clean":
+                self.assertEqual(mm[0].tolist(), [0, 100, 1000, 8000, 0, 0, 0])
+
     def test_calibration_uses_published_intrinsics(self):
         k = [380.,0.,320.,0.,380.,180.,0.,0.,1.]
         result = camera_calibration(dict(width=640,height=360,intrinsics={"k":k}))

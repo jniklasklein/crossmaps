@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "probe": "simulation/gazebo/probes/appearance_audit.py --stress <recording>",
+  "scope": "All retained cross-rover loop measurements with both captures in the same designated hold; all active retained cross-rover loop constraints over the whole route reported separately. No graph replay or online change.",
+  "note": "Counts describe frame pairs rather than independent trials. Frozen GT totals and final store populations may differ. A no_veto is not evidence that a transform is correct. Fixed on 2026-11-24 before probing scores; no thresholds fit to holdout.",
+  "count_columns": ["contradiction","no_veto","insufficient","unreadable"],
+  "stress": {"original":"unmodified target","exposure":"all channels x0.70","foreground":"central 25% width x 75% height target patch: uniform BGR(60,30,200), depth 0.5m","recolor_patch":"same patch but unchanged depth","color_cast":"strong cross-camera color cast: target red channel x0.50, other channels and depth unchanged"},
+  "policy": {"grid":[8,6],"minimum_visible_tiles":12,"minimum_tile_samples":12,"log_chroma_threshold":0.32,"minimum_bad_tiles":6,"minimum_bad_fraction":0.18,"minimum_bad_columns":4,"minimum_bad_rows":2,"directional_cosine":0.8,"depth_agreement_absolute_m":0.08,"depth_agreement_relative":0.025},
+  "runs": [
+    {
+      "run_id": "20261124-144154-6906",
+      "split": "existing_run",
+      "appearance": "distinct",
+      "retrieval": "multicue",
+      "profile": "clean",
+      "seed": 2026,
+      "missing_metadata": 0,
+      "outside_same_hold": 19,
+      "frozen_loop_totals": {"evaluated":21,"correct":15,"accepted_evaluated":2,"accepted_correct":0},
+      "windows": [{"id":"twin_rooms","kind":"alias_negative","full_run_verified":0,"gt_correct":0,"gt_wrong":0,"gt_unscored":0},{"id":"gallery_encounter","kind":"rendezvous","full_run_verified":8,"gt_correct":8,"gt_wrong":0,"gt_unscored":0},{"id":"gallery_return","kind":"rendezvous","full_run_verified":4,"gt_correct":4,"gt_wrong":0,"gt_unscored":0}],
+      "counts_by_stress": {
+        "original": {"twin_rooms":[0,0,0,0],"gallery_encounter":[0,8,0,0],"gallery_return":[0,4,0,0],"all_active_known_at_stop":[0,2,0,0]},
+        "exposure": {"twin_rooms":[0,0,0,0],"gallery_encounter":[0,8,0,0],"gallery_return":[0,4,0,0],"all_active_known_at_stop":[0,2,0,0]},
+        "foreground": {"twin_rooms":[0,0,0,0],"gallery_encounter":[0,8,0,0],"gallery_return":[0,4,0,0],"all_active_known_at_stop":[0,2,0,0]},
+        "recolor_patch": {"twin_rooms":[0,0,0,0],"gallery_encounter":[0,8,0,0],"gallery_return":[0,4,0,0],"all_active_known_at_stop":[0,2,0,0]},
+        "color_cast": {"twin_rooms":[0,0,0,0],"gallery_encounter":[8,0,0,0],"gallery_return":[4,0,0,0],"all_active_known_at_stop":[2,0,0,0]}
+      }
+    },
+    {
+      "run_id": "20261124-144615-6905",
+      "split": "existing_run",
+      "appearance": "distinct",
+      "retrieval": "geometry",
+      "profile": "clean",
+      "seed": 2026,
+      "missing_metadata": 0,
+      "outside_same_hold": 20,
+      "frozen_loop_totals": {"evaluated":36,"correct":21,"accepted_evaluated":8,"accepted_correct":0},
+      "windows": [{"id":"twin_rooms","kind":"alias_negative","full_run_verified":0,"gt_correct":0,"gt_wrong":0,"gt_unscored":0},{"id":"gallery_encounter","kind":"rendezvous","full_run_verified":9,"gt_correct":9,"gt_wrong":0,"gt_unscored":0},{"id":"gallery_return","kind":"rendezvous","full_run_verified":10,"gt_correct":10,"gt_wrong":0,"gt_unscored":0}],
+      "counts_by_stress": {
+        "original": {"twin_rooms":[0,0,0,0],"gallery_encounter":[0,9,0,0],"gallery_return":[0,10,0,0],"all_active_known_at_stop":[2,6,0,0]},
+        "exposure": {"twin_rooms":[0,0,0,0],"gallery_encounter":[0,9,0,0],"gallery_return":[0,10,0,0],"all_active_known_at_stop":[2,6,0,0]},
+        "foreground": {"twin_rooms":[0,0,0,0],"gallery_encounter":[0,9,0,0],"gallery_return":[0,10,0,0],"all_active_known_at_stop":[0,8,0,0]},
+        "recolor_patch": {"twin_rooms":[0,0,0,0],"gallery_encounter":[0,9,0,0],"gallery_return":[0,10,0,0],"all_active_known_at_stop":[3,5,0,0]},
+        "color_cast": {"twin_rooms":[0,0,0,0],"gallery_encounter":[9,0,0,0],"gallery_return":[10,0,0,0],"all_active_known_at_stop":[8,0,0,0]}
+      }
+    },
+    {
+      "run_id": "20261124-145309-9083",
+      "split": "existing_run",
+      "appearance": "text-only",
+      "retrieval": "multicue",
+      "profile": "clean",
+      "seed": 2026,
+      "missing_metadata": 0,
+      "outside_same_hold": 28,
+      "frozen_loop_totals": {"evaluated":19,"correct":0,"accepted_evaluated":16,"accepted_correct":0},
+      "windows": [{"id":"twin_rooms","kind":"alias_negative","full_run_verified":10,"gt_correct":0,"gt_wrong":10,"gt_unscored":0},{"id":"gallery_encounter","kind":"rendezvous","full_run_verified":9,"gt_correct":9,"gt_wrong":0,"gt_unscored":0},{"id":"gallery_return","kind":"rendezvous","full_run_verified":9,"gt_correct":9,"gt_wrong":0,"gt_unscored":0}],
+      "counts_by_stress": {
+        "original": {"twin_rooms":[0,10,0,0],"gallery_encounter":[0,9,0,0],"gallery_return":[0,9,0,0],"all_active_known_at_stop":[0,16,0,0]},
+        "exposure": {"twin_rooms":[0,10,0,0],"gallery_encounter":[0,9,0,0],"gallery_return":[0,9,0,0],"all_active_known_at_stop":[0,16,0,0]},
+        "foreground": {"twin_rooms":[0,10,0,0],"gallery_encounter":[0,9,0,0],"gallery_return":[0,9,0,0],"all_active_known_at_stop":[0,16,0,0]},
+        "recolor_patch": {"twin_rooms":[0,10,0,0],"gallery_encounter":[0,9,0,0],"gallery_return":[0,9,0,0],"all_active_known_at_stop":[0,16,0,0]},
+        "color_cast": {"twin_rooms":[10,0,0,0],"gallery_encounter":[9,0,0,0],"gallery_return":[9,0,0,0],"all_active_known_at_stop":[16,0,0,0]}
+      }
+    },
+    {
+      "run_id": "20261124-145751-10174",
+      "split": "existing_run",
+      "appearance": "text-and-paint",
+      "retrieval": "multicue",
+      "profile": "clean",
+      "seed": 2026,
+      "missing_metadata": 0,
+      "outside_same_hold": 22,
+      "frozen_loop_totals": {"evaluated":31,"correct":12,"accepted_evaluated":18,"accepted_correct":0},
+      "windows": [{"id":"twin_rooms","kind":"alias_negative","full_run_verified":9,"gt_correct":0,"gt_wrong":9,"gt_unscored":0},{"id":"gallery_encounter","kind":"rendezvous","full_run_verified":8,"gt_correct":8,"gt_wrong":0,"gt_unscored":0},{"id":"gallery_return","kind":"rendezvous","full_run_verified":8,"gt_correct":8,"gt_wrong":0,"gt_unscored":0}],
+      "counts_by_stress": {
+        "original": {"twin_rooms":[9,0,0,0],"gallery_encounter":[0,8,0,0],"gallery_return":[0,10,0,0],"all_active_known_at_stop":[14,4,0,0]},
+        "exposure": {"twin_rooms":[9,0,0,0],"gallery_encounter":[0,8,0,0],"gallery_return":[0,10,0,0],"all_active_known_at_stop":[17,1,0,0]},
+        "foreground": {"twin_rooms":[9,0,0,0],"gallery_encounter":[0,8,0,0],"gallery_return":[0,10,0,0],"all_active_known_at_stop":[13,5,0,0]},
+        "recolor_patch": {"twin_rooms":[9,0,0,0],"gallery_encounter":[0,8,0,0],"gallery_return":[0,10,0,0],"all_active_known_at_stop":[14,4,0,0]},
+        "color_cast": {"twin_rooms":[9,0,0,0],"gallery_encounter":[8,0,0,0],"gallery_return":[10,0,0,0],"all_active_known_at_stop":[17,1,0,0]}
+      }
+    },
+    {
+      "run_id": "20261124-151001-12301",
+      "split": "prospective_fixed_policy_holdout",
+      "appearance": "text-and-paint",
+      "retrieval": "multicue",
+      "profile": "noisy",
+      "seed": 7331,
+      "missing_metadata": 0,
+      "outside_same_hold": 21,
+      "frozen_loop_totals": {"evaluated":21,"correct":3,"accepted_evaluated":15,"accepted_correct":0},
+      "windows": [{"id":"twin_rooms","kind":"alias_negative","full_run_verified":8,"gt_correct":0,"gt_wrong":8,"gt_unscored":0},{"id":"gallery_encounter","kind":"rendezvous","full_run_verified":9,"gt_correct":9,"gt_wrong":0,"gt_unscored":0},{"id":"gallery_return","kind":"rendezvous","full_run_verified":8,"gt_correct":8,"gt_wrong":0,"gt_unscored":0}],
+      "counts_by_stress": {
+        "original": {"twin_rooms":[8,0,0,0],"gallery_encounter":[0,9,0,0],"gallery_return":[0,9,0,0],"all_active_known_at_stop":[12,3,0,0]},
+        "exposure": {"twin_rooms":[8,0,0,0],"gallery_encounter":[0,9,0,0],"gallery_return":[0,9,0,0],"all_active_known_at_stop":[12,3,0,0]},
+        "foreground": {"twin_rooms":[8,0,0,0],"gallery_encounter":[0,9,0,0],"gallery_return":[0,9,0,0],"all_active_known_at_stop":[12,3,0,0]},
+        "recolor_patch": {"twin_rooms":[8,0,0,0],"gallery_encounter":[0,9,0,0],"gallery_return":[0,9,0,0],"all_active_known_at_stop":[12,3,0,0]},
+        "color_cast": {"twin_rooms":[8,0,0,0],"gallery_encounter":[9,0,0,0],"gallery_return":[9,0,0,0],"all_active_known_at_stop":[15,0,0,0]}
+      }
+    }
+  ]
+}

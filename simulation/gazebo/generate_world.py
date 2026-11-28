@@ -15,6 +15,8 @@ import math
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+from camera_limits import DEPTH_FAR_M, DEPTH_NEAR_M, RGB_FAR_M
+
 WIDTH, HEIGHT = 640, 360
 VENDOR = Path(__file__).parent / "vendor/waveshare_ugv"
 CALIBRATION_PATH = Path(__file__).parent / "rover_calibration.json"
@@ -193,9 +195,9 @@ def _import_link(model, source_link, parent_joint):
     return link
 
 
-def rover(world, name, xyz, hz, calibration, width=WIDTH, height=HEIGHT):
+def rover(world, name, xyz, hz, calibration, width=WIDTH, height=HEIGHT, yaw=0):
     model = node(world, "model", name=name)
-    pose(model, xyz)
+    pose(model, xyz, (0, 0, yaw))
     source = ET.parse(VENDOR / "urdf/ugv_rover.urdf").getroot()
     joints = {j.find("child").get("link"): j for j in source.findall("joint")}
     for source_link in source.findall("link"):
@@ -252,8 +254,13 @@ def rover(world, name, xyz, hz, calibration, width=WIDTH, height=HEIGHT):
     node(image, "anti_aliasing", 4)
     node(image, "width", width); node(image, "height", height)
     node(image, "format", "R8G8B8")
+    # One registered capture, two ranges: render distant walls in RGB while
+    # returning no metric depth for them. Applying the stereo limit to the
+    # main Ogre render plane instead paints whole far surfaces as background.
     clip = node(camera, "clip")
-    node(clip, "near", .1); node(clip, "far", 8.)
+    node(clip, "near", DEPTH_NEAR_M); node(clip, "far", RGB_FAR_M)
+    depth_clip = node(node(camera, "depth_camera"), "clip")
+    node(depth_clip, "near", DEPTH_NEAR_M); node(depth_clip, "far", DEPTH_FAR_M)
     lens = node(camera, "lens")
     node(lens, "type", "gnomonical")
     node(lens, "scale_to_hfov", "false")
@@ -324,7 +331,14 @@ def rover(world, name, xyz, hz, calibration, width=WIDTH, height=HEIGHT):
                 limitations="Simultaneous GPU rays; no spinning-scan distortion, reflectivity or calibrated dropout")
 
 
-def build(output: Path, render_engine="ogre2", hz=3., calibration_path=None, camera_width=WIDTH):
+def build(output: Path, render_engine="ogre2", hz=3., calibration_path=None, camera_width=WIDTH,
+          scenario="lab", appearance="distinct", *, maze_furnishings=None, maze_route=None):
+    if scenario not in ("lab", "benchmark", "maze") or appearance not in ("distinct", "identical", "text-only", "paint-only", "text-and-paint"):
+        raise ValueError("Unknown world scenario or appearance")
+    if scenario != "benchmark" and appearance != "distinct":
+        raise ValueError("Appearance treatments are available only in the twin-room benchmark")
+    if scenario != "maze" and (maze_furnishings is not None or maze_route is not None):
+        raise ValueError("Maze furnishings and route treatments require the maze scenario")
     if camera_width not in (640, 960, 1280):
         raise ValueError("camera_width must be 640, 960 or 1280 (16:9)")
     width, height = camera_width, camera_width * 9 // 16
@@ -343,23 +357,40 @@ def build(output: Path, render_engine="ogre2", hz=3., calibration_path=None, cam
     plugin(world, "user-commands", "UserCommands")
     plugin(world, "scene-broadcaster", "SceneBroadcaster")
     node(plugin(world, "sensors", "Sensors"), "render_engine", render_engine)
-    from scene_geometry import build_room
-    room_metadata = build_room(world, assets, load_materials())
+    experiment = None
+    spawns = SPAWNS
+    if scenario in ("benchmark", "maze"):
+        if scenario == "maze":
+            from maze_world import build_maze
+            room_metadata, experiment = build_maze(world, assets, load_materials(),
+                furnishings=maze_furnishings or "detailed", route_variant=maze_route or "two-view")
+        else:
+            from benchmark_world import build_suite
+            room_metadata, experiment = build_suite(world, assets, load_materials(), appearance)
+        spawns = {name: (x, y, .002) for name, (x, y, _) in experiment["spawns"].items()}
+    else:
+        from scene_geometry import build_room
+        room_metadata = build_room(world, assets, load_materials())
     robot_metadata = {}
-    for name, xyz in SPAWNS.items():
-        laser = rover(world, name, xyz, hz, calibration["robots"][name], width, height)
+    for name, xyz in spawns.items():
+        yaw = experiment["spawns"][name][2] if scenario == "maze" else 0
+        laser = rover(world, name, xyz, hz, calibration["robots"][name], width, height, yaw=yaw)
         robot_metadata[name] = dict(calibration["robots"][name], lidar=laser)
     ET.indent(sdf, space="  ")
     world_path = output / "crossmaps_lab.sdf"
     ET.ElementTree(sdf).write(world_path, encoding="utf-8", xml_declaration=True)
     metadata = {"world": "crossmaps_lab", "render_engine": render_engine, "camera_hz": hz,
                 "width": width, "height": height,
+                "camera_ranges_m": {"rgb_render_far": RGB_FAR_M,
+                                    "depth_near": DEPTH_NEAR_M, "depth_far": DEPTH_FAR_M},
                 "note": "Per-rover intrinsics and extrinsics from recorded ROS input; not independently mechanically measured. Use published camera_info for reconstruction.",
-                "spawn_positions": SPAWNS, "odometry": "independent wheel-integrated origins",
+                "spawn_positions": spawns, "odometry": "independent wheel-integrated origins",
                 "environment": room_metadata,
                 "robots": robot_metadata,
                 "model": "Waveshare local CAD, four driven wheels plus two passive center contacts",
                 "model_limitations": "CAD inertias unvalidated; passive contacts use 1g numerical mass each; friction/actuation not calibrated; pan/tilt locked at zero; ideal registered RGB-D without stereo failure simulation"}
+    if experiment:
+        metadata["benchmark"] = experiment
     (output / "scene.json").write_text(json.dumps(metadata, indent=2) + "\n")
     return world_path
 
@@ -372,10 +403,16 @@ def main():
     parser.add_argument("--camera-width", type=int, choices=(640, 960, 1280), default=960,
                         help="16:9 render size; intrinsics scale to preserve the real camera field of view")
     parser.add_argument("--calibration", type=Path, default=CALIBRATION_PATH)
+    parser.add_argument("--scenario", choices=("lab", "benchmark", "maze"), default="lab")
+    parser.add_argument("--maze-furnishings", choices=("original","detailed"))
+    from maze_world import ROUTE_VARIANTS
+    parser.add_argument("--maze-route", choices=ROUTE_VARIANTS)
+    parser.add_argument("--appearance", choices=("distinct", "identical", "text-only", "paint-only", "text-and-paint"), default="distinct")
     args = parser.parse_args()
     if not .1 <= args.camera_hz <= 15:
         parser.error("--camera-hz must be between .1 and 15")
-    print(build(args.output, args.render_engine, args.camera_hz, args.calibration, args.camera_width))
+    print(build(args.output, args.render_engine, args.camera_hz, args.calibration, args.camera_width,
+                args.scenario, args.appearance, maze_furnishings=args.maze_furnishings, maze_route=args.maze_route))
 
 
 if __name__ == "__main__":

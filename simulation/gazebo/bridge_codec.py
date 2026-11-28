@@ -11,6 +11,8 @@ import struct
 import cv2
 import numpy as np
 
+from camera_limits import DEPTH_NEAR_M, DEPTH_FAR_M
+
 CAMERA_FRAME = "oak_rgb_camera_optical_frame"
 LIDAR_FRAME = "laser_frame"
 SIM_DOMAINS = {"rover_a": 80, "rover_b": 81}
@@ -225,8 +227,13 @@ def encode_rgb(message, profile="clean", *, seed=2026, robot="rover_a"):
 
 def encode_depth(message, profile="clean", *, seed=2026, robot="rover_a"):
     depth = image_array(message, depth=True)
-    depth = sensor_noise(depth,"depth",profile,seed=seed,robot=robot,capture_ns=stamp_ns(message))
-    valid = np.isfinite(depth) & (depth > 0) & (depth < 65.535)
+    # A visible far surface is not a stereo return. Gate native measurements
+    # before adding noise (so noise can't resurrect them) and the encoded
+    # result afterwards (so noise can't put a synthetic return past range).
+    in_range = (depth >= DEPTH_NEAR_M) & (depth <= DEPTH_FAR_M)
+    depth = sensor_noise(np.where(in_range, depth, 0.), "depth", profile,
+                         seed=seed, robot=robot, capture_ns=stamp_ns(message))
+    valid = in_range & (depth >= DEPTH_NEAR_M) & (depth <= DEPTH_FAR_M)
     millimetres = np.zeros(depth.shape, np.uint16)
     millimetres[valid] = np.clip(np.rint(depth[valid] * 1000.), 1, 65535).astype(np.uint16)
     ok, encoded = cv2.imencode(".png", millimetres, [cv2.IMWRITE_PNG_COMPRESSION, 2])

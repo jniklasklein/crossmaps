@@ -34,7 +34,9 @@ class AdapterRosSmokeTests(unittest.TestCase):
         self.rclpy = rclpy
         self.channels = []
         self.config = validate_config({"central_domain": 88, "robots": [
-            {"id": "smoke_a", "domain": 86, "base_frame": "base_link"}, {"id": "smoke_b", "domain": 87}],
+            {"id": "smoke_a", "domain": 86, "base_frame": "base_link",
+             "local_frame": "map" if self._testMethodName == 'test_simulation_capture_chain' else "odom"},
+            {"id": "smoke_b", "domain": 87}],
             "input": {"max_hz": 10., "max_age_s": 2., "tf_timeout_s": .3,
                       "use_sim_time": self._testMethodName.startswith('test_simulation_')}})
         self.mp = multiprocessing.get_context("spawn")
@@ -348,6 +350,27 @@ class AdapterRosSmokeTests(unittest.TestCase):
         self._wait(lambda: self._health().get(source.robot['id'], {}).get('simulation_clock_status') == 'reset_restart_required')
         with self.assertRaises(queue.Empty):
             source.output.get_nowait()
+
+
+    def test_simulation_capture_chain(self):
+        from rosgraph_msgs.msg import Clock
+        from rclpy.qos import qos_profile_sensor_data
+        source = self.channels[0]
+        clock = source.node.create_publisher(Clock, '/clock', qos_profile_sensor_data)
+        self._wait(lambda: clock.get_subscription_count() > 0)
+        now = 10_000_000_000
+        clock.publish(Clock(clock=self._stamp(now)))
+        self._spin_for(.15)
+        source.tf.sendTransform([self._tf(self._stamp(now-100_000_000),'map','odom',(1.,2.,0.)),
+                                 self._tf(self._stamp(now),'map','odom',(11.,2.,0.))])
+        stamp = self._pair(source, (45,100,200), 1.8, (3.,1.,.4), now_ns=now)
+        packet = self._packet(source)
+        chain = packet['capture_chain']
+        self.assertEqual((chain['stamp_ns'],chain['status']),(stamp,'available'))
+        np.testing.assert_allclose(np.array(chain['T_map_odom'])[:3,3],[1.,2.,0.])
+        np.testing.assert_allclose(np.array(chain['T_odom_base'])[:3,3],[3.,1.,.4])
+        np.testing.assert_allclose(np.array(chain['T_map_odom'])@chain['T_odom_base'],
+                                   packet['T_local_camera']@packet['T_camera_base'])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,590 @@
+{
+  "enabled": true,
+  "schema": 1,
+  "status": "ready",
+  "reason": "Capture-time retained-keyframe evaluation; inspect sample coverage",
+  "run_id": "20261124-144615-6905",
+  "updated_unix": 1795528240.743776,
+  "coverage": {
+    "keyframes": 89,
+    "associated": 89,
+    "missing": 0,
+    "truth_age_s": 0.12164497375488281
+  },
+  "local": [
+    {
+      "robot_id": "rover_a",
+      "samples": 45,
+      "position_rmse_m": 0.5763095459340801,
+      "rotation_rmse_deg": 14.138066545268455,
+      "rpe_pairs": 44,
+      "rpe_translation_rmse_m": 0.03957556178750573,
+      "rpe_rotation_rmse_deg": 3.917201953027864,
+      "rpe_interval_s": {
+        "min": 3,
+        "max": 11.666
+      }
+    },
+    {
+      "robot_id": "rover_b",
+      "samples": 44,
+      "position_rmse_m": 1.3150128203697176,
+      "rotation_rmse_deg": 20.0959148729987,
+      "rpe_pairs": 43,
+      "rpe_translation_rmse_m": 0.01773025110644318,
+      "rpe_rotation_rmse_deg": 4.900563335875072,
+      "rpe_interval_s": {
+        "min": 3,
+        "max": 10.332
+      }
+    }
+  ],
+  "shared": {
+    "confirmed": {
+      "pairs": 45,
+      "translation_rmse_m": 9.744597878663882,
+      "rotation_rmse_deg": 14.57775332499981,
+      "capture_skew_s": {
+        "min": 1,
+        "max": 7
+      }
+    },
+    "provisional": {
+      "pairs": 0,
+      "translation_rmse_m": null,
+      "rotation_rmse_deg": null,
+      "capture_skew_s": null
+    }
+  },
+  "optimization": {
+    "samples": 89,
+    "raw_position_rmse_m": 6.707336663143219,
+    "optimized_position_rmse_m": 6.881066783624332,
+    "raw_rotation_rmse_deg": 16.495738535496177,
+    "optimized_rotation_rmse_deg": 18.587373504677103,
+    "label": "Local odometry with current first-keyframe alignment vs optimized"
+  },
+  "loops": {
+    "evaluated": 36,
+    "correct": 21,
+    "precision": 0.5833333333333334,
+    "translation_rmse_m": 5.471988349672367,
+    "rotation_rmse_deg": 15.006740006992155,
+    "accepted_evaluated": 8,
+    "accepted_correct": 0,
+    "accepted_precision": 0,
+    "translation_threshold_m": 0.1,
+    "rotation_threshold_deg": 5
+  },
+  "unsupported": [
+    "Full-surface IoU/F-score",
+    "Loop-closure recall",
+    "Single-rover SLAM Toolbox accuracy"
+  ],
+  "notes": [
+    "Ground truth is evaluation-only; never supplied to perception, matching, TF or optimization.",
+    "Local error is first-pose anchored, not a fitted TUM ATE; RPE uses variable retained-keyframe intervals.",
+    "Shared pose errors compare asynchronous retained camera capture pairs, not instantaneous rover separation.",
+    "Optimization comparison uses one fixed reference gauge and the same keyframes; it is not a captured before/after solve.",
+    "Loop correctness uses explicit 0.10 m / 5 degree thresholds; no overlap oracle means no recall.",
+    "Simulator calibration and physics are approximate; simulation accuracy is not hardware validation."
+  ],
+  "benchmark": {
+    "schema": 1,
+    "scenario_id": "twin_rooms_v1",
+    "appearance": "distinct",
+    "run_id": "20261124-144615-6905",
+    "experiment": {
+      "appearance": "distinct",
+      "retrieval_mode": "geometry",
+      "noise_seed": 2026,
+      "sensor_profile": "clean",
+      "camera_width": 960,
+      "protocol_hash": "887ee16ddd56070c39a94e61424e6b21d57d168029650b55c7f3eb066551f6f0",
+      "code_hash": "7c2f708affd3530c8f3b8b7195099c8995736d24e71a15159778709cdc05c0ad",
+      "git_head": "3d8e0c0b081af75c5eafa6410437614da42af432",
+      "scene_geometry_hash": "ed057f3ba1aec9c334d2b25c9ba42a02f94a560de35a3a295d56a8febbb9e0d9",
+      "renderer": "ogre2",
+      "platform": "macOS-26.5.2-arm64-arm-64bit"
+    },
+    "status": "completed",
+    "phase_id": "gallery_return",
+    "reason": "All phases completed; rovers parked",
+    "planned_phases": [
+      {
+        "id": "twin_rooms",
+        "kind": "alias_negative"
+      },
+      {
+        "id": "exit_rooms",
+        "kind": "transit"
+      },
+      {
+        "id": "approach_gallery",
+        "kind": "transit"
+      },
+      {
+        "id": "gallery_encounter",
+        "kind": "rendezvous"
+      },
+      {
+        "id": "separate",
+        "kind": "transit"
+      },
+      {
+        "id": "gallery_return",
+        "kind": "rendezvous"
+      }
+    ],
+    "complete_telemetry": true,
+    "dropped_events": 0,
+    "windows": [
+      {
+        "counts": {
+          "proposed": 12,
+          "checked": 10,
+          "verified": 0,
+          "auto_accepted": 0,
+          "correct_verified": 0,
+          "wrong_verified": 0,
+          "unscored_verified": 0,
+          "correct_auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "unscored_auto_accepted": 0
+        },
+        "first_wall_s": {
+          "proposed": 10.298341915942729,
+          "checked": 10.404728582827374,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "first_capture_sim_s": {
+          "proposed": 8.834,
+          "checked": 8.834,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "retained_captures": {
+          "rover_a": 3,
+          "rover_b": 4
+        },
+        "proposal_receipt_latency_s": {
+          "samples": 12,
+          "p50": 2.342251375084743,
+          "p95": 2.4722181787365116
+        },
+        "id": "twin_rooms",
+        "kind": "alias_negative",
+        "revisit_prior_rendezvous": null,
+        "status": "closed",
+        "start_ns": 1500000000,
+        "end_ns": 36800000000
+      },
+      {
+        "counts": {
+          "proposed": 0,
+          "checked": 0,
+          "verified": 0,
+          "auto_accepted": 0,
+          "correct_verified": 0,
+          "wrong_verified": 0,
+          "unscored_verified": 0,
+          "correct_auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "unscored_auto_accepted": 0
+        },
+        "first_wall_s": {
+          "proposed": null,
+          "checked": null,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "first_capture_sim_s": {
+          "proposed": null,
+          "checked": null,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "retained_captures": {
+          "rover_a": 0,
+          "rover_b": 1
+        },
+        "proposal_receipt_latency_s": {
+          "samples": 0,
+          "p50": null,
+          "p95": null
+        },
+        "id": "exit_rooms",
+        "kind": "transit",
+        "revisit_prior_rendezvous": null,
+        "status": "closed",
+        "start_ns": 91900000000,
+        "end_ns": 92900000000
+      },
+      {
+        "counts": {
+          "proposed": 0,
+          "checked": 0,
+          "verified": 0,
+          "auto_accepted": 0,
+          "correct_verified": 0,
+          "wrong_verified": 0,
+          "unscored_verified": 0,
+          "correct_auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "unscored_auto_accepted": 0
+        },
+        "first_wall_s": {
+          "proposed": null,
+          "checked": null,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "first_capture_sim_s": {
+          "proposed": null,
+          "checked": null,
+          "verified": null,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "retained_captures": {
+          "rover_a": 0,
+          "rover_b": 0
+        },
+        "proposal_receipt_latency_s": {
+          "samples": 0,
+          "p50": null,
+          "p95": null
+        },
+        "id": "approach_gallery",
+        "kind": "transit",
+        "revisit_prior_rendezvous": null,
+        "status": "closed",
+        "start_ns": 101500000000,
+        "end_ns": 102900000000
+      },
+      {
+        "counts": {
+          "proposed": 15,
+          "checked": 9,
+          "verified": 9,
+          "auto_accepted": 0,
+          "correct_verified": 9,
+          "wrong_verified": 0,
+          "unscored_verified": 0,
+          "correct_auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "unscored_auto_accepted": 0
+        },
+        "first_wall_s": {
+          "proposed": 6.408666332950816,
+          "checked": 6.635705332970247,
+          "verified": 6.635782500030473,
+          "auto_accepted": null,
+          "correct_verified": 6.635782500030473,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "first_capture_sim_s": {
+          "proposed": 3.634,
+          "checked": 3.634,
+          "verified": 3.634,
+          "auto_accepted": null,
+          "correct_verified": 3.634,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "retained_captures": {
+          "rover_a": 4,
+          "rover_b": 4
+        },
+        "proposal_receipt_latency_s": {
+          "samples": 15,
+          "p50": 2.1493551249150187,
+          "p95": 2.889966458058916
+        },
+        "id": "gallery_encounter",
+        "kind": "rendezvous",
+        "revisit_prior_rendezvous": {
+          "counts": {
+            "proposed": 0,
+            "checked": 0,
+            "verified": 0,
+            "auto_accepted": 0,
+            "correct_verified": 0,
+            "wrong_verified": 0,
+            "unscored_verified": 0,
+            "correct_auto_accepted": 0,
+            "wrong_auto_accepted": 0,
+            "unscored_auto_accepted": 0
+          },
+          "first_wall_s": {
+            "proposed": null,
+            "checked": null,
+            "verified": null,
+            "auto_accepted": null,
+            "correct_verified": null,
+            "wrong_verified": null,
+            "unscored_verified": null,
+            "correct_auto_accepted": null,
+            "wrong_auto_accepted": null,
+            "unscored_auto_accepted": null
+          },
+          "first_capture_sim_s": {
+            "proposed": null,
+            "checked": null,
+            "verified": null,
+            "auto_accepted": null,
+            "correct_verified": null,
+            "wrong_verified": null,
+            "unscored_verified": null,
+            "correct_auto_accepted": null,
+            "wrong_auto_accepted": null,
+            "unscored_auto_accepted": null
+          },
+          "proposal_receipt_latency_s": {
+            "samples": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        "status": "closed",
+        "start_ns": 122700000000,
+        "end_ns": 157900000000
+      },
+      {
+        "counts": {
+          "proposed": 1,
+          "checked": 1,
+          "verified": 1,
+          "auto_accepted": 0,
+          "correct_verified": 0,
+          "wrong_verified": 1,
+          "unscored_verified": 0,
+          "correct_auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "unscored_auto_accepted": 0
+        },
+        "first_wall_s": {
+          "proposed": 4.139288916019723,
+          "checked": 4.328902000095695,
+          "verified": 4.32897250005044,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": 4.32897250005044,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "first_capture_sim_s": {
+          "proposed": 1.468,
+          "checked": 1.468,
+          "verified": 1.468,
+          "auto_accepted": null,
+          "correct_verified": null,
+          "wrong_verified": 1.468,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "retained_captures": {
+          "rover_a": 1,
+          "rover_b": 1
+        },
+        "proposal_receipt_latency_s": {
+          "samples": 1,
+          "p50": 2.7065675409976393,
+          "p95": 2.7065675409976393
+        },
+        "id": "separate",
+        "kind": "transit",
+        "revisit_prior_rendezvous": null,
+        "status": "closed",
+        "start_ns": 190200000000,
+        "end_ns": 195200000000
+      },
+      {
+        "counts": {
+          "proposed": 16,
+          "checked": 10,
+          "verified": 10,
+          "auto_accepted": 0,
+          "correct_verified": 10,
+          "wrong_verified": 0,
+          "unscored_verified": 0,
+          "correct_auto_accepted": 0,
+          "wrong_auto_accepted": 0,
+          "unscored_auto_accepted": 0
+        },
+        "first_wall_s": {
+          "proposed": 6.519541624933481,
+          "checked": 7.170336375012994,
+          "verified": 7.170462583890185,
+          "auto_accepted": null,
+          "correct_verified": 7.170462583890185,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "first_capture_sim_s": {
+          "proposed": 3.434,
+          "checked": 3.434,
+          "verified": 3.434,
+          "auto_accepted": null,
+          "correct_verified": 3.434,
+          "wrong_verified": null,
+          "unscored_verified": null,
+          "correct_auto_accepted": null,
+          "wrong_auto_accepted": null,
+          "unscored_auto_accepted": null
+        },
+        "retained_captures": {
+          "rover_a": 4,
+          "rover_b": 4
+        },
+        "proposal_receipt_latency_s": {
+          "samples": 16,
+          "p50": 2.9768648750614375,
+          "p95": 3.491195218928624
+        },
+        "id": "gallery_return",
+        "kind": "rendezvous",
+        "revisit_prior_rendezvous": {
+          "counts": {
+            "proposed": 11,
+            "checked": 0,
+            "verified": 0,
+            "auto_accepted": 0,
+            "correct_verified": 0,
+            "wrong_verified": 0,
+            "unscored_verified": 0,
+            "correct_auto_accepted": 0,
+            "wrong_auto_accepted": 0,
+            "unscored_auto_accepted": 0
+          },
+          "first_wall_s": {
+            "proposed": 3.3233359588775784,
+            "checked": null,
+            "verified": null,
+            "auto_accepted": null,
+            "correct_verified": null,
+            "wrong_verified": null,
+            "unscored_verified": null,
+            "correct_auto_accepted": null,
+            "wrong_auto_accepted": null,
+            "unscored_auto_accepted": null
+          },
+          "first_capture_sim_s": {
+            "proposed": 0.768,
+            "checked": null,
+            "verified": null,
+            "auto_accepted": null,
+            "correct_verified": null,
+            "wrong_verified": null,
+            "unscored_verified": null,
+            "correct_auto_accepted": null,
+            "wrong_auto_accepted": null,
+            "unscored_auto_accepted": null
+          },
+          "proposal_receipt_latency_s": {
+            "samples": 11,
+            "p50": 2.640555917052552,
+            "p95": 3.328591395984404
+          }
+        },
+        "status": "closed",
+        "start_ns": 223900000000,
+        "end_ns": 259300000000
+      }
+    ],
+    "overall": {
+      "counts": {
+        "proposed": 412,
+        "checked": 174,
+        "verified": 39,
+        "auto_accepted": 8,
+        "correct_verified": 21,
+        "wrong_verified": 18,
+        "unscored_verified": 0,
+        "correct_auto_accepted": 0,
+        "wrong_auto_accepted": 8,
+        "unscored_auto_accepted": 0
+      },
+      "first_wall_s": {
+        "proposed": 9.793525124900043,
+        "checked": 9.904386499896646,
+        "verified": 39.49823279189877,
+        "auto_accepted": 56.91554383398034,
+        "correct_verified": 128.98690766701475,
+        "wrong_verified": 39.49823279189877,
+        "unscored_verified": null,
+        "correct_auto_accepted": null,
+        "wrong_auto_accepted": 56.91554383398034,
+        "unscored_auto_accepted": null
+      },
+      "first_capture_sim_s": {
+        "proposed": null,
+        "checked": null,
+        "verified": null,
+        "auto_accepted": null,
+        "correct_verified": null,
+        "wrong_verified": null,
+        "unscored_verified": null,
+        "correct_auto_accepted": null,
+        "wrong_auto_accepted": null,
+        "unscored_auto_accepted": null
+      },
+      "proposal_receipt_latency_s": {
+        "samples": 412,
+        "p50": 2.656153583433479,
+        "p95": 3.4912205001572145
+      }
+    },
+    "protocol_clean": true
+  }
+}

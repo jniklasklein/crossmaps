@@ -9,6 +9,18 @@ recording.
 
 ## Start and stop
 
+For an **automated experimental baseline**, double-click
+[start-benchmark.command](start-benchmark.command) in Finder. It opens Gazebo
+and the dashboard and drives both **simulated** rovers on fixed routes through
+[Switchback Works](MAZE.md): distinct start bays and three different meeting places.
+The Finder baseline uses a separate laser-SLAM map per rover and side-by-side
+views at the meetings. The [wide-angle route and matching controls](MAZE.md)
+are available separately; you can compare them without changing the verifier thresholds. Use
+[stop-simulation.command](stop-simulation.command) to park the rovers and stop
+this checkout's simulator stack. The [twin-room stress test](BENCHMARK.md)
+still has its own launcher. For
+manual driving or the original furnished room, use the separate launchers below.
+
 From the repository root:
 
 ```sh
@@ -59,9 +71,10 @@ macOS security or install Linux graphics shims.
 ## Drive the simulated robots
 
 The simulation dashboard also includes a read-only **Simulation evaluation**
-panel backed by Gazebo ground truth. This does not influence mapping or driving.
+panel backed by Gazebo ground truth. It does not influence mapping. The
+scripted benchmark driver, separately, uses simulator poses to repeat a route.
 See [evaluation metrics and experiment design](EVALUATION.md) for definitions,
-limitations, storage, and the planned larger-map/rendezvous tests.
+limitations, storage, and further experiments.
 
 ### Nav2 and click-to-drive
 
@@ -190,6 +203,20 @@ the CAD with an assumed sensing-plane offset; it does not model spinning-scan
 distortion, reflectivity or real sensor dropout. A clean-camera baseline should pass before
 introducing artificial noise. Synthetic noise must not be mistaken for a
 calibrated model of the real camera.
+
+The RGB camera renders to **50 m**; registered depth still has a **0.1–8 m**
+valid range. A far wall can therefore be visible in color without becoming a
+3-D measurement. Out-of-range depth is encoded as zero (invalid), including
+in the noisy profile, not clamped to an artificial wall at 8 m. These are
+simulation settings, not measured limits of either physical camera. The clip
+planes are loaded when Gazebo starts; refreshing the dashboard does not
+change a running world. Gazebo's [RGB-D sensor implementation](https://github.com/gazebosim/gz-sensors/blob/gz-sensors8/src/RgbdCameraSensor.cc#L497-L515)
+filters depth separately from the color render. With Gazebo and the native capture helper installed,
+the opt-in regression checks a near and far colored target on the real renderer:
+
+```sh
+CROSSMAPS_GZ_RENDER_TEST=1 python -m unittest discover -s simulation/gazebo -p test_camera_render_native.py
+```
 
 ## Time, transport and isolation
 

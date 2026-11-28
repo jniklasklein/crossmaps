@@ -3,6 +3,12 @@
 RGB-D world modeling with persistent surface segments, DINO-based object-entity
 grouping, CLIP semantics, and a live browser dashboard.
 
+For two-rover simulation on macOS, see the [Gazebo setup](simulation/gazebo/README.md)
+or the [three-rendezvous maze benchmark](simulation/gazebo/MAZE.md).
+The original [twin rooms](simulation/gazebo/BENCHMARK.md) remain a separate stress test.
+The benchmark has Finder start/stop launchers and its own dashboard, separate
+from the physical-rover workflow below.
+
 This branch is **`crossmaps-v2`**. The current implementation lives in
 [`crossmaps_dino_experimental/`](crossmaps_dino_experimental/). The directory
 name is retained to preserve existing local paths; it contains the v2 code.

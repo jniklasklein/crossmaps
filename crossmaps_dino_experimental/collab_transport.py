@@ -938,6 +938,18 @@ def run_adapter(robot, settings, output, health_output, stop_event, relay_passwo
                                            else lookup_extrinsic(rgb_frame, robot.get('base_frame','base_footprint')))
             except (tf2_ros.TransformException, ValueError):
                 pass  # dashboard labels camera-only poses explicitly
+            if simulation and robot['local_frame'] == 'map' and pose_source == 'dds_tf':
+                # Diagnostic only; don't mix an SSH-sourced pose with our TF
+                # buffer, and never stall or reject a valid camera observation.
+                from collab_pose_audit import capture_chain
+                def lookup_at_stamp(target, source, at_ns):
+                    try:
+                        return tf_matrix(buffer.lookup_transform(target, source, Time(nanoseconds=at_ns, clock_type=ClockType.ROS_TIME),
+                                                                timeout=Duration(seconds=0)))
+                    except tf2_ros.TransformException as exc:
+                        raise ValueError('capture-time TF unavailable') from exc
+                packet['capture_chain'] = capture_chain(depth_stamp, robot.get('base_frame','base_footprint'),
+                                                        pose, packet.get('T_camera_base'), lookup_at_stamp)
             packet['pose_ready_monotonic'] = time.monotonic()
             state['last_pose_source'] = pose_source
             if pose_source == 'source_tf':

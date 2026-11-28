@@ -1,0 +1,93 @@
+{
+  "cap_per_window": 256,
+  "frames_outside_scored_holds": 66,
+  "windows": [
+    {
+      "id": "twin_rooms",
+      "kind": "alias_negative",
+      "frames": {
+        "rover_a": 3,
+        "rover_b": 4
+      },
+      "possible_pairs": 12,
+      "sampled": 12,
+      "capped_out": 0,
+      "scored_common": 12,
+      "unknown_pairs": {},
+      "available_multicue_components": {
+        "appearance,clip,dino,geometry": 12
+      }
+    },
+    {
+      "id": "gallery_encounter",
+      "kind": "rendezvous",
+      "frames": {
+        "rover_a": 4,
+        "rover_b": 4
+      },
+      "possible_pairs": 16,
+      "sampled": 16,
+      "capped_out": 0,
+      "scored_common": 16,
+      "unknown_pairs": {},
+      "available_multicue_components": {
+        "appearance,clip,dino,geometry": 16
+      }
+    },
+    {
+      "id": "gallery_return",
+      "kind": "rendezvous",
+      "frames": {
+        "rover_a": 4,
+        "rover_b": 4
+      },
+      "possible_pairs": 16,
+      "sampled": 16,
+      "capped_out": 0,
+      "scored_common": 16,
+      "unknown_pairs": {},
+      "available_multicue_components": {
+        "appearance,clip,dino,geometry": 16
+      }
+    }
+  ],
+  "warnings": [],
+  "scores": {
+    "multicue": {
+      "aliases": {
+        "n": 12,
+        "p10": 0.9897918775677681,
+        "median": 0.9897941499948502,
+        "p90": 0.9897941499948502
+      },
+      "shared_views": {
+        "n": 32,
+        "p10": 0.9726281449198723,
+        "median": 0.9749206863343716,
+        "p90": 0.9764436587691308
+      },
+      "auc": 0
+    },
+    "geometry": {
+      "aliases": {
+        "n": 12,
+        "p10": 0.9955316781997681,
+        "median": 0.9955316781997681,
+        "p90": 0.9955316781997681
+      },
+      "shared_views": {
+        "n": 32,
+        "p10": 0.9823468327522278,
+        "median": 0.9860958456993103,
+        "p90": 0.9898449122905731
+      },
+      "auc": 0
+    }
+  },
+  "interpretation": "Same deterministic cross-rover pairs scored by both current backend cue formulas. AUC measures separation between shared-gallery vs disjoint twin-room captures (ties count one half). Not query rank, general recall, latency, or a text-only effect; scene content, viewpoint and correlated repeated captures matter. No verification or schedule penalties.",
+  "schema": 1,
+  "run_id": "20261124-144615-6905",
+  "appearance": "distinct",
+  "recorded_retrieval": "geometry",
+  "unreadable_frame_metadata": 0
+}

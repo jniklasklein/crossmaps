@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "run": "20261130-133838-55392",
+  "captures": 97,
+  "scope": "Native and supplemental raw source-local owners. Terminal lifetime labels; no shared decisions or ground-truth poses in predictor. Noninterleaved handoffs only. Ungraded is not correct.",
+  "stage_judgments": {
+    "no_broad_match": {
+      "same_furnishing": 30,
+      "ungraded": 12,
+      "different": 9
+    },
+    "no_depth_support": {
+      "same_furnishing": 1
+    }
+  },
+  "native_only_stage_judgments": {},
+  "furnishing_switch_funnel": {
+    "successive_owned_observations": 266,
+    "centers_or_space": 1,
+    "no_broad_match": 3
+  },
+  "disjoint_switches": [
+    {
+      "robot": "rover_b",
+      "instance": "reading_nook/returns_table",
+      "from_frame": "7c777542acf78d228f41",
+      "to_frame": "8a8bfc6834c65765d18a",
+      "old": [
+        "11"
+      ],
+      "new": [
+        "mask:77"
+      ],
+      "stop": "centers_or_space"
+    },
+    {
+      "robot": "rover_b",
+      "instance": "pump_gallery/electric_motor",
+      "from_frame": "a039b574b882471efd4a",
+      "to_frame": "97e3f8dd14f4701bf2d0",
+      "old": [
+        "mask:95",
+        "mask:part:101",
+        "mask:part:111"
+      ],
+      "new": [
+        "mask:121",
+        "mask:part:140"
+      ],
+      "stop": "no_broad_match"
+    },
+    {
+      "robot": "rover_b",
+      "instance": "pump_gallery/reservoir_1",
+      "from_frame": "a039b574b882471efd4a",
+      "to_frame": "97e3f8dd14f4701bf2d0",
+      "old": [
+        "mask:part:104",
+        "mask:part:105"
+      ],
+      "new": [
+        "mask:122",
+        "mask:part:138",
+        "mask:part:141",
+        "mask:part:143"
+      ],
+      "stop": "no_broad_match"
+    },
+    {
+      "robot": "rover_a",
+      "instance": "tile_atrium/bench",
+      "from_frame": "3fcd3684dada26595a1f",
+      "to_frame": "29a2632fde3812efb57f",
+      "old": [
+        "mask:135",
+        "mask:part:149"
+      ],
+      "new": [
+        "55"
+      ],
+      "stop": "no_broad_match"
+    }
+  ],
+  "strongest": []
+}

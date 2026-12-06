@@ -1,5 +1,17 @@
 # Switchback Works: three independent meetings
 
+The maze defaults to local RGB-D boundary checks, small-object tracks and
+calibrated floor tracking. In the dashboard select **Shared entity IDs** on
+each camera to compare confirmed owners. The local-ID view remains available.
+See the [paired replay, camera evidence and ablation flags](baselines/maze-v1-20261128/local-segmentation.md).
+The [Nov 29 validation](baselines/maze-v1-20261129/README.md) compares actual shared IDs,
+local continuity, missed objects, and separate experiments on the same images.
+The [Nov 30 fresh atrium-return validation](baselines/maze-v1-fresh-validation/RESULTS.md)
+separates live recognition, final-map recovery, and same-recording controls;
+it also measures time from bilateral object visibility to the first correct ID.
+Open [the local dashboard with scene graph enabled](http://127.0.0.1:8767/?graph=1)
+to inspect measured entities and their co-observations during the drive.
+
 Double-click [Start Benchmark](start-benchmark.command) to open Gazebo and the
 [local dashboard](http://127.0.0.1:8767/). No RViz goals or teleoperation are
 needed. Use [Stop Simulation](stop-simulation.command) before switching courses,
@@ -51,6 +63,67 @@ To attribute improvements, vary just one flag with the same route and seed.
 Use `--no-perspective-checks` or `--no-witness-search` on the Finder launcher
 to disable the corresponding treatment; `--maze-route two-view` restores the
 wider viewing angles without changing the furniture.
+
+### Optional: return to the same atrium objects
+
+From the repository root:
+
+```sh
+./simulation/gazebo/start-benchmark.command --maze-route atrium-revisit
+```
+
+This starts a new simulation recording. It runs the **unchanged parallel-view
+maze** with the same detailed crate, watering can and three neighboring pots.
+After the original winter-garden meeting, both rovers turn away for 18 simulated
+seconds, drive about 82 cm to another away-facing hold for 18 seconds, then
+return to inward-facing positions about 26 cm from their original observing
+positions and hold for 30 seconds. The repeat is the *same* place, not a fourth
+independent room. Use the usual Stop Simulation launcher when finished.
+
+After a completed recording, `scene-graph-evaluation.json` in the simulation
+run directory includes `atrium_revisit`. A target qualifies for each rover only
+if the retained cameras actually saw it before and on return, and two distinct
+away captures (one from each hold, at least four simulated seconds apart) put
+its entire modeled bounds outside the actual camera frustum. Unknown pixels
+do not prove absence. The evaluator compares the last eligible pre-gap and
+first eligible return observation, whether or not either carries an ID. Per
+target it reports local ID retention and whether both rovers had the same
+shared ID on their first eligible return. `shared_retention` is stricter:
+the same canonical ID must be supported by **both rovers before leaving and
+both on return**. Distinguish retained, changed ID, lost, newly shared only
+on return, and never shared across these observations. Divide strict retention
+by the number that actually shared an ID before the gap; no pre-existing ID
+means there was nothing to retain. A missing new-graph telemetry ledger
+is *unavailable*, not a failed association. When no target qualifies on both
+rovers, the report explicitly says `no_bilateral_scored_gap`.
+
+This variant was checked against the generated collision geometry and the route
+controller, not driven for the older baseline reports. Visibility and reacquisition
+rates are measured from a **new completed recording**, not predicted by the plan.
+
+For an entity-linking A/B, add `--entity-view-diversity` to the same benchmark
+command for the treatment run only. It changes which capture viewpoints are
+kept as evidence for an entity, not the scripted route or the ground truth.
+It is off by default, including in the Finder launcher. The manifest and
+trial comparison report record this setting separately from the verifier flags.
+
+The packaged simulation also tests furnishing identity. `--furnishing-identity`
+enables RGB-D detail proposals, separate local mask tracks, and cross-rover
+checks that reproject the measured object into both cameras. A mixed local
+entity is not made shared just because one of its parts matches. Use
+`--no-furnishing-identity` for a control with all three features disabled;
+keep route, seed, view memory, and camera settings fixed between arms.
+The manifest records each setting. Ground truth scores predictions after
+matching; it is not used to choose a mask, an owner, or a link.
+
+Maze benchmarks also enable local rendezvous pose refinement. The map must
+already be aligned. When distinct RGB-D loop measurements agree locally but
+conflict with the old whole-session alignment, the solver tests them against
+the surrounding scene in both cameras. Only measurements that pass are added
+to this pose solve. That does not accept an object identity, change source
+odometry, or introduce a second global alignment. For the control, pass
+`--no-rendezvous-registration`; the physical-rover profile is unchanged.
+See the [paired replay, residual pot contamination and camera views](baselines/maze-v1-20261128/rendezvous-registration-v1.md).
 
 ## Compare local poses, then collaborative matching
 
@@ -231,3 +304,52 @@ session coordinates if independent visual motion, wheel motion and held-out
 RGB-D agree on two fresh captures. A true jump, missing evidence for a rebase
 or a contradictory observation still blocks fusion. Re-expressing the frame
 preserves session continuity; it does not retroactively correct historic drift.
+### Pivot accuracy of the local scan-SLAM baseline
+
+The Nov 27 parallel-view seed-2026 route had B right-turn yaw RMSE **6.51°**
+over 12 retained capture pairs versus **0.40°** over 11 left turns. One
+−52.25° pivot (205–210 s) accounted for 83.6% of the right-turn squared
+error: wheel odometry over-rotated by 20.64°, the scan correction did not
+change, and the local estimate inherited the wheel error. After the parked
+hold, the scan correction changed +20.20° when the rover translated again.
+These are variable capture intervals, not 12 independent repeated trials.
+There is no evidence here for a B-specific steering gain.
+
+Humble SLAM Toolbox's [scan admission check](https://github.com/SteveMacenski/slam_toolbox/blob/2.6.10/src/slam_toolbox_common.cpp)
+tests displacement before its scan matcher; the former 4 cm chassis-center
+gate can suppress scans for an entire in-place turn. The simulation's
+`front-axle-pivot-v1` laser profile instead tracks a fixed point 8.6 cm
+forward on the ground plane with an 8 mm positive distance gate. The point
+travels an arc during rotation; parked scans still do not accumulate. The
+laser-to-tracking-frame offset is supplied by the normal static TF tree.
+The chassis frame, camera, Nav2 footprint, wheel odometry and physical rovers
+are unchanged. The new profile is recorded in the experiment manifest.
+
+Two read-only/isolated diagnostics (use the simulator's ROS Python):
+
+```bash
+# Frozen terminal capture pairs, separated into wheel, scan and remaining yaw.
+python simulation/gazebo/probes/turn_yaw_audit.py <sim-run-dir> <recording-evidence-dir>
+
+# Runs and stops two disposable laser SLAM processes on localhost domains 93/94.
+# No Gazebo, hardware, route commands, or dashboard required.
+python simulation/gazebo/probes/spin_scan_replay.py
+```
+
+The controlled replay injects 20° of wheel error on an 80° pivot in an
+asymmetric room. Legacy scan SLAM accepted 0 turning scans and ended 20°
+off; the revised profile accepted 20 and ended within 0.01°, with neither
+method adding parked scans in the hold. This isolates the admission failure;
+it does not claim a particular full-maze RMSE or hardware improvement.
+
+## Multiview boundary evaluation
+
+The clickable maze benchmark includes the optional `--boundary-evaluation`
+post-route test when exact camera ownership is recorded and both rovers are
+collaborating. It compares the original masks with boundaries supported by
+earlier views from one or both rovers, and checks what later observations add.
+These are **pixel IoU on held-out captures**, not new graph identities or a
+Gazebo-to-map correction. The results appear in Simulation evaluation; use
+`--no-boundary-evaluation` to skip this additional offline work. See the
+[two-drive report](baselines/maze-v1-20261129/revisable-boundaries.md) for
+the sampling, limitations and reproducible commands.

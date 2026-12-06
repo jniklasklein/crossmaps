@@ -1,0 +1,253 @@
+{
+  "run": "20261128-211856-88832",
+  "robot": "rover_b",
+  "seed": 502,
+  "source_frames": [
+    502,
+    517,
+    531,
+    548
+  ],
+  "candidate_pairs": 91,
+  "parent_outcomes": {
+    "same": 2,
+    "unscored": 1
+  },
+  "pot_neighbor_controls": {
+    "tested": 6,
+    "promoted": 0
+  },
+  "rows": [
+    {
+      "children": [
+        "60",
+        "mask:part:220"
+      ],
+      "truth": [
+        "tile_atrium/potting_crate",
+        "tile_atrium/terracotta_1"
+      ],
+      "parent": false,
+      "views": {
+        "502": "apart",
+        "517": "apart",
+        "531": "apart",
+        "548": "apart"
+      }
+    },
+    {
+      "children": [
+        "60",
+        "mask:part:224"
+      ],
+      "truth": [
+        "tile_atrium/potting_crate",
+        "tile_atrium/terracotta_1"
+      ],
+      "parent": false,
+      "views": {
+        "502": "no_enclosure",
+        "517": "no_enclosure",
+        "531": "no_enclosure",
+        "548": "no_enclosure"
+      }
+    },
+    {
+      "children": [
+        "60",
+        "mask:part:228"
+      ],
+      "truth": [
+        "tile_atrium/potting_crate",
+        "tile_atrium/terracotta_2"
+      ],
+      "parent": false,
+      "views": {
+        "502": "no_enclosure",
+        "517": "no_enclosure",
+        "531": "no_enclosure",
+        "548": "no_enclosure"
+      }
+    },
+    {
+      "children": [
+        "60",
+        "mask:part:238"
+      ],
+      "truth": [
+        "tile_atrium/potting_crate",
+        "tile_atrium/terracotta_2"
+      ],
+      "parent": false,
+      "views": {
+        "502": "no_enclosure",
+        "517": "no_enclosure",
+        "531": "no_enclosure",
+        "548": "no_enclosure"
+      }
+    },
+    {
+      "children": [
+        "73",
+        "mask:part:222"
+      ],
+      "truth": [
+        "tile_atrium/watering_can",
+        "tile_atrium/watering_can"
+      ],
+      "parent": true,
+      "views": {
+        "502": "joint",
+        "517": "joint",
+        "531": "joint",
+        "548": "joint"
+      }
+    },
+    {
+      "children": [
+        "mask:188",
+        "mask:part:222"
+      ],
+      "truth": [
+        "tile_atrium/watering_can",
+        "tile_atrium/watering_can"
+      ],
+      "parent": true,
+      "views": {
+        "502": "joint",
+        "517": "joint",
+        "531": "joint",
+        "548": "joint"
+      }
+    },
+    {
+      "children": [
+        "mask:194",
+        "mask:part:231"
+      ],
+      "truth": [
+        null,
+        null
+      ],
+      "parent": true,
+      "views": {
+        "502": "joint",
+        "517": "not_visible",
+        "531": "joint",
+        "548": "joint"
+      }
+    },
+    {
+      "children": [
+        "mask:part:220",
+        "mask:part:238"
+      ],
+      "truth": [
+        "tile_atrium/terracotta_1",
+        "tile_atrium/terracotta_2"
+      ],
+      "parent": false,
+      "views": {
+        "502": "no_enclosure",
+        "517": "no_enclosure",
+        "531": "no_enclosure",
+        "548": "no_enclosure"
+      }
+    },
+    {
+      "children": [
+        "mask:part:224",
+        "mask:part:228"
+      ],
+      "truth": [
+        "tile_atrium/terracotta_1",
+        "tile_atrium/terracotta_2"
+      ],
+      "parent": false,
+      "views": {
+        "502": "no_enclosure",
+        "517": "no_enclosure",
+        "531": "no_enclosure",
+        "548": "no_enclosure"
+      }
+    },
+    {
+      "children": [
+        "mask:part:228",
+        "mask:part:238"
+      ],
+      "truth": [
+        "tile_atrium/terracotta_2",
+        "tile_atrium/terracotta_2"
+      ],
+      "parent": false,
+      "views": {
+        "502": "no_enclosure",
+        "517": "no_enclosure",
+        "531": "no_enclosure",
+        "548": "no_enclosure"
+      }
+    }
+  ],
+  "oracle_feasibility_only": [
+    {
+      "seq": 502,
+      "modeled_pixels": 38,
+      "child_areas": [
+        13.0,
+        11.0
+      ],
+      "each_accepts_true_mask": [
+        true,
+        true
+      ],
+      "true_area_over_children": 1.58,
+      "passes": true
+    },
+    {
+      "seq": 517,
+      "modeled_pixels": 32,
+      "child_areas": [
+        12.0,
+        8.0
+      ],
+      "each_accepts_true_mask": [
+        true,
+        false
+      ],
+      "true_area_over_children": 1.6,
+      "passes": false
+    },
+    {
+      "seq": 531,
+      "modeled_pixels": 39,
+      "child_areas": [
+        19.0,
+        8.0
+      ],
+      "each_accepts_true_mask": [
+        true,
+        true
+      ],
+      "true_area_over_children": 1.44,
+      "passes": true
+    },
+    {
+      "seq": 548,
+      "modeled_pixels": 39,
+      "child_areas": [
+        19.0,
+        8.0
+      ],
+      "each_accepts_true_mask": [
+        true,
+        true
+      ],
+      "true_area_over_children": 1.44,
+      "passes": true
+    }
+  ],
+  "esam": true,
+  "independent_prompts": true,
+  "cropped": true
+}

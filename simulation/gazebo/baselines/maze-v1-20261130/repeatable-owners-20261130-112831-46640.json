@@ -1,0 +1,149 @@
+{
+  "all_proposals": {
+    "coarse_background": 5,
+    "correct_visible_on_both": 29,
+    "correctly_named_instances": [
+      "architecture/floor/parquet",
+      "architecture/wall/loading_bay_return",
+      "atrium_rubber_plant/potted_plant",
+      "pump_gallery/electric_motor",
+      "pump_gallery/handwheel",
+      "pump_gallery/reservoir_1",
+      "pump_gallery/reservoir_2",
+      "pump_gallery/toolbox",
+      "reading_nook/book_0_10",
+      "reading_nook/book_0_4",
+      "reading_nook/book_0_6",
+      "reading_nook/book_0_7",
+      "reading_nook/book_0_8",
+      "reading_nook/book_0_9",
+      "reading_nook/book_1_10",
+      "reading_nook/book_1_11",
+      "reading_nook/book_1_2",
+      "reading_nook/book_1_3",
+      "reading_nook/book_1_4",
+      "reading_nook/book_1_5",
+      "reading_nook/book_1_6",
+      "reading_nook/book_1_7",
+      "reading_nook/book_1_8",
+      "reading_nook/book_1_9",
+      "reading_nook/lamp",
+      "tile_atrium/bench",
+      "tile_atrium/terracotta_0",
+      "tile_atrium/terracotta_1",
+      "tile_atrium/watering_can"
+    ],
+    "different": 1,
+    "distinct_visible_on_both": 66,
+    "false_named_pairs": {
+      "tile_atrium/terracotta_0 vs tile_atrium/terracotta_1": 1
+    },
+    "judged_precision": 0.9743589743589743,
+    "mixed_or_unscored": 19,
+    "predictions": 63,
+    "same_named": 38,
+    "visible_recall": 0.4393939393939394
+  },
+  "baseline_sha256": "cffa77c19764276f7ffdb6940db7f7e4058d782c623d822df8d559e1ef0466fe",
+  "coexistence_shadow": {
+    "coarse_background": 2,
+    "correct_visible_on_both": 15,
+    "correctly_named_instances": [
+      "architecture/floor/parquet",
+      "atrium_rubber_plant/potted_plant",
+      "pump_gallery/reservoir_1",
+      "pump_gallery/reservoir_2",
+      "pump_gallery/toolbox",
+      "reading_nook/book_0_4",
+      "reading_nook/book_0_8",
+      "reading_nook/book_1_10",
+      "reading_nook/book_1_11",
+      "reading_nook/book_1_2",
+      "reading_nook/book_1_3",
+      "reading_nook/book_1_5",
+      "reading_nook/book_1_6",
+      "reading_nook/book_1_8",
+      "reading_nook/book_1_9"
+    ],
+    "different": 1,
+    "distinct_visible_on_both": 66,
+    "false_named_pairs": {
+      "tile_atrium/terracotta_0 vs tile_atrium/terracotta_1": 1
+    },
+    "judged_precision": 0.9375,
+    "mixed_or_unscored": 4,
+    "predictions": 22,
+    "same_named": 15,
+    "visible_recall": 0.22727272727272727
+  },
+  "cutoff": 128,
+  "policy_sha256": "10a6eef0833cfaf710bc71fa626a3c8f74eaca082e1373648576d30e58bcf04d",
+  "recorded_direct": {
+    "coarse_background": 1,
+    "correct_visible_on_both": 10,
+    "correctly_named_instances": [
+      "architecture/floor/parquet",
+      "pump_gallery/reservoir_2",
+      "pump_gallery/toolbox",
+      "reading_nook/book_0_4",
+      "reading_nook/book_1_10",
+      "reading_nook/book_1_11",
+      "reading_nook/book_1_2",
+      "reading_nook/book_1_3",
+      "reading_nook/book_1_5",
+      "reading_nook/book_1_6"
+    ],
+    "different": 1,
+    "distinct_visible_on_both": 66,
+    "false_named_pairs": {
+      "tile_atrium/terracotta_0 vs tile_atrium/terracotta_1": 1
+    },
+    "judged_precision": 0.9090909090909091,
+    "mixed_or_unscored": 2,
+    "predictions": 14,
+    "same_named": 10,
+    "visible_recall": 0.15151515151515152
+  },
+  "repeatable_all_four_splits": {
+    "coarse_background": 2,
+    "correct_visible_on_both": 7,
+    "correctly_named_instances": [
+      "atrium_rubber_plant/potted_plant",
+      "pump_gallery/reservoir_1",
+      "pump_gallery/reservoir_2",
+      "reading_nook/book_0_4",
+      "reading_nook/book_0_8",
+      "reading_nook/book_1_8",
+      "reading_nook/book_1_9"
+    ],
+    "different": 0,
+    "distinct_visible_on_both": 66,
+    "false_named_pairs": {},
+    "judged_precision": 1.0,
+    "mixed_or_unscored": 3,
+    "predictions": 12,
+    "same_named": 7,
+    "visible_recall": 0.10606060606060606
+  },
+  "repeatable_unused_only": {
+    "coarse_background": 1,
+    "correct_visible_on_both": 5,
+    "correctly_named_instances": [
+      "atrium_rubber_plant/potted_plant",
+      "pump_gallery/reservoir_1",
+      "reading_nook/book_0_8",
+      "reading_nook/book_1_8",
+      "reading_nook/book_1_9"
+    ],
+    "different": 0,
+    "distinct_visible_on_both": 66,
+    "false_named_pairs": {},
+    "judged_precision": 1.0,
+    "mixed_or_unscored": 2,
+    "predictions": 8,
+    "same_named": 5,
+    "visible_recall": 0.07575757575757576
+  },
+  "run": "20261130-112831-46640",
+  "scope": "Terminal shadow only. Split observations share source poses and same map calibration. Local labels are not whole-object voxel purity."
+}

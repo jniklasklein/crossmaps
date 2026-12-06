@@ -40,6 +40,136 @@ def prepared(store=None):
 
 
 class IdentityInspectorTests(unittest.TestCase):
+    def test_suspended_inspector_shows_this_solves_blocker_not_last_witness_score(self):
+        b,k=prepared()
+        reason="A competing identity link owns this endpoint."
+        b.entity_links[k].update(alignment_valid=True,compatible_current=False,reason=reason)
+        detail=b.identity_inspection(k)
+        self.assertIn(reason,detail['blocking_reasons'])
+        self.assertEqual(detail['evidence_scope'],'last_compatible')
+        b.entity_links[k].update(alignment_valid=False)
+        self.assertNotIn(reason,b.identity_inspection(k)['blocking_reasons'])
+
+    def test_sparse_current_surface_support_gains_and_loses_peer_views(self):
+        b,k=prepared()
+        self.assertIsNone(b.identity_inspection(k)['current_boundary'])
+        b.command(dict(action='accept_entity_link',id=k))
+        baseline=b.identity_inspection(k)['current_boundary']
+        self.assertIsNotNone(baseline)
+        self.assertGreater(baseline['cells'],0)
+        self.assertEqual(baseline['tentative'],baseline['cells'])  # two co-located rovers
+        for f in b.keyframes.values():
+            if f['robot_id']=='B':
+                f['T_submap_camera']=f['T_submap_camera'].copy()
+                f['T_submap_camera'][0,3]+=.25
+                for s in f['surfaces']:
+                    s['points_camera']=s['points_camera'].copy()
+                    s['points_camera'][:,0]-=.25  # same measured hits from another camera center
+        rev=b.revision; gained=b.identity_inspection(k)['current_boundary']
+        self.assertGreater(gained['bilateral'],0);self.assertEqual(b.revision,rev)
+        self.assertEqual(gained['cells'],gained['corroborated']+gained['tentative']+gained['disputed'])
+        self.assertEqual(gained['coverage']['B']['owner_points_sampled'],6)
+        self.assertEqual(gained['coverage']['A']['scanned'],2)
+        for f in b.keyframes.values():
+            if f['robot_id']=='B':f['T_submap_camera'][1,3]+=.5
+        self.assertEqual(b.identity_inspection(k)['current_boundary']['corroborated'],0)
+        b.command(dict(action='unlink_entities',id=k))
+        self.assertIsNone(b.identity_inspection(k)['current_boundary'])
+
+    def test_conflicting_confirmed_neighbor_never_receives_the_target_id(self):
+        b,k=prepared()
+        other=next(key for key in b.entity_links if key!=k and
+                   {m['local_id'] for m in b.identity_inspection(key)['members']}=={'other'})
+        for link in (k,other):b.command(dict(action='accept_entity_link',id=link))
+        for f in b.keyframes.values():
+            # Deliberate spatial alias of two still-distinct current identities.
+            xyz=np.array([[.014,.011,1.014],[.104,.011,1.014],[.154,.011,1.014]])
+            if f['robot_id']=='B':
+                f['T_submap_camera']=f['T_submap_camera'].copy()
+                f['T_submap_camera'][0,3]+=.25
+                xyz[:,0]-=.25
+            for s in f['surfaces']:s['points_camera']=xyz.copy()
+        state=b.identity_inspection(k)['current_boundary']
+        self.assertEqual(state['disputed'],3);self.assertEqual(state['corroborated'],0)
+        self.assertEqual({p[3] for p in state['geometry']['points']},{3})
+        self.assertEqual(len(state['geometry']['points']),state['cells'])
+        expected={(3.+x,.011,1.014) for x in (.014,.104,.154)}
+        np.testing.assert_allclose(sorted(p[:3] for p in state['geometry']['points']), sorted(expected), atol=1.e-6)
+        self.assertTrue(b.identity_inspection(other)['merged'])
+        b.command(dict(action='clear_anchor',robot_id='B'))
+        self.assertIsNone(b.identity_inspection(k)['current_boundary'])
+
+    def test_sparse_boundary_strict_bounds_and_not_a_status_computation(self):
+        from unittest.mock import patch
+        from collab_inspector_boundary import POINTS, SCAN, VIEWS
+        b,k=prepared()
+        b.command(dict(action='accept_entity_link',id=k))
+        with patch('collab_identity_inspector.inspect_boundary',side_effect=AssertionError('hot path')):
+            b.snapshot()
+        # Long repeated capture stream. Large geometry already in the store;
+        # the inspector samples bounded indices before copying any raw array.
+        for f in list(b.keyframes.values()):
+            if f['seq']!=1:continue
+            ids=b.sessions[f['source_id']]['keyframe_ids']
+            samples=np.repeat(f['surfaces'][0]['points_camera'],2000,axis=0)
+            s=dict(f['surfaces'][0],points_camera=samples)
+            for seq in range(3,95):
+                fid=f['id']+'_'+str(seq)
+                b.keyframes[fid]=dict(f,id=fid,seq=seq,surfaces=[s])
+                ids.append(fid)
+        r=b.identity_inspection(k)['current_boundary']
+        for c in r['coverage'].values():
+            self.assertEqual(c['retained'],94); self.assertLessEqual(c['scanned'],SCAN)
+            self.assertLessEqual(c['selected'],VIEWS)
+            self.assertLessEqual(c['owner_points_sampled'],VIEWS*POINTS)
+            self.assertGreater(c['owner_points_available'],c['owner_points_sampled'])
+
+    def test_capped_geometry_exports_one_real_return_per_cell_and_keeps_rare_states(self):
+        from collab_inspector_boundary import _geometry, EXPORT_POINTS
+        states=[[(i*.04+.011,.016,1.001) for i in range(900)],[],[(.15,.23,1.5)],[(.13,.26,1.06)]]
+        geom=_geometry(states)
+        self.assertEqual(geom['units'],'m'); self.assertEqual(geom['frame'],'shared_world')
+        self.assertEqual(len(geom['points']),EXPORT_POINTS)
+        self.assertEqual({p[3] for p in geom['points']},{0,2,3})
+        self.assertEqual(_geometry([[],[],[],[]])['points'],[])
+
+    def test_capture_mask_votes_round_trip_only_for_retained_local_segments(self):
+        with tempfile.TemporaryDirectory() as dirname:
+            b = Backend(dict(verifications_per_keyframe=0), Path(dirname))
+            obs = observation('A')
+            obs['part_mask_pairs'] = [
+                dict(local_ids=['panel','leaf'], joint=True, separate=False),
+                dict(local_ids=['leaf','panel'], joint=False, separate=True),
+                dict(local_ids=['missing','panel'], joint=True), dict(local_ids=['panel','panel'],joint=True),
+            ]
+            b.ingest(obs)
+            replay = Backend.replay(Path(dirname))
+            saved = next(iter(replay.keyframes.values()))['part_mask_pairs']
+            self.assertEqual(saved, [dict(local_ids=['leaf','panel'], joint=True, separate=True)])
+            self.assertEqual([s['entity_id'] for s in next(iter(replay.keyframes.values()))['surfaces']], ['bin','other'])
+
+    def test_exact_pairs_preserve_member_order_and_decision_time_surfaces(self):
+        b, k = prepared()
+        m, n = b.identity_inspection(k)['members']
+        pairs = b.identity_inspection(k)['capture_examples']
+        self.assertTrue(pairs)
+        for row in pairs:
+            fa, fb = row['frames']
+            self.assertEqual([b.keyframes[f]['robot_id'] for f in (fa, fb)], [m['robot_id'], n['robot_id']])
+            self.assertAlmostEqual(row['dino'], 1.)
+            self.assertAlmostEqual(row['fine_overlap'], 1.)
+        fid = pairs[0]['frames'][0]
+        # Later local identity changes must not replace the decision's pixels.
+        b.keyframes[fid]['surfaces'][0]['entity_id'] = 'new-id'
+        b.keyframes[fid]['surfaces'][1]['entity_id'] = m['local_id']
+        ref = next(v for v in b.identity_inspection(k)['members'][0]['views'] if v['frame_id'] == fid)
+        self.assertEqual(ref['surface_ids'], ['panel'])
+        b.entity_links[k].pop('capture_examples')
+        b.entity_links[k].pop('witness_surfaces')
+        self.assertEqual(b.identity_inspection(k)['capture_examples'], [])
+        ref = next(v for v in b.identity_inspection(k)['members'][0]['views'] if v['frame_id'] == fid)
+        self.assertEqual(ref['surface_ids'], ['leaf'])
+
     def test_explains_actual_stationary_witnesses_and_uses_rgb_stamp(self):
         b, k = prepared()
         record = b.identity_inspection(k)

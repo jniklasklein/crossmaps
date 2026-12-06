@@ -293,6 +293,17 @@ rebuilding the current CrossMaps map or deleting selected inactive recordings.
 A rebuild keeps loaded models and does **not** restart/reset Gazebo, Nav2 or SLAM
 Toolbox. Ordinary launches start a fresh run without importing previous maps.
 
+New **maze benchmarks** also save the source-local ownership raster for retained
+captures where available. This is the lossless camera display (including uncertain,
+unassigned and competing owners), not another inference pass or a source of
+graph constraints. Shared colors are calculated from the confirmed links at
+render time. No new data is sent by a rover. A raster is capped at 192 KiB
+and charged to the existing quotas; oversized rasters are skipped. If including
+one would prevent retaining that keyframe, the coordinator retries with the
+ordinary evidence only. Replays label captures without a stored raster as
+sparse measured support; old recordings are not backfilled. Use
+`--no-record-camera-ownership` to turn this display supplement off.
+
 New launches also compact old diagnostic log lines above 8 MiB/file or
 32 MiB/owned run directory, retaining recent tails. Checks are periodic; this is
 not a hard whole-disk quota or lossless logging. World assets, map evidence and

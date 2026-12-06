@@ -1,0 +1,54 @@
+{
+  "run": "20261128-211856-88832",
+  "captures": 100,
+  "counts": {
+    "same_furnishing": 1
+  },
+  "local_furnishing_pairs": {
+    "original": {
+      "correct_pairs": 613,
+      "predicted_same_pairs": 641,
+      "true_same_pairs": 7200
+    },
+    "canonical": {
+      "correct_pairs": 625,
+      "predicted_same_pairs": 653,
+      "true_same_pairs": 7200
+    }
+  },
+  "additional_shared_source_members": 0,
+  "approvals": [
+    {
+      "robot_id": "rover_b",
+      "session_id": "eab2a473-5c52-43c4-b97f-1487b370db0a",
+      "local_ids": [
+        "73",
+        "mask:188"
+      ],
+      "canonical_local_id": "73",
+      "witnesses": [
+        "690f8bde5c09822f7427",
+        "c1a58b55754e316f4a0b"
+      ],
+      "method": "reciprocal_measured_surface_revisit",
+      "labels": [
+        "tile_atrium/watering_can",
+        "tile_atrium/watering_can"
+      ],
+      "outcome": "same_furnishing",
+      "confirmed_groups": [
+        null,
+        null
+      ],
+      "votes": [
+        {
+          "tile_atrium/watering_can": 320,
+          "architecture/floor/parquet": 20
+        },
+        {
+          "tile_atrium/watering_can": 301
+        }
+      ]
+    }
+  ]
+}

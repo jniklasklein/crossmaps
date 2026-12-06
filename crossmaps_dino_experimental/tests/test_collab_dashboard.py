@@ -42,6 +42,18 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(headers["Cache-Control"], "no-store")
         self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
 
+    def test_scene_snapshot_is_optional_read_only_and_never_http_cached(self):
+        self.assertEqual(self.request(path='/api/scene-graph')[0],503)
+        graph=dict(schema='crossmaps_scene_graph_v1',revision=7,nodes=[],edges=[])
+        self.dashboard.scene_graph_provider=lambda:graph
+        status, headers, body=self.request(path='/api/scene-graph')
+        self.assertEqual((status,headers['Cache-Control'],json.loads(body)),(200,'no-store',graph))
+        self.assertEqual(self.request(path='/api/scene-overlay')[0],503)
+        self.dashboard.scene_overlay_provider=lambda:{'revision':7,'nodes':[]}
+        status, headers, body=self.request(path='/api/scene-overlay')
+        self.assertEqual((status,headers['Cache-Control'],json.loads(body)),(200,'no-store',{'revision':7,'nodes':[]}))
+        self.assertEqual(self.commands,[])
+
     def test_static_allowlist_and_traversal(self):
         for path, content in (("/", b"CrossMaps"), ("/app.js", b"buildCloud"), ("/styles.css", b".topbar")):
             status, _, body = self.request(path=path)
@@ -53,9 +65,26 @@ class DashboardTests(unittest.TestCase):
     def test_image_routing_and_parameters(self):
         status, headers, body = self.request(path="/api/image?robot=A&view=rgb")
         self.assertEqual((status, headers["Content-Type"], body), (200, "image/jpeg", b"sample-image"))
+        self.assertNotIn("X-CrossMaps-Visible-Shared-Ids",headers)
         self.assertEqual(self.request(path="/api/image?robot=B&view=rgb")[0], 404)
         self.assertEqual(self.request(path="/api/image?robot=../../file&view=rgb")[0], 400)
         self.assertEqual(self.request(path="/api/image?robot=A&view=../../file")[0], 400)
+
+    def test_query_needs_same_origin_token_and_never_runs_command(self):
+        from collab_dashboard import QueryUnavailable
+        token=json.loads(self.request()[2])['_dashboard']['command_token']
+        headers={'Content-Type':'application/json','X-CrossMaps-Token':token}
+        payload=json.dumps({'robot':'A','mode':'entities','text':'ceramic bowl'})
+        self.assertEqual(self.request('POST','/api/query',payload,{'Content-Type':'application/json'})[0],403)
+        self.assertEqual(self.request('POST','/api/query',payload,dict(headers,Origin='http://wrong.example'))[0],403)
+        self.assertEqual(self.request('POST','/api/query',payload,headers)[0],503)
+        self.dashboard.text_query_provider=lambda req:dict(ok=True,**req)
+        status,_,body=self.request('POST','/api/query',payload,headers)
+        self.assertEqual((status,json.loads(body)['text'],self.commands),(200,'ceramic bowl',[]))
+        self.assertEqual(self.request('POST','/api/query',' '*2049,headers)[0],413)
+        def missing(_):raise QueryUnavailable('no current evidence')
+        self.dashboard.text_query_provider=missing
+        self.assertEqual(self.request('POST','/api/query',payload,headers)[0],503)
 
     def test_age_belongs_to_the_served_image_only(self):
         self.dashboard.image_provider = lambda *_: (b'old', 'image/jpeg', 188.75)
@@ -65,6 +94,35 @@ class DashboardTests(unittest.TestCase):
         self.assertNotIn("X-CrossMaps-Image-Age-S", self.request(path="/api/image?robot=A&view=rgb")[1])
         self.dashboard.image_provider = lambda *_: (b'bad', 'image/jpeg', float('nan'))
         self.assertEqual(self.request(path="/api/image?robot=A&view=rgb")[0], 500)
+
+    def test_shared_image_passes_its_graph_revision_even_without_live_age(self):
+        revision='058a'*8
+        path="/api/image?robot=A&view=shared_entity"
+        self.dashboard.image_provider=lambda *_:(b'projected-image','image/jpeg',None,revision)
+        status,headers,data=self.request(path=path)
+        self.assertEqual((status,headers["X-CrossMaps-Identity-Revision"],data),(200,revision,b'projected-image'))
+        self.assertNotIn("X-CrossMaps-Image-Age-S",headers)
+        self.assertNotIn("X-CrossMaps-Visible-Shared-Ids",headers)  # older image provider: unknown, not empty
+        for invalid in [(b'old','image/jpeg',None),(b'old','image/jpeg',0.,'bad\r\nheader')]:
+            self.dashboard.image_provider=lambda *_:invalid
+            self.assertEqual(self.request(path=path)[0],500)
+
+    def test_visible_shared_ids_bound_to_the_served_jpeg(self):
+        path="/api/image?robot=A&view=shared_entity"
+        base=(b'projected','image/jpeg',.1,'f'*32)
+        many=tuple(format(i,'020x') for i in range(64))
+        for visible,truncated in [((),False),(('c'*20,),False),(many,True)]:
+            self.dashboard.image_provider=lambda *_:base+(visible,truncated)
+            code,h,payload=self.request(path=path)
+            self.assertEqual((code,payload),(200,b'projected'))
+            self.assertEqual(json.loads(h['X-CrossMaps-Visible-Shared-Ids']),list(visible))
+            self.assertEqual(h['X-CrossMaps-Visible-Shared-Ids-Truncated'],str(int(truncated)))
+        for invalid in [(None,False),(('bad\r\nvalue',),False),(('a'*20,)*2,False),
+                        (many+('e'*20,),False),((),True),((),1)]:
+            self.dashboard.image_provider=lambda *_:base+invalid
+            code,h,_=self.request(path=path)
+            self.assertEqual(code,500)
+            self.assertNotIn('X-CrossMaps-Visible-Shared-Ids',h)
 
     def test_identity_evidence_gets_are_scoped_and_read_only(self):
         link, member, frame = 'a'*20, 'b'*20, 'c'*20

@@ -116,6 +116,116 @@ function benchmarkContent(model) {
     <p>Proposals are retrieval leads, not false merges. A small candidate pool can nominate even a poor match.
     Correctness is scored at 0.10 m / 5°. Both retrieval modes use the same RGB-D verifier.</p></section>`;
 }
+function entityEvaluationContent(model) {
+  if (model.benchmark?.scenario_id !== "rendezvous_maze_v1") return "";
+  const s = model.entity_accuracy, n = v => evaluationCount(v) ?? "—";
+  const pct = v => finite(v) && v >= 0 && v <= 1 ? (100*v).toFixed(1)+"%" : "—";
+  const shadow=model.measured && model.scene_entity_shadow;
+  const families=[["furnishing","Objects"],["wall","Physical walls"],["floor","Floor slabs"]];
+  const experiment=shadow ? `<h4>Experimental scene identities · terminal replay</h4>
+    <p>Same captured RGB-D, using estimated poses. These results do not change live IDs. Each physical instance gets at most one success, even when several predicted IDs refer to it.</p>
+    <div class="evaluation-table-wrap"><table><thead><tr><th>Operating point</th><th>Objects recovered</th><th>Walls recovered</th><th>Floors recovered</th><th>Unique correct / all predicted IDs</th></tr></thead>
+    <tbody>${[["confirmed","Confirmed only"],["including_provisional","Including review candidates"]].map(([mode,label])=>{
+      const r=shadow[mode];return r ? `<tr><th scope="row">${label}</th>${families.map(([k])=>`<td>${n(r.counts?.[k]?.[0])} / ${n(r.counts?.[k]?.[1])}</td>`).join("")}<td>${n(r.unique)} / ${n(r.groups)}</td></tr>` : "";
+    }).join("")}</tbody></table></div>
+    ${shadow.registration ? `<p>Independent camera registration check: ${shadow.registration.healthy ? "supported" : "not supported — all IDs held for review"} · ${n(shadow.registration.supporting_pairs)} / ${n(shadow.registration.distinct_pairs)} capture pairs.</p>` : ""}` : "";
+  const actual=model.measured && s?.status === "ready" && s.physical_terminal;
+  const misses=actual?.furnishing_misses;
+  const candidateParts=actual && s.measured_part_shadow;
+  const cam=actual?.camera_masks;
+  const actualSummary=actual ? `<h4>Actual shared IDs at route end</h4>
+    <p>${families.map(([k,label])=>`<strong>${label}:</strong> ${n(actual.counts?.[k]?.[0])} / ${n(actual.counts?.[k]?.[1])}`).join(" · ")}.
+    Each jointly visible physical instance counts once if the stored 3-D samples support the same object on both rovers.
+    An unscored 3-D link may still paint the right object in both camera feeds. A credited link does not mean it was labeled in every camera view.</p>
+    <p>${n(actual.effective_links)} active links: ${n(actual.wrong_links)} majority-wrong, ${n(actual.unscored_links)} unscored.
+    ${n(actual.mixed_endpoint_links)} links had at least 20% of known samples on a second named instance at either end.
+    ${n(actual.excess_confirmed_ids)} extra shared IDs referred to already represented instances.</p>
+    ${cam ? `<p><strong>Independent camera-mask check:</strong> ${families.map(([k,label])=>`${label} ${n(cam.recovered[k])} / ${n(actual.counts[k][1])}`).join(" · ")}.
+    The same ID must paint predominantly the same physical instance in earlier and later captures on both rovers.
+    ${n(cam.wrong)} IDs painted different instances across rovers; ${n(cam.unscored)} had ambiguous or insufficient camera evidence.
+    This grades visible pixels, not the purity of stored 3-D points. Do not add the two counts.</p>` : ""}
+    ${misses ? `<details><summary>Where did the missed objects lose their IDs?</summary><p>
+    ${n(misses.no_bilateral_segment)} lacked a scored segment on at least one rover;
+    ${n(misses.no_bilateral_owner)} had segments on both but lacked a local owner on one or both;
+    ${n(misses.no_repeated_owner)} had local IDs but no repeat under one ID on at least one rover;
+    ${n(misses.repeated_unlinked)} had repeated local IDs on both rovers but no correct shared ID.
+    These categories count each missed furnishing once. Repeated sightings need not show the same part or a different viewpoint.</p></details>` : ""}` : "";
+  const partSummary=candidateParts ? `<details><summary>Measured part matches · experiment only</summary>
+    <p>The map assigned shared IDs to ${n(candidateParts.native)} / ${n(candidateParts.visible)} objects.
+    Matching only the parts both cameras measured found evidence for ${n(candidateParts.additional)} additional objects
+    (${n(candidateParts.union)} / ${n(candidateParts.visible)} with either kind of evidence).
+    ${n(candidateParts.clean_additional)} additions had no detected neighbor spill or conflicting track labels.</p>
+    <p>${n(candidateParts.proposals)} part proposals at route end; ${n(candidateParts.redundant)} redundant furnishing IDs,
+    ${n(candidateParts.spill)} proposals with neighboring samples and ${n(candidateParts.unscored)} unscored.
+    This replay respects the IDs active at each capture. It does not merge objects or change camera colors.</p></details>` : "";
+  const boundary=model.measured && model.terminal_sample && model.projective_boundaries;
+  const boundarySummary=boundary ? `<details><summary>Do later views improve object boundaries? · offline experiment</summary>
+    <p>${n(boundary.donors)} evidence captures; ${n(boundary.held_out)} separate test captures. Each row scores the same test pixels.
+    Mask overlap (IoU) counts both missed pixels and pixels assigned to a neighboring object.</p>
+    <div class="evaluation-table-wrap"><table><thead><tr><th scope="col">Evidence used</th><th scope="col">Furnishing IoU</th>
+    <th scope="col">Wall IoU</th><th scope="col">Floor IoU</th></tr></thead><tbody>
+    ${[["native","Original camera masks"],["earlier_same","Earlier views · same rover"],["earlier_both","Earlier views · both rovers"],
+        ["all_both","Earlier + later views · both rovers"]].map(([arm,title])=>
+      `<tr><th scope="row">${title}</th>${families.map(([k])=>`<td>${pct(boundary.iou?.[arm]?.[k])}</td>`).join("")}</tr>`).join("")}
+    </tbody></table></div>
+    ${evaluationCount(boundary.regressed)!==null ? `<p>${n(boundary.regressed)} / ${n(boundary.scored_furnishings)} visible furnishings lost more than one percentage point of IoU in the earlier + later comparison.</p>` : ""}
+    <p>Offline comparison using the same route-end poses and shared IDs in every row. These sampled pixel scores do not
+    create new shared IDs or change the live map. A better overall score need not improve every object.</p></details>` : "";
+  const g = model.measured && model.terminal_sample && model.scene_graph_score;
+  const returnLabels = {gap_not_scored:"Gap not scored",no_named_owner:"No scored local owner on return",
+    no_prior_named_owner:"No prior scored local owner",retained:"Kept a local ID",switched:"Local ID changed",
+    same_id_retained:"Kept shared ID",switched_id:"Shared ID changed",lost_shared:"Lost shared ID",
+    new_shared:"First shared on return",shared_neither:"Not shared on either visit"};
+  const returnTable = g?.revisit?.targets?.length ? `<details><summary>Which objects kept their IDs?</summary><div class="evaluation-table-wrap"><table>
+    <thead><tr><th>Ground-truth fixture</th><th>Rover A · raw local</th><th>Rover B · raw local</th><th>Common ID on both</th></tr></thead><tbody>
+    ${g.revisit.targets.map(t=>`<tr><th scope="row">${escapeText(t.name)}</th>${[t.a,t.b,t.shared].map(k=>`<td>${escapeText(returnLabels[k] || "Not scored")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <p>Compares the last sighting before leaving with the first on return. No scored owner means the grader could not attribute measured points to this object, not that the camera never saw it.</p></details>` : "";
+  const continuity = g ? `<h4>Scene graph · identity continuity</h4>
+    <p>When an object reappeared, how often did it lose every prior local ID?
+    Original: ${n(g.native_local[0])} / ${n(g.native_local[1])}; replay with repairs: ${n(g.replay_local[0])} / ${n(g.replay_local[1])}.
+    Views giving one object several IDs: ${n(g.native_local[2])} → ${n(g.replay_local[2])}.</p>
+    <p>Same-object sighting pairs across rovers with a correct shared ID, using only evidence available then:
+    native recorded ${g.native_shared ? n(g.native_shared[0])+" / "+n(g.native_shared[1]) : "unavailable"};
+    scene IDs recorded ${g.recorded_shared ? n(g.recorded_shared[0])+" / "+n(g.recorded_shared[1]) : "unavailable"};
+    replay with repairs ${g.replay_shared ? n(g.replay_shared[0])+" / "+n(g.replay_shared[1]) : "unavailable"}.
+    These are pairs of captures, not simultaneous observations or distinct objects.</p>
+    <p>At route end, independent observations supported the same graph node on both rovers for ${n(g.native_graph[0])} → ${n(g.replay_graph[0])} of ${n(g.replay_graph[1])} jointly visible instances.
+    Repeated co-observation pairs recovered: ${n(g.native_graph[2])} → ${n(g.replay_graph[2])} of ${n(g.replay_graph[3])} distinct truth pairs.
+    In the repaired graph ${n(g.replay_graph[4])} emitted edges had contradictory evidence and ${n(g.replay_graph[5])} had too little evidence to score. Co-observation does not establish contact.</p>
+    ${g.revisit ? `<h4>Atrium return · actual recorded IDs</h4>
+    <p>${n(g.revisit.eligible)} of 5 fixtures were proved visible, out of view and seen again on both rovers.
+    ${!g.revisit.eligible ? "No bilateral return qualified; this is not a measured failure." : !g.revisit.recorded ?
+      "Recorded scene-ID history is unavailable." :
+      (g.revisit.recorded.before ? `Before the gap, ${n(g.revisit.recorded.before)} had a common ID. Of those, ${n(g.revisit.recorded.kept)} kept that same ID, ${n(g.revisit.recorded.changed)} switched ID and ${n(g.revisit.recorded.lost)} lost the shared ID.` :
+      "No common ID existed before the gap, so shared-ID retention cannot be measured.") + ` ${n(g.revisit.recorded.new)} first shared an ID on return.`}</p>${returnTable}` : ""}` : "";
+  const title = continuity+actualSummary+partSummary+boundarySummary+experiment+"<h4>Do the mapped entities represent real objects?</h4>";
+  if (!model.measured || !s || s.status !== "ready")
+    return title + "<p>" + escapeText(model.entity_sample_error || s?.reason || (model.terminal_sample
+      ? "No scored object report available yet for this recording." : "Scored at route completion against the objects visible at each capture.")) + "</p>";
+  const rows = Object.entries(s.local || {}).map(([robot,r]) =>
+    `<tr><th scope="row">${escapeText(robot)}</th><td>${n(r.detected_object_views)} / ${n(r.visible_object_views)}</td><td>${n(r.entity_object_views)} / ${n(r.visible_object_views)}</td><td>${pct(r.pair_precision)} / ${pct(r.pair_recall)}</td></tr>`).join("");
+  const c = s.collaborative || {};
+  const arms = s.part_shadow;
+  const linkArms = [["baseline","Pooled entity"],["symmetric","Separate parts, both rovers change view"],
+                    ["anchor","Separate parts, one rover may stay parked"],["additive","Keep existing links, add unclaimed part matches"]];
+  if (s.part_link_shadow?.layered) linkArms.push(["layered","Capture-local DINO + one unassigned part"]);
+  const partLinks = s.part_link_shadow && linkArms.every(([key]) => s.part_link_shadow[key]) ?
+    linkArms.map(([key,label]) => {
+      const row=s.part_link_shadow[key];
+      return `<tr><th scope="row">${label}</th><td>${n(row.recovered_shared_visible_objects)} / ${n(row.shared_visible_objects)}</td><td>${n(row.wrong_links)}</td><td>${n(row.spill_links)}</td><td>${n(row.structure_only_links)} / ${n(row.unscored_links)}</td></tr>`;
+    }).join("") : "";
+  const arm = v => `${n(v.correct_pairs)} / ${n(v.predicted_same_pairs)} predicted same-object pairs correct (${n(v.true_same_pairs)} true pairs); ${n(v.correct_links)} correct / ${n(v.wrong_links)} wrong accepted object links`;
+  const reviews=s.part_reviews;
+  const parts=reviews?.items?.map(item=>`<li>${item.members.map(m=>`${escapeText(m.robot_id)} · part ${escapeText(m.local_segment_id)}`).join(" ↔ ")} · parents ${item.parents_linked ? "linked" : "separate"}</li>`).join("");
+  return `${title}<div class="evaluation-table-wrap"><table><thead><tr><th>Rover</th><th>Visible object-views with a segment</th><th>With an entity ID</th><th>Same-object association precision / recall</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>Collaborative: ${n(c.recovered_shared_visible_objects)} / ${n(c.shared_visible_objects)} jointly visible objects recovered. Links: ${n(c.correct_links)} correct, ${n(c.wrong_links)} wrong, ${n(c.structure_only_links)} structure-only, ${n(c.unscored_links)} unknown.</p>
+    ${c.current_proposals ? `<p>Still proposed at route completion: ${n(c.current_proposals.correct)} same object, ${n(c.current_proposals.wrong)} different, ${n(c.current_proposals.structure_only)} structure-only, ${n(c.current_proposals.unscored)} unknown. These are compatible candidates, not active links; labels use each member’s retained observations, not just the displayed image pair.</p>` : ""}
+    ${evaluationCount(c.both_rovers_entity_support) !== null ? `<p>Of those jointly visible objects, ${n(c.both_rovers_segment_support)} had measured segments on both rovers; ${n(c.both_rovers_entity_support)} had local entity IDs on both.</p>` : ""}
+    ${arms?.guarded && arms?.baseline ? `<details><summary>Experimental part grouping · replay only</summary><p>Same captures and estimated poses, fresh shared graphs. This comparison does not change the live map.</p><p>Without part grouping: ${arm(arms.baseline)}.</p><p>With guarded part grouping: ${arm(arms.guarded)}.</p></details>` : ""}
+    ${partLinks ? `<details><summary>Match the parts both rovers saw · replay only</summary><p>Same captures and estimated poses; recorded local IDs do not change. The DINO + unassigned-part variant can give a temporary ID to a repeatedly seen part. No experimental link changes the live map.</p><div class="evaluation-table-wrap"><table><thead><tr><th>Matcher</th><th>Shared objects recovered</th><th>Wrong links</th><th>Links with mixed witness points</th><th>Structure / unknown links</th></tr></thead><tbody>${partLinks}</tbody></table></div><p>A mixed witness has at least 20% of its labeled points on a second modeled object at either end. A zero is not proof that every unlabelled pixel is correct.</p></details>` : ""}
+    ${reviews ? `<details><summary>Observed part correspondences · ${n(reviews.supported_count)}</summary><p>Repeated matches between measured surfaces, not a whole-object merge. Parent status comes from ${reviews.parent_basis === "route_end" ? "the original route-end map" : "the pooled replay"}.</p>${parts ? `<ul>${parts}</ul>` : "<p>No supported part pairs to display.</p>"}</details>` : ""}
+    <p>${n(s.frames)} capture-time poses · ${escapeText(s.identity_source)}. Scores use retained depth points on modeled, visible objects, not dense mask IoU. Missing identities count against recall; a wall-to-wall link is not an object match.</p>`;
+}
 function simulationEvaluationContent(model) {
   if (!model) return "";
   const measured = model.measured, coverage = model.coverage;
@@ -140,6 +250,7 @@ function simulationEvaluationContent(model) {
   return `<div class="evaluation-status"><span class="badge ${model.recorded || frozen ? "reference" : model.status === "ready" ? "healthy" : "pending"}">${state}</span><p title="${escapeText(reason)}">${escapeText(reason)}</p></div>
     <p class="panel-note evaluation-coverage">${model.recorded ? "Truth age at recording" : frozen ? "Truth age at trial end" : "Truth age"}: ${ageLabel(coverage.truth_age_s)} · Associated retained keyframes: ${count(coverage.associated)} / ${count(coverage.keyframes)} · Missing truth: ${count(coverage.missing)}</p>
     ${benchmarkContent(model)}
+    ${entityEvaluationContent(model)}
     <div class="evaluation-grid">
       <article class="evaluation-card"><h3>Cross-rover keyframe relative pose</h3><p class="evaluation-label">Translation / rotation RMSE</p><dl><div><dt>Confirmed</dt><dd>${pairMetric(confirmed)}<small>${count(confirmed.pairs)} scored pairs</small></dd></div><div><dt>Provisional</dt><dd>${pairMetric(provisional)}<small>${count(provisional.pairs)} scored pairs</small></dd></div></dl><p>Compared at each keyframe’s own capture time; not a simultaneous live robot-position measurement.</p></article>
       <article class="evaluation-card"><h3>Local baseline vs optimized map</h3><p class="evaluation-label">Same reference · ${count(opt.samples)} keyframes</p><dl><div><dt>Raw local poses</dt><dd>${metric(opt.raw_position_rmse_m, "m", opt.samples)}<small>${metric(opt.raw_rotation_rmse_deg, "°", opt.samples, 2)} rotation RMSE</small></dd></div><div><dt>Optimized poses</dt><dd>${metric(opt.optimized_position_rmse_m, "m", opt.samples)}<small>${metric(opt.optimized_rotation_rmse_deg, "°", opt.samples, 2)} rotation RMSE</small></dd></div></dl><p>Raw local poses use the current first-keyframe alignment. These are ground-truth errors, not graph solver cost; this is not a controlled PGO on/off experiment.</p></article>
@@ -479,6 +590,25 @@ function roverPoseLegend(robot, marker, source, showMarkers) {
 function candidateConstraint(candidate, snapshot) {
   return snapshot.constraints.find((constraint) => constraint.id === candidate.constraint_id || constraint.id === candidate.id || constraint.candidate_id === candidate.id);
 }
+function presentSharedIdentityCounts(snapshot, connected) {
+  const unavailable = reason=>({values:["—","—","—"],context:reason});
+  if (!connected) return unavailable("Coordinator disconnected. Current shared identities are unavailable.");
+  const x=snapshot.shared_identity_counts;
+  const fields=["confirmed_ids","source_local_ids","participating_rovers"];
+  if (!x || !fields.every(k=>Number.isSafeInteger(x[k]) && x[k]>=0))
+    return unavailable("Current shared-identity counts are unavailable.");
+  const prefix=snapshot.mode==="recorded_replay"?"Recorded map":snapshot.mode==="synthetic_demo"?"Synthetic demo":"Live map";
+  return {values:fields.map(k=>String(x[k])),context:prefix+" · Across the map, not just the camera view. Proposals and patch-only matches are not counted."};
+}
+
+function renderSharedIdentityCounts($, snapshot, connected) {
+  const {values,context}=presentSharedIdentityCounts(snapshot,connected);
+  for(const [i,id] of ["live-id-count","live-id-members","live-id-rovers","live-id-context"].entries()){
+    const node=$(id), value=i===3?context:values[i];
+    if(node && node.textContent!==value) node.textContent=value;
+  }
+}
+
 function activeEntityLink(link) {
   return Boolean(link.active && link.alignment_valid && link.compatible_current === true);
 }
@@ -711,6 +841,64 @@ function receivedImageAge(header, headerAt, snapshotAge, snapshotAt, displayedAt
     ? displayedImageAge({displayedAge: raw, displayedAt: headerAt}, displayedAt)
     : displayedImageAge({displayedAge: snapshotAge, displayedAt: snapshotAt}, displayedAt);
 }
+const cameraViews = Object.freeze({rgb:"RGB", sam:"SAM masks", segments:"Local segments", entities:"Local entity IDs",
+  shared_entity:"Shared entity IDs", dino:"DINO", dino_similarity:"DINO similarity", clip:"CLIP", depth:"Depth"});
+function initialCameraView(search) {
+  return new URLSearchParams(search).get("camera") === "shared_entity" ? "shared_entity" : "rgb";
+}
+function parseVisibleSharedIds(raw, truncated) {
+  if (typeof raw !== "string" || raw.length > 2048 || ![null, "0", "1"].includes(truncated)) return null;
+  try {
+    const ids = JSON.parse(raw);
+    if (!Array.isArray(ids) || ids.length > 64 || !ids.every(id => typeof id === "string" && /^[0-9a-f]{20}$/.test(id))) return null;
+    return {ids: [...new Set(ids)].sort(), truncated: truncated === "1"};
+  } catch { return null; }
+}
+// Compare only metadata from the two JPEGs on screen, not an inventory of
+// globally accepted links (most of those need not be visible in either image).
+function sharedCameraComparison(robots, cameras, connected, preview = true) {
+  const pair = robots.map(r => cameras.get(robotId(r)));
+  if (pair.length !== 2 || !pair.some(c => c?.view === "shared_entity")) return "";
+  if (!pair.every(c => c?.view === "shared_entity")) return "Select Shared entity IDs on both cameras to compare.";
+  if (!connected) return "Coordinator disconnected · comparison unavailable.";
+  if (!pair.every((c, i) => c.url && sharedCameraRevision(robots[i]) && c.session === robots[i].session_id &&
+        c.sharedRevision === sharedCameraRevision(robots[i]) && c.displayedSharedRevision === c.sharedRevision))
+    return preview ? "Waiting for both shared-ID frames." : "Preview paused · resume to load both frames.";
+  if (!pair.every(c => c.visibleSharedIds)) return "Visible IDs were not reported for both frames.";
+  const [left, right] = pair.map(c => c.visibleSharedIds);
+  const peer = new Set(right.ids), common = left.ids.filter(id => peer.has(id));
+  const limited = left.truncated || right.truncated;
+  const message = common.length ? `${limited ? "At least " : ""}${common.length} in common: ${common.join(" · ")}`
+    : limited ? "No common ID in the reported subset; lists are incomplete." : "No confirmed ID appears in both displayed frames.";
+  return `${preview ? "" : "Preview paused · "}${message}`;
+}
+function cameraLegend(view, mode, evidenceKind) {
+  if (view === "entities") return "Local IDs and colors belong to this rover only. Choose Shared entity IDs to compare across rovers.";
+  if (view !== "shared_entity") return "";
+  return "Shared = one confirmed ID and color across rovers. Local E… = this rover only; ? = uncertain; Unassigned = no local entity." +
+    (mode !== "recorded_replay" ? "" : evidenceKind === "capture_owners_v1"
+      ? " Recorded capture-time ownership masks; current confirmed links supply the shared colors."
+      : " No exact raster archived; recorded marks show measured support, not full masks.");
+}
+function sharedCameraRevision(robot) {
+  const rev = robot?.shared_entity_revision;
+  return typeof rev === "string" && rev.length ? rev : null;
+}
+function currentSharedReply(camera, expected, received, generation) {
+  return generation === camera.generation && camera.sharedRevision === expected && expected !== null && expected === received;
+}
+// The image-generation token covers pending fetch AND decode. Never let an old
+// overlay survive a coordinator unlink/session change, even with preview paused.
+function syncCameraContext(camera, robot, invalidate) {
+  const revision = sharedCameraRevision(robot), changed = camera.sharedRevision !== revision;
+  camera.sharedRevision = revision;
+  if (camera.session !== robot.session_id) {
+    camera.session = robot.session_id;
+    invalidate(camera, "New source session · waiting for selected view");
+  } else if (camera.view === "shared_entity" && changed) {
+    invalidate(camera, revision ? "Shared identities changed · waiting for updated overlay" : "Shared ID overlay unavailable for this session");
+  }
+}
 // Aborting fetch does not abort HTMLImageElement.decode() on its blob URL.
 // Race the full decode against the same deadline so Safari can retry a hung image.
 function abortableDecode(image, signal) {
@@ -735,13 +923,13 @@ function frameWarning(view, { mode, connected, preview, available, age, simulati
 }
 function imageCaption(robot, view, { mode, preview = true, available = false, age = null } = {}) {
   if (!available) return "No image for this view/session";
-  if (mode === "recorded_replay") return "Recorded observation · not live";
+  if (mode === "recorded_replay") return view === "shared_entity" ? "Recorded shared-ID projection · not live" : "Recorded observation · not live";
   const clock = currentComponent(robot, "health");
   if (clock.clock_mode === "simulation" && clock.simulation_clock_status === "paused_or_stalled")
     return "Last simulation frame · Gazebo paused or clock stopped";
   if (clock.clock_mode === "simulation" && clock.simulation_clock_status === "reset_restart_required")
     return "Previous simulation epoch · restart session after world reset";
-  const mapped = ["segments", "entities"].includes(view);
+  const mapped = ["segments", "entities", "shared_entity"].includes(view);
   const kind = view === "rgb" ? "Camera frame" : mapped ? "Last mapped overlay" : "Perception image";
   const label = finite(age) ? `${ageLabel(age)} old` : "age unknown";
   return `${preview ? "" : "Preview paused · "}${kind} · ${label}${mapped && mappingPaused(robot) ? " · mapping paused" : ""}`;
@@ -847,6 +1035,9 @@ function alignmentEvidence(snapshot) {
   } else if (active > 0 || anchors > 0) {
     title = anchors > 0 && active === 0 ? "Supplied alignment active" : "Cross-rover alignment active";
     next = "Object identity still needs its own aligned geometric and appearance evidence; alignment does not merge every segment.";
+    const refined = snapshot.stats?.graph?.rendezvous_refinement_edges;
+    if (Array.isArray(refined) && refined.length)
+      next += ` This pose solve also used ${refined.length} locally rechecked rendezvous measurements; they do not establish a new global alignment.`;
   } else if (verified === 0 && !eligible) {
     title = retrieved ? "First verified pair still needed" : "Waiting for overlapping keyframes";
     next = "Retrieval similarity is not alignment confidence. First establish a geometrically verified overlapping pair; repeated stationary frames do not replace that check.";
@@ -948,22 +1139,37 @@ class WorldViewer {
     // Only re-project traces when data, camera or viewport changed; idle polling
     // should not repaint hundreds of path vertices at display refresh rate.
     const viewKey = [width,height,ratio,...this.target,this.distance,this.pitch,this.yaw].join(",");
-    if (viewKey !== this.overlayViewKey || this.drawnOverlay !== this.overlay) {
+    if (viewKey !== this.overlayViewKey || this.drawnOverlay !== this.overlay || this.drawnGraph!==this.graph) {
       drawRoverOverlay(this.overlayCanvas, this.overlayContext, this.overlay, vp, width, height, ratio);
+      this.graphHits=this.graph?drawMapGraph(this.overlayContext,this.graph,vp,width/ratio,height/ratio,projectMarker):[];
+      this.drawnGraph=this.graph;
       this.overlayViewKey = viewKey; this.drawnOverlay = this.overlay;
     }
-    requestAnimationFrame(() => this.draw());
+    if (!this.drawOnDemand) requestAnimationFrame(() => this.draw());
   }
 }
 const normalize = (v) => { const length = Math.hypot(...v) || 1; return v.map((n) => n / length); };
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const dot = (a, b) => a.reduce((sum, value, i) => sum + value * b[i], 0);
 
+function floorPatchEvidence(rows, open = false) {
+  if (!Array.isArray(rows)) return "";
+  const valid = rows.slice(0, 16).filter(p => p?.reason === "competing_floor_footprints" &&
+    Array.isArray(p.local_ids) && p.local_ids.length === 2 && Array.isArray(p.robot_ids) &&
+    p.robot_ids.length === 2 && p.robot_ids[0] !== p.robot_ids[1] &&
+    Number.isSafeInteger(p.capture_pairs) && p.capture_pairs >= 2);
+  if (!valid.length) return "";
+  return `<details class="evidence-card" data-floor-patches${open ? " open" : ""}><summary>Measured floor overlaps · ${valid.length} patch pair(s)</summary>
+    <p>Both rovers measured the same patch of floor. The evidence does not yet identify one whole floor: more than one local footprint fits. These pairs are not shared IDs.</p>
+    ${valid.map(p => `<p>${p.local_ids.map((id,i) => escapeText(p.robot_ids[i]) + " / " + escapeText(id)).join(" ↔ ")} · ${p.capture_pairs} supporting capture pairs</p>`).join("")}</details>`;
+}
+
 function evidenceRenderKey(state) {
   // Camera ages change every poll; unchanged evidence must not replace focused
   // buttons/details in the DOM while an operator is reading or clicking them.
   return JSON.stringify([state.candidates, state.constraints, state.global_entities,
-    state.entity_links, state.events, state.stats, state.mode, state.shadow_mode,
+    (state.robots||[]).map(r=>[r.robot_id,r.session_id,r.alignment_state]), state.shared_identity_counts,
+    state.entity_links, state.floor_patch_overlaps, state.events, state.stats, state.mode, state.shadow_mode,
     state.alignment_evidence, state._dashboard?.commands_enabled]);
 }
 
@@ -986,30 +1192,88 @@ function selectedWitness(member, remembered) {
 }
 function witnessImage(linkId, member, view) {
   if (!view) return '<p class="witness-meta">No retained keyframe for this source.</p>';
-  const caption = `Frame ${view.frame_id} · surface IDs: ${(view.surface_ids || []).join(", ") || "none"}`;
+  const caption = `Frame ${view.frame_id} · surface IDs: ${(view.surface_ids || []).join(", ") || "none"}` +
+    (view.late_bound_surfaces?.length ? ` · later local ID evidence: ${view.late_bound_surfaces.join(", ")}` : "");
   const img = view.projected_points > 0
     ? `<img alt="Recorded RGB with projected support for ${escapeText(member.robot_id)} entity ${escapeText(member.local_id)}" src="${escapeText(identityUrl(linkId, member.id, view.frame_id))}.jpg">`
     : '<p class="witness-meta">No projected surface support for this keyframe.</p>';
   return `<figure class="witness-image">${img}<figcaption class="witness-meta">${escapeText(caption)}</figcaption></figure>`;
 }
+function displayableIdentityPairs(detail) {
+  return (detail.capture_examples || []).filter(row => detail.members.length === 2 &&
+    Array.isArray(row?.frames) && row.frames.length === 2 && row.frames.every((id,i) =>
+      detail.members[i].views?.some(v => v.frame_id === id && v.projected_points > 0)));
+}
+function boundaryGeometry(detail) {
+  const b=detail?.current_boundary, g=b?.geometry;
+  if (!detail?.merged || !detail.active || !detail.alignment_valid || detail.state!=="accepted" ||
+      detail.evidence_scope!=="current" || b?.kind!=="sparse_current_owner_support_v1" ||
+      evaluationCount(b.revision)===null || g?.frame!=="shared_world" || g.units!=="m" || g.limit!==512 ||
+      !Array.isArray(g.points) || !g.points.length || g.points.length>512 ||
+      evaluationCount(b.cells)===null || g.points.length>b.cells) return null;
+  return g.points.every(p=>Array.isArray(p) && p.length===4 &&
+    p.slice(0,3).every(x=>Number.isFinite(x) && Math.abs(x)<=1e5) &&
+    Number.isInteger(p[3]) && p[3]>=0 && p[3]<=3) ? g : null;
+}
+function measuredSurfacePly(detail) {
+  const g=boundaryGeometry(detail);
+  if (!g) return null;
+  const colors=["160 160 160","255 196 80","66 224 207","244 80 118"];
+  return ["ply","format ascii 1.0","comment units meters; coordinate frame shared_world",
+    "comment map revision "+detail.current_boundary.revision,
+    "comment support_state: 0 tentative, 1 corroborated on one rover, 2 bilateral, 3 disputed",
+    "element vertex "+g.points.length,"property float x","property float y","property float z",
+    "property uchar red","property uchar green","property uchar blue","property uchar support_state","end_header",
+    ...g.points.map(p=>p.slice(0,3).map(x=>x.toFixed(6)).join(" ")+" "+colors[p[3]]+" "+p[3])].join("\n")+"\n";
+}
 function identityContent(detail, remembered) {
+  const pairs = displayableIdentityPairs(detail);
+  const selected = detail.members.map((m,i) => {
+    const saved = remembered.get(m.id);
+    return selectedWitness(m, m.views?.some(v => v.frame_id === saved) ? saved : pairs[0]?.frames[i]);
+  });
+  const pairIndex = pairs.findIndex(p => p.frames.every((fid,i) => selected[i]?.frame_id === fid));
+  const pairing = pairs.length ? `<label>Compare matched captures <select data-witness-pair>
+    ${pairIndex < 0 ? '<option value="" selected>Individually selected · not a recorded pair</option>' : ""}
+    ${pairs.map((p,i) => `<option value="${i}" ${i===pairIndex?"selected":""}>Pair ${i+1} · fine overlap ${numberLabel(p.fine_overlap)} · DINO ${numberLabel(p.dino)}</option>`).join("")}
+    </select></label><p class="inspector-note">${pairIndex < 0 ? "No pair score for this combination of views." : "The selected pair’s scores refer to the highlighted surface evidence, not the whole scene."}</p>`
+    : '<p class="inspector-note">Individual witness views. An exact matched capture pair is not available for this recording.</p>';
   const cards = detail.members.map((member, index) => {
-    const view = selectedWitness(member, remembered.get(member.id));
+    const view = selected[index];
     return `<section class="witness-card"><h3>${escapeText(member.robot_id || "Unknown rover")} · local entity ${escapeText(member.local_id ?? "—")}</h3>
       <p class="witness-meta">Session ${escapeText(member.session_id || "not retained")}<br>Member ${escapeText(member.id)}</p>
-      <p>${member.distinct_views ? "Distinct viewpoints recorded" : "Distinct viewpoints not confirmed"}</p>
+      <p>${member.id === detail.held_member ? "One measured view, directly registered to the other rover" : member.distinct_views ? "Distinct viewpoints recorded" : "Distinct viewpoints not confirmed"}</p>
       ${view ? `<label>Recorded witness<select data-witness-member="${index}">${member.views.map(v => `<option value="${escapeText(v.frame_id)}"${v === view ? " selected" : ""}>${escapeText(witnessOption(member, v))}</option>`).join("")}</select></label>` : ""}
       <div data-witness-image>${witnessImage(detail.id, member, view)}</div></section>`;
   }).join("");
   const reasons = (detail.blocking_reasons || []).map(reason => `<li>${escapeText(reason)}</li>`).join("");
   const { corroboration_translation: movement, corroboration_rotation_deg: turn } = detail.thresholds || {};
+  const rgbdCertificate = detail.confirmation_method === "capture_rgbd";
+  const boundary=detail.current_boundary;
+  const sparse=detail.merged && detail.active && detail.alignment_valid && detail.evidence_scope==="current"
+    && boundary?.kind==="sparse_current_owner_support_v1" ? `<section class="inspector-note" data-current-boundary><h4>Current measured 3-D surface support</h4>
+    <p>${evaluationCount(boundary.corroborated) ?? "—"} of ${evaluationCount(boundary.cells) ?? "—"} sampled cells have support from distinct viewpoints
+    (${evaluationCount(boundary.bilateral) ?? "—"} across rovers, ${evaluationCount(boundary.single_source) ?? "—"} from one rover only).
+    ${evaluationCount(boundary.tentative) ?? "—"} tentative; ${evaluationCount(boundary.disputed) ?? "—"} disputed by another shared ID.</p>
+    <p>Measured hits must lie in the same ${numberLabel(100*boundary.cell_m,1)} cm cell, within ${numberLabel(100*boundary.max_hit_gap_m,1)} cm,
+    with camera centers at least ${numberLabel(100*boundary.min_baseline_m,0)} cm apart. Repeated stationary frames do not confirm a surface.
+    Missing depth or an unassigned segment is not a vote against it.</p>
+    ${Object.entries(boundary.coverage || {}).map(([robot,c])=>`<p>${escapeText(robot)}:
+      ${evaluationCount(c.scanned) ?? "—"} / ${evaluationCount(c.retained) ?? "—"} retained captures checked, ${evaluationCount(c.owner_captures) ?? "—"} with this owner;
+      ${evaluationCount(c.owner_points_sampled) ?? "—"} / ${evaluationCount(c.owner_points_available) ?? "—"} retained owner points sampled in those captures.</p>`).join("")}
+    <p>Snapshot of sparse retained points (map revision ${evaluationCount(boundary.revision) ?? "—"}), not a dense mask, accuracy score or new identity decision.
+    Refresh to use newly retained captures, current membership and the latest estimated poses.</p>
+    ${boundaryGeometry(detail) ? `<button type="button" data-download-surface>Download measured surface (.ply)</button>
+    <p>${boundary.geometry.points.length} measured points in shared-world meters: gray = tentative,
+    gold = confirmed on one rover, teal = confirmed across rovers, pink = disputed. No surface is filled in.</p>` : ""}</section>` : "";
   return `<p><strong>${detail.merged ? "Shared identity active" : "Not merged"}</strong> · ${escapeText(detail.state || "unknown")} · ${detail.alignment_valid ? "alignment valid" : "alignment unavailable"}</p>
     <div class="evidence-metrics"><span>DINO ${numberLabel(detail.dino)}</span><span>CLIP ${numberLabel(detail.clip)}</span><span>3D overlap ${numberLabel(detail.overlap)}</span></div>
+    ${evaluationCount(detail.capture_pairs) !== null ? `<p>Compatible capture pairs: ${detail.capture_pairs}. Best fine-scale overlap: ${numberLabel(detail.best_capture_overlap)}.</p>` : ""}
     ${detail.evidence_scope === "last_compatible" ? '<p class="robot-warning">Historical evidence from the last compatible comparison. These scores do not establish a current match.</p>' : ''}
     ${reasons ? `<h3>What blocks automatic linking?</h3><ul class="identity-blockers">${reasons}</ul>` : ""}
-    ${finite(movement) && finite(turn) ? `<p class="inspector-note">Each rover needs two visibly different contributing views with a pose change of at least ${numberLabel(movement)} m or ${numberLabel(turn, 1)}°. Repeated parked frames don’t corroborate identity.</p>` : ""}
+    ${detail.confirmation_method === "registered_held_view" ? '<p class="inspector-note">One rover saw this object in a single usable capture. That camera pair had a direct, corroborated RGB-D registration; a different viewpoint on the other rover confirmed the object. This is not two object observations on both sides.</p>' : rgbdCertificate ? '<p class="inspector-note">RGB-D object match: measured points agree with the other camera’s color, depth and object support in both directions. This requires two separate captures from each rover and a viewpoint change on at least one. A matched part does not give its shared ID to neighboring pixels.</p>' : finite(movement) && finite(turn) ? `<p class="inspector-note">Each rover needs two visibly different contributing views with a pose change of at least ${numberLabel(movement)} m or ${numberLabel(turn, 1)}°. Repeated parked frames don’t corroborate identity.</p>` : ""}
     <p class="inspector-note">${escapeText(detail.support_note || "Marks are projected surface samples, not full segmentation masks. These are recorded frames, not live cameras.")}</p>
-    <div class="witness-grid">${cards || "<p>Source evidence is no longer available.</p>"}</div>`;
+    ${sparse}${pairing}<div class="witness-grid">${cards || "<p>Source evidence is no longer available.</p>"}</div>`;
 }
 
 // Only an explicit open/refresh requests details. Closing or changing links
@@ -1063,10 +1327,18 @@ function installIdentityInspector($, getSnapshot) {
   function checkSnapshot() {
     if (!snapshotReady) { snapshotReady = true; followHash(); }
     if (!dialog.open || !detail || $("identity-reload").disabled) return;
-    const current = identityLinkSignature(getSnapshot(), linkId);
-    if (current === null || current !== signature) status.textContent = current === null
-      ? "This link is no longer in the latest snapshot. Showing previously loaded evidence."
-      : "The proposal changed. Showing the snapshot you opened; refresh to compare current evidence.";
+    const state=getSnapshot(), current = identityLinkSignature(state, linkId);
+    if (current === null || current !== signature) {
+      body.querySelector?.("[data-current-boundary]")?.remove();
+      status.textContent = current === null
+        ? "This link is no longer in the latest snapshot. Showing previously loaded evidence."
+        : "The proposal changed. Showing the snapshot you opened; refresh to compare current evidence.";
+    } else if (detail.current_boundary && Number.isSafeInteger(state.revision) &&
+               state.revision !== detail.current_boundary.revision) {
+      const download=body.querySelector?.("[data-download-surface]");
+      if(download)download.disabled=true;
+      status.textContent = "The map has changed since this surface-support snapshot. Refresh to use current geometry.";
+    }
   }
   function openLink(id) {
     if (dialog.open && linkId === id) return;
@@ -1088,6 +1360,22 @@ function installIdentityInspector($, getSnapshot) {
   });
   $("identity-close").addEventListener("click", () => dialog.close());
   $("identity-reload").addEventListener("click", load);
+  body.addEventListener("click", event=>{
+    if(!event.target.closest("[data-download-surface]") || !dialog.open || !detail) return;
+    const state=getSnapshot();
+    if(identityLinkSignature(state,linkId)!==signature || state.revision!==detail.current_boundary?.revision ||
+       !/^[0-9a-f]{20}$/.test(linkId) || $("identity-reload").disabled) {checkSnapshot();return;}
+    const data=measuredSurfacePly(detail);
+    if(!data)return;
+    const url=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));
+    const a=document.createElement("a");
+    try {
+      a.href=url;a.download=`crossmaps-link-${linkId}-r${state.revision}.ply`;
+      document.body.appendChild(a);a.click();
+    } finally {
+      a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+  });
   dialog.addEventListener("close", () => {
     if (dialog.open) return;
     reader.cancel();
@@ -1099,11 +1387,28 @@ function installIdentityInspector($, getSnapshot) {
     Array.from(document.querySelectorAll("[data-inspect-identity]")).find(el => el.dataset.inspectIdentity === previous)?.focus({ preventScroll: true });
   });
   body.addEventListener("change", event => {
+    const paired = event.target.closest("[data-witness-pair]");
+    if (paired && detail && paired.value !== "") {
+      const pair = displayableIdentityPairs(detail)[Number(paired.value)];
+      if (pair?.frames?.length === 2) {
+        detail.members.forEach((m,i) => remembered.set(m.id,pair.frames[i]));
+        body.innerHTML = identityContent(detail, remembered);
+        checkSnapshot();
+        body.querySelector("[data-witness-pair]")?.focus();
+      }
+      return;
+    }
     const select = event.target.closest("[data-witness-member]");
     const member = select && detail?.members[Number(select.dataset.witnessMember)];
     if (!member) return;
     remembered.set(member.id, select.value);
-    select.closest(".witness-card").querySelector("[data-witness-image]").innerHTML = witnessImage(linkId, member, selectedWitness(member, select.value));
+    if (detail.capture_examples?.length) {
+      body.innerHTML = identityContent(detail, remembered);
+      checkSnapshot();
+      body.querySelector(`[data-witness-member="${Number(select.dataset.witnessMember)}"]`)?.focus();
+    } else {
+      select.closest(".witness-card").querySelector("[data-witness-image]").innerHTML = witnessImage(linkId, member, selectedWitness(member, select.value));
+    }
   });
   body.addEventListener("error", event => {
     if (!event.target.matches?.(".witness-image img")) return;
@@ -1113,15 +1418,81 @@ function installIdentityInspector($, getSnapshot) {
   return { checkSnapshot, reset() { reader.cancel(); if (dialog.open) dialog.close(); detail = null; remembered.clear(); body.replaceChildren(); } };
 }
 
+function sceneRelationPreview(g) {
+  const edges = g.edges.slice(0,5);
+  if (!edges.length) return "<p>No pair has yet been observed together in two retained captures.</p>";
+  const captures = new Map(g.captures.map(c=>[c.id,c]));
+  const rows = edges.map(e => {
+    const witnesses = (e.witnesses || []).map(w=>captures.get(w)).filter(Boolean);
+    return `<tr><td>${escapeText(e.source)} ↔ ${escapeText(e.target)}</td><td>${escapeText(e.capture_count)}</td><td>${witnesses.map(c=>escapeText(c.robot_id)+" · "+escapeText(c.id)).join("<br>")}</td></tr>`;
+  }).join("");
+  return `<details><summary>Inspect co-observations (${edges.length} most witnessed)</summary><div class="evaluation-table-wrap"><table><thead><tr><th>Graph ID pair</th><th>Captures together</th><th>Example captures</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+}
+
+function patchEvidenceTable(patches) {
+  if (!patches?.relations?.length) return "<p>No separately corroborated cross-rover surface patches at this revision.</p>";
+  const rows=patches.relations.slice(0,12).map(e=>{
+    const label=(e.endpoints || []).map(x=>escapeText(x.robot_id)+" · "+escapeText(x.segment_id)).join(" ↔ ");
+    const pairs=(e.witnesses || []).map(w=>`${w.support_indices?.[0]?.length??0} measured pairs · ${(w.frames || []).map(escapeText).join(" ↔ ")}`).join("<br>");
+    const later=new Set((e.reobservations || []).map(x=>x.frame).filter(Boolean)).size;
+    return `<tr><th scope="row">${label}<small>${escapeText(e.id)}</small></th><td>${pairs}</td><td>${later} additional capture${later===1?"":"s"}</td></tr>`;
+  }).join("");
+  return `<details><summary>Matched surface patches · ${patches.relations.length}</summary><p>The rovers measured the same part in separate views. Only the listed point samples correspond; the two segments and their parent objects keep their own IDs unless independently linked.</p><div class="evaluation-table-wrap"><table><thead><tr><th>Local segments · patch link ID</th><th>Supporting capture pairs</th><th>Patch seen again</th></tr></thead><tbody>${rows}</tbody></table></div><p>Showing up to 12 links; download the graph for all retained point indices.</p></details>`;
+}
+
+function installSceneInspector($) {
+  const dialog = $("scene-inspector"), body = $("scene-content"), download = $("scene-download");
+  let fetchId = 0, url = null;
+  function clear() {
+    fetchId++;
+    if (url) URL.revokeObjectURL(url);
+    url = null; download.hidden = true; download.removeAttribute("href"); body.replaceChildren();
+  }
+  $("scene-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", clear);
+  $("scene-open").addEventListener("click", async () => {
+    clear(); const id = fetchId;
+    dialog.showModal(); $("scene-status").textContent = "Reading measured objects and their witnesses…";
+    try {
+      const resp = await fetch("/api/scene-graph", {cache:"no-store", signal:AbortSignal.timeout(12000)});
+      if (!resp.ok) throw new Error("The map changed or is busy. Close and reopen to retry.");
+      const g = await resp.json();
+      if (id !== fetchId || !dialog.open) return;
+      const c = g.coverage;
+      $("scene-status").textContent = `Revision ${g.revision} · ${c.retained_captures} captures · ${g.nodes.length} nodes (${c.shared_nodes} shared) · ${g.edges.length} co-observed pairs.`;
+      const preview = [...g.nodes].sort((a,b) => Number(b.scope === "shared")-Number(a.scope === "shared") || b.capture_count-a.capture_count).slice(0,12);
+      const rows = preview.map(n => `<tr><th scope="row">${escapeText(n.scope)}<small>${escapeText(n.id)}</small></th><td>${n.members.map(m=>escapeText(m.robot_id)+" · "+escapeText(m.local_id)).join("<br>")}</td><td>${escapeText(n.capture_count)}</td></tr>`).join("");
+      body.innerHTML = `<p>Nodes are object or surface hypotheses, not object labels. A relation means both were measured in at least two captures. It does not mean “touching” or “on top of.”</p>
+        <p>${escapeText(g.local_equivalences.length)} supported local ID repairs · ${escapeText(g.pending_equivalences.length)} unresolved conflicts. Source IDs and capture witnesses are retained in the download.</p>
+        <div class="evaluation-table-wrap"><table><thead><tr><th>Graph ID</th><th>Source IDs</th><th>Captures</th></tr></thead><tbody>${rows}</tbody></table></div>
+        ${patchEvidenceTable(g.surface_correspondences)}${sceneRelationPreview(g)}<p>Showing ${preview.length} nodes. ${escapeText(c.edges_omitted)} additional relation pairs omitted by the export limit. Snapshot taken when opened.</p>`;
+      url = URL.createObjectURL(new Blob([JSON.stringify(g)], {type:"application/json"}));
+      download.href = url; download.hidden = false;
+    } catch (err) {
+      if (id === fetchId) $("scene-status").textContent = err.message;
+    }
+  });
+}
+
 function startDashboard() {
   let lastEvidenceKey = null;
   const $ = (id) => document.getElementById(id);
   let snapshot = normalizeSnapshot({}), snapshotAt = null, source = "combined", preview = true, connected = false, pollBusy = false, sequence = 0, robotKey = "", lastRenderKey = "";
   const cameraState = new Map();
+  const initialView = initialCameraView(window.location.search);
   const inspector = installIdentityInspector($, () => snapshot);
+  installSceneInspector($);
   const decisionHistory = installDecisionHistory($);
+  const clipSearch=installClipSearch($,()=>snapshot,()=>connected,canvas=>{
+    const v=new WorldViewer(canvas);v.drawOnDemand=true;
+    const redraw=()=>{if(!canvas.hidden)v.draw();};
+    for(const name of ["pointermove","wheel"])canvas.addEventListener(name,redraw,{passive:true});
+    if(typeof ResizeObserver!=="undefined")new ResizeObserver(redraw).observe(canvas);
+    return v;
+  });
   let viewer;
   try { viewer = new WorldViewer($("world"), $("map-poses")); } catch (error) { notify(error.message, true); }
+  const graphView=installMapGraph($,()=>snapshot,()=>connected,()=>source,()=>viewer);
   function notify(message, error = false) { $("notice").hidden = false; $("notice").textContent = message; $("notice").classList.toggle("error", error); }
   async function command(payload, { quiet = false, refresh = true } = {}) {
     if (!connected || !snapshot._dashboard?.commands_enabled) throw new Error("Commands are available only from a connected local dashboard.");
@@ -1141,22 +1512,35 @@ function startDashboard() {
     camera.generation++; camera.controller?.abort();
     if (camera.url) URL.revokeObjectURL(camera.url);
     camera.url = null; camera.displayedAge = null; camera.displayedAt = null;
+    camera.visibleSharedIds = null; camera.displayedSharedRevision = null;
     const img = camera.card.querySelector("img"); img.hidden = true; img.removeAttribute("src");
     camera.card.querySelector(".camera-placeholder").hidden = false;
     camera.card.querySelector(".camera-placeholder").textContent = message;
     camera.card.querySelector("[data-image-status]").textContent = message;
     camera.card.querySelector("[data-image-age]").textContent = "No image for this view/session";
     camera.card.querySelector("[data-frame-warning]").hidden = true;
+    refreshSharedComparison();
+  }
+  function refreshSharedComparison() {
+    const text = sharedCameraComparison(snapshot.robots, cameraState, connected, preview);
+    const output = $("shared-camera-ids"), wrap = $("shared-camera-comparison");
+    if (output.textContent !== text) output.textContent = text;
+    wrap.hidden = !text;
   }
   function refreshCameraCaptions() {
+    refreshSharedComparison();
     for (const robot of snapshot.robots) {
       const camera = cameraState.get(robotId(robot));
       if (!camera) continue;
       const data = {mode: snapshot.mode, connected, preview, available: Boolean(camera.url), age: displayedImageAge(camera, performance.now()),
         simulationClock: currentComponent(robot, "health").clock_mode === "simulation" ? currentComponent(robot, "health").simulation_clock_status : null};
-      camera.card.querySelector("[data-image-age]").textContent = connected ? imageCaption(robot, camera.view, data) : "Coordinator disconnected · last received frame";
+      camera.card.querySelector("[data-image-age]").textContent = connected ? imageCaption(robot, camera.view, data)
+        : camera.url ? "Coordinator disconnected · last received frame" : "Coordinator disconnected";
       const badge = camera.card.querySelector("[data-frame-warning]");
       badge.textContent = frameWarning(camera.view, data); badge.hidden = !badge.textContent;
+      const key = camera.card.querySelector("[data-identity-key]"), legend = cameraLegend(camera.view, snapshot.mode, robot.recorded_ownership_kind);
+      if (key.textContent !== legend) key.textContent = legend;
+      key.hidden = !legend;
     }
   }
   function ensureCameras() {
@@ -1164,7 +1548,7 @@ function startDashboard() {
     if (key === robotKey) {
       for (const robot of snapshot.robots) {
         const camera = cameraState.get(robotId(robot));
-        if (camera && camera.session !== robot.session_id) { camera.session = robot.session_id; invalidateCamera(camera, "New source session · waiting for selected view"); }
+        if (camera) syncCameraContext(camera, robot, invalidateCamera);
       }
       return;
     }
@@ -1173,11 +1557,18 @@ function startDashboard() {
     cameraState.clear();
     $("source-tabs").innerHTML = '<button data-source="combined">Combined</button>' + snapshot.robots.map((robot) => `<button data-source="${escapeText(robotId(robot))}">Rover ${escapeText(robotId(robot))}</button>`).join("");
     if (source !== "combined" && !snapshot.robots.some((robot) => robotId(robot) === source)) source = "combined";
-    $("cameras").innerHTML = snapshot.robots.map((robot, i) => `<article class="camera-card" data-robot="${escapeText(robotId(robot))}"><div class="camera-header"><strong><i class="source-dot ${i % 2 ? "violet" : ""}"></i> Rover ${escapeText(robotId(robot))}</strong><div class="camera-controls"><select aria-label="Rover ${escapeText(robotId(robot))} camera view"><option value="rgb">RGB</option><option value="sam">SAM masks</option><option value="segments">Segments</option><option value="entities">Entities</option><option value="dino">DINO</option><option value="dino_similarity">DINO similarity</option><option value="clip">CLIP</option><option value="depth">Depth</option></select><button data-expand>Expand</button></div></div><div class="camera-image"><img alt="Rover ${escapeText(robotId(robot))} camera" hidden><span class="camera-placeholder">Waiting for first image</span><span class="frame-warning" data-frame-warning hidden></span></div><div class="camera-caption"><span data-image-status>Not received</span><span data-image-age></span></div></article>`).join("");
+    $("cameras").innerHTML = snapshot.robots.map((robot, i) => `<article class="camera-card" data-robot="${escapeText(robotId(robot))}"><div class="camera-header"><strong><i class="source-dot ${i % 2 ? "violet" : ""}"></i> Rover ${escapeText(robotId(robot))}</strong><div class="camera-controls"><select aria-label="Rover ${escapeText(robotId(robot))} camera view">${Object.entries(cameraViews).map(([value,label])=>`<option value="${value}">${label}</option>`).join("")}</select><button data-expand>Expand</button></div></div><div class="camera-image"><img alt="Rover ${escapeText(robotId(robot))} camera" hidden><span class="camera-placeholder">Waiting for first image</span><span class="frame-warning" data-frame-warning hidden></span></div><div class="camera-caption"><span data-image-status>Not received</span><span data-image-age></span></div><p class="camera-identity-key" data-identity-key hidden></p></article>`).join("");
     for (const card of $("cameras").querySelectorAll(".camera-card")) {
-      const id = card.dataset.robot, camera = { card, view: "rgb", busy: false, generation: 0, url: null,
-        session: snapshot.robots.find((robot) => robotId(robot) === id)?.session_id, displayedAge: null, displayedAt: null }; cameraState.set(id, camera);
-      card.querySelector("select").addEventListener("change", (event) => { camera.view = event.target.value; invalidateCamera(camera, preview ? "Loading selected view…" : "Preview paused · resume to load selected view"); });
+      const id = card.dataset.robot, robot = snapshot.robots.find(r => robotId(r) === id);
+      const camera = { card, view: initialView, busy: false, generation: 0, url: null,
+        session: robot?.session_id, sharedRevision: sharedCameraRevision(robot), displayedAge: null, displayedAt: null }; cameraState.set(id, camera);
+      card.querySelector("select").value = initialView;
+      card.querySelector("select").addEventListener("change", (event) => {
+        camera.view = event.target.value;
+        const unavailable = camera.view === "shared_entity" && camera.sharedRevision === null;
+        invalidateCamera(camera, unavailable ? "This coordinator has no shared-ID camera view. Restart it with the updated code to enable it." : preview ? "Loading selected view…" : "Preview paused · resume to load selected view");
+        refreshCameraCaptions();
+      });
       card.querySelector("[data-expand]").addEventListener("click", () => fullscreen(card.querySelector(".camera-image")));
     }
     for (const id of ["anchor-robot", "anchor-reference"]) { const previous = $(id).value; $(id).innerHTML = snapshot.robots.map((robot) => `<option value="${escapeText(robotId(robot))}">Rover ${escapeText(robotId(robot))}</option>`).join(""); if (snapshot.robots.some((robot) => robotId(robot) === previous)) $(id).value = previous; }
@@ -1185,29 +1576,39 @@ function startDashboard() {
   }
   async function refreshCamera(id, camera) {
     if (!preview || !connected || document.hidden || camera.busy) return;
-    camera.busy = true; const generation = camera.generation, view = camera.view, sampledAt = snapshotAt;
+    if (camera.view === "shared_entity" && camera.sharedRevision === null) return;
+    camera.busy = true; const generation = camera.generation, view = camera.view, sampledAt = snapshotAt, expectedRevision = camera.sharedRevision;
     const sourceAge = imageAge(snapshot.robots.find((robot) => robotId(robot) === id) || {}, view);
     const controller = new AbortController(); camera.controller = controller;
     const timeout = setTimeout(() => controller.abort(), 7000); let url;
     try {
       const response = await fetch(`/api/image?robot=${encodeURIComponent(id)}&view=${encodeURIComponent(view)}&seq=${sequence++}`, { cache: "no-store", signal: controller.signal });
       const header = response.headers.get("X-CrossMaps-Image-Age-S"), headerAt = performance.now();
-      if (!response.ok) { const error = new Error(response.status === 404 ? "No image yet for this view/session" : `Image unavailable (${response.status})`); error.missing = response.status === 404; throw error; }
+      if (!response.ok) { const error = new Error(response.status === 404 ? view === "shared_entity"
+        ? "No shared-ID projection for this view/session yet" : "No image yet for this view/session" : `Image unavailable (${response.status})`); error.missing = response.status === 404; throw error; }
+      const receivedRevision = response.headers.get("X-CrossMaps-Identity-Revision");
+      if (view === "shared_entity" && !currentSharedReply(camera, expectedRevision, receivedRevision, generation))
+        throw new Error("Identity revision changed · waiting for synchronized overlay");
       const blob = await response.blob(); if (!blob.type.startsWith("image/")) throw new Error("Invalid camera response");
       url = URL.createObjectURL(blob); const decoded = new Image(); decoded.src = url; await abortableDecode(decoded, controller.signal);
       if (generation !== camera.generation || !preview || !connected) return;
+      if (view === "shared_entity" && !currentSharedReply(camera, expectedRevision, receivedRevision, generation)) return;
       const img = camera.card.querySelector("img"), old = camera.url; img.src = url; img.hidden = false; camera.url = url; url = null; if (old) URL.revokeObjectURL(old);
+      camera.displayedSharedRevision = view === "shared_entity" ? receivedRevision : null;
+      camera.visibleSharedIds = view === "shared_entity" ? parseVisibleSharedIds(
+        response.headers.get("X-CrossMaps-Visible-Shared-Ids"), response.headers.get("X-CrossMaps-Visible-Shared-Ids-Truncated")) : null;
       camera.displayedAt = performance.now(); camera.displayedAge = receivedImageAge(header, headerAt, sourceAge, sampledAt, camera.displayedAt);
-      camera.card.querySelector(".camera-placeholder").hidden = true; camera.card.querySelector("[data-image-status]").textContent = `${camera.view.toUpperCase()} · ${decoded.naturalWidth} × ${decoded.naturalHeight}`;
+      camera.card.querySelector(".camera-placeholder").hidden = true; camera.card.querySelector("[data-image-status]").textContent = `${cameraViews[camera.view]} · ${decoded.naturalWidth} × ${decoded.naturalHeight}`;
       refreshCameraCaptions();
     } catch (error) {
       if (generation === camera.generation) {
-        if (error.missing) invalidateCamera(camera, error.message);
+        if (error.missing || view === "shared_entity") invalidateCamera(camera, error.name === "AbortError" ? "Shared ID overlay request timed out" : error.message);
         else if (preview) { camera.card.querySelector("[data-image-status]").textContent = error.name === "AbortError" ? "Image request timed out · keeping last frame" : error.message; if (camera.card.querySelector("img").hidden) camera.card.querySelector(".camera-placeholder").textContent = error.message; }
       }
     } finally { if (url) URL.revokeObjectURL(url); clearTimeout(timeout); camera.busy = false; }
   }
   function renderMap() {
+    graphView.refresh();
     for (const button of $("source-tabs").querySelectorAll("button")) button.classList.toggle("active", button.dataset.source === source);
     const showProvisional = $("show-provisional").checked, showMarkers = $("show-rovers").checked;
     const roverOverlay = buildRoverOverlay(snapshot, source, { showProvisional, showMarkers, showTrails: $("show-trails").checked, connected });
@@ -1251,7 +1652,8 @@ function startDashboard() {
     const anchorCards = snapshot.constraints.filter((constraint) => constraint.kind === "anchor" && constraint.active).map((constraint) => `<article class="evidence-card"><div class="evidence-title"><strong>Rover ${escapeText(constraint.robot_id || constraint.source)} → ${escapeText(constraint.reference_robot_id || constraint.target)}</strong><span class="badge supplied">Supplied anchor</span></div><p>Operator-provided alignment. This is not an automatic geometric match.</p><details data-key="${escapeText(constraint.id)}"><summary>Inspect supplied transform</summary><pre>${escapeText(JSON.stringify({ T_reference_local: constraint.T_reference_local, T_target_source: constraint.T_target_source }, null, 2))}</pre></details><div class="evidence-actions"><button data-action="reject_constraint" data-id="${escapeText(constraint.id)}">Undo supplied anchor</button></div></article>`).join("");
     const candidateCards = orderedCandidates(snapshot).slice(0, 100).map((candidate) => {
       const verification = candidate.verification || {}, constraint = candidateConstraint(candidate, snapshot), transform = candidate.transform || constraint?.T_target_source || verification.T_target_source;
-      const state = constraint?.active ? constraint.state || "accepted" : candidate.state || "proposed";
+      const localRefinement = constraint && snapshot.stats?.graph?.rendezvous_refinement_edges?.includes(constraint.id);
+      const state = localRefinement ? "refinement" : (constraint?.active ? constraint.state || "accepted" : candidate.state || "proposed");
       return `<article class="evidence-card"><div class="evidence-title"><strong>${escapeText(candidate.source_robot ? `Rover ${candidate.source_robot}` : candidate.source)} ↔ ${escapeText(candidate.target_robot ? `Rover ${candidate.target_robot}` : candidate.target)}</strong><span class="badge ${escapeText(state)}">${escapeText(state)}</span></div><p>${escapeText(candidateReason(candidate))}</p><div class="evidence-metrics"><span>Retrieval score ${numberLabel(candidate.score)} · not confidence</span><span>Inliers ${escapeText(verification.inliers ?? verification.inlier_count ?? candidate.inliers ?? "—")}</span><span>RMSE ${numberLabel(verification.rmse ?? candidate.rmse, 3)} m</span><span>Corroborations ${escapeText(constraint?.corroborations ?? 0)}</span></div><details data-key="${escapeText(candidate.id)}"><summary>Inspect evidence and transform</summary><pre>${escapeText(JSON.stringify({ source: candidate.source, target: candidate.target, cues: candidate.cues, verification, T_target_source: transform }, null, 2))}</pre></details>${constraint ? `<div class="evidence-actions">${!constraint.active && ["verified", "corroborated", "accepted"].includes(constraint.state) ? `<button data-action="accept_constraint" data-id="${escapeText(constraint.id)}">Accept verified constraint</button>` : ""}<button data-action="reject_constraint" data-id="${escapeText(constraint.id)}">${constraint.active ? "Undo constraint" : "Reject constraint"}</button></div>` : ""}</article>`;
     });
     $("candidates").innerHTML = candidateCards.slice(0, 8).join("") || '<div class="empty-list">No cross-rover candidates yet.<br>Distinct keyframes and overlapping places are needed before verification.</div>';
@@ -1264,13 +1666,17 @@ function startDashboard() {
     }
     if (candidateCards.length > 8) $("candidates").insertAdjacentHTML("beforeend", `<details data-key="additional-candidates"><summary>Show ${candidateCards.length - 8} more candidates and rejected matches</summary>${candidateCards.slice(8).join("")}</details>`);
     $("candidates").insertAdjacentHTML("afterbegin", anchorCards);
-    const shared = snapshot.global_entities.filter((entity) => (entity.members || []).length > 1);
+    const alignedSessions=new Map(snapshot.robots.filter(r=>r.aligned===true && r.alignment_state==="confirmed").map(r=>[r.robot_id,r.session_id]));
+    const shared = snapshot.global_entities.filter(entity=>(entity.members||[]).length>1 &&
+      entity.members.every(m=>m && m.session_id && alignedSessions.get(m.robot_id)===m.session_id));
+    const patchesOpen=!!$("entities").querySelector("[data-floor-patches][open]");
     $("entity-count").textContent = shared.length;
     $("entities").innerHTML = shared.slice(0, 60).map((entity) => {
       const memberIds = (entity.members || []).map((member) => typeof member === "string" ? member : member.id);
       const links = snapshot.entity_links.filter((link) => activeEntityLink(link) && (link.members || []).every((id) => memberIds.includes(id)));
       return `<article class="evidence-card"><div class="evidence-title"><strong>${escapeText(entity.id)}</strong><span class="badge verified">${escapeText(finite(entity.confidence) ? `Confidence ${numberLabel(entity.confidence)}` : String(entity.confidence || "linked").replaceAll("_", " "))}</span></div><p class="members">${(entity.members || []).map((member) => escapeText(typeof member === "string" ? member : `${member.robot_id} / ${member.local_id}`)).join(" ↔ ")}</p><p>${escapeText(entity.reason || "Cross-rover identity hypothesis; source geometry remains separate.")}</p><div class="evidence-actions">${links.map((link) => `${inspectButton(link)}<button data-action="unlink_entities" data-id="${escapeText(link.id)}">Unlink identity</button>`).join("")}</div></article>`;
     }).join("") || '<div class="empty-list">No shared identities yet.<br>Local segments and entity hypotheses remain with their source rover.</div>';
+    $("entities").insertAdjacentHTML("afterbegin",floorPatchEvidence(snapshot.floor_patch_overlaps,patchesOpen));
     const memberLabels = new Map(snapshot.global_entities.flatMap(group => (group.members || [])
       .filter(m => m && typeof m === "object" && m.robot_id && m.local_id != null)
       .map(m => [m.id, `${m.robot_id} · local entity ${m.local_id}`])));
@@ -1307,8 +1713,8 @@ $("entities").insertAdjacentHTML("beforeend", proposedLinks.map((link) => `<arti
         snapshot.submaps.map((s) => [s.id, s.aligned, s.alignment_state, s.T_preview_world_submap, s.pose_version, s.points?.length])]);
       if (key !== lastRenderKey || snapshot.revision === undefined) { renderMap(); lastRenderKey = key; }
       refreshCameraCaptions();
-    } catch (error) { const wasConnected = connected; connected = false; $("connection-dot").classList.remove("online"); $("connection").textContent = `Disconnected · ${error.message}`; for (const button of document.querySelectorAll("[data-action], #save, #anchor-form button")) button.disabled = true; $("shadow").disabled = true; storage.refresh(); renderSimulationEvaluation($("simulation-evaluation"), $("simulation-evaluation-content"), snapshot, connected); if (wasConnected) { lastRenderKey = ""; renderMap(); } refreshCameraCaptions(); }
-    finally { pollBusy = false; }
+    } catch (error) { const wasConnected = connected; connected = false; $("connection-dot").classList.remove("online"); $("connection").textContent = `Disconnected · ${error.message}`; for (const button of document.querySelectorAll("[data-action], #save, #anchor-form button")) button.disabled = true; $("shadow").disabled = true; storage.refresh(); renderSimulationEvaluation($("simulation-evaluation"), $("simulation-evaluation-content"), snapshot, connected); if (wasConnected) { for (const camera of cameraState.values()) if (camera.view === "shared_entity") invalidateCamera(camera, "Coordinator disconnected · shared identity not verified"); lastRenderKey = ""; renderMap(); } refreshCameraCaptions(); }
+    finally { pollBusy = false; renderSharedIdentityCounts($,snapshot,connected); clipSearch.refresh(); graphView.refresh(); }
   }
   async function fullscreen(element) { try { if (document.fullscreenElement) await document.exitFullscreen(); else if (element.requestFullscreen) await element.requestFullscreen(); else notify("Full screen is unavailable in this browser. Increase the browser window to enlarge the view."); } catch (error) { notify(error.message, true); } }
   $("source-tabs").addEventListener("click", (event) => { const button = event.target.closest("[data-source]"); if (!button) return; source = button.dataset.source; viewer && (viewer.autoFit = true); renderMap(); });
@@ -1326,5 +1732,6 @@ $("entities").insertAdjacentHTML("beforeend", proposedLinks.map((link) => `<arti
   const images = () => { refreshCameraCaptions(); for (const [id, camera] of cameraState) refreshCamera(id, camera); setTimeout(images, 1000); }; images();
 }
 
-if (typeof module !== "undefined" && module.exports) module.exports = { robotId, escapeText, ageLabel, matrix, transformPoint, inverseRigid, matrixProduct, anchorTransform, normalizeSnapshot, buildCloud, buildRoverOverlay, projectMarker, drawRoverOverlay, roverPoseLegend, candidateConstraint, activeEntityLink, modePresentation, imageAge, orderedCandidates, currentComponent, mappingPaused, healthPresentation, healthState, roverHealthCard, roverCardRenderer, displayedImageAge, receivedImageAge, abortableDecode, frameWarning, imageCaption, shadowDescription, alignmentDecision, decisionHistoryContent, installDecisionHistory, alignmentEvidence, candidateReason, evidenceRenderKey, identityUrl, selectedWitness, witnessImage, identityContent, identityRequestReader, identityLinkSignature, identityFromHash, installIdentityInspector, byteLabel, storageModel, storageOverview, storageRunsContent, storagePlanContent, storageResult, storageController, installStorageDialog, simulationEvaluationModel, simulationEvaluationContent, evaluationInterval, renderSimulationEvaluation };
+if (typeof module !== "undefined" && module.exports) module.exports = { cameraViews, cameraLegend, syncCameraContext, currentSharedReply, robotId, escapeText, ageLabel, matrix, transformPoint, inverseRigid, matrixProduct, anchorTransform, normalizeSnapshot, buildCloud, buildRoverOverlay, projectMarker, drawRoverOverlay, roverPoseLegend, candidateConstraint, activeEntityLink, modePresentation, imageAge, orderedCandidates, currentComponent, mappingPaused, healthPresentation, healthState, roverHealthCard, roverCardRenderer, displayedImageAge, receivedImageAge, abortableDecode, frameWarning, imageCaption, shadowDescription, alignmentDecision, decisionHistoryContent, installDecisionHistory, alignmentEvidence, candidateReason, evidenceRenderKey, identityUrl, selectedWitness, witnessImage, identityContent, identityRequestReader, identityLinkSignature, identityFromHash, installIdentityInspector, byteLabel, storageModel, storageOverview, storageRunsContent, storagePlanContent, storageResult, storageController, installStorageDialog, simulationEvaluationModel, simulationEvaluationContent, evaluationInterval, renderSimulationEvaluation };
+if (typeof module !== "undefined" && module.exports) Object.assign(module.exports, {initialCameraView, parseVisibleSharedIds, sharedCameraComparison, measuredSurfacePly, floorPatchEvidence, sceneRelationPreview, patchEvidenceTable, presentSharedIdentityCounts});
 if (typeof document !== "undefined") { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startDashboard); else startDashboard(); }

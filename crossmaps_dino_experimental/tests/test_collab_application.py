@@ -6,7 +6,7 @@ import queue
 import tempfile
 import time
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import cv2
 import numpy as np
@@ -56,6 +56,60 @@ class ApplicationTests(unittest.TestCase):
         self.assertIsNotNone(cv2.imdecode(np.frombuffer(jpeg, np.uint8), cv2.IMREAD_COLOR))
         self.assertFalse(self.app.offer(packets[0]))
         self.assertEqual(self.app.snapshot()['robots'][0]['last_input_stamp_ns'], after['last_input_stamp_ns'])
+
+    def test_shared_camera_relabels_same_capture_on_accept_unlink_and_peer_restart(self):
+        self.pair()
+        T=np.eye(4); T[:3,3]=[1.5,.5,0]
+        self.app.command(dict(action='anchor',robot_id='rover_b',reference_robot_id='rover_a',T_reference_local=T.tolist()))
+        snapshot=self.app.snapshot()
+        edge=next(link for link in snapshot['entity_links'] if link['compatible_current'])
+        self.assertEqual(snapshot['shared_identity_counts']['confirmed_ids'],0)
+        robots=['rover_a','rover_b']
+        before={r:self.app._image_response(r,'shared_entity') for r in robots}
+        local={r:self.app.image(r,'entities') for r in robots}
+        stamps={k:v.stamp_ns for k,v in self.app._source_projections.items()}
+        self.app.command(dict(action='accept_entity_link',id=edge['id']))
+        accepted={r:self.app._image_response(r,'shared_entity') for r in robots}
+        state=self.app.snapshot()
+        gid=next(e['id'] for e in state['global_entities'] if len(e['members'])>1)
+        self.assertEqual(state['shared_identity_counts'],dict(confirmed_ids=1,source_local_ids=2,participating_rovers=2))
+        for r in robots:
+            view=next(row for row in state['robots'] if row['robot_id']==r)
+            self.assertEqual(accepted[r][3],view['shared_entity_revision'])
+            self.assertNotEqual(before[r][0],accepted[r][0])
+            self.assertNotEqual(before[r][3],accepted[r][3])
+            self.assertEqual(before[r][4:],((),False))
+            self.assertEqual(accepted[r][4:],((gid,),False))
+            self.assertEqual(self.app._image_response(r,'shared_entity')[4:],accepted[r][4:])
+            self.assertEqual(self.app.image(r,'entities'),local[r])
+        self.assertEqual(stamps,{k:v.stamp_ns for k,v in self.app._source_projections.items()})
+        self.app.command(dict(action='unlink_entities',id=edge['id']))
+        self.assertEqual(self.app.snapshot()['shared_identity_counts']['confirmed_ids'],0)
+        self.assertEqual(self.app.image('rover_a','shared_entity')[0],before['rover_a'][0])
+        self.assertEqual(self.app._image_response('rover_b','shared_entity')[4:],((),False))
+        self.app.command(dict(action='accept_entity_link',id=edge['id']))
+        replaced=observations(2,self.config['robots'])[1];replaced['session_id']='replacement'
+        self.app.offer(replaced)
+        self.assertEqual(self.app.snapshot()['shared_identity_counts']['confirmed_ids'],0)
+        self.assertIsNone(self.app.image('rover_b','shared_entity'))
+        self.assertEqual(self.app.image('rover_a','shared_entity')[0],before['rover_a'][0])
+
+    def test_shared_camera_rechecks_revision_if_unlink_arrives_while_rendering(self):
+        import crossmaps_collaborative as coordinator
+        self.pair()
+        T=np.eye(4);T[:3,3]=[1.5,.5,0]
+        self.app.command(dict(action='anchor',robot_id='rover_b',reference_robot_id='rover_a',T_reference_local=T.tolist()))
+        link=next(l for l in self.app.snapshot()['entity_links'] if l['compatible_current'])
+        before=self.app._image_response('rover_a','shared_entity')
+        self.app.command(dict(action='accept_entity_link',id=link['id']))
+        render=coordinator.render_shared_projection_with_ids
+        def revoke(frame,ids):
+            self.app.command(dict(action='unlink_entities',id=link['id']))
+            return render(frame,ids)
+        with patch.object(coordinator,'render_shared_projection_with_ids',side_effect=revoke):
+            after=self.app._image_response('rover_a','shared_entity')
+        self.assertEqual((after[0],after[3]),(before[0],before[3]))
+        self.assertEqual(after[4:],((),False))
 
     def test_new_session_cannot_inherit_old_alignment_while_waiting(self):
         self.pair()
@@ -224,6 +278,9 @@ class ApplicationTests(unittest.TestCase):
         self.assertIsNone(replay.snapshot()['robots'][0]['image_age_s']['rgb'])
         self.assertIsNotNone(replay.image('rover_a', 'rgb'))
         self.assertIsNotNone(replay.image('rover_a', 'depth'))
+        shared=replay._image_response('rover_a','shared_entity')
+        self.assertEqual(shared[1:3],('image/jpeg',None))
+        self.assertEqual(shared[3],replay.snapshot()['robots'][0]['shared_entity_revision'])
         self.assertIsNone(replay.image('rover_a', 'sam'))
         with self.assertRaises(ValueError):
             replay.command({'action': 'save'})

@@ -1,0 +1,553 @@
+{
+  "schema": 1,
+  "run": "20261128-211856-88832",
+  "same_capture_count": 100,
+  "frame_ids_sha256": "874503ba26a76b6c98403713ccc2b09b7b783ac156525d2bccae5670d6f8c6b0",
+  "method": "Registration off/on with identical saved RGB-D captures and original graph factors.\n\nThe estimator sees all stored local IDs and no Gazebo poses, room names, or\nknown object memberships. Start each arm with an empty identity registry.\nThis is a paired terminal recomputation, not a second drive or a PGO on/off\ntest. Ground truth is used only by the independent judge after both decisions.",
+  "mixed_definition": "Either full local endpoint of an effective edge has a second named instance with >=20% of known point votes; overlaps correctness.",
+  "duplicate_definition": "Multiple effective canonical IDs have both endpoints classified as the same named truth instance.",
+  "results": {
+    "off": {
+      "effective_links": 8,
+      "correct_named_links": 6,
+      "unnamed_structure_only_links": 1,
+      "wrong_links": 0,
+      "unscored_links": 1,
+      "mixed_endpoint_links": 1,
+      "both_rovers_entity_support": 34,
+      "furnishings": {
+        "recovered": 6,
+        "jointly_visible": 48,
+        "recovered_names": [
+          "pump_gallery/reservoir_0",
+          "pump_gallery/reservoir_1",
+          "pump_gallery/reservoir_2",
+          "pump_gallery/toolbox",
+          "reading_nook/lamp",
+          "reading_nook/returns_table"
+        ]
+      },
+      "architecture": {
+        "recovered": 0,
+        "jointly_visible": 18,
+        "recovered_names": []
+      },
+      "wrong": [],
+      "unscored": [
+        {
+          "link": "4a22034dbf29927157b4",
+          "outcome": "unscored",
+          "truth": [
+            null,
+            null
+          ],
+          "classified_surface_observations": [
+            0,
+            0
+          ],
+          "classified_captures": [
+            0,
+            0
+          ]
+        }
+      ],
+      "mixed": [
+        {
+          "link": "4a22034dbf29927157b4",
+          "endpoints": [
+            {
+              "member": "184c505c1bfc88fe08df",
+              "known_points": 231,
+              "top": [
+                [
+                  "reading_nook/book_0_11",
+                  97
+                ],
+                [
+                  "reading_nook/bookcase",
+                  62
+                ],
+                [
+                  "reading_nook/book_0_10",
+                  48
+                ]
+              ]
+            },
+            {
+              "member": "82e29d07f3d0528b3782",
+              "known_points": 441,
+              "top": [
+                [
+                  "reading_nook/book_0_11",
+                  154
+                ],
+                [
+                  "reading_nook/book_0_10",
+                  140
+                ],
+                [
+                  "reading_nook/book_0_12",
+                  104
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "targets": {
+        "atrium_rubber_plant/potted_plant": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {},
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/potting_crate": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {},
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/terracotta_0": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {},
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/terracotta_1": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {},
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/terracotta_2": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {},
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/watering_can": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {},
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        }
+      },
+      "duplicate_confirmed_ids": {},
+      "excess_confirmed_ids": 0,
+      "compute_s": 0.697,
+      "graph_status": {
+        "iterations": 4,
+        "cost": 0.06978834654722552,
+        "max_residual": 0.014958846422733752,
+        "nodes": 100,
+        "solver": "block_sparse_se3_pcg",
+        "rendezvous_refinement_edges": [],
+        "corrected_internal_keyframes": 24,
+        "rebuilt_submaps": 12
+      }
+    },
+    "on": {
+      "effective_links": 11,
+      "correct_named_links": 8,
+      "unnamed_structure_only_links": 2,
+      "wrong_links": 0,
+      "unscored_links": 1,
+      "mixed_endpoint_links": 1,
+      "both_rovers_entity_support": 34,
+      "furnishings": {
+        "recovered": 8,
+        "jointly_visible": 48,
+        "recovered_names": [
+          "pump_gallery/reservoir_0",
+          "pump_gallery/reservoir_1",
+          "pump_gallery/reservoir_2",
+          "pump_gallery/toolbox",
+          "reading_nook/lamp",
+          "reading_nook/returns_table",
+          "tile_atrium/potting_crate",
+          "tile_atrium/watering_can"
+        ]
+      },
+      "architecture": {
+        "recovered": 0,
+        "jointly_visible": 18,
+        "recovered_names": []
+      },
+      "wrong": [],
+      "unscored": [
+        {
+          "link": "4a22034dbf29927157b4",
+          "outcome": "unscored",
+          "truth": [
+            null,
+            null
+          ],
+          "classified_surface_observations": [
+            0,
+            0
+          ],
+          "classified_captures": [
+            0,
+            0
+          ]
+        }
+      ],
+      "mixed": [
+        {
+          "link": "4a22034dbf29927157b4",
+          "endpoints": [
+            {
+              "member": "184c505c1bfc88fe08df",
+              "known_points": 231,
+              "top": [
+                [
+                  "reading_nook/book_0_11",
+                  97
+                ],
+                [
+                  "reading_nook/bookcase",
+                  62
+                ],
+                [
+                  "reading_nook/book_0_10",
+                  48
+                ]
+              ]
+            },
+            {
+              "member": "82e29d07f3d0528b3782",
+              "known_points": 441,
+              "top": [
+                [
+                  "reading_nook/book_0_11",
+                  154
+                ],
+                [
+                  "reading_nook/book_0_10",
+                  140
+                ],
+                [
+                  "reading_nook/book_0_12",
+                  104
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "targets": {
+        "atrium_rubber_plant/potted_plant": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "908e17fc80e89d167ea3": [
+              {
+                "robot": "rover_b",
+                "local_id": "69",
+                "target_votes": 2,
+                "known_votes": {
+                  "<structure>": 459,
+                  "architecture/floor/parquet": 14,
+                  "atrium_rubber_plant/potted_plant": 2
+                }
+              },
+              {
+                "robot": "rover_a",
+                "local_id": "65",
+                "target_votes": 0,
+                "known_votes": {
+                  "<structure>": 961
+                }
+              }
+            ]
+          },
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/potting_crate": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "eddab480e8630efa437f": [
+              {
+                "robot": "rover_a",
+                "local_id": "57",
+                "target_votes": 462,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 462,
+                  "tile_atrium/terracotta_0": 67,
+                  "architecture/floor/parquet": 10,
+                  "tile_atrium/terracotta_2": 3
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "60",
+                "target_votes": 972,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 972,
+                  "tile_atrium/terracotta_0": 78,
+                  "tile_atrium/terracotta_1": 23,
+                  "tile_atrium/terracotta_2": 9,
+                  "architecture/floor/parquet": 8
+                }
+              }
+            ]
+          },
+          "correct": [
+            "eddab480e8630efa437f"
+          ],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/terracotta_0": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "eddab480e8630efa437f": [
+              {
+                "robot": "rover_a",
+                "local_id": "57",
+                "target_votes": 67,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 462,
+                  "tile_atrium/terracotta_0": 67,
+                  "architecture/floor/parquet": 10,
+                  "tile_atrium/terracotta_2": 3
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "60",
+                "target_votes": 78,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 972,
+                  "tile_atrium/terracotta_0": 78,
+                  "tile_atrium/terracotta_1": 23,
+                  "tile_atrium/terracotta_2": 9,
+                  "architecture/floor/parquet": 8
+                }
+              }
+            ]
+          },
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/terracotta_1": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "eddab480e8630efa437f": [
+              {
+                "robot": "rover_a",
+                "local_id": "57",
+                "target_votes": 0,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 462,
+                  "tile_atrium/terracotta_0": 67,
+                  "architecture/floor/parquet": 10,
+                  "tile_atrium/terracotta_2": 3
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "60",
+                "target_votes": 23,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 972,
+                  "tile_atrium/terracotta_0": 78,
+                  "tile_atrium/terracotta_1": 23,
+                  "tile_atrium/terracotta_2": 9,
+                  "architecture/floor/parquet": 8
+                }
+              }
+            ]
+          },
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/terracotta_2": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "eddab480e8630efa437f": [
+              {
+                "robot": "rover_a",
+                "local_id": "57",
+                "target_votes": 3,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 462,
+                  "tile_atrium/terracotta_0": 67,
+                  "architecture/floor/parquet": 10,
+                  "tile_atrium/terracotta_2": 3
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "60",
+                "target_votes": 9,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 972,
+                  "tile_atrium/terracotta_0": 78,
+                  "tile_atrium/terracotta_1": 23,
+                  "tile_atrium/terracotta_2": 9,
+                  "architecture/floor/parquet": 8
+                }
+              }
+            ]
+          },
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/watering_can": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "6e9e293a1b0118cfea34": [
+              {
+                "robot": "rover_b",
+                "local_id": "mask:188",
+                "target_votes": 301,
+                "known_votes": {
+                  "tile_atrium/watering_can": 301
+                }
+              },
+              {
+                "robot": "rover_a",
+                "local_id": "60",
+                "target_votes": 647,
+                "known_votes": {
+                  "tile_atrium/watering_can": 647,
+                  "architecture/floor/parquet": 2
+                }
+              }
+            ]
+          },
+          "correct": [
+            "6e9e293a1b0118cfea34"
+          ],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        }
+      },
+      "duplicate_confirmed_ids": {},
+      "excess_confirmed_ids": 0,
+      "compute_s": 0.827,
+      "graph_status": {
+        "iterations": 4,
+        "cost": 0.09405373046767704,
+        "max_residual": 0.014936035749455916,
+        "nodes": 100,
+        "solver": "block_sparse_se3_pcg",
+        "rendezvous_refinement_edges": [
+          "243e6e9f9ca549f0e766",
+          "4682624ffec4c42804f7",
+          "a2c81e099bb1c3790690",
+          "da45991cf4deb8492797"
+        ],
+        "corrected_internal_keyframes": 30,
+        "rebuilt_submaps": 13
+      }
+    }
+  },
+  "atrium_pose_cohort": "All retained, aligned A\u00d7B captures individually showing the can or crate above the standard visibility threshold, regardless of accepted links.",
+  "other_rooms_pose_cohort": "For each non-atrium meeting, both cameras see at least one identical named furnishing from that room above the visibility threshold.",
+  "other_rooms_pose": {
+    "reading_nook": {
+      "off": {
+        "pairs": 147,
+        "translation_rmse_m": 0.027064934668584468,
+        "rotation_rmse_deg": 0.25351406741184324
+      },
+      "on": {
+        "pairs": 147,
+        "translation_rmse_m": 0.02695526536328125,
+        "rotation_rmse_deg": 0.2546381888932563
+      },
+      "improved_translation_pairs": 81,
+      "improved_rotation_pairs": 57
+    },
+    "pump_gallery": {
+      "off": {
+        "pairs": 95,
+        "translation_rmse_m": 0.026997762532678573,
+        "rotation_rmse_deg": 0.4441260019464054
+      },
+      "on": {
+        "pairs": 95,
+        "translation_rmse_m": 0.02676326604738069,
+        "rotation_rmse_deg": 0.43390993422511404
+      },
+      "improved_translation_pairs": 58,
+      "improved_rotation_pairs": 62
+    }
+  },
+  "anchor_id": "e23726a5400a4cd8806f",
+  "first_anchored_pose": {
+    "off": {
+      "whole_route": {
+        "translation_rmse_m": 0.05036892615831661,
+        "rotation_rmse_deg": 0.530360590238213,
+        "poses": 100
+      },
+      "rover_a": {
+        "translation_rmse_m": 0.063789584248735,
+        "rotation_rmse_deg": 0.3284510680846673,
+        "poses": 49
+      },
+      "rover_b": {
+        "translation_rmse_m": 0.032634767446756745,
+        "rotation_rmse_deg": 0.6692417492457721,
+        "poses": 51
+      }
+    },
+    "on": {
+      "whole_route": {
+        "translation_rmse_m": 0.04676151249313065,
+        "rotation_rmse_deg": 0.5487591490897656,
+        "poses": 100
+      },
+      "rover_a": {
+        "translation_rmse_m": 0.05154342067267096,
+        "rotation_rmse_deg": 0.29797226305585106,
+        "poses": 49
+      },
+      "rover_b": {
+        "translation_rmse_m": 0.041653194342859516,
+        "rotation_rmse_deg": 0.7107449056046586,
+        "poses": 51
+      }
+    }
+  },
+  "common_aligned_captures": 100,
+  "atrium_pose": {
+    "off": {
+      "pairs": 80,
+      "translation_rmse_m": 0.11500342964569558,
+      "rotation_rmse_deg": 0.9302082183060758
+    },
+    "on": {
+      "pairs": 80,
+      "translation_rmse_m": 0.048980736246036716,
+      "rotation_rmse_deg": 0.5167057626435398
+    },
+    "improved_translation_pairs": 65,
+    "improved_rotation_pairs": 59
+  }
+}

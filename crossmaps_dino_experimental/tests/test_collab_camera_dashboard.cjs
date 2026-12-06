@@ -2,6 +2,79 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { abortableDecode, receivedImageAge, frameWarning, healthPresentation, roverHealthCard, roverCardRenderer } = require("../collab_dashboard/app.js");
+const { cameraViews, cameraLegend, syncCameraContext, currentSharedReply, imageCaption } = require("../collab_dashboard/app.js");
+const { initialCameraView, parseVisibleSharedIds, sharedCameraComparison } = require("../collab_dashboard/app.js");
+
+test("shared-camera deep link is opt-in, RGB remains default", () => {
+  assert.equal(initialCameraView("?camera=shared_entity"), "shared_entity");
+  for (const search of ["", "?camera=entities", "?camera=__proto__", "?other=shared_entity"])
+    assert.equal(initialCameraView(search), "rgb");
+});
+
+test("visible ID metadata distinguishes absent, empty, malformed, and truncated results", () => {
+  const id = "a".repeat(20);
+  assert.deepEqual(parseVisibleSharedIds("[]", null), {ids:[],truncated:false});
+  assert.deepEqual(parseVisibleSharedIds(JSON.stringify([id,id]), "1"), {ids:[id],truncated:true});
+  for (const raw of [null, "", "{}", "null", "garbage", '["unknown"]', JSON.stringify(Array(65).fill(id))])
+    assert.equal(parseVisibleSharedIds(raw, "0"), null);
+  assert.equal(parseVisibleSharedIds("[]","maybe"), null);
+});
+
+test("compare only visible IDs on both displayed session- and revision-matched JPEGs", () => {
+  const [a,b,c] = ["a","b","c"].map(k=>k.repeat(20));
+  const robots = ["A","B"].map(robot_id=>({robot_id,session_id:robot_id+"s",shared_entity_revision:robot_id+"r"}));
+  const [left,right]=robots.map((r,i)=>({session:r.session_id,sharedRevision:r.shared_entity_revision,displayedSharedRevision:r.shared_entity_revision,
+    url:"jpeg"+i,view:"shared_entity",visibleSharedIds:{ids:i?[a,c]:[a,b],truncated:false}}));
+  const cameras=new Map([["A",left],["B",right]]), text=(p=true)=>sharedCameraComparison(robots,cameras,true,p);
+  assert.equal(text(), `1 in common: ${a}`);
+  assert.match(text(false),/paused.*1 in common/i);
+  assert.match(sharedCameraComparison(robots,cameras,false),/disconnected/i);
+  right.visibleSharedIds.truncated=true; assert.match(text(),/at least 1/i);
+  right.visibleSharedIds.ids=[]; assert.match(text(),/subset.*incomplete/i);
+  right.visibleSharedIds.truncated=false; assert.match(text(),/No confirmed ID/);
+  right.visibleSharedIds=null; assert.match(text(),/not reported/i);
+  right.visibleSharedIds={ids:[a],truncated:false};
+  for (const changes of [{url:null},{session:"old"},{sharedRevision:"old"},{displayedSharedRevision:"old"}]) {
+    const prev={...right}; Object.assign(right,changes);
+    assert.match(text(),/Waiting for both/); assert.doesNotMatch(text(false),new RegExp(a)); Object.assign(right,prev);
+  }
+  right.view="entities"; assert.match(text(),/Select Shared entity IDs/);
+  left.view="entities"; assert.equal(text(),"");
+});
+
+test("local and shared views retain separate labels in live and recorded sessions", () => {
+  assert.equal(cameraViews.entities,"Local entity IDs");
+  assert.equal(cameraViews.shared_entity,"Shared entity IDs");
+  assert.match(cameraLegend("entities","live"),/this rover only/i);
+  assert.match(cameraLegend("shared_entity","live"),/confirmed ID and color across rovers/);
+  assert.match(cameraLegend("shared_entity","recorded_replay"),/measured support, not full masks/);
+  assert.match(cameraLegend("shared_entity","recorded_replay","capture_owners_v1"),/capture-time ownership masks/);
+  assert.equal(cameraLegend("segments","live"),"");
+  assert.match(imageCaption({}, "shared_entity", {mode:"live",available:true,age:6}),/Last mapped overlay.*6.0 s old/);
+  assert.match(imageCaption({}, "shared_entity", {mode:"recorded_replay",available:true}),/Recorded shared-ID projection · not live/);
+});
+
+test("unlink, session reset, and lost revision invalidate displayed and pending shared images, even when paused", () => {
+  const cam={session:"s1",url:"oldSharedJPEG",sharedRevision:"r1",generation:1,view:"shared_entity",paused:true};
+  const invalidate=(c)=>{ c.generation++; c.url=null; };
+  assert.equal(currentSharedReply(cam,"r1","r1",1),true);
+  assert.equal(currentSharedReply(cam,"r1",null,1),false);
+  syncCameraContext(cam,{session_id:"s1",shared_entity_revision:"r2"},invalidate);
+  assert.equal(cam.url,null); assert.equal(cam.generation,2);
+  assert.equal(currentSharedReply(cam,"r1","r1",1),false); // in-flight pre-unlink response
+  assert.equal(currentSharedReply(cam,"r2","r1",2),false); // snapshot newer than image
+  assert.equal(currentSharedReply(cam,"r2","r3",2),false); // image newer than snapshot
+  assert.equal(currentSharedReply(cam,"r2","r2",2),true);
+  syncCameraContext(cam,{session_id:"s1",shared_entity_revision:"r2"},invalidate);
+  assert.equal(cam.generation,2); // unchanged mapping: no flicker
+  syncCameraContext(cam,{session_id:"s1"},invalidate);
+  assert.equal(cam.generation,3); assert.equal(currentSharedReply(cam,null,null,3),false);
+  cam.view="entities"; cam.url="localJPEG";
+  syncCameraContext(cam,{session_id:"s1",shared_entity_revision:"r3"},invalidate);
+  assert.equal(cam.url,"localJPEG"); // local labels don't depend on a shared link
+  syncCameraContext(cam,{session_id:"s2",shared_entity_revision:"r3"},invalidate);
+  assert.equal(cam.url,null); assert.equal(cam.generation,4);
+});
 
 test("status summaries separate camera recovery, missing pose and an expired wait without dumping ROS exceptions inline", () => {
   const robot = {robot_id:"A", domain:0, session_id:"new", frame_age_s:.5};

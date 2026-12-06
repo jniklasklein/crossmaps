@@ -1,0 +1,84 @@
+{
+  "run": "20261129-135930-25713",
+  "scores": {
+    "original": {
+      "adjacent_disjoint_ids": 26,
+      "reacquired_disjoint_ids": 44,
+      "reacquired_transitions": 83,
+      "ids_with_two_names_on_two_captures_each": 4
+    },
+    "native_reacquire": {
+      "adjacent_disjoint_ids": 26,
+      "reacquired_disjoint_ids": 44,
+      "reacquired_transitions": 83,
+      "ids_with_two_names_on_two_captures_each": 4
+    },
+    "all_detectors_reacquire": {
+      "adjacent_disjoint_ids": 26,
+      "reacquired_disjoint_ids": 44,
+      "reacquired_transitions": 83,
+      "ids_with_two_names_on_two_captures_each": 4
+    },
+    "independent_high_precision_view": {
+      "adjacent_disjoint_ids": 26,
+      "reacquired_disjoint_ids": 43,
+      "reacquired_transitions": 83,
+      "ids_with_two_names_on_two_captures_each": 4
+    }
+  },
+  "native_events": [],
+  "all_detector_events": [],
+  "strong_events": [
+    {
+      "robot": "rover_b",
+      "session": "ef6f0f3a-4a2b-40b9-aac1-53e0a288d595",
+      "old": "mask:75",
+      "new": "mask:part:99",
+      "frame": "cfbea40a58f6c02643cc",
+      "truth": [
+        "reading_nook/lamp",
+        "reading_nook/lamp"
+      ]
+    },
+    {
+      "robot": "rover_a",
+      "session": "dece8e39-a9de-49c6-83d9-7a495f630bb1",
+      "old": "mask:37",
+      "new": "mask:81",
+      "frame": "6f274a9fc463d8bf61e7",
+      "truth": [
+        "reading_nook/book_1_3",
+        "reading_nook/book_1_3"
+      ]
+    },
+    {
+      "robot": "rover_b",
+      "session": "ef6f0f3a-4a2b-40b9-aac1-53e0a288d595",
+      "old": "mask:130",
+      "new": "mask:part:163",
+      "frame": "7ed018668f25e2143f85",
+      "truth": [
+        "pump_gallery/reservoir_1",
+        "pump_gallery/reservoir_1"
+      ]
+    }
+  ],
+  "why_gaps_were_missed_truth_diagnostic": {
+    "architecture": {
+      "disjoint_after_gap": 24,
+      "both_have_valid_compact_observation": 2,
+      "at_least_one_native": 2,
+      "new_birth_old_absent": 1,
+      "compatible_center": 0,
+      "pass_one_bidirectional_witness": 0
+    },
+    "furnishing": {
+      "disjoint_after_gap": 20,
+      "both_have_valid_compact_observation": 20,
+      "at_least_one_native": 8,
+      "new_birth_old_absent": 4,
+      "compatible_center": 4,
+      "pass_one_bidirectional_witness": 0
+    }
+  }
+}

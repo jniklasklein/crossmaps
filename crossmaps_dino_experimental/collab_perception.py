@@ -17,7 +17,11 @@ from types import SimpleNamespace
 
 import cv2
 import numpy as np
+from collab_detail_regions import detail_regions
+from collab_part_appearance import CAPTURE_DINO_VERSION, attach_capture_dino
 from collab_pose_audit import anchor_comparison, checked_chain
+from collab_shared_projection import add_mask_tracks, projection_from_node
+from collab_membership import retained_surfaces
 
 
 MODEL_KEYS = (
@@ -600,9 +604,13 @@ class PerceptionFleet:
                           internal_frame=f"{robot}/local", publish_frame=f"{robot}/local", world_model_source_id=robot)
             self._parameters[robot] = params
         self._nodes, self._sessions, self._last, self._guards = {}, {}, {}, {}
+        self._mask_tracks = {}
+        self._floor_tracks = {}
+        self._wall_tracks = {}
+        self._compact_tracks = {}
         self._last_integrated, self._preview_cache, self._active_frames = {}, {}, {}
         self._models = None
-        self._images, self._health = {}, {}
+        self._images, self._health, self._shared_projections = {}, {}, {}
         self._snapshot_lock = threading.Lock()
         self._process_lock = threading.Lock()
 
@@ -633,8 +641,18 @@ class PerceptionFleet:
     def image_metadata(self, robot, session_id=None):
         """Acquisition monotonic times, independent of transient worker health."""
         with self._snapshot_lock:
-            return {view: image[3] for (source, view), image in self._images.items()
+            ages = {view: image[3] for (source, view), image in self._images.items()
                     if source == str(robot) and (session_id is None or image[2] == session_id)}
+            projection=self._shared_projections.get(str(robot))
+            if projection is not None and (session_id is None or projection.session_id==session_id):
+                ages['shared_entity']=projection.received_monotonic
+            return ages
+
+    def shared_projection(self, robot, session_id):
+        """Immutable source raster from the last successful local integration."""
+        with self._snapshot_lock:
+            p=self._shared_projections.get(str(robot))
+            return p if p is not None and p.session_id==session_id else None
 
     def health(self):
         with self._snapshot_lock:
@@ -649,6 +667,10 @@ class PerceptionFleet:
             self._last_integrated.pop(robot, None)
             self._preview_cache.pop(robot, None)
             self._active_frames.pop(robot, None)
+            self._mask_tracks.pop(robot, None)
+            self._floor_tracks.pop(robot, None)
+            self._wall_tracks.pop(robot, None)
+            self._compact_tracks.pop(robot, None)
             guard = self._pose_config
             self._guards[robot] = PoseConsistencyGuard(
                 enabled=guard.get("enabled", True),
@@ -659,6 +681,7 @@ class PerceptionFleet:
                 rgbd_recovery=guard.get("rgbd_recovery", True))
             with self._snapshot_lock:
                 self._images = {key: val for key, val in self._images.items() if key[0] != robot}
+                self._shared_projections.pop(robot,None)
             node = self.node_factory(robot, self._parameters[robot], self._models, self.context, self._put_image)
             self._nodes[robot] = node
             self._sessions[robot] = session
@@ -761,11 +784,20 @@ class PerceptionFleet:
         phases = dict(sam_ms=0., dino_ms=0., pool_clip_ms=0., fusion_ms=0.)
         if reused:
             masks, scores, dense, dino, quality, clip = cached["features"]
+            detail_count = cached.get("detail_count", 0)
         else:
             stage("eSAM")
             mark = time.perf_counter()
             masks, scores = node.segment_esam_masks(rgb)
             phases["sam_ms"] = (time.perf_counter() - mark) * 1000
+            mark = time.perf_counter()
+            extra, priors = detail_regions(bgr, depth, masks, self.config.get('perception', {}).get('rgbd_detail_regions', 0),
+                                          min_depth=float(value('min_depth_m')), max_depth=float(value('max_depth_m')))
+            detail_count = len(extra)
+            if extra:
+                masks = [*masks, *extra]
+                scores = np.concatenate((scores, np.asarray(priors,np.float32)))
+            phases["rgbd_proposals_ms"] = (time.perf_counter() - mark) * 1000
             stage("DINO")
             mark = time.perf_counter()
             dense = node.compute_dinov2_dense_features(rgb)
@@ -778,7 +810,7 @@ class PerceptionFleet:
             else:
                 dino, quality, clip = np.zeros((0, 0), np.float32), np.zeros(0, np.float32), np.zeros((0, 0), np.float32)
             phases["pool_clip_ms"] = (time.perf_counter() - mark) * 1000
-        surfaces = []
+        surfaces, part_mask_pairs, track_overlays = [], [], []
         if pose["integration_allowed"]:
             point_local = (points @ T[:3, :3].T + T[:3, 3]).astype(np.float32)
             semantic = dict(seq=seq, obs_time_s=node.now_sec(), rgb_cv=rgb, rgb_header=rgb_header, depth_header=header,
@@ -788,11 +820,75 @@ class PerceptionFleet:
                             dense_clip=None, dense_dino=dense)
             mark = time.perf_counter()
             stage("local_fusion_and_identity")
+            previous_projection = getattr(node, 'last_segment_projection_context', None)
+            boundary_guard=None
+            if self.config.get('perception',{}).get('local_surface_boundaries',False):
+                from collab_surface_boundaries import CaptureBoundaryGuard
+                boundary_guard=CaptureBoundaryGuard(bgr,depth,K,points,uu,vv)
+                semantic['local_boundary_guard']=boundary_guard
             if not node.apply_semantic_result(semantic, "collaborative"):
                 raise ValueError("Local perception rejected this observation")
             phases["fusion_ms"] = (time.perf_counter() - mark) * 1000
             self._last_integrated[robot] = stamp
-            surfaces = self._surface_evidence(node, points, dino, quality, masks, uu, vv)
+            surfaces, part_mask_pairs = self._surface_evidence(node, points, dino, quality, masks, uu, vv,
+                record_parts=self.config.get('perception', {}).get('record_part_mask_pairs', False))
+            if self.config.get('perception',{}).get('source_mask_tracks',False):
+                from collab_mask_tracks import SourceMaskTracks
+                if robot not in self._mask_tracks: self._mask_tracks[robot]=SourceMaskTracks()
+                dim=int(getattr(node,"dino_base_dim",0)) or None
+                patches, track_overlays = self._mask_tracks[robot].observe(
+                    stamp_ns=stamp,bgr=bgr,depth=depth,K=K,T_local_camera=T,masks=masks,
+                    dino=dino[:,:dim],clip=clip,quality=quality,existing_surfaces=surfaces)
+                surfaces.extend(patches)
+            if self.config.get('backend',{}).get('compact_part_links',False):
+                from collab_compact_parts import CompactPartTracks
+                if robot not in self._compact_tracks:
+                    if self.config.get('perception',{}).get('compact_reacquisition',False):
+                        from collab_patch_reacquisition import ReacquiringCompactPartTracks
+                        self._compact_tracks[robot]=ReacquiringCompactPartTracks()
+                    else:
+                        self._compact_tracks[robot]=CompactPartTracks()
+                compact, extra_overlays=self._compact_tracks[robot].observe(stamp_ns=stamp,bgr=bgr,depth=depth,
+                    K=K,T_local_camera=T,dense=dense,existing_surfaces=surfaces)
+                for row in compact:row.pop('capture_dino',None)  # dino is already this capture's patch descriptor
+                surfaces.extend(compact)
+                track_overlays.extend(extra_overlays)
+            if self.config.get('backend',{}).get('structural_floor',False):
+                from collab_floor_tracks import SourceFloorTracks
+                if robot not in self._floor_tracks: self._floor_tracks[robot]=SourceFloorTracks()
+                chain=observation.get('capture_chain') or {}
+                floor, floor_overlays=self._floor_tracks[robot].observe(depth=depth,K=K,T_local_camera=T,
+                    stamp_ns=stamp,T_camera_base=observation.get('T_camera_base'),
+                    base_frame=chain.get('base_frame',self.robots[robot].get('base_frame')))
+                surfaces.extend(floor)
+                track_overlays.extend(floor_overlays)
+            if self.config.get('backend',{}).get('structural_walls',False):
+                from collab_wall_tracks import SourceWallTracks
+                if robot not in self._wall_tracks:self._wall_tracks[robot]=SourceWallTracks()
+                chain=observation.get('capture_chain') or {}
+                walls, wall_overlays=self._wall_tracks[robot].observe(depth,K,T,stamp,observation.get('T_camera_base'),
+                    chain.get('base_frame',self.robots[robot].get('base_frame')))
+                surfaces.extend(walls)
+                track_overlays.extend(wall_overlays)
+            surfaces=retained_surfaces(surfaces)
+            retained_ids={row.get('entity_id') for row in surfaces}
+            track_overlays=[overlay for overlay in track_overlays if overlay[0] in retained_ids]
+            # The model's projected IDs and RGB must be the SAME capture. Store
+            # no snapshot on the preview/rejected-pose branch; its newer camera
+            # receipt must never make a previous mapped overlay appear fresh.
+            projection=(projection_from_node(node,robot,session,rgb_stamp,received,bgr)
+                        if getattr(node,'last_segment_projection_context',None) is not previous_projection else None)
+            if projection is not None:
+                if boundary_guard is not None and boundary_guard.veto:
+                    from collab_surface_boundaries import suppress_boundary_projection
+                    projection=suppress_boundary_projection(projection,boundary_guard.projection_veto(node))
+                projection=add_mask_tracks(projection,track_overlays,depth.shape)
+                if self.config.get('perception',{}).get('record_camera_ownership',False):
+                    # In-process immutable reference, NOT a rover/ROS packet.
+                    # The backend encodes this only after keyframe admission.
+                    result['_capture_camera_ownership']=projection
+                with self._snapshot_lock:
+                    self._shared_projections[robot]=projection
         else:
             # These methods render camera-space diagnostics only. In particular
             # never call apply_semantic_result with an invented/frozen pose.
@@ -802,7 +898,7 @@ class PerceptionFleet:
         self._last[robot] = (seq, stamp, preview_only)
         if preview_only:
             self._preview_cache[robot] = dict(signature=signature, rgb=bgr.copy(), depth=depth.copy(), K=K.copy(),
-                received_monotonic=received, features=(masks, scores, dense, dino, quality, clip))
+                received_monotonic=received, features=(masks, scores, dense, dino, quality, clip), detail_count=detail_count)
         else:
             self._preview_cache.pop(robot, None)
         model_settings = {}
@@ -812,9 +908,16 @@ class PerceptionFleet:
             except Exception:
                 pass
         feature_id = "crossmaps_dino_clip_v1_" + hashlib.sha256(json.dumps(model_settings, sort_keys=True).encode()).hexdigest()[:20]
+        if self.config.get('perception', {}).get('record_part_mask_pairs', False):
+            result['part_mask_pairs'] = part_mask_pairs
+        if self.config.get('perception', {}).get('record_capture_dino', False) and pose['integration_allowed']:
+            # Reuse this RGB capture's feature grid, including on preview-cache
+            # reuse. Never re-encode the image or store a dense grid in a keyframe.
+            result['capture_dino_version'] = CAPTURE_DINO_VERSION
+            attach_capture_dino([s for s in surfaces if not str(s.get('entity_id')).startswith(('floor:','wall:','mask:part:'))],dense,K)
         result.update(points_camera=points, colors=rgb[vv, uu].copy(), surfaces=surfaces,
                       global_descriptor=pooled_dino_descriptor(dense), feature_space_id=feature_id,
-                      local_world_id=node.world_model_id, mask_count=len(masks),
+                      local_world_id=node.world_model_id, mask_count=len(masks), rgbd_detail_count=detail_count,
                       segment_count=len(node.seg_w), entity_count=len(node.entity_memory.records),
                       timings_ms=phases, visual_processed=True, map_integrated=pose["integration_allowed"],
                       inference_reused=reused, last_visual_stamp_ns=rgb_stamp,
@@ -833,11 +936,11 @@ class PerceptionFleet:
         return result
 
     @staticmethod
-    def _surface_evidence(node, points, dino, quality, masks, uu, vv):
+    def _surface_evidence(node, points, dino, quality, masks, uu, vv, *, record_parts=False):
         owners = np.asarray(getattr(node, "last_observation_point_segments", []), dtype=np.int32)
         if len(owners) != len(points):
-            return []
-        surfaces = []
+            return [], []
+        surfaces, pixels_by_sid = [], {}
         for sid in np.unique(owners[owners > 0]):
             selected = np.flatnonzero(owners == sid)
             if len(selected) < 3 or int(sid) not in node.seg_w:
@@ -852,13 +955,23 @@ class PerceptionFleet:
             mask_quality = [float(quality[i]) for i, mask in enumerate(masks)
                             if i < len(quality) and np.count_nonzero(mask[vv[selected], uu[selected]]) >= 3]
             take = selected[np.linspace(0, len(selected) - 1, min(len(selected), 512), dtype=int)]
+            if record_parts:
+                mask_sample = selected[np.linspace(0, len(selected) - 1, min(len(selected), 180), dtype=int)]
+                pixels_by_sid[str(sid)] = np.column_stack((uu[mask_sample], vv[mask_sample]))
             surfaces.append(dict(local_id=str(sid), entity_id=None if eid is None else str(eid),
                                  points_camera=points[take].copy(),
                                  dino=normalize_descriptor([] if embedding is None else embedding),
                                  clip=normalize_descriptor([] if clip is None else clip),
                                  quality=float(np.mean(mask_quality)) if mask_quality else 0.,
                                  support_points=len(selected), observation_support="accepted_current_depth"))
-        return surfaces
+        # Record pre-existing segmentation evidence, not oracle labels or
+        # additional model passes. Full masks never enter the keyframe store.
+        if len(pixels_by_sid) < 2 or not len(masks):
+            return surfaces, []
+        if len(pixels_by_sid) >= 2:
+            from collab_part_groups import mask_pairs_from_pixels
+            return surfaces, mask_pairs_from_pixels(masks, pixels_by_sid)
+        return surfaces, []
 
     def reset_maps(self):
         """Forget local geometry, identities and pose history, retaining loaded models.
@@ -872,12 +985,17 @@ class PerceptionFleet:
             self._sessions.clear()
             self._last.clear()
             self._guards.clear()
+            self._mask_tracks.clear()
+            self._floor_tracks.clear()
+            self._wall_tracks.clear()
+            self._compact_tracks.clear()
             self._last_integrated.clear()
             self._preview_cache.clear()
             self._active_frames.clear()
             with self._snapshot_lock:
                 self._images.clear()
                 self._health.clear()
+                self._shared_projections.clear()
             for node in old_nodes:
                 node.destroy_node()
 
@@ -887,3 +1005,7 @@ class PerceptionFleet:
                 node.destroy_node()
             self._nodes.clear()
             self._models = None
+            self._mask_tracks.clear()
+            self._floor_tracks.clear()
+            self._wall_tracks.clear()
+            self._compact_tracks.clear()

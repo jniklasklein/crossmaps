@@ -1,5 +1,65 @@
 # CrossMaps collaborative experiment
 
+**Text search:** In **CLIP text search**, choose a rover camera or the shared
+map, then **Heatmap** or **Entities only**. This is a read-only snapshot of
+measured evidence, not an object-ID decision. See [text-query scope, scores
+and limits](TEXT_QUERY.md).
+
+### Inspecting IDs as a scene graph
+
+In **Shared world**, turn on **Scene graph** (or open the dashboard with
+`?graph=1`). Gold diamonds are confirmed shared identities; blue dots
+are local identities. Markers sit at the means of measured surfaces, not
+ground-truth object origins. Select a dot or use the **Inspect** dropdown to
+see its source IDs and captures; the display emphasizes its witnessed
+co-observations. Edges do not mean contact or containment. Combined uses
+only confirmed-world geometry, while each rover tab uses that session's
+local coordinates. The **Local nodes too** switch does not change identity
+decisions. The live counter counts distinct confirmed shared IDs, not
+nodes currently on screen, patches, or ground-truth successes.
+
+In **Shared entities → Inspect scene graph**, open or download a snapshot of
+the current recording. The same read-only JSON is available at
+`GET /api/scene-graph` (schema `crossmaps_scene_graph_v1`). It includes local
+nodes even before the rovers have aligned. A node is an object or surface
+*hypothesis*, not a claim that every segment is a distinct physical object.
+
+- `members[].id` is the immutable robot/session/local track handle.
+  `source_node_id` groups supported repeat observations within that source.
+  A shared node uses the canonical ID from a currently confirmed cross-rover
+  group. Keep the source handles if following a node through a merge or split.
+  A graph's generation and active sessions delimit its scope; do not join
+  recordings by matching local numbers, coordinates or colours.
+- The maze enables `backend.scene_identity_repairs`. Local floor repairs use
+  witnessed, connected floor footprints. For compact objects, separate views
+  must agree on overlapping measured surfaces. A repair may extend a confirmed
+  shared ID to another measurement of that surface; it does not itself prove a
+  cross-rover match. Competing shared groups and explicitly removed links are
+  not bridged. Source captures and the raw local-ID camera view are unchanged.
+  Use `--no-scene-identity-repairs` for a native-only maze control.
+- `co_observed` edges need two retained captures with direct, positive-depth
+  observations of both endpoints. Each edge carries witness capture IDs.
+  Occlusion, missing labels and excluded sessions are not evidence of absence.
+  Co-observation says nothing about physical contact, support or containment.
+  Export caps and witness sample limits appear in `coverage`.
+- **Matched surface patches** is a separate list of reversible
+  `same_measured_patch` relations. They link only indexed samples from the
+  two source segments, not whole masks or parent entities. The inspector shows
+  which captures supported a link and how often the patch was measured again.
+  [Recorded stability and validation results](../simulation/gazebo/baselines/maze-v1-20261130/identity-validation.md).
+- Downloaded nodes include measured surface centers and extents in meters,
+  separately in each rover's session frame and, only when supported by
+  confirmed capture poses, in the shared world. These describe the visible
+  samples, not the full dimensions of an occluded object. Capture IDs resolve
+  through the export's `captures` table (nanosecond timestamps are strings).
+
+Completed collaborative maze runs separately score ID switches, multiple
+IDs on one visible instance, shared-ID agreement, and repeated co-observations
+against Gazebo. The dashboard distinguishes **actually recorded** decisions,
+**prefix replay** (evidence available up to each capture), and the **route-end**
+graph. A missing historical decision log is unavailable, never reconstructed
+as an actual past decision. See the [scoring protocol](../simulation/gazebo/probes/SCENE_GRAPH_EVALUATION.md).
+
 Branch: **`experimental/crossmaps-collaborative`**.
 
 The laptop observes two independent rover ROS domains, runs one shared set of
@@ -403,8 +463,20 @@ observations. Keyframe/submap/source-local IDs are preserved through correction.
   breaks in tracking are not drawn as motion. Provisional overlays follow the
   same visibility rule as the point cloud. If body TF was unavailable, the
   camera position and optical forward axis are shown as a labeled proxy.
-- **Camera cards:** independent RGB, SAM, segments, entities, DINO, DINO similarity,
-  CLIP and depth views. Images preserve their aspect ratio and can expand. A
+- **Camera cards:** select **Local entity IDs** to inspect each rover’s own
+  labels, or **Shared entity IDs** on both cards to compare them. A confirmed
+  cross-rover identity has the same `Shared …` label and color on both feeds.
+  Gray `Local …` labels have no confirmed shared assignment; tentative
+  ownership has a question mark, and unassigned evidence is marked separately.
+  Unlinking updates the shared overlay without changing the local IDs or the
+  capture time. Open `/?camera=shared_entity` to select this view on both cameras.
+  The comparison line lists confirmed IDs actually colored in both displayed
+  frames, not every ID in the map. The two frames need not be simultaneous.
+  In the simulation furnishing treatment, a depth-supported part of a mixed local
+  entity can obtain its own track. Only pixels supported by the confirmed track
+  get its shared color; adjacent pixels do not inherit it. Local IDs are unchanged.
+  RGB, SAM, segments, DINO, DINO similarity, CLIP and depth are
+  also available. Images preserve their aspect ratio and can expand. A
   decoded preview is not proof that semantic inference or map integration is
   current; inspect the corresponding ages/status.
 - **Alignment candidates:** retrieval cues, geometric verification and transform
@@ -541,7 +613,9 @@ observations without ROS connections or model initialization. The dashboard
 clearly labels it **Recorded replay**. Alignment and identity decisions can be
 explored in memory; the source recording is unchanged and checkpoint/save is
 disabled. The camera cards offer the latest retained RGB/depth observations, not
-fresh inference or a time-stepped video reconstruction. SAM/DINO/CLIP overlay
+fresh inference or a time-stepped video reconstruction. The shared-ID replay
+view marks only the recorded 3-D evidence projected onto that capture; it does
+not reconstruct dense masks or use benchmark ground truth. SAM/DINO/CLIP overlay
 views are not regenerated in this mode. Replay uses its recorded configuration
 and can use a separate dashboard port while another run is active.
 For a direct link to a particular recorded proposal, append

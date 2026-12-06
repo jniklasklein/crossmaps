@@ -1,0 +1,534 @@
+[
+  {
+    "run": "20261130-112831-46640",
+    "cutoff": "41c630bcef958e8728391caefff250168b0a86f20e76d42e47c96737fe4f056e",
+    "elapsed_seconds": 0.486,
+    "coverage": {
+      "scheduled_pairs": 96,
+      "audited_pairs": 74,
+      "uncorroborated_segment_pairs": 11,
+      "omitted": 0
+    },
+    "relation_count": 16,
+    "counts": {
+      "same": 10,
+      "structure_only": 2,
+      "unscored": 4
+    },
+    "distinct_same_instances": 9,
+    "same_named_parts": {
+      "pump_gallery/toolbox": [
+        "86e73118da660b031c3c",
+        "82ea5de50e44108b7cfe"
+      ],
+      "pump_gallery/reservoir_0": [
+        "4912170202db8d004836"
+      ],
+      "pump_gallery/control_panel": [
+        "f81080fc8fc9dbe8bd51"
+      ],
+      "reading_nook/book_1_6": [
+        "45cd87046a4b8168aca2"
+      ],
+      "reading_nook/lamp": [
+        "7bf6b3547af4a7617fac"
+      ],
+      "pump_gallery/electric_motor": [
+        "cb9db17191bff2456d40"
+      ],
+      "tile_atrium/watering_can": [
+        "236275d9b4f9099d0777"
+      ],
+      "pump_gallery/reservoir_1": [
+        "c534f95edc7112493f35"
+      ],
+      "tile_atrium/potting_crate": [
+        "db9969dc0ddf47628773"
+      ]
+    },
+    "contradictions": [],
+    "mixed_witnesses": [
+      "d89b1f1d7089eb5966c0",
+      "45cd87046a4b8168aca2",
+      "20c6181bdd9ed138f7f4",
+      "cbe49be4ac8a71e5e84f",
+      "1d851808b41dc7d5a327"
+    ],
+    "all_point_outcomes": {
+      "same_named": 747,
+      "structure_only": 142,
+      "different": 1,
+      "unknown": 7
+    },
+    "atrium_details": {
+      "236275d9b4f9099d0777": {
+        "name": "tile_atrium/watering_can",
+        "endpoints": [
+          {
+            "robot_id": "rover_a",
+            "session_id": "52c9a1fe-7619-4a2a-9920-aee0ab87dc5d",
+            "segment_id": "176"
+          },
+          {
+            "robot_id": "rover_b",
+            "session_id": "782d4af4-c6bb-4d9a-bdb5-107f17c759ac",
+            "segment_id": "218"
+          }
+        ],
+        "frames": [
+          [
+            "944429861089db29c3e0",
+            "83450fa1182f702b7638"
+          ],
+          [
+            "60e35004d66d8b620065",
+            "a4b17e4b6a189ec2a8cc"
+          ]
+        ],
+        "parents": [
+          [
+            "51",
+            null
+          ],
+          [
+            "51",
+            null
+          ]
+        ],
+        "point_outcomes": {
+          "same_named": 30
+        },
+        "point_mismatches": {}
+      },
+      "db9969dc0ddf47628773": {
+        "name": "tile_atrium/potting_crate",
+        "endpoints": [
+          {
+            "robot_id": "rover_a",
+            "session_id": "52c9a1fe-7619-4a2a-9920-aee0ab87dc5d",
+            "segment_id": "177"
+          },
+          {
+            "robot_id": "rover_b",
+            "session_id": "782d4af4-c6bb-4d9a-bdb5-107f17c759ac",
+            "segment_id": "190"
+          }
+        ],
+        "frames": [
+          [
+            "944429861089db29c3e0",
+            "a4b17e4b6a189ec2a8cc"
+          ],
+          [
+            "1f4ba355c398e82f9b6e",
+            "edb30e1dcfff1e209a0b"
+          ]
+        ],
+        "parents": [
+          [
+            null,
+            "67"
+          ],
+          [
+            null,
+            "67"
+          ]
+        ],
+        "point_outcomes": {
+          "same_named": 24
+        },
+        "point_mismatches": {}
+      }
+    },
+    "follow_summary": {
+      "same": 59,
+      "unknown_origin": 9,
+      "unknown": 3
+    },
+    "follow_points_from_named_origin": {
+      "same": 798,
+      "different": 3,
+      "unknown": 0
+    },
+    "qualified_return_follows": {
+      "tile_atrium/watering_can": {
+        "before:rover_a": [
+          "236275d9b4f9099d0777"
+        ],
+        "after:rover_a": [
+          "236275d9b4f9099d0777"
+        ],
+        "before:rover_b": [
+          "236275d9b4f9099d0777"
+        ],
+        "after:rover_b": [
+          "236275d9b4f9099d0777"
+        ]
+      },
+      "tile_atrium/potting_crate": {
+        "before:rover_a": [
+          "db9969dc0ddf47628773"
+        ],
+        "after:rover_a": [
+          "db9969dc0ddf47628773"
+        ],
+        "before:rover_b": [
+          "db9969dc0ddf47628773"
+        ],
+        "after:rover_b": [
+          "db9969dc0ddf47628773"
+        ]
+      }
+    }
+  },
+  {
+    "run": "20261129-135930-25713",
+    "cutoff": "a23b7f23ce3d9662b2303ead5c1fc02c068b97e8318f69acdd36ca23b40fd8a8",
+    "elapsed_seconds": 0.422,
+    "coverage": {
+      "scheduled_pairs": 64,
+      "audited_pairs": 53,
+      "uncorroborated_segment_pairs": 16,
+      "omitted": 0
+    },
+    "relation_count": 21,
+    "counts": {
+      "same": 7,
+      "structure_only": 6,
+      "unscored": 8
+    },
+    "distinct_same_instances": 6,
+    "same_named_parts": {
+      "tile_atrium/watering_can": [
+        "11645327e11eff9c8b8d",
+        "cf66b03d35a6dd95782c"
+      ],
+      "pump_gallery/toolbox": [
+        "5396c6bad5f17584526b"
+      ],
+      "reading_nook/book_1_6": [
+        "1fd636972c5b293b14d2"
+      ],
+      "reading_nook/lamp": [
+        "735457ca41fff9e79efb"
+      ],
+      "pump_gallery/reservoir_0": [
+        "37c3cfe400832d952f6c"
+      ],
+      "reading_nook/book_1_7": [
+        "746d0071218352500929"
+      ]
+    },
+    "contradictions": [],
+    "mixed_witnesses": [
+      "2f5f4e1d5f0a36105a91",
+      "1fd636972c5b293b14d2",
+      "683c3c47cb9d7213c198",
+      "56fa50b45a666633664b",
+      "4a05fa167519d83592eb",
+      "313805c3923f81f5a08b",
+      "d85b87c4338f44a5bfdc",
+      "0339a12ed8db0a5cf2ef",
+      "d992821b85c2ae493918"
+    ],
+    "all_point_outcomes": {
+      "same_named": 637,
+      "structure_only": 290,
+      "unknown": 18
+    },
+    "atrium_details": {
+      "11645327e11eff9c8b8d": {
+        "name": "tile_atrium/watering_can",
+        "endpoints": [
+          {
+            "robot_id": "rover_a",
+            "session_id": "dece8e39-a9de-49c6-83d9-7a495f630bb1",
+            "segment_id": "200"
+          },
+          {
+            "robot_id": "rover_b",
+            "session_id": "ef6f0f3a-4a2b-40b9-aac1-53e0a288d595",
+            "segment_id": "252"
+          }
+        ],
+        "frames": [
+          [
+            "05febf7c789a71f9112e",
+            "00a5253a1f3f2a3c51a4"
+          ],
+          [
+            "fee4550ce2585d383a21",
+            "e69ff75eca3286377437"
+          ]
+        ],
+        "parents": [
+          [
+            "51",
+            "70"
+          ],
+          [
+            "51",
+            "70"
+          ]
+        ],
+        "point_outcomes": {
+          "same_named": 145
+        },
+        "point_mismatches": {}
+      },
+      "cf66b03d35a6dd95782c": {
+        "name": "tile_atrium/watering_can",
+        "endpoints": [
+          {
+            "robot_id": "rover_a",
+            "session_id": "dece8e39-a9de-49c6-83d9-7a495f630bb1",
+            "segment_id": "233"
+          },
+          {
+            "robot_id": "rover_b",
+            "session_id": "ef6f0f3a-4a2b-40b9-aac1-53e0a288d595",
+            "segment_id": "245"
+          }
+        ],
+        "frames": [
+          [
+            "fee4550ce2585d383a21",
+            "e69ff75eca3286377437"
+          ],
+          [
+            "472e67e8444328bd43a4",
+            "ed42673e22d9f1ecb4ef"
+          ]
+        ],
+        "parents": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "point_outcomes": {
+          "same_named": 24,
+          "unknown": 1
+        },
+        "point_mismatches": {}
+      }
+    },
+    "follow_summary": {
+      "same": 16,
+      "unknown_origin": 18,
+      "unknown": 2
+    },
+    "follow_points_from_named_origin": {
+      "same": 218,
+      "different": 0,
+      "unknown": 0
+    },
+    "qualified_return_follows": {}
+  },
+  {
+    "run": "20261129-124043-21109",
+    "cutoff": "768889ff84afe3a140d9b17f43f74d484ae0cd851223a3bbdedce30b7cb296fd",
+    "elapsed_seconds": 0.486,
+    "coverage": {
+      "scheduled_pairs": 71,
+      "audited_pairs": 60,
+      "uncorroborated_segment_pairs": 22,
+      "omitted": 0
+    },
+    "relation_count": 30,
+    "counts": {
+      "same": 14,
+      "structure_only": 6,
+      "unscored": 10
+    },
+    "distinct_same_instances": 11,
+    "same_named_parts": {
+      "tile_atrium/potting_crate": [
+        "e12e95591e01b1786320"
+      ],
+      "tile_atrium/watering_can": [
+        "49b6801a667238f05877",
+        "83d7052e7406601b062f"
+      ],
+      "pump_gallery/control_panel": [
+        "8b70a532ca6dcd166277"
+      ],
+      "pump_gallery/toolbox": [
+        "48f366fc2f4c6745db7c"
+      ],
+      "pump_gallery/reservoir_2": [
+        "8092d8fe99ba899362de",
+        "7515c17df499cac4f870"
+      ],
+      "reading_nook/returns_table": [
+        "ae8aaab5f2f5664a0729"
+      ],
+      "pump_gallery/electric_motor": [
+        "50c034ecab76746415da",
+        "36cb3a2a07dd5178ad41"
+      ],
+      "pump_gallery/handwheel": [
+        "1e2ff5ee553a2a01cc50"
+      ],
+      "atrium_rubber_plant/potted_plant": [
+        "13a2bfbf0af945bed01e"
+      ],
+      "pump_gallery/reservoir_0": [
+        "32d0d63ae2012ea29d0d"
+      ],
+      "reading_nook/lamp": [
+        "b1edf16eab38ee6175c4"
+      ]
+    },
+    "contradictions": [],
+    "mixed_witnesses": [
+      "4eba4c1565c5f7227ebc",
+      "038fef24b64f486d4663",
+      "a4b4ab45b57aae5f18e3",
+      "3be1ccd16a946514f100",
+      "d6b167c26833f3560111",
+      "56b6a0c6927f306f23b9",
+      "31115d3f66d01cef9997"
+    ],
+    "all_point_outcomes": {
+      "same_named": 1076,
+      "structure_only": 539,
+      "unknown": 76,
+      "different": 1
+    },
+    "atrium_details": {
+      "e12e95591e01b1786320": {
+        "name": "tile_atrium/potting_crate",
+        "endpoints": [
+          {
+            "robot_id": "rover_a",
+            "session_id": "60031c28-aa1f-476d-9afa-14b9cd61d8ca",
+            "segment_id": "199"
+          },
+          {
+            "robot_id": "rover_b",
+            "session_id": "7f8f0251-af40-4d27-a59d-39122ad46525",
+            "segment_id": "187"
+          }
+        ],
+        "frames": [
+          [
+            "5b363b0442bc50c195fa",
+            "fb437609faf0f92704a1"
+          ],
+          [
+            "80e2847211611bc86363",
+            "dc9fd949a0c5dd0341a4"
+          ]
+        ],
+        "parents": [
+          [
+            "51",
+            "60"
+          ],
+          [
+            "51",
+            "60"
+          ]
+        ],
+        "point_outcomes": {
+          "same_named": 153
+        },
+        "point_mismatches": {}
+      },
+      "49b6801a667238f05877": {
+        "name": "tile_atrium/watering_can",
+        "endpoints": [
+          {
+            "robot_id": "rover_a",
+            "session_id": "60031c28-aa1f-476d-9afa-14b9cd61d8ca",
+            "segment_id": "215"
+          },
+          {
+            "robot_id": "rover_b",
+            "session_id": "7f8f0251-af40-4d27-a59d-39122ad46525",
+            "segment_id": "182"
+          }
+        ],
+        "frames": [
+          [
+            "5b363b0442bc50c195fa",
+            "95e550a358e7bba623c1"
+          ],
+          [
+            "9ffe9d5066bee34a2689",
+            "5185972283dae91b0158"
+          ]
+        ],
+        "parents": [
+          [
+            "58",
+            "62"
+          ],
+          [
+            "58",
+            "62"
+          ]
+        ],
+        "point_outcomes": {
+          "unknown": 1,
+          "same_named": 122
+        },
+        "point_mismatches": {}
+      },
+      "83d7052e7406601b062f": {
+        "name": "tile_atrium/watering_can",
+        "endpoints": [
+          {
+            "robot_id": "rover_a",
+            "session_id": "60031c28-aa1f-476d-9afa-14b9cd61d8ca",
+            "segment_id": "207"
+          },
+          {
+            "robot_id": "rover_b",
+            "session_id": "7f8f0251-af40-4d27-a59d-39122ad46525",
+            "segment_id": "215"
+          }
+        ],
+        "frames": [
+          [
+            "10c673325dd75eb49ce1",
+            "4ae64f6457841dd71c2a"
+          ],
+          [
+            "5b363b0442bc50c195fa",
+            "95e550a358e7bba623c1"
+          ]
+        ],
+        "parents": [
+          [
+            null,
+            "67"
+          ],
+          [
+            null,
+            "67"
+          ]
+        ],
+        "point_outcomes": {
+          "same_named": 22
+        },
+        "point_mismatches": {}
+      }
+    },
+    "follow_summary": {
+      "same": 31,
+      "unknown_origin": 20
+    },
+    "follow_points_from_named_origin": {
+      "same": 620,
+      "different": 0,
+      "unknown": 1
+    },
+    "qualified_return_follows": {}
+  }
+]

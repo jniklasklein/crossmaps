@@ -1,0 +1,472 @@
+{
+  "schema": 1,
+  "run_id": "20261128-170245-54430",
+  "scope": "terminal captures; reconstructed checkpoint poses; fresh one-pass shared matcher",
+  "historical_link_decisions_reused": false,
+  "mask_witnesses": true,
+  "frames_with_mask_votes": 16,
+  "modeled_objects": 55,
+  "scored_frames": 115,
+  "checkpoint_frames": 122,
+  "late_bound_surfaces": 80,
+  "policy_sha256": "2e771845dbd998ea3ea12801101db86ecd3cdd247e1261fec45bc6d11ecbfdb2",
+  "scorer_sha256": "d97aad46f0ab5068afe588191280583c005f7b57463c231ae7d05eb38e3abc14",
+  "arms": {
+    "baseline": {
+      "local": {
+        "rover_b": {
+          "visible_object_views": 386,
+          "entity_object_views": 90,
+          "correct_pairs": 241,
+          "predicted_same_pairs": 290,
+          "true_same_pairs": 999,
+          "pair_precision": 0.8310344827586207,
+          "pair_recall": 0.24124124124124124,
+          "fragmented_objects": 5,
+          "ids_spanning_multiple_objects": 1
+        },
+        "rover_a": {
+          "visible_object_views": 307,
+          "entity_object_views": 86,
+          "correct_pairs": 241,
+          "predicted_same_pairs": 241,
+          "true_same_pairs": 1572,
+          "pair_precision": 1,
+          "pair_recall": 0.15330788804071246,
+          "fragmented_objects": 3,
+          "ids_spanning_multiple_objects": 0
+        }
+      },
+      "pooled_local": {
+        "correct_pairs": 482,
+        "predicted_same_pairs": 531,
+        "true_same_pairs": 2571,
+        "fragmented_objects": 8,
+        "ids_spanning_multiple_objects": 1,
+        "entity_object_views": 176,
+        "visible_object_views": 693,
+        "pair_precision": 0.9077212806026366,
+        "pair_recall": 0.18747569039284326
+      },
+      "shared": {
+        "correct_links": 2,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "effective_links": 2,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 12,
+        "recovered_shared_visible_objects": 2,
+        "recovered_names": [
+          "pump_gallery/electric_motor",
+          "tile_atrium/potting_crate"
+        ],
+        "objects_gained_vs_baseline": [],
+        "objects_lost_vs_baseline": []
+      },
+      "proposed_links": 3,
+      "currently_supported_pending": {
+        "same_object": 1,
+        "different": 1,
+        "structure_only": 1,
+        "unscored": 0
+      },
+      "total_links": 5,
+      "scored_local_groups": {
+        "counts": {
+          "same_object": 0,
+          "different": 0,
+          "structure_only": 0,
+          "unscored": 0
+        },
+        "pairs": []
+      },
+      "transferred_surface_observations": 0
+    },
+    "dino": {
+      "local": {
+        "rover_b": {
+          "visible_object_views": 386,
+          "entity_object_views": 94,
+          "correct_pairs": 302,
+          "predicted_same_pairs": 351,
+          "true_same_pairs": 999,
+          "pair_precision": 0.8603988603988604,
+          "pair_recall": 0.3023023023023023,
+          "fragmented_objects": 5,
+          "ids_spanning_multiple_objects": 1
+        },
+        "rover_a": {
+          "visible_object_views": 307,
+          "entity_object_views": 95,
+          "correct_pairs": 290,
+          "predicted_same_pairs": 311,
+          "true_same_pairs": 1572,
+          "pair_precision": 0.932475884244373,
+          "pair_recall": 0.18447837150127228,
+          "fragmented_objects": 4,
+          "ids_spanning_multiple_objects": 1
+        }
+      },
+      "pooled_local": {
+        "correct_pairs": 592,
+        "predicted_same_pairs": 662,
+        "true_same_pairs": 2571,
+        "fragmented_objects": 9,
+        "ids_spanning_multiple_objects": 2,
+        "entity_object_views": 189,
+        "visible_object_views": 693,
+        "pair_precision": 0.8942598187311178,
+        "pair_recall": 0.23026059898872034
+      },
+      "shared": {
+        "correct_links": 2,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "effective_links": 2,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 13,
+        "recovered_shared_visible_objects": 2,
+        "recovered_names": [
+          "pump_gallery/electric_motor",
+          "tile_atrium/potting_crate"
+        ],
+        "objects_gained_vs_baseline": [],
+        "objects_lost_vs_baseline": []
+      },
+      "proposed_links": 3,
+      "currently_supported_pending": {
+        "same_object": 2,
+        "different": 0,
+        "structure_only": 1,
+        "unscored": 0
+      },
+      "total_links": 5,
+      "scored_local_groups": {
+        "counts": {
+          "same_object": 2,
+          "different": 3,
+          "structure_only": 2,
+          "unscored": 2
+        },
+        "pairs": [
+          {
+            "robot": "rover_a",
+            "source": [
+              "segment",
+              "107"
+            ],
+            "target_entity": "35",
+            "outcome": "different",
+            "truth": [
+              "pump_gallery/reservoir_0",
+              "pump_gallery/reservoir_1"
+            ],
+            "labeled_captures": [
+              8,
+              3
+            ]
+          },
+          {
+            "robot": "rover_a",
+            "source": [
+              "segment",
+              "116"
+            ],
+            "target_entity": "37",
+            "outcome": "different",
+            "truth": [
+              "pump_gallery/electric_motor",
+              "<structure>"
+            ],
+            "labeled_captures": [
+              7,
+              7
+            ]
+          },
+          {
+            "robot": "rover_b",
+            "source": [
+              "entity",
+              "23"
+            ],
+            "target_entity": "21",
+            "outcome": "unscored",
+            "truth": [
+              null,
+              null
+            ],
+            "labeled_captures": [
+              0,
+              0
+            ]
+          },
+          {
+            "robot": "rover_b",
+            "source": [
+              "entity",
+              "7"
+            ],
+            "target_entity": "4",
+            "outcome": "same_object",
+            "truth": [
+              "east_dispatch_dock/cargo_case_2",
+              "east_dispatch_dock/cargo_case_2"
+            ],
+            "labeled_captures": [
+              5,
+              6
+            ]
+          },
+          {
+            "robot": "rover_b",
+            "source": [
+              "segment",
+              "102"
+            ],
+            "target_entity": "46",
+            "outcome": "different",
+            "truth": [
+              "pump_gallery/reservoir_1",
+              "<structure>"
+            ],
+            "labeled_captures": [
+              4,
+              6
+            ]
+          },
+          {
+            "robot": "rover_b",
+            "source": [
+              "segment",
+              "126"
+            ],
+            "target_entity": "60",
+            "outcome": "structure_only",
+            "truth": [
+              "<structure>",
+              "<structure>"
+            ],
+            "labeled_captures": [
+              4,
+              6
+            ]
+          },
+          {
+            "robot": "rover_b",
+            "source": [
+              "segment",
+              "136"
+            ],
+            "target_entity": "61",
+            "outcome": "unscored",
+            "truth": [
+              null,
+              null
+            ],
+            "labeled_captures": [
+              0,
+              0
+            ]
+          },
+          {
+            "robot": "rover_b",
+            "source": [
+              "segment",
+              "14"
+            ],
+            "target_entity": "2",
+            "outcome": "same_object",
+            "truth": [
+              "east_dispatch_dock/cargo_case_1",
+              "east_dispatch_dock/cargo_case_1"
+            ],
+            "labeled_captures": [
+              5,
+              5
+            ]
+          },
+          {
+            "robot": "rover_b",
+            "source": [
+              "segment",
+              "16"
+            ],
+            "target_entity": "8",
+            "outcome": "structure_only",
+            "truth": [
+              "<structure>",
+              "<structure>"
+            ],
+            "labeled_captures": [
+              4,
+              4
+            ]
+          }
+        ]
+      },
+      "transferred_surface_observations": 50
+    },
+    "geometry": {
+      "local": {
+        "rover_b": {
+          "visible_object_views": 386,
+          "entity_object_views": 90,
+          "correct_pairs": 271,
+          "predicted_same_pairs": 320,
+          "true_same_pairs": 999,
+          "pair_precision": 0.846875,
+          "pair_recall": 0.27127127127127126,
+          "fragmented_objects": 5,
+          "ids_spanning_multiple_objects": 1
+        },
+        "rover_a": {
+          "visible_object_views": 307,
+          "entity_object_views": 86,
+          "correct_pairs": 241,
+          "predicted_same_pairs": 241,
+          "true_same_pairs": 1572,
+          "pair_precision": 1,
+          "pair_recall": 0.15330788804071246,
+          "fragmented_objects": 3,
+          "ids_spanning_multiple_objects": 0
+        }
+      },
+      "pooled_local": {
+        "correct_pairs": 512,
+        "predicted_same_pairs": 561,
+        "true_same_pairs": 2571,
+        "fragmented_objects": 8,
+        "ids_spanning_multiple_objects": 1,
+        "entity_object_views": 176,
+        "visible_object_views": 693,
+        "pair_precision": 0.9126559714795008,
+        "pair_recall": 0.19914430182808246
+      },
+      "shared": {
+        "correct_links": 2,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "effective_links": 2,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 12,
+        "recovered_shared_visible_objects": 2,
+        "recovered_names": [
+          "pump_gallery/electric_motor",
+          "tile_atrium/potting_crate"
+        ],
+        "objects_gained_vs_baseline": [],
+        "objects_lost_vs_baseline": []
+      },
+      "proposed_links": 3,
+      "currently_supported_pending": {
+        "same_object": 1,
+        "different": 1,
+        "structure_only": 1,
+        "unscored": 0
+      },
+      "total_links": 5,
+      "scored_local_groups": {
+        "counts": {
+          "same_object": 1,
+          "different": 0,
+          "structure_only": 0,
+          "unscored": 0
+        },
+        "pairs": [
+          {
+            "robot": "rover_b",
+            "source": [
+              "segment",
+              "3"
+            ],
+            "target_entity": "7",
+            "outcome": "same_object",
+            "truth": [
+              "east_dispatch_dock/cargo_case_2",
+              "east_dispatch_dock/cargo_case_2"
+            ],
+            "labeled_captures": [
+              5,
+              5
+            ]
+          }
+        ]
+      },
+      "transferred_surface_observations": 5
+    },
+    "guarded": {
+      "local": {
+        "rover_b": {
+          "visible_object_views": 386,
+          "entity_object_views": 90,
+          "correct_pairs": 241,
+          "predicted_same_pairs": 290,
+          "true_same_pairs": 999,
+          "pair_precision": 0.8310344827586207,
+          "pair_recall": 0.24124124124124124,
+          "fragmented_objects": 5,
+          "ids_spanning_multiple_objects": 1
+        },
+        "rover_a": {
+          "visible_object_views": 307,
+          "entity_object_views": 86,
+          "correct_pairs": 241,
+          "predicted_same_pairs": 241,
+          "true_same_pairs": 1572,
+          "pair_precision": 1,
+          "pair_recall": 0.15330788804071246,
+          "fragmented_objects": 3,
+          "ids_spanning_multiple_objects": 0
+        }
+      },
+      "pooled_local": {
+        "correct_pairs": 482,
+        "predicted_same_pairs": 531,
+        "true_same_pairs": 2571,
+        "fragmented_objects": 8,
+        "ids_spanning_multiple_objects": 1,
+        "entity_object_views": 176,
+        "visible_object_views": 693,
+        "pair_precision": 0.9077212806026366,
+        "pair_recall": 0.18747569039284326
+      },
+      "shared": {
+        "correct_links": 2,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "effective_links": 2,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 12,
+        "recovered_shared_visible_objects": 2,
+        "recovered_names": [
+          "pump_gallery/electric_motor",
+          "tile_atrium/potting_crate"
+        ],
+        "objects_gained_vs_baseline": [],
+        "objects_lost_vs_baseline": []
+      },
+      "proposed_links": 3,
+      "currently_supported_pending": {
+        "same_object": 1,
+        "different": 1,
+        "structure_only": 1,
+        "unscored": 0
+      },
+      "total_links": 5,
+      "scored_local_groups": {
+        "counts": {
+          "same_object": 0,
+          "different": 0,
+          "structure_only": 0,
+          "unscored": 0
+        },
+        "pairs": []
+      },
+      "transferred_surface_observations": 0
+    }
+  }
+}

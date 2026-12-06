@@ -15,13 +15,20 @@ import socket
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
+from collab_shared_ids import MAX_VISIBLE_SHARED_IDS, SHARED_ID_PATTERN
+
+
+class QueryUnavailable(RuntimeError):
+    """A read-only query cannot currently produce a trustworthy result."""
 
 
 _STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
            "/index.html": ("index.html", "text/html; charset=utf-8"),
            "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+           "/text-query.js": ("text-query.js", "text/javascript; charset=utf-8"),
+           "/scene-overlay.js": ("scene-overlay.js", "text/javascript; charset=utf-8"),
            "/styles.css": ("styles.css", "text/css; charset=utf-8")}
-_VIEWS = frozenset(("rgb", "sam", "segments", "entities", "dino", "dino_similarity", "clip", "depth"))
+_VIEWS = frozenset(("rgb", "sam", "segments", "entities", "shared_entity", "dino", "dino_similarity", "clip", "depth"))
 _COMMANDS = frozenset(("anchor", "clear_anchor", "accept_constraint", "reject_constraint", "set_shadow_mode", "accept_entity_link", "unlink_entities", "save", "prepare_storage", "confirm_storage"))
 _ROBOT = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 # All three identifiers are opaque store hashes, never filesystem paths.
@@ -52,12 +59,16 @@ class CollaborativeDashboard:
     """
 
     def __init__(self, state_provider, command_handler, image_provider=None,
-                 host="127.0.0.1", port=8766, *, identity_provider=None, witness_provider=None):
+                 host="127.0.0.1", port=8766, *, identity_provider=None, witness_provider=None,
+                 scene_graph_provider=None, text_query_provider=None, scene_overlay_provider=None):
         self.state_provider = state_provider
         self.command_handler = command_handler
         self.image_provider = image_provider
         self.identity_provider = identity_provider
         self.witness_provider = witness_provider
+        self.scene_graph_provider = scene_graph_provider
+        self.scene_overlay_provider = scene_overlay_provider
+        self.text_query_provider = text_query_provider
         self.host, self.port = str(host), int(port)
         self._server = None
         self._thread = None
@@ -97,7 +108,8 @@ class CollaborativeDashboard:
                     return False
                 return hostname in {"localhost", "127.0.0.1", "::1", owner.host}
 
-            def _reply(self, status, payload, content_type="application/json; charset=utf-8", *, image_age=None):
+            def _reply(self, status, payload, content_type="application/json; charset=utf-8", *, image_age=None, identity_revision=None,
+                       visible_ids=None, truncated_ids=False):
                 if not isinstance(payload, bytes):
                     payload = json.dumps(payload, default=_json_default, allow_nan=False).encode("utf-8")
                 self.send_response(status)
@@ -105,6 +117,11 @@ class CollaborativeDashboard:
                 self.send_header("Content-Length", str(len(payload)))
                 if image_age is not None:
                     self.send_header("X-CrossMaps-Image-Age-S", f"{image_age:.3f}")
+                if identity_revision is not None:
+                    self.send_header("X-CrossMaps-Identity-Revision", identity_revision)
+                if visible_ids is not None:
+                    self.send_header("X-CrossMaps-Visible-Shared-Ids", json.dumps(visible_ids, separators=(",", ":")))
+                    self.send_header("X-CrossMaps-Visible-Shared-Ids-Truncated", "1" if truncated_ids else "0")
                 self.send_header("Cache-Control", "no-store")
                 self.send_header("X-Content-Type-Options", "nosniff")
                 self.send_header("Referrer-Policy", "no-referrer")
@@ -127,6 +144,13 @@ class CollaborativeDashboard:
                         state["_dashboard"] = {"commands_enabled": local,
                                                "command_token": owner._token if local else None}
                         self._reply(200, state)
+                    elif parsed.path in ("/api/scene-graph","/api/scene-overlay"):
+                        provider=owner.scene_graph_provider if parsed.path=="/api/scene-graph" else owner.scene_overlay_provider
+                        graph = provider() if provider else None
+                        if graph is None:
+                            self._reply(503, {"ok": False, "error": "Graph unavailable or map changed; refresh to retry."})
+                        else:
+                            self._reply(200, graph)
                     elif match := _IDENTITY.fullmatch(parsed.path):
                         link, member, frame = match.groups()
                         if member is None:
@@ -154,6 +178,21 @@ class CollaborativeDashboard:
                         if result is None:
                             self._reply(404, {"ok": False, "error": "No image received for this view"})
                             return
+                        revision=None
+                        visible,truncated=None,False
+                        if view=="shared_entity":
+                            if (len(result) not in (4,6) or not isinstance(result[3],str)
+                                    or not re.fullmatch(r"[0-9a-f]{32}",result[3])):
+                                raise ValueError("Missing or invalid shared identity revision")
+                            revision=result[3]
+                            if len(result)==6:
+                                visible,truncated=result[4:]
+                                if (not isinstance(visible,(tuple,list)) or len(visible)>MAX_VISIBLE_SHARED_IDS
+                                        or not all(isinstance(v,str) and SHARED_ID_PATTERN.fullmatch(v) for v in visible)
+                                        or len(set(visible))!=len(visible) or type(truncated) is not bool
+                                        or (truncated and len(visible)!=MAX_VISIBLE_SHARED_IDS)):
+                                    raise ValueError("Invalid visible shared identity metadata")
+                            result=result[:3]
                         data, mime, *ages = result
                         age = ages[0] if ages else None
                         if len(ages) > 1 or (age is not None and
@@ -161,7 +200,8 @@ class CollaborativeDashboard:
                             raise ValueError("Invalid image receipt age")
                         if not isinstance(data, bytes) or len(data) > 16 * 1024 * 1024 or mime not in ("image/jpeg", "image/png", "image/webp"):
                             raise ValueError("Invalid image provider result")
-                        self._reply(200, data, mime, image_age=age)
+                        self._reply(200, data, mime, image_age=age, identity_revision=revision,
+                                    visible_ids=visible,truncated_ids=truncated)
                     else:
                         self._reply(404, {"ok": False, "error": "Not found"})
                 except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
@@ -170,7 +210,8 @@ class CollaborativeDashboard:
                     self._reply(500, {"ok": False, "error": "Dashboard provider failed; inspect runner logs"})
 
             def do_POST(self):
-                if urlsplit(self.path).path != "/api/command":
+                path=urlsplit(self.path).path
+                if path not in ("/api/command","/api/query"):
                     self._reply(404, {"ok": False, "error": "Not found"})
                     return
                 origin = self.headers.get("Origin")
@@ -185,14 +226,20 @@ class CollaborativeDashboard:
                     return
                 try:
                     length = int(self.headers.get("Content-Length", "0"))
-                    if not 0 < length <= 65536:
-                        self._reply(413, {"ok": False, "error": "Command exceeds 64 KiB or is empty"})
+                    if not 0 < length <= (2048 if path=="/api/query" else 65536):
+                        self._reply(413, {"ok": False, "error": "Invalid request size"})
                         return
                     command = json.loads(self.rfile.read(length), parse_constant=lambda _s: (_ for _ in ()).throw(ValueError("Nonfinite JSON")))
+                    if path=="/api/query":
+                        if owner.text_query_provider is None:raise QueryUnavailable("Text query is unavailable in this runner.")
+                        self._reply(200, owner.text_query_provider(command))
+                        return
                     if not isinstance(command, dict) or command.get("action") not in _COMMANDS:
                         raise ValueError("Unknown dashboard action")
                     result = owner.command_handler(command)
                     self._reply(200 if result.get("ok", True) else 400, result)
+                except QueryUnavailable as exc:
+                    self._reply(503, {"ok": False, "error": str(exc)[:250]})
                 except (ValueError, TypeError, KeyError) as exc:
                     self._reply(400, {"ok": False, "error": str(exc)[:250]})
                 except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):

@@ -1,0 +1,62 @@
+{
+  "run": "20261129-121248-18003",
+  "scores": {
+    "original": {
+      "adjacent_disjoint_ids": 22,
+      "reacquired_disjoint_ids": 32,
+      "reacquired_transitions": 69,
+      "ids_with_two_names_on_two_captures_each": 1
+    },
+    "native_reacquire": {
+      "adjacent_disjoint_ids": 22,
+      "reacquired_disjoint_ids": 32,
+      "reacquired_transitions": 69,
+      "ids_with_two_names_on_two_captures_each": 1
+    },
+    "all_detectors_reacquire": {
+      "adjacent_disjoint_ids": 22,
+      "reacquired_disjoint_ids": 32,
+      "reacquired_transitions": 69,
+      "ids_with_two_names_on_two_captures_each": 1
+    },
+    "independent_high_precision_view": {
+      "adjacent_disjoint_ids": 22,
+      "reacquired_disjoint_ids": 31,
+      "reacquired_transitions": 69,
+      "ids_with_two_names_on_two_captures_each": 1
+    }
+  },
+  "native_events": [],
+  "all_detector_events": [],
+  "strong_events": [
+    {
+      "robot": "rover_a",
+      "session": "92136d2f-8dc8-4eea-936f-093ffc36a1d6",
+      "old": "mask:part:92",
+      "new": "mask:part:100",
+      "frame": "13d3779cdfaa97d81959",
+      "truth": [
+        "reading_nook/book_0_3",
+        "reading_nook/book_0_3"
+      ]
+    }
+  ],
+  "why_gaps_were_missed_truth_diagnostic": {
+    "architecture": {
+      "disjoint_after_gap": 22,
+      "both_have_valid_compact_observation": 1,
+      "at_least_one_native": 1,
+      "new_birth_old_absent": 1,
+      "compatible_center": 1,
+      "pass_one_bidirectional_witness": 0
+    },
+    "furnishing": {
+      "disjoint_after_gap": 10,
+      "both_have_valid_compact_observation": 9,
+      "at_least_one_native": 4,
+      "new_birth_old_absent": 2,
+      "compatible_center": 2,
+      "pass_one_bidirectional_witness": 1
+    }
+  }
+}

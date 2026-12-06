@@ -15,6 +15,61 @@ def populated(count=6):
 
 
 class LifecycleTests(unittest.TestCase):
+    def test_support_budget_prefers_distinct_surface_cells_to_a_repeated_pose(self):
+        node = make_node()
+        near = {(x, y, 2) for x in range(5) for y in range(4)}
+        side = {(x, 9, z) for x in range(5) for z in range(4)}
+        budget = 20
+        memory = node._bounded_support_union(near, side, budget)
+        self.assertEqual(len(memory), budget)
+        self.assertTrue(memory & near and memory & side)
+        self.assertEqual(memory, node._bounded_support_union(side, near, budget))
+        for _ in range(25):
+            self.assertEqual(memory, node._bounded_support_union(memory, side, budget))
+        # Before this change cap+1 often discarded half a wall.
+        self.assertEqual(len(node._bounded_support_union(set(), near | {(0, 12, 2)}, budget)), budget)
+        self.assertEqual(node._bounded_support_union(near, side, 0), near | side)
+
+    def test_evicted_measurements_cannot_claim_a_neighbors_voxel_or_survive_retirement(self):
+        node = make_node()
+        node.params.update(segment_support_max_voxels=8, segment_projected_id_neighbor_radius_vox=0,
+                           segment_projected_id_min_segment_observations=1)
+        def fuse(keys, seq, sid=None, source='test'):
+            pts = np.array([node.voxel_center_xyz(k) for k in keys], dtype=np.float32)
+            obs = dict(weight=1., embedding=np.asarray([1., 0.]), centroid=pts.mean(axis=0),
+                       bbox_min=pts.min(axis=0), bbox_max=pts.max(axis=0), support_voxels=keys)
+            return node.fuse_segment_observation(obs, float(seq), (0., 0.), obs_seq=seq,
+                             forced_sid=sid, force_new=sid is None, assoc_source=source)
+        first = {(x, 2, 1) for x in range(24)}
+        second = {(x, 8, 1) for x in range(24)}
+        a = fuse(first, 1)
+        self.assertEqual(len(node.seg_support_voxels[a]), 8)
+        retained = node._bounded_support_union(node.seg_support_voxels[a], second, 8)
+        discarded = min(second - retained)
+        b = fuse({discarded}, 2)
+        # Even when the explicit correction path is authorized to move ownership,
+        # a point not actually retained by A must stay with B.
+        self.assertEqual(fuse(second, 3, a, 'semantic_conflict'), a)
+        self.assertEqual(node._lookup_projected_segment_owner(discarded), b)
+        self.assertEqual(node.seg_support_voxels[b], {discarded})
+        self.assertEqual({k for k,v in node.voxel_segment_id.items() if v==a}, retained)
+        for key in (first | second) - retained - {discarded}:
+            self.assertEqual(node._lookup_projected_segment_owner(key), 0)
+        node._drop_segment_record(a)
+        self.assertEqual(node.voxel_segment_id, {discarded:b})
+
+    def test_loading_legacy_projection_index_does_not_restore_orphan_ownership(self):
+        node = populated()
+        captured = node._serialize_segments()
+        orphan = (81, 82, 3)
+        captured['voxel_owner_keys'] = np.vstack([captured['voxel_owner_keys'], orphan])
+        captured['voxel_owner_values'] = np.append(captured['voxel_owner_values'], 101)
+        restored = make_node()
+        restored._deserialize_segments(captured)
+        self.assertNotIn(orphan, restored.voxel_segment_id)
+        self.assertEqual(node.seg_support_voxels, restored.seg_support_voxels)
+        self.assertEqual(node.voxel_segment_id, restored.voxel_segment_id)
+
     def test_semantic_eviction_does_not_erase_geometric_identity(self):
         node = populated()
         support = node.seg_support_voxels[101].copy()

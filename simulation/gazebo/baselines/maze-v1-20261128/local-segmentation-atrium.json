@@ -1,0 +1,898 @@
+{
+  "run": "20261128-211856-88832",
+  "captures": 100,
+  "frame_hash": "874503ba26a76b6c98403713ccc2b09b7b783ac156525d2bccae5670d6f8c6b0",
+  "features": [
+    "boundaries",
+    "compact",
+    "floor"
+  ],
+  "results": {
+    "baseline": {
+      "effective_links": 11,
+      "correct_named_links": 8,
+      "unnamed_structure_only_links": 2,
+      "wrong_links": 0,
+      "unscored_links": 1,
+      "mixed_endpoint_links": 1,
+      "both_rovers_entity_support": 34,
+      "furnishings": {
+        "recovered": 8,
+        "jointly_visible": 48,
+        "recovered_names": [
+          "pump_gallery/reservoir_0",
+          "pump_gallery/reservoir_1",
+          "pump_gallery/reservoir_2",
+          "pump_gallery/toolbox",
+          "reading_nook/lamp",
+          "reading_nook/returns_table",
+          "tile_atrium/potting_crate",
+          "tile_atrium/watering_can"
+        ]
+      },
+      "architecture": {
+        "recovered": 0,
+        "jointly_visible": 18,
+        "recovered_names": []
+      },
+      "wrong": [],
+      "unscored": [
+        {
+          "link": "4a22034dbf29927157b4",
+          "outcome": "unscored",
+          "truth": [
+            null,
+            null
+          ],
+          "classified_surface_observations": [
+            0,
+            0
+          ],
+          "classified_captures": [
+            0,
+            0
+          ]
+        }
+      ],
+      "mixed": [
+        {
+          "link": "4a22034dbf29927157b4",
+          "endpoints": [
+            {
+              "member": "184c505c1bfc88fe08df",
+              "known_points": 231,
+              "top": [
+                [
+                  "reading_nook/book_0_11",
+                  97
+                ],
+                [
+                  "reading_nook/bookcase",
+                  62
+                ],
+                [
+                  "reading_nook/book_0_10",
+                  48
+                ]
+              ]
+            },
+            {
+              "member": "82e29d07f3d0528b3782",
+              "known_points": 441,
+              "top": [
+                [
+                  "reading_nook/book_0_11",
+                  154
+                ],
+                [
+                  "reading_nook/book_0_10",
+                  140
+                ],
+                [
+                  "reading_nook/book_0_12",
+                  104
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "targets": {
+        "architecture/floor/parquet": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "eddab480e8630efa437f": [
+              {
+                "robot": "rover_a",
+                "local_id": "57",
+                "target_votes": 10,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 462,
+                  "tile_atrium/terracotta_0": 67,
+                  "architecture/floor/parquet": 10,
+                  "tile_atrium/terracotta_2": 3
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "60",
+                "target_votes": 8,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 972,
+                  "tile_atrium/terracotta_0": 78,
+                  "tile_atrium/terracotta_1": 23,
+                  "tile_atrium/terracotta_2": 9,
+                  "architecture/floor/parquet": 8
+                }
+              }
+            ],
+            "6e9e293a1b0118cfea34": [
+              {
+                "robot": "rover_b",
+                "local_id": "mask:188",
+                "target_votes": 0,
+                "known_votes": {
+                  "tile_atrium/watering_can": 301
+                }
+              },
+              {
+                "robot": "rover_a",
+                "local_id": "60",
+                "target_votes": 2,
+                "known_votes": {
+                  "tile_atrium/watering_can": 647,
+                  "architecture/floor/parquet": 2
+                }
+              }
+            ],
+            "908e17fc80e89d167ea3": [
+              {
+                "robot": "rover_b",
+                "local_id": "69",
+                "target_votes": 14,
+                "known_votes": {
+                  "<structure>": 459,
+                  "architecture/floor/parquet": 14,
+                  "atrium_rubber_plant/potted_plant": 2
+                }
+              },
+              {
+                "robot": "rover_a",
+                "local_id": "65",
+                "target_votes": 0,
+                "known_votes": {
+                  "<structure>": 961
+                }
+              }
+            ],
+            "c365434086d37bbda320": [
+              {
+                "robot": "rover_a",
+                "local_id": "11",
+                "target_votes": 130,
+                "known_votes": {
+                  "reading_nook/returns_table": 644,
+                  "architecture/floor/parquet": 130,
+                  "reading_nook/book_0_4": 55,
+                  "reading_nook/bookcase": 41
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "9",
+                "target_votes": 74,
+                "known_votes": {
+                  "reading_nook/returns_table": 1039,
+                  "architecture/floor/parquet": 74,
+                  "reading_nook/bookcase": 64,
+                  "reading_nook/journal": 63,
+                  "reading_nook/book_0_4": 59,
+                  "reading_nook/atlas": 50,
+                  "reading_nook/pamphlet": 26
+                }
+              }
+            ]
+          },
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "atrium_rubber_plant/potted_plant": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "908e17fc80e89d167ea3": [
+              {
+                "robot": "rover_b",
+                "local_id": "69",
+                "target_votes": 2,
+                "known_votes": {
+                  "<structure>": 459,
+                  "architecture/floor/parquet": 14,
+                  "atrium_rubber_plant/potted_plant": 2
+                }
+              },
+              {
+                "robot": "rover_a",
+                "local_id": "65",
+                "target_votes": 0,
+                "known_votes": {
+                  "<structure>": 961
+                }
+              }
+            ]
+          },
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/potting_crate": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "eddab480e8630efa437f": [
+              {
+                "robot": "rover_a",
+                "local_id": "57",
+                "target_votes": 462,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 462,
+                  "tile_atrium/terracotta_0": 67,
+                  "architecture/floor/parquet": 10,
+                  "tile_atrium/terracotta_2": 3
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "60",
+                "target_votes": 972,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 972,
+                  "tile_atrium/terracotta_0": 78,
+                  "tile_atrium/terracotta_1": 23,
+                  "tile_atrium/terracotta_2": 9,
+                  "architecture/floor/parquet": 8
+                }
+              }
+            ]
+          },
+          "correct": [
+            "eddab480e8630efa437f"
+          ],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/terracotta_0": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "eddab480e8630efa437f": [
+              {
+                "robot": "rover_a",
+                "local_id": "57",
+                "target_votes": 67,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 462,
+                  "tile_atrium/terracotta_0": 67,
+                  "architecture/floor/parquet": 10,
+                  "tile_atrium/terracotta_2": 3
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "60",
+                "target_votes": 78,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 972,
+                  "tile_atrium/terracotta_0": 78,
+                  "tile_atrium/terracotta_1": 23,
+                  "tile_atrium/terracotta_2": 9,
+                  "architecture/floor/parquet": 8
+                }
+              }
+            ]
+          },
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/terracotta_1": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "eddab480e8630efa437f": [
+              {
+                "robot": "rover_a",
+                "local_id": "57",
+                "target_votes": 0,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 462,
+                  "tile_atrium/terracotta_0": 67,
+                  "architecture/floor/parquet": 10,
+                  "tile_atrium/terracotta_2": 3
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "60",
+                "target_votes": 23,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 972,
+                  "tile_atrium/terracotta_0": 78,
+                  "tile_atrium/terracotta_1": 23,
+                  "tile_atrium/terracotta_2": 9,
+                  "architecture/floor/parquet": 8
+                }
+              }
+            ]
+          },
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/terracotta_2": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "eddab480e8630efa437f": [
+              {
+                "robot": "rover_a",
+                "local_id": "57",
+                "target_votes": 3,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 462,
+                  "tile_atrium/terracotta_0": 67,
+                  "architecture/floor/parquet": 10,
+                  "tile_atrium/terracotta_2": 3
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "60",
+                "target_votes": 9,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 972,
+                  "tile_atrium/terracotta_0": 78,
+                  "tile_atrium/terracotta_1": 23,
+                  "tile_atrium/terracotta_2": 9,
+                  "architecture/floor/parquet": 8
+                }
+              }
+            ]
+          },
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/watering_can": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "6e9e293a1b0118cfea34": [
+              {
+                "robot": "rover_b",
+                "local_id": "mask:188",
+                "target_votes": 301,
+                "known_votes": {
+                  "tile_atrium/watering_can": 301
+                }
+              },
+              {
+                "robot": "rover_a",
+                "local_id": "60",
+                "target_votes": 647,
+                "known_votes": {
+                  "tile_atrium/watering_can": 647,
+                  "architecture/floor/parquet": 2
+                }
+              }
+            ]
+          },
+          "correct": [
+            "6e9e293a1b0118cfea34"
+          ],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        }
+      },
+      "duplicate_confirmed_ids": {},
+      "excess_confirmed_ids": 0,
+      "rendered": [
+        {
+          "frame": "c91bc678d0dd2c2595dc",
+          "robot": "rover_a",
+          "visible_shared_ids": [
+            "2134de37a70e0b9d870e",
+            "6e9e293a1b0118cfea34",
+            "908e17fc80e89d167ea3",
+            "eddab480e8630efa437f"
+          ],
+          "truncated": false
+        },
+        {
+          "frame": "690f8bde5c09822f7427",
+          "robot": "rover_b",
+          "visible_shared_ids": [
+            "2134de37a70e0b9d870e",
+            "6e9e293a1b0118cfea34",
+            "908e17fc80e89d167ea3",
+            "eddab480e8630efa437f"
+          ],
+          "truncated": false
+        }
+      ],
+      "surfaces": 2139
+    },
+    "treatment": {
+      "effective_links": 21,
+      "correct_named_links": 18,
+      "unnamed_structure_only_links": 2,
+      "wrong_links": 0,
+      "unscored_links": 1,
+      "mixed_endpoint_links": 1,
+      "both_rovers_entity_support": 51,
+      "furnishings": {
+        "recovered": 16,
+        "jointly_visible": 48,
+        "recovered_names": [
+          "pump_gallery/reservoir_0",
+          "pump_gallery/reservoir_1",
+          "pump_gallery/reservoir_2",
+          "pump_gallery/toolbox",
+          "reading_nook/book_0_6",
+          "reading_nook/book_0_9",
+          "reading_nook/book_1_2",
+          "reading_nook/book_1_4",
+          "reading_nook/book_1_7",
+          "reading_nook/book_1_8",
+          "reading_nook/book_1_9",
+          "reading_nook/lamp",
+          "reading_nook/returns_table",
+          "tile_atrium/potting_crate",
+          "tile_atrium/terracotta_1",
+          "tile_atrium/watering_can"
+        ]
+      },
+      "architecture": {
+        "recovered": 1,
+        "jointly_visible": 18,
+        "recovered_names": [
+          "architecture/floor/parquet"
+        ]
+      },
+      "wrong": [],
+      "unscored": [
+        {
+          "link": "4a22034dbf29927157b4",
+          "outcome": "unscored",
+          "truth": [
+            null,
+            null
+          ],
+          "classified_surface_observations": [
+            0,
+            0
+          ],
+          "classified_captures": [
+            0,
+            0
+          ]
+        }
+      ],
+      "mixed": [
+        {
+          "link": "4a22034dbf29927157b4",
+          "endpoints": [
+            {
+              "member": "184c505c1bfc88fe08df",
+              "known_points": 231,
+              "top": [
+                [
+                  "reading_nook/book_0_11",
+                  97
+                ],
+                [
+                  "reading_nook/bookcase",
+                  62
+                ],
+                [
+                  "reading_nook/book_0_10",
+                  48
+                ]
+              ]
+            },
+            {
+              "member": "82e29d07f3d0528b3782",
+              "known_points": 441,
+              "top": [
+                [
+                  "reading_nook/book_0_11",
+                  154
+                ],
+                [
+                  "reading_nook/book_0_10",
+                  140
+                ],
+                [
+                  "reading_nook/book_0_12",
+                  104
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "targets": {
+        "architecture/floor/parquet": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "eddab480e8630efa437f": [
+              {
+                "robot": "rover_a",
+                "local_id": "57",
+                "target_votes": 10,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 459,
+                  "architecture/floor/parquet": 10,
+                  "tile_atrium/terracotta_2": 3
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "60",
+                "target_votes": 8,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 962,
+                  "tile_atrium/terracotta_0": 54,
+                  "tile_atrium/terracotta_1": 15,
+                  "tile_atrium/terracotta_2": 9,
+                  "architecture/floor/parquet": 8
+                }
+              }
+            ],
+            "6e9e293a1b0118cfea34": [
+              {
+                "robot": "rover_b",
+                "local_id": "mask:188",
+                "target_votes": 0,
+                "known_votes": {
+                  "tile_atrium/watering_can": 301
+                }
+              },
+              {
+                "robot": "rover_a",
+                "local_id": "60",
+                "target_votes": 2,
+                "known_votes": {
+                  "tile_atrium/watering_can": 647,
+                  "architecture/floor/parquet": 2
+                }
+              }
+            ],
+            "908e17fc80e89d167ea3": [
+              {
+                "robot": "rover_b",
+                "local_id": "69",
+                "target_votes": 14,
+                "known_votes": {
+                  "<structure>": 459,
+                  "architecture/floor/parquet": 14,
+                  "atrium_rubber_plant/potted_plant": 2
+                }
+              },
+              {
+                "robot": "rover_a",
+                "local_id": "65",
+                "target_votes": 0,
+                "known_votes": {
+                  "<structure>": 961
+                }
+              }
+            ],
+            "c365434086d37bbda320": [
+              {
+                "robot": "rover_a",
+                "local_id": "11",
+                "target_votes": 130,
+                "known_votes": {
+                  "reading_nook/returns_table": 644,
+                  "architecture/floor/parquet": 130,
+                  "reading_nook/book_0_4": 55,
+                  "reading_nook/bookcase": 41
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "9",
+                "target_votes": 74,
+                "known_votes": {
+                  "reading_nook/returns_table": 1039,
+                  "architecture/floor/parquet": 74,
+                  "reading_nook/bookcase": 64,
+                  "reading_nook/journal": 63,
+                  "reading_nook/book_0_4": 59,
+                  "reading_nook/atlas": 50,
+                  "reading_nook/pamphlet": 26
+                }
+              }
+            ],
+            "d98e86217157efbd0ece": [
+              {
+                "robot": "rover_a",
+                "local_id": "floor:4",
+                "target_votes": 1170,
+                "known_votes": {
+                  "architecture/floor/parquet": 1170
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "floor:5",
+                "target_votes": 838,
+                "known_votes": {
+                  "architecture/floor/parquet": 838
+                }
+              }
+            ]
+          },
+          "correct": [
+            "d98e86217157efbd0ece"
+          ],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "atrium_rubber_plant/potted_plant": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "908e17fc80e89d167ea3": [
+              {
+                "robot": "rover_b",
+                "local_id": "69",
+                "target_votes": 2,
+                "known_votes": {
+                  "<structure>": 459,
+                  "architecture/floor/parquet": 14,
+                  "atrium_rubber_plant/potted_plant": 2
+                }
+              },
+              {
+                "robot": "rover_a",
+                "local_id": "65",
+                "target_votes": 0,
+                "known_votes": {
+                  "<structure>": 961
+                }
+              }
+            ]
+          },
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/potting_crate": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "eddab480e8630efa437f": [
+              {
+                "robot": "rover_a",
+                "local_id": "57",
+                "target_votes": 459,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 459,
+                  "architecture/floor/parquet": 10,
+                  "tile_atrium/terracotta_2": 3
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "60",
+                "target_votes": 962,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 962,
+                  "tile_atrium/terracotta_0": 54,
+                  "tile_atrium/terracotta_1": 15,
+                  "tile_atrium/terracotta_2": 9,
+                  "architecture/floor/parquet": 8
+                }
+              }
+            ]
+          },
+          "correct": [
+            "eddab480e8630efa437f"
+          ],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/terracotta_0": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "eddab480e8630efa437f": [
+              {
+                "robot": "rover_a",
+                "local_id": "57",
+                "target_votes": 0,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 459,
+                  "architecture/floor/parquet": 10,
+                  "tile_atrium/terracotta_2": 3
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "60",
+                "target_votes": 54,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 962,
+                  "tile_atrium/terracotta_0": 54,
+                  "tile_atrium/terracotta_1": 15,
+                  "tile_atrium/terracotta_2": 9,
+                  "architecture/floor/parquet": 8
+                }
+              }
+            ]
+          },
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/terracotta_1": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "eddab480e8630efa437f": [
+              {
+                "robot": "rover_a",
+                "local_id": "57",
+                "target_votes": 0,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 459,
+                  "architecture/floor/parquet": 10,
+                  "tile_atrium/terracotta_2": 3
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "60",
+                "target_votes": 15,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 962,
+                  "tile_atrium/terracotta_0": 54,
+                  "tile_atrium/terracotta_1": 15,
+                  "tile_atrium/terracotta_2": 9,
+                  "architecture/floor/parquet": 8
+                }
+              }
+            ],
+            "14175465c3e8d7bf42d4": [
+              {
+                "robot": "rover_b",
+                "local_id": "mask:part:220",
+                "target_votes": 222,
+                "known_votes": {
+                  "tile_atrium/terracotta_1": 222
+                }
+              },
+              {
+                "robot": "rover_a",
+                "local_id": "mask:part:166",
+                "target_votes": 252,
+                "known_votes": {
+                  "tile_atrium/terracotta_1": 252
+                }
+              }
+            ]
+          },
+          "correct": [
+            "14175465c3e8d7bf42d4"
+          ],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/terracotta_2": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "eddab480e8630efa437f": [
+              {
+                "robot": "rover_a",
+                "local_id": "57",
+                "target_votes": 3,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 459,
+                  "architecture/floor/parquet": 10,
+                  "tile_atrium/terracotta_2": 3
+                }
+              },
+              {
+                "robot": "rover_b",
+                "local_id": "60",
+                "target_votes": 9,
+                "known_votes": {
+                  "tile_atrium/potting_crate": 962,
+                  "tile_atrium/terracotta_0": 54,
+                  "tile_atrium/terracotta_1": 15,
+                  "tile_atrium/terracotta_2": 9,
+                  "architecture/floor/parquet": 8
+                }
+              }
+            ]
+          },
+          "correct": [],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        },
+        "tile_atrium/watering_can": {
+          "jointly_visible": true,
+          "all_confirmed_group_votes": {
+            "6e9e293a1b0118cfea34": [
+              {
+                "robot": "rover_b",
+                "local_id": "mask:188",
+                "target_votes": 301,
+                "known_votes": {
+                  "tile_atrium/watering_can": 301
+                }
+              },
+              {
+                "robot": "rover_a",
+                "local_id": "60",
+                "target_votes": 647,
+                "known_votes": {
+                  "tile_atrium/watering_can": 647,
+                  "architecture/floor/parquet": 2
+                }
+              }
+            ]
+          },
+          "correct": [
+            "6e9e293a1b0118cfea34"
+          ],
+          "wrong": [],
+          "unscored": [],
+          "mixed": []
+        }
+      },
+      "duplicate_confirmed_ids": {
+        "pump_gallery/reservoir_2": [
+          "20a0067d23cc39b42eed",
+          "b788d603d2bb7aed1f35"
+        ]
+      },
+      "excess_confirmed_ids": 1,
+      "rendered": [
+        {
+          "frame": "c91bc678d0dd2c2595dc",
+          "robot": "rover_a",
+          "visible_shared_ids": [
+            "14175465c3e8d7bf42d4",
+            "2134de37a70e0b9d870e",
+            "6e9e293a1b0118cfea34",
+            "908e17fc80e89d167ea3",
+            "d98e86217157efbd0ece",
+            "eddab480e8630efa437f"
+          ],
+          "truncated": false
+        },
+        {
+          "frame": "690f8bde5c09822f7427",
+          "robot": "rover_b",
+          "visible_shared_ids": [
+            "14175465c3e8d7bf42d4",
+            "2134de37a70e0b9d870e",
+            "6e9e293a1b0118cfea34",
+            "908e17fc80e89d167ea3",
+            "d98e86217157efbd0ece",
+            "eddab480e8630efa437f"
+          ],
+          "truncated": false
+        }
+      ],
+      "surfaces": 2681
+    }
+  }
+}

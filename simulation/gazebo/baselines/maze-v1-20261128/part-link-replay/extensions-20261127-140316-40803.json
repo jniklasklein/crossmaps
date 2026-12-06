@@ -1,0 +1,2622 @@
+{
+  "run_id": "20261127-140316-40803",
+  "frames": 120,
+  "stats": {
+    "hypothetical_tracks": 22,
+    "tracklet_observations": 90,
+    "dino": {
+      "encoded_frames": 119,
+      "redescribed_surfaces": 654,
+      "encoding_s": 33.48
+    },
+    "track_labels": {
+      "one_dominant_object": 13,
+      "only_structure": 8,
+      "multiple_object_labels": 1
+    }
+  },
+  "arms": {
+    "unchanged/baseline": {
+      "accepted": {
+        "correct_links": 0,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 1,
+        "recovered_shared_visible_objects": 0,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 5,
+        "recovered_names": []
+      },
+      "pending": {
+        "correct": 0,
+        "wrong": 0,
+        "structure_only": 0,
+        "unscored": 0
+      },
+      "compute_s": 0.2551,
+      "links": [
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "unchanged/symmetric": {
+      "accepted": {
+        "correct_links": 0,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "recovered_shared_visible_objects": 0,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 5,
+        "recovered_names": []
+      },
+      "pending": {
+        "correct": 1,
+        "wrong": 2,
+        "structure_only": 4,
+        "unscored": 1
+      },
+      "compute_s": 0.1749,
+      "links": [
+        {
+          "id": "ab4764a3515db46832ea",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "92429c0fb80ec9d33825"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            null
+          ],
+          "parent_class": "unscored",
+          "reason": "competing_parent",
+          "witnesses_reported": 3,
+          "witnesses_passing": 3,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "2497bad98c43c5f18b93",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "cf2ee1e15851cf6c8597"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "different",
+          "reason": "competing_parent",
+          "witnesses_reported": 2,
+          "witnesses_passing": 2,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "167d59ff53fec04cead2",
+          "members": [
+            "40972d980c9f0cc12725",
+            "96344534a7387c8c1823"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 4,
+          "witnesses_passing": 4,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 31,
+          "witnesses_passing": 31,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "3ba0cd4aa24419a76928",
+          "members": [
+            "40972d980c9f0cc12725",
+            "cd69d020fd11f4f38011"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "b9c18924085894532cf8",
+          "members": [
+            "5bbcc9d669822c5dee67",
+            "f681f6a420376a6ac583"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "677841d717cc7107e203",
+          "members": [
+            "b61886a014fc6d5564bf",
+            "fc0ef8d82da93d65f30a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "tile_atrium/potting_crate",
+            "tile_atrium/potting_crate"
+          ],
+          "parent_class": "same_object",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 13,
+          "witnesses_passing": 13,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "f13286206f2717124397",
+          "members": [
+            "d3056e1b87ffec08aa2b",
+            "ff4bcf96ec01eb5b1817"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "reading_nook/returns_table",
+            "reading_nook/bookcase"
+          ],
+          "parent_class": "different",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "unchanged/anchor": {
+      "accepted": {
+        "correct_links": 0,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "recovered_shared_visible_objects": 0,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 5,
+        "recovered_names": []
+      },
+      "pending": {
+        "correct": 1,
+        "wrong": 2,
+        "structure_only": 4,
+        "unscored": 1
+      },
+      "compute_s": 0.3267,
+      "links": [
+        {
+          "id": "ab4764a3515db46832ea",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "92429c0fb80ec9d33825"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            null
+          ],
+          "parent_class": "unscored",
+          "reason": "competing_parent",
+          "witnesses_reported": 3,
+          "witnesses_passing": 3,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "2497bad98c43c5f18b93",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "cf2ee1e15851cf6c8597"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "different",
+          "reason": "competing_parent",
+          "witnesses_reported": 2,
+          "witnesses_passing": 2,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "167d59ff53fec04cead2",
+          "members": [
+            "40972d980c9f0cc12725",
+            "96344534a7387c8c1823"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 4,
+          "witnesses_passing": 4,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 31,
+          "witnesses_passing": 31,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "3ba0cd4aa24419a76928",
+          "members": [
+            "40972d980c9f0cc12725",
+            "cd69d020fd11f4f38011"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "b9c18924085894532cf8",
+          "members": [
+            "5bbcc9d669822c5dee67",
+            "f681f6a420376a6ac583"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "677841d717cc7107e203",
+          "members": [
+            "b61886a014fc6d5564bf",
+            "fc0ef8d82da93d65f30a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "tile_atrium/potting_crate",
+            "tile_atrium/potting_crate"
+          ],
+          "parent_class": "same_object",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 13,
+          "witnesses_passing": 13,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "f13286206f2717124397",
+          "members": [
+            "d3056e1b87ffec08aa2b",
+            "ff4bcf96ec01eb5b1817"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "reading_nook/returns_table",
+            "reading_nook/bookcase"
+          ],
+          "parent_class": "different",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "unchanged/additive": {
+      "accepted": {
+        "correct_links": 0,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 1,
+        "recovered_shared_visible_objects": 0,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 5,
+        "recovered_names": []
+      },
+      "pending": {
+        "correct": 1,
+        "wrong": 2,
+        "structure_only": 3,
+        "unscored": 1
+      },
+      "compute_s": 0.5833,
+      "links": [
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "ab4764a3515db46832ea",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "92429c0fb80ec9d33825"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            null
+          ],
+          "parent_class": "unscored",
+          "reason": "competing_parent",
+          "witnesses_reported": 3,
+          "witnesses_passing": 3,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "2497bad98c43c5f18b93",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "cf2ee1e15851cf6c8597"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "different",
+          "reason": "competing_parent",
+          "witnesses_reported": 2,
+          "witnesses_passing": 2,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "167d59ff53fec04cead2",
+          "members": [
+            "40972d980c9f0cc12725",
+            "96344534a7387c8c1823"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 4,
+          "witnesses_passing": 4,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "3ba0cd4aa24419a76928",
+          "members": [
+            "40972d980c9f0cc12725",
+            "cd69d020fd11f4f38011"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "b9c18924085894532cf8",
+          "members": [
+            "5bbcc9d669822c5dee67",
+            "f681f6a420376a6ac583"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "677841d717cc7107e203",
+          "members": [
+            "b61886a014fc6d5564bf",
+            "fc0ef8d82da93d65f30a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "tile_atrium/potting_crate",
+            "tile_atrium/potting_crate"
+          ],
+          "parent_class": "same_object",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 13,
+          "witnesses_passing": 13,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "f13286206f2717124397",
+          "members": [
+            "d3056e1b87ffec08aa2b",
+            "ff4bcf96ec01eb5b1817"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "reading_nook/returns_table",
+            "reading_nook/bookcase"
+          ],
+          "parent_class": "different",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "tracklets/baseline": {
+      "accepted": {
+        "correct_links": 1,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 1,
+        "recovered_shared_visible_objects": 1,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 8,
+        "recovered_names": [
+          "pump_gallery/reservoir_0"
+        ]
+      },
+      "pending": {
+        "correct": 0,
+        "wrong": 0,
+        "structure_only": 0,
+        "unscored": 0
+      },
+      "compute_s": 0.3226,
+      "links": [
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "8b515edd3e4c9ad67ef6",
+          "members": [
+            "99d878f2e3109a7ca866",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "witnesses_reported": 12,
+          "witnesses_passing": 12,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "tracklets/symmetric": {
+      "accepted": {
+        "correct_links": 1,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "recovered_shared_visible_objects": 1,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 8,
+        "recovered_names": [
+          "pump_gallery/reservoir_0"
+        ]
+      },
+      "pending": {
+        "correct": 2,
+        "wrong": 2,
+        "structure_only": 4,
+        "unscored": 1
+      },
+      "compute_s": 0.1712,
+      "links": [
+        {
+          "id": "40bb47f81fe3e23347b7",
+          "members": [
+            "219f93c95c9c8f61cc91",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "reason": "competing_parent",
+          "witnesses_reported": 9,
+          "witnesses_passing": 9,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "ab4764a3515db46832ea",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "92429c0fb80ec9d33825"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            null
+          ],
+          "parent_class": "unscored",
+          "reason": "competing_parent",
+          "witnesses_reported": 3,
+          "witnesses_passing": 3,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "2497bad98c43c5f18b93",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "cf2ee1e15851cf6c8597"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "different",
+          "reason": "competing_parent",
+          "witnesses_reported": 2,
+          "witnesses_passing": 2,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "167d59ff53fec04cead2",
+          "members": [
+            "40972d980c9f0cc12725",
+            "96344534a7387c8c1823"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 4,
+          "witnesses_passing": 4,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 31,
+          "witnesses_passing": 31,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "3ba0cd4aa24419a76928",
+          "members": [
+            "40972d980c9f0cc12725",
+            "cd69d020fd11f4f38011"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "b9c18924085894532cf8",
+          "members": [
+            "5bbcc9d669822c5dee67",
+            "f681f6a420376a6ac583"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "8b515edd3e4c9ad67ef6",
+          "members": [
+            "99d878f2e3109a7ca866",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "reason": "distinct_part_views",
+          "witnesses_reported": 16,
+          "witnesses_passing": 16,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "677841d717cc7107e203",
+          "members": [
+            "b61886a014fc6d5564bf",
+            "fc0ef8d82da93d65f30a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "tile_atrium/potting_crate",
+            "tile_atrium/potting_crate"
+          ],
+          "parent_class": "same_object",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 13,
+          "witnesses_passing": 13,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "f13286206f2717124397",
+          "members": [
+            "d3056e1b87ffec08aa2b",
+            "ff4bcf96ec01eb5b1817"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "reading_nook/returns_table",
+            "reading_nook/bookcase"
+          ],
+          "parent_class": "different",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "tracklets/anchor": {
+      "accepted": {
+        "correct_links": 1,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "recovered_shared_visible_objects": 1,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 8,
+        "recovered_names": [
+          "pump_gallery/reservoir_0"
+        ]
+      },
+      "pending": {
+        "correct": 2,
+        "wrong": 2,
+        "structure_only": 4,
+        "unscored": 1
+      },
+      "compute_s": 0.1823,
+      "links": [
+        {
+          "id": "40bb47f81fe3e23347b7",
+          "members": [
+            "219f93c95c9c8f61cc91",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "reason": "competing_parent",
+          "witnesses_reported": 9,
+          "witnesses_passing": 9,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "ab4764a3515db46832ea",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "92429c0fb80ec9d33825"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            null
+          ],
+          "parent_class": "unscored",
+          "reason": "competing_parent",
+          "witnesses_reported": 3,
+          "witnesses_passing": 3,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "2497bad98c43c5f18b93",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "cf2ee1e15851cf6c8597"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "different",
+          "reason": "competing_parent",
+          "witnesses_reported": 2,
+          "witnesses_passing": 2,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "167d59ff53fec04cead2",
+          "members": [
+            "40972d980c9f0cc12725",
+            "96344534a7387c8c1823"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 4,
+          "witnesses_passing": 4,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 31,
+          "witnesses_passing": 31,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "3ba0cd4aa24419a76928",
+          "members": [
+            "40972d980c9f0cc12725",
+            "cd69d020fd11f4f38011"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "b9c18924085894532cf8",
+          "members": [
+            "5bbcc9d669822c5dee67",
+            "f681f6a420376a6ac583"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "8b515edd3e4c9ad67ef6",
+          "members": [
+            "99d878f2e3109a7ca866",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "reason": "distinct_part_views",
+          "witnesses_reported": 16,
+          "witnesses_passing": 16,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "677841d717cc7107e203",
+          "members": [
+            "b61886a014fc6d5564bf",
+            "fc0ef8d82da93d65f30a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "tile_atrium/potting_crate",
+            "tile_atrium/potting_crate"
+          ],
+          "parent_class": "same_object",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 13,
+          "witnesses_passing": 13,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "f13286206f2717124397",
+          "members": [
+            "d3056e1b87ffec08aa2b",
+            "ff4bcf96ec01eb5b1817"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "reading_nook/returns_table",
+            "reading_nook/bookcase"
+          ],
+          "parent_class": "different",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "tracklets/additive": {
+      "accepted": {
+        "correct_links": 1,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 1,
+        "recovered_shared_visible_objects": 1,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 8,
+        "recovered_names": [
+          "pump_gallery/reservoir_0"
+        ]
+      },
+      "pending": {
+        "correct": 2,
+        "wrong": 2,
+        "structure_only": 3,
+        "unscored": 1
+      },
+      "compute_s": 0.5063,
+      "links": [
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "8b515edd3e4c9ad67ef6",
+          "members": [
+            "99d878f2e3109a7ca866",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "witnesses_reported": 12,
+          "witnesses_passing": 12,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "40bb47f81fe3e23347b7",
+          "members": [
+            "219f93c95c9c8f61cc91",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "reason": "competing_parent",
+          "witnesses_reported": 9,
+          "witnesses_passing": 9,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "ab4764a3515db46832ea",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "92429c0fb80ec9d33825"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            null
+          ],
+          "parent_class": "unscored",
+          "reason": "competing_parent",
+          "witnesses_reported": 3,
+          "witnesses_passing": 3,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "2497bad98c43c5f18b93",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "cf2ee1e15851cf6c8597"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "different",
+          "reason": "competing_parent",
+          "witnesses_reported": 2,
+          "witnesses_passing": 2,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "167d59ff53fec04cead2",
+          "members": [
+            "40972d980c9f0cc12725",
+            "96344534a7387c8c1823"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 4,
+          "witnesses_passing": 4,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "3ba0cd4aa24419a76928",
+          "members": [
+            "40972d980c9f0cc12725",
+            "cd69d020fd11f4f38011"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "b9c18924085894532cf8",
+          "members": [
+            "5bbcc9d669822c5dee67",
+            "f681f6a420376a6ac583"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "677841d717cc7107e203",
+          "members": [
+            "b61886a014fc6d5564bf",
+            "fc0ef8d82da93d65f30a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "tile_atrium/potting_crate",
+            "tile_atrium/potting_crate"
+          ],
+          "parent_class": "same_object",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 13,
+          "witnesses_passing": 13,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "f13286206f2717124397",
+          "members": [
+            "d3056e1b87ffec08aa2b",
+            "ff4bcf96ec01eb5b1817"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "reading_nook/returns_table",
+            "reading_nook/bookcase"
+          ],
+          "parent_class": "different",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "capture_dino/baseline": {
+      "accepted": {
+        "correct_links": 0,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 1,
+        "recovered_shared_visible_objects": 0,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 5,
+        "recovered_names": []
+      },
+      "pending": {
+        "correct": 1,
+        "wrong": 0,
+        "structure_only": 0,
+        "unscored": 0
+      },
+      "compute_s": 0.261,
+      "links": [
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "677841d717cc7107e203",
+          "members": [
+            "b61886a014fc6d5564bf",
+            "fc0ef8d82da93d65f30a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "tile_atrium/potting_crate",
+            "tile_atrium/potting_crate"
+          ],
+          "parent_class": "same_object",
+          "witnesses_reported": 11,
+          "witnesses_passing": 11,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "capture_dino/symmetric": {
+      "accepted": {
+        "correct_links": 0,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "recovered_shared_visible_objects": 0,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 5,
+        "recovered_names": []
+      },
+      "pending": {
+        "correct": 1,
+        "wrong": 1,
+        "structure_only": 4,
+        "unscored": 1
+      },
+      "compute_s": 0.2409,
+      "links": [
+        {
+          "id": "ab4764a3515db46832ea",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "92429c0fb80ec9d33825"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            null
+          ],
+          "parent_class": "unscored",
+          "reason": "competing_parent",
+          "witnesses_reported": 8,
+          "witnesses_passing": 8,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "2497bad98c43c5f18b93",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "cf2ee1e15851cf6c8597"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "different",
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "167d59ff53fec04cead2",
+          "members": [
+            "40972d980c9f0cc12725",
+            "96344534a7387c8c1823"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 9,
+          "witnesses_passing": 9,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "3ba0cd4aa24419a76928",
+          "members": [
+            "40972d980c9f0cc12725",
+            "cd69d020fd11f4f38011"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 12,
+          "witnesses_passing": 12,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "b9c18924085894532cf8",
+          "members": [
+            "5bbcc9d669822c5dee67",
+            "f681f6a420376a6ac583"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "677841d717cc7107e203",
+          "members": [
+            "b61886a014fc6d5564bf",
+            "fc0ef8d82da93d65f30a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "tile_atrium/potting_crate",
+            "tile_atrium/potting_crate"
+          ],
+          "parent_class": "same_object",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 19,
+          "witnesses_passing": 19,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "capture_dino/anchor": {
+      "accepted": {
+        "correct_links": 0,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "recovered_shared_visible_objects": 0,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 5,
+        "recovered_names": []
+      },
+      "pending": {
+        "correct": 1,
+        "wrong": 1,
+        "structure_only": 4,
+        "unscored": 1
+      },
+      "compute_s": 0.1644,
+      "links": [
+        {
+          "id": "ab4764a3515db46832ea",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "92429c0fb80ec9d33825"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            null
+          ],
+          "parent_class": "unscored",
+          "reason": "competing_parent",
+          "witnesses_reported": 8,
+          "witnesses_passing": 8,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "2497bad98c43c5f18b93",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "cf2ee1e15851cf6c8597"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "different",
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "167d59ff53fec04cead2",
+          "members": [
+            "40972d980c9f0cc12725",
+            "96344534a7387c8c1823"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 9,
+          "witnesses_passing": 9,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "3ba0cd4aa24419a76928",
+          "members": [
+            "40972d980c9f0cc12725",
+            "cd69d020fd11f4f38011"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 12,
+          "witnesses_passing": 12,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "b9c18924085894532cf8",
+          "members": [
+            "5bbcc9d669822c5dee67",
+            "f681f6a420376a6ac583"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "677841d717cc7107e203",
+          "members": [
+            "b61886a014fc6d5564bf",
+            "fc0ef8d82da93d65f30a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "tile_atrium/potting_crate",
+            "tile_atrium/potting_crate"
+          ],
+          "parent_class": "same_object",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 19,
+          "witnesses_passing": 19,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "capture_dino/additive": {
+      "accepted": {
+        "correct_links": 0,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 1,
+        "recovered_shared_visible_objects": 0,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 5,
+        "recovered_names": []
+      },
+      "pending": {
+        "correct": 1,
+        "wrong": 1,
+        "structure_only": 3,
+        "unscored": 1
+      },
+      "compute_s": 0.4266,
+      "links": [
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "677841d717cc7107e203",
+          "members": [
+            "b61886a014fc6d5564bf",
+            "fc0ef8d82da93d65f30a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "tile_atrium/potting_crate",
+            "tile_atrium/potting_crate"
+          ],
+          "parent_class": "same_object",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 19,
+          "witnesses_passing": 19,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "ab4764a3515db46832ea",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "92429c0fb80ec9d33825"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            null
+          ],
+          "parent_class": "unscored",
+          "reason": "competing_parent",
+          "witnesses_reported": 8,
+          "witnesses_passing": 8,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "2497bad98c43c5f18b93",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "cf2ee1e15851cf6c8597"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "different",
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "167d59ff53fec04cead2",
+          "members": [
+            "40972d980c9f0cc12725",
+            "96344534a7387c8c1823"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 9,
+          "witnesses_passing": 9,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "3ba0cd4aa24419a76928",
+          "members": [
+            "40972d980c9f0cc12725",
+            "cd69d020fd11f4f38011"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 12,
+          "witnesses_passing": 12,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "b9c18924085894532cf8",
+          "members": [
+            "5bbcc9d669822c5dee67",
+            "f681f6a420376a6ac583"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "capture_dino_and_tracklets/baseline": {
+      "accepted": {
+        "correct_links": 1,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 1,
+        "recovered_shared_visible_objects": 1,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 8,
+        "recovered_names": [
+          "pump_gallery/reservoir_0"
+        ]
+      },
+      "pending": {
+        "correct": 2,
+        "wrong": 0,
+        "structure_only": 0,
+        "unscored": 0
+      },
+      "compute_s": 0.274,
+      "links": [
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "677841d717cc7107e203",
+          "members": [
+            "b61886a014fc6d5564bf",
+            "fc0ef8d82da93d65f30a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "tile_atrium/potting_crate",
+            "tile_atrium/potting_crate"
+          ],
+          "parent_class": "same_object",
+          "witnesses_reported": 11,
+          "witnesses_passing": 11,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "40bb47f81fe3e23347b7",
+          "members": [
+            "219f93c95c9c8f61cc91",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "witnesses_reported": 12,
+          "witnesses_passing": 12,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "8b515edd3e4c9ad67ef6",
+          "members": [
+            "99d878f2e3109a7ca866",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "witnesses_reported": 16,
+          "witnesses_passing": 16,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "capture_dino_and_tracklets/symmetric": {
+      "accepted": {
+        "correct_links": 1,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "recovered_shared_visible_objects": 1,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 8,
+        "recovered_names": [
+          "pump_gallery/reservoir_0"
+        ]
+      },
+      "pending": {
+        "correct": 2,
+        "wrong": 1,
+        "structure_only": 4,
+        "unscored": 1
+      },
+      "compute_s": 0.4431,
+      "links": [
+        {
+          "id": "40bb47f81fe3e23347b7",
+          "members": [
+            "219f93c95c9c8f61cc91",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "reason": "competing_parent",
+          "witnesses_reported": 16,
+          "witnesses_passing": 16,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "ab4764a3515db46832ea",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "92429c0fb80ec9d33825"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            null
+          ],
+          "parent_class": "unscored",
+          "reason": "competing_parent",
+          "witnesses_reported": 8,
+          "witnesses_passing": 8,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "2497bad98c43c5f18b93",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "cf2ee1e15851cf6c8597"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "different",
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "167d59ff53fec04cead2",
+          "members": [
+            "40972d980c9f0cc12725",
+            "96344534a7387c8c1823"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 9,
+          "witnesses_passing": 9,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "3ba0cd4aa24419a76928",
+          "members": [
+            "40972d980c9f0cc12725",
+            "cd69d020fd11f4f38011"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 12,
+          "witnesses_passing": 12,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "b9c18924085894532cf8",
+          "members": [
+            "5bbcc9d669822c5dee67",
+            "f681f6a420376a6ac583"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "8b515edd3e4c9ad67ef6",
+          "members": [
+            "99d878f2e3109a7ca866",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "reason": "distinct_part_views",
+          "witnesses_reported": 16,
+          "witnesses_passing": 16,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "677841d717cc7107e203",
+          "members": [
+            "b61886a014fc6d5564bf",
+            "fc0ef8d82da93d65f30a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "tile_atrium/potting_crate",
+            "tile_atrium/potting_crate"
+          ],
+          "parent_class": "same_object",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 19,
+          "witnesses_passing": 19,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "capture_dino_and_tracklets/anchor": {
+      "accepted": {
+        "correct_links": 1,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "recovered_shared_visible_objects": 1,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 8,
+        "recovered_names": [
+          "pump_gallery/reservoir_0"
+        ]
+      },
+      "pending": {
+        "correct": 2,
+        "wrong": 1,
+        "structure_only": 4,
+        "unscored": 1
+      },
+      "compute_s": 0.1995,
+      "links": [
+        {
+          "id": "40bb47f81fe3e23347b7",
+          "members": [
+            "219f93c95c9c8f61cc91",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "reason": "competing_parent",
+          "witnesses_reported": 16,
+          "witnesses_passing": 16,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "ab4764a3515db46832ea",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "92429c0fb80ec9d33825"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            null
+          ],
+          "parent_class": "unscored",
+          "reason": "competing_parent",
+          "witnesses_reported": 8,
+          "witnesses_passing": 8,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "2497bad98c43c5f18b93",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "cf2ee1e15851cf6c8597"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "different",
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "167d59ff53fec04cead2",
+          "members": [
+            "40972d980c9f0cc12725",
+            "96344534a7387c8c1823"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 9,
+          "witnesses_passing": 9,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "3ba0cd4aa24419a76928",
+          "members": [
+            "40972d980c9f0cc12725",
+            "cd69d020fd11f4f38011"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 12,
+          "witnesses_passing": 12,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "b9c18924085894532cf8",
+          "members": [
+            "5bbcc9d669822c5dee67",
+            "f681f6a420376a6ac583"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "8b515edd3e4c9ad67ef6",
+          "members": [
+            "99d878f2e3109a7ca866",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "reason": "distinct_part_views",
+          "witnesses_reported": 16,
+          "witnesses_passing": 16,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "677841d717cc7107e203",
+          "members": [
+            "b61886a014fc6d5564bf",
+            "fc0ef8d82da93d65f30a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "tile_atrium/potting_crate",
+            "tile_atrium/potting_crate"
+          ],
+          "parent_class": "same_object",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 19,
+          "witnesses_passing": 19,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "capture_dino_and_tracklets/additive": {
+      "accepted": {
+        "correct_links": 1,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 1,
+        "recovered_shared_visible_objects": 1,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 8,
+        "recovered_names": [
+          "pump_gallery/reservoir_0"
+        ]
+      },
+      "pending": {
+        "correct": 2,
+        "wrong": 1,
+        "structure_only": 3,
+        "unscored": 1
+      },
+      "compute_s": 0.4813,
+      "links": [
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "677841d717cc7107e203",
+          "members": [
+            "b61886a014fc6d5564bf",
+            "fc0ef8d82da93d65f30a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "tile_atrium/potting_crate",
+            "tile_atrium/potting_crate"
+          ],
+          "parent_class": "same_object",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 19,
+          "witnesses_passing": 19,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "40bb47f81fe3e23347b7",
+          "members": [
+            "219f93c95c9c8f61cc91",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "reason": "competing_parent",
+          "witnesses_reported": 16,
+          "witnesses_passing": 16,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "8b515edd3e4c9ad67ef6",
+          "members": [
+            "99d878f2e3109a7ca866",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "witnesses_reported": 16,
+          "witnesses_passing": 16,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "ab4764a3515db46832ea",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "92429c0fb80ec9d33825"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            null
+          ],
+          "parent_class": "unscored",
+          "reason": "competing_parent",
+          "witnesses_reported": 8,
+          "witnesses_passing": 8,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "2497bad98c43c5f18b93",
+          "members": [
+            "2c0196cb0df2ba875603",
+            "cf2ee1e15851cf6c8597"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "different",
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": true,
+          "witness_unobserved": false
+        },
+        {
+          "id": "167d59ff53fec04cead2",
+          "members": [
+            "40972d980c9f0cc12725",
+            "96344534a7387c8c1823"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 9,
+          "witnesses_passing": 9,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "3ba0cd4aa24419a76928",
+          "members": [
+            "40972d980c9f0cc12725",
+            "cd69d020fd11f4f38011"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "competing_parent",
+          "witnesses_reported": 12,
+          "witnesses_passing": 12,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "b9c18924085894532cf8",
+          "members": [
+            "5bbcc9d669822c5dee67",
+            "f681f6a420376a6ac583"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "tracklets/known_anchor": {
+      "accepted": {
+        "correct_links": 1,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 1,
+        "recovered_shared_visible_objects": 1,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 5,
+        "recovered_names": [
+          "pump_gallery/reservoir_0"
+        ]
+      },
+      "pending": {
+        "correct": 1,
+        "wrong": 0,
+        "structure_only": 0,
+        "unscored": 0
+      },
+      "compute_s": 0.7615,
+      "links": [
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "8b515edd3e4c9ad67ef6",
+          "members": [
+            "99d878f2e3109a7ca866",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "witnesses_reported": 12,
+          "witnesses_passing": 12,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "40bb47f81fe3e23347b7",
+          "members": [
+            "219f93c95c9c8f61cc91",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "reason": "competing_parent",
+          "witnesses_reported": 9,
+          "witnesses_passing": 9,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        }
+      ]
+    },
+    "capture_dino_and_tracklets/known_anchor": {
+      "accepted": {
+        "correct_links": 1,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 1,
+        "recovered_shared_visible_objects": 1,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 5,
+        "recovered_names": [
+          "pump_gallery/reservoir_0"
+        ]
+      },
+      "pending": {
+        "correct": 1,
+        "wrong": 0,
+        "structure_only": 0,
+        "unscored": 0
+      },
+      "compute_s": 0.7364,
+      "links": [
+        {
+          "id": "6aa16610245a7a4c14b4",
+          "members": [
+            "40972d980c9f0cc12725",
+            "a0dc5e66080e14b92212"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "40bb47f81fe3e23347b7",
+          "members": [
+            "219f93c95c9c8f61cc91",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "reason": "competing_parent",
+          "witnesses_reported": 16,
+          "witnesses_passing": 16,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        },
+        {
+          "id": "8b515edd3e4c9ad67ef6",
+          "members": [
+            "99d878f2e3109a7ca866",
+            "ba45373c3e0a2add92fb"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "witnesses_reported": 16,
+          "witnesses_passing": 16,
+          "witness_neighbor_spill": false,
+          "witness_unobserved": false
+        }
+      ]
+    }
+  }
+}

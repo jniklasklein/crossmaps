@@ -1,0 +1,1273 @@
+{
+  "schema": 1,
+  "scope": "independent drives, not a single-factor ablation; held room = subset of distinct capture pairs",
+  "checks": [
+    {
+      "runs": [
+        "20261130-112831-46640",
+        "20261130-132824-53854"
+      ],
+      "common_source_sessions": 0,
+      "common_capture_ids": 0,
+      "common_visible_furnishings": {
+        "eligible_in_both": [
+          "atrium_rubber_plant/potted_plant",
+          "east_dispatch_dock/cargo_case_2",
+          "east_dispatch_dock/cargo_case_3",
+          "pump_gallery/control_panel",
+          "pump_gallery/electric_motor",
+          "pump_gallery/handwheel",
+          "pump_gallery/reservoir_0",
+          "pump_gallery/reservoir_1",
+          "pump_gallery/reservoir_2",
+          "pump_gallery/toolbox",
+          "reading_nook/atlas",
+          "reading_nook/book_0_10",
+          "reading_nook/book_0_11",
+          "reading_nook/book_0_2",
+          "reading_nook/book_0_3",
+          "reading_nook/book_0_4",
+          "reading_nook/book_0_5",
+          "reading_nook/book_0_6",
+          "reading_nook/book_0_7",
+          "reading_nook/book_0_8",
+          "reading_nook/book_0_9",
+          "reading_nook/book_1_0",
+          "reading_nook/book_1_1",
+          "reading_nook/book_1_10",
+          "reading_nook/book_1_11",
+          "reading_nook/book_1_12",
+          "reading_nook/book_1_2",
+          "reading_nook/book_1_3",
+          "reading_nook/book_1_4",
+          "reading_nook/book_1_5",
+          "reading_nook/book_1_6",
+          "reading_nook/book_1_7",
+          "reading_nook/book_1_8",
+          "reading_nook/book_1_9",
+          "reading_nook/bookcase",
+          "reading_nook/journal",
+          "reading_nook/lamp",
+          "reading_nook/ottoman",
+          "reading_nook/pamphlet",
+          "reading_nook/returns_table",
+          "south_archive_counter/filing_counter",
+          "tile_atrium/bench",
+          "tile_atrium/potting_crate",
+          "tile_atrium/terracotta_0",
+          "tile_atrium/terracotta_1",
+          "tile_atrium/terracotta_2",
+          "tile_atrium/watering_can"
+        ],
+        "gained": [
+          "pump_gallery/control_panel",
+          "pump_gallery/electric_motor",
+          "pump_gallery/reservoir_0",
+          "reading_nook/book_0_10",
+          "reading_nook/book_0_9",
+          "reading_nook/book_1_4",
+          "reading_nook/book_1_7",
+          "reading_nook/book_1_8",
+          "reading_nook/book_1_9",
+          "reading_nook/lamp",
+          "tile_atrium/potting_crate",
+          "tile_atrium/watering_can"
+        ],
+        "lost": [
+          "reading_nook/book_1_11",
+          "reading_nook/book_1_3"
+        ],
+        "retained": [
+          "pump_gallery/reservoir_2",
+          "pump_gallery/toolbox",
+          "reading_nook/book_0_4",
+          "reading_nook/book_1_10",
+          "reading_nook/book_1_2",
+          "reading_nook/book_1_5",
+          "reading_nook/book_1_6"
+        ],
+        "groups": {
+          "all": {
+            "eligible": 47,
+            "before": 9,
+            "after": 19
+          },
+          "book_spines": {
+            "eligible": 23,
+            "before": 7,
+            "after": 11
+          },
+          "other_furnishings": {
+            "eligible": 24,
+            "before": 2,
+            "after": 8
+          }
+        }
+      },
+      "same_protocol": true,
+      "same_judge": true,
+      "same_graph_read_model": true
+    }
+  ],
+  "pair_warnings": [
+    {
+      "runs": [
+        "20261130-112831-46640",
+        "20261130-132824-53854"
+      ],
+      "reasons": [
+        "different or unknown source revisions; isolate code changes before attributing a gain"
+      ]
+    }
+  ],
+  "trial_warnings": {
+    "20261130-112831-46640": [],
+    "20261130-132824-53854": []
+  },
+  "runs": [
+    {
+      "run": "20261130-112831-46640",
+      "provenance": {
+        "sessions": {
+          "rover_a": "52c9a1fe-7619-4a2a-9920-aee0ab87dc5d",
+          "rover_b": "782d4af4-c6bb-4d9a-bdb5-107f17c759ac"
+        },
+        "protocol_clean": true,
+        "complete_telemetry": true,
+        "captures": 128,
+        "truth_associated": 128,
+        "sha256": {
+          "cutoff": "41c630bcef958e8728391caefff250168b0a86f20e76d42e47c96737fe4f056e",
+          "optical_truth": "fd5aea87d7def64d36d1821682d69aa3e553a9f0e0cac3d7de335bd274362c51",
+          "evaluation": "7d284066ca0c9bdd59e0bcbddae15e11cb7005e7597c4fd4ae598289d6bda4c9",
+          "scene_graph": "af03ff67612033684ad2e6c64425600cb0ddf0f277b369763f1f4250e67a356d",
+          "entity_evaluation": "6b3c36c9860c9663e0e5aed84a9c94491cabca7a9b3cd02677910030260b2536",
+          "capture_order": "bd1599f3537c5ef66b0261e7e81ab21baa995381ff336293fccfedec623db518",
+          "scene_graph_judge": "29e03d8a71fb644eb9d9e433f0414f04013249559b2e6a6b822e24ac7723c470",
+          "scene_graph_read_model": "cfe86efa2a12bf8b1c28807e36a3c70f9a59cf385ebe3ff7834cf83c6aaa30c5"
+        },
+        "protocol_hash": "a756b284017a025fcba8693353fa70fe3f42f2a1d25e36e5352dfd278e54cdc4",
+        "code_hash": "7ea82c06483e9d77bea0574a28fab22101a7a91be1a280bda0a7e201f1eba5ce",
+        "git_head": "c5667dac058547e2bbf811e5f7bf247f6335dcbe",
+        "scene_geometry_hash": "9de2b63bc02ce86b8a3662db2b5802d816231f14ba4f6405985659363c546663",
+        "seed": 2026,
+        "route": "atrium-revisit",
+        "object_residual_guard": false
+      },
+      "native_whole_ids_at_capture": {
+        "eligible_same_instance_cross_source_view_pairs": 8758,
+        "confirmed_same_id_view_pairs": 176,
+        "correct_view_pairs": 174,
+        "precision": 0.98864,
+        "recall": 0.01987,
+        "incorrect_view_pairs": 2
+      },
+      "whole_ids_at_capture": {
+        "eligible_same_instance_cross_source_view_pairs": 8758,
+        "confirmed_same_id_view_pairs": 176,
+        "correct_view_pairs": 174,
+        "precision": 0.98864,
+        "recall": 0.01987,
+        "incorrect_view_pairs": 2,
+        "incorrect_examples_truncated": false
+      },
+      "whole_id_errors_at_capture": [
+        {
+          "shared_ids": [
+            "a13c080b472924bfc6bf"
+          ],
+          "common_id_count": 1,
+          "source": {
+            "robot": "rover_a",
+            "session": "52c9a1fe-7619-4a2a-9920-aee0ab87dc5d",
+            "capture": "53e57c2a8683b183dff1",
+            "truth_instance": "tile_atrium/terracotta_0"
+          },
+          "target": {
+            "robot": "rover_b",
+            "session": "782d4af4-c6bb-4d9a-bdb5-107f17c759ac",
+            "capture": "67f08f8e0307649eb1b8",
+            "truth_instance": "tile_atrium/terracotta_1"
+          }
+        },
+        {
+          "shared_ids": [
+            "a13c080b472924bfc6bf"
+          ],
+          "common_id_count": 1,
+          "source": {
+            "robot": "rover_a",
+            "session": "52c9a1fe-7619-4a2a-9920-aee0ab87dc5d",
+            "capture": "131b62fde048f844c187",
+            "truth_instance": "tile_atrium/terracotta_0"
+          },
+          "target": {
+            "robot": "rover_b",
+            "session": "782d4af4-c6bb-4d9a-bdb5-107f17c759ac",
+            "capture": "67f08f8e0307649eb1b8",
+            "truth_instance": "tile_atrium/terracotta_1"
+          }
+        }
+      ],
+      "terminal_whole_ids": {
+        "confirmed_distinct_instances": 13,
+        "jointly_visible_instances": 66,
+        "confirmed_furnishings": [
+          "pump_gallery/reservoir_2",
+          "pump_gallery/toolbox",
+          "reading_nook/book_0_4",
+          "reading_nook/book_1_10",
+          "reading_nook/book_1_11",
+          "reading_nook/book_1_2",
+          "reading_nook/book_1_3",
+          "reading_nook/book_1_5",
+          "reading_nook/book_1_6"
+        ],
+        "shared_nodes_by_two_source_agreement": {
+          "correct": 14,
+          "wrong": 1,
+          "unscored": 4
+        },
+        "duplicate_shared_nodes": 1,
+        "atrium_distinct_supported_ids": {
+          "tile_atrium/bench": [],
+          "tile_atrium/potting_crate": [],
+          "tile_atrium/terracotta_0": [],
+          "tile_atrium/terracotta_1": [],
+          "tile_atrium/terracotta_2": [],
+          "tile_atrium/watering_can": []
+        },
+        "co_observed": {
+          "emitted_edges": 4096,
+          "supported_edges": 1540,
+          "contradicted_edges": 169,
+          "insufficient_evidence_edges": 2387,
+          "precision_on_adjudicated": 0.90111,
+          "supported_fraction_of_all": 0.37598,
+          "distinct_true_pairs_recovered": 469,
+          "eligible_truth_pairs": 873,
+          "distinct_pair_recall": 0.53723,
+          "duplicate_supported_edges": 1071
+        },
+        "distinct_instance_rate": 0.19697,
+        "furnishings_jointly_visible": 48,
+        "repeat_supported_furnishing_rate": 0.1875,
+        "visible_furnishing_names": [
+          "atrium_rubber_plant/potted_plant",
+          "east_dispatch_dock/cargo_case_2",
+          "east_dispatch_dock/cargo_case_3",
+          "pump_gallery/control_panel",
+          "pump_gallery/electric_motor",
+          "pump_gallery/handwheel",
+          "pump_gallery/reservoir_0",
+          "pump_gallery/reservoir_1",
+          "pump_gallery/reservoir_2",
+          "pump_gallery/toolbox",
+          "reading_nook/atlas",
+          "reading_nook/book_0_10",
+          "reading_nook/book_0_11",
+          "reading_nook/book_0_12",
+          "reading_nook/book_0_2",
+          "reading_nook/book_0_3",
+          "reading_nook/book_0_4",
+          "reading_nook/book_0_5",
+          "reading_nook/book_0_6",
+          "reading_nook/book_0_7",
+          "reading_nook/book_0_8",
+          "reading_nook/book_0_9",
+          "reading_nook/book_1_0",
+          "reading_nook/book_1_1",
+          "reading_nook/book_1_10",
+          "reading_nook/book_1_11",
+          "reading_nook/book_1_12",
+          "reading_nook/book_1_2",
+          "reading_nook/book_1_3",
+          "reading_nook/book_1_4",
+          "reading_nook/book_1_5",
+          "reading_nook/book_1_6",
+          "reading_nook/book_1_7",
+          "reading_nook/book_1_8",
+          "reading_nook/book_1_9",
+          "reading_nook/bookcase",
+          "reading_nook/journal",
+          "reading_nook/lamp",
+          "reading_nook/ottoman",
+          "reading_nook/pamphlet",
+          "reading_nook/returns_table",
+          "south_archive_counter/filing_counter",
+          "tile_atrium/bench",
+          "tile_atrium/potting_crate",
+          "tile_atrium/terracotta_0",
+          "tile_atrium/terracotta_1",
+          "tile_atrium/terracotta_2",
+          "tile_atrium/watering_can"
+        ]
+      },
+      "less_strict_physical_link_judge": {
+        "by_role": {
+          "wall": {
+            "jointly_visible": 17,
+            "correct": 3
+          },
+          "floor": {
+            "jointly_visible": 1,
+            "correct": 1
+          },
+          "furnishing": {
+            "jointly_visible": 48,
+            "correct": 10
+          }
+        },
+        "furnishing_misses": {
+          "no_bilateral_segment": 8,
+          "no_bilateral_owner": 3,
+          "no_repeated_owner": 3,
+          "repeated_unlinked": 24
+        },
+        "camera_masks": {
+          "captures": 128,
+          "jointly_visible": {
+            "furnishing": 48,
+            "wall": 17,
+            "floor": 1
+          },
+          "recovered": {
+            "furnishing": 4,
+            "wall": 3,
+            "floor": 1
+          },
+          "wrong_bilateral": 0,
+          "ambiguous_or_insufficient": 8
+        }
+      },
+      "local_at_capture": {
+        "rover_a": {
+          "visible_instance_views": 586,
+          "named_owned_views": 389,
+          "owned_view_coverage": 0.66382,
+          "views_with_multiple_ids": 197,
+          "owned_instances": 59,
+          "instances_with_multiple_ids": 49,
+          "ids_with_named_support": 209,
+          "ids_with_two_names_on_two_captures_each": 3,
+          "adjacent_owned_transitions": 279,
+          "adjacent_disjoint_ids": 12,
+          "reacquired_transitions": 51,
+          "reacquired_disjoint_ids": 24
+        },
+        "rover_b": {
+          "visible_instance_views": 577,
+          "named_owned_views": 378,
+          "owned_view_coverage": 0.65511,
+          "views_with_multiple_ids": 195,
+          "owned_instances": 62,
+          "instances_with_multiple_ids": 51,
+          "ids_with_named_support": 235,
+          "ids_with_two_names_on_two_captures_each": 6,
+          "adjacent_owned_transitions": 252,
+          "adjacent_disjoint_ids": 17,
+          "reacquired_transitions": 64,
+          "reacquired_disjoint_ids": 29
+        }
+      },
+      "local_across_rovers": {
+        "visible_instance_views": 1163,
+        "named_owned_views": 767,
+        "views_with_multiple_ids": 392,
+        "owned_instances": 121,
+        "instances_with_multiple_ids": 100,
+        "ids_with_named_support": 444,
+        "ids_with_two_names_on_two_captures_each": 9,
+        "adjacent_owned_transitions": 531,
+        "adjacent_disjoint_ids": 29,
+        "reacquired_transitions": 115,
+        "reacquired_disjoint_ids": 53,
+        "ownership_rate": 0.6595,
+        "adjacent_id_loss_rate": 0.05461,
+        "postgap_id_loss_rate": 0.46087
+      },
+      "atrium_return": {
+        "cohort": 4,
+        "actual_whole_id_retention": {
+          "opportunities": 4,
+          "shared_before": 0,
+          "same_id_retained": 0,
+          "switched_id": 0,
+          "lost_shared": 0,
+          "new_shared": 0,
+          "shared_neither": 4
+        },
+        "fixture": {
+          "tile_atrium/potting_crate": {
+            "qualified_both": true,
+            "state": "shared_neither",
+            "local_sources": {
+              "rover_a": {
+                "named_before": true,
+                "named_after": true,
+                "id_retained": true
+              },
+              "rover_b": {
+                "named_before": true,
+                "named_after": true,
+                "id_retained": true
+              }
+            }
+          },
+          "tile_atrium/watering_can": {
+            "qualified_both": true,
+            "state": "shared_neither",
+            "local_sources": {
+              "rover_a": {
+                "named_before": true,
+                "named_after": true,
+                "id_retained": true
+              },
+              "rover_b": {
+                "named_before": true,
+                "named_after": false,
+                "id_retained": false
+              }
+            }
+          },
+          "tile_atrium/terracotta_0": {
+            "qualified_both": true,
+            "state": "shared_neither",
+            "local_sources": {
+              "rover_a": {
+                "named_before": true,
+                "named_after": true,
+                "id_retained": false
+              },
+              "rover_b": {
+                "named_before": true,
+                "named_after": false,
+                "id_retained": false
+              }
+            }
+          },
+          "tile_atrium/terracotta_1": {
+            "qualified_both": true,
+            "state": "shared_neither",
+            "local_sources": {
+              "rover_a": {
+                "named_before": true,
+                "named_after": true,
+                "id_retained": false
+              },
+              "rover_b": {
+                "named_before": true,
+                "named_after": false,
+                "id_retained": false
+              }
+            }
+          },
+          "tile_atrium/terracotta_2": {
+            "qualified_both": false,
+            "state": null,
+            "local_sources": {
+              "rover_a": {
+                "named_before": true,
+                "named_after": true,
+                "id_retained": false
+              },
+              "rover_b": null
+            }
+          }
+        }
+      },
+      "pose": {
+        "local": [
+          {
+            "robot_id": "rover_a",
+            "samples": 65,
+            "position_rmse_m": 0.04001119762221472,
+            "rotation_rmse_deg": 0.7256271356265767,
+            "rpe_pairs": 64,
+            "rpe_translation_rmse_m": 0.00835942193055657,
+            "rpe_rotation_rmse_deg": 0.13086938595220843,
+            "rpe_interval_s": {
+              "min": 3.666,
+              "max": 14.0
+            },
+            "turn_yaw": {
+              "left": {
+                "pairs": 12,
+                "rmse_deg": 0.16514029767355884,
+                "bias_deg": -0.04450999179844928
+              },
+              "right": {
+                "pairs": 14,
+                "rmse_deg": 0.10919333971743773,
+                "bias_deg": -0.03915565176178859
+              }
+            }
+          },
+          {
+            "robot_id": "rover_b",
+            "samples": 63,
+            "position_rmse_m": 0.026430277066649292,
+            "rotation_rmse_deg": 0.5540954566035702,
+            "rpe_pairs": 62,
+            "rpe_translation_rmse_m": 0.010656509661880779,
+            "rpe_rotation_rmse_deg": 0.30015873614828575,
+            "rpe_interval_s": {
+              "min": 3.332,
+              "max": 14.334
+            },
+            "turn_yaw": {
+              "left": {
+                "pairs": 14,
+                "rmse_deg": 0.14381645954544778,
+                "bias_deg": 0.060426930414085485
+              },
+              "right": {
+                "pairs": 9,
+                "rmse_deg": 0.567960680521841,
+                "bias_deg": -0.22902336435594053
+              }
+            }
+          }
+        ],
+        "shared": {
+          "confirmed": {
+            "pairs": 65,
+            "translation_rmse_m": 0.06500946332678843,
+            "rotation_rmse_deg": 1.7947281926898082,
+            "capture_skew_s": {
+              "min": 1.0,
+              "max": 7.668
+            }
+          },
+          "provisional": {
+            "pairs": 0,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "capture_skew_s": null
+          }
+        },
+        "optimization": {
+          "samples": 128,
+          "raw_position_rmse_m": 0.047463935963003794,
+          "optimized_position_rmse_m": 0.04234911816207905,
+          "raw_rotation_rmse_deg": 0.6706285618659633,
+          "optimized_rotation_rmse_deg": 0.9331048318599334,
+          "label": "Local odometry with current first-keyframe alignment vs optimized"
+        },
+        "loops": {
+          "evaluated": 23,
+          "correct": 21,
+          "precision": 0.9130434782608695,
+          "translation_rmse_m": 2.7359255769228175,
+          "rotation_rmse_deg": 37.516469860336315,
+          "accepted_evaluated": 21,
+          "accepted_correct": 21,
+          "accepted_precision": 1.0,
+          "translation_threshold_m": 0.1,
+          "rotation_threshold_deg": 5.0
+        }
+      },
+      "alignment_timing": {
+        "by_hold": [
+          {
+            "id": "separate_starts",
+            "captures": {
+              "rover_a": 2,
+              "rover_b": 3
+            },
+            "counts": {
+              "proposed": 6,
+              "verified": 0,
+              "correct_auto_accepted": 0,
+              "wrong_auto_accepted": 0
+            },
+            "first_wall_s": {
+              "proposed": 11.032759458059445,
+              "verified": null,
+              "correct_auto_accepted": null
+            },
+            "proposal_receipt_latency_s": {
+              "samples": 6,
+              "p50": 2.097748624975793,
+              "p95": 2.394879103754647
+            }
+          },
+          {
+            "id": "reading_nook",
+            "captures": {
+              "rover_a": 3,
+              "rover_b": 3
+            },
+            "counts": {
+              "proposed": 9,
+              "verified": 7,
+              "correct_auto_accepted": 7,
+              "wrong_auto_accepted": 0
+            },
+            "first_wall_s": {
+              "proposed": 9.82458358281292,
+              "verified": 10.026617957977578,
+              "correct_auto_accepted": 10.027659374987707
+            },
+            "proposal_receipt_latency_s": {
+              "samples": 9,
+              "p50": 3.6006092499010265,
+              "p95": 4.808956815954298
+            }
+          },
+          {
+            "id": "pump_gallery",
+            "captures": {
+              "rover_a": 2,
+              "rover_b": 3
+            },
+            "counts": {
+              "proposed": 6,
+              "verified": 5,
+              "correct_auto_accepted": 0,
+              "wrong_auto_accepted": 0
+            },
+            "first_wall_s": {
+              "proposed": 19.931566250044852,
+              "verified": 20.125053041847423,
+              "correct_auto_accepted": null
+            },
+            "proposal_receipt_latency_s": {
+              "samples": 6,
+              "p50": 3.7282776875654235,
+              "p95": 5.549598198442254
+            }
+          },
+          {
+            "id": "tile_atrium",
+            "captures": {
+              "rover_a": 4,
+              "rover_b": 3
+            },
+            "counts": {
+              "proposed": 12,
+              "verified": 8,
+              "correct_auto_accepted": 0,
+              "wrong_auto_accepted": 0
+            },
+            "first_wall_s": {
+              "proposed": 12.873268582858145,
+              "verified": 13.068863207940012,
+              "correct_auto_accepted": null
+            },
+            "proposal_receipt_latency_s": {
+              "samples": 12,
+              "p50": 4.77799427032005,
+              "p95": 4.897028522985056
+            }
+          },
+          {
+            "id": "atrium_return",
+            "captures": {
+              "rover_a": 3,
+              "rover_b": 3
+            },
+            "counts": {
+              "proposed": 5,
+              "verified": 3,
+              "correct_auto_accepted": 0,
+              "wrong_auto_accepted": 0
+            },
+            "first_wall_s": {
+              "proposed": 12.489755582995713,
+              "verified": 12.93420120794326,
+              "correct_auto_accepted": null
+            },
+            "proposal_receipt_latency_s": {
+              "samples": 5,
+              "p50": 4.8576744589954615,
+              "p95": 5.036630674917251
+            }
+          }
+        ],
+        "route_counts": {
+          "proposed": 1158,
+          "checked": 250,
+          "verified": 60,
+          "auto_accepted": 21,
+          "correct_verified": 52,
+          "wrong_verified": 8,
+          "unscored_verified": 0,
+          "correct_auto_accepted": 21,
+          "wrong_auto_accepted": 0,
+          "unscored_auto_accepted": 0
+        },
+        "proposal_receipt_latency_s": {
+          "samples": 1158,
+          "p50": 3.609110957942903,
+          "p95": 5.011115631135181
+        },
+        "first_wall_from_start_s": {
+          "proposed": 10.607002415927127,
+          "verified": 78.49490441591479,
+          "correct_auto_accepted": 81.74341108300723
+        }
+      }
+    },
+    {
+      "run": "20261130-132824-53854",
+      "provenance": {
+        "sessions": {
+          "rover_a": "6cff28f2-9b5b-4a93-91ff-6a60e11f12dc",
+          "rover_b": "75d67d2c-2b9d-4d1b-a8bd-71404c4ae547"
+        },
+        "protocol_clean": true,
+        "complete_telemetry": true,
+        "captures": 110,
+        "truth_associated": 110,
+        "sha256": {
+          "cutoff": "e8af67e64b32f8adfcb6bb2f473669dc8b910b2e985de58decd229f3f26ba381",
+          "optical_truth": "d85cdce57c7398ad2fd0442dbff4f2065effb0355f79f3c04ad3c349b1cba578",
+          "evaluation": "6b9cbbac5a0dc5ef27532c3271712fe5dfa3cef3fe9516fbd63c00264693ba38",
+          "scene_graph": "80d6f59f533dc98ea12476b84904a8e41747d2e220ccc0da52aebe4b3214954b",
+          "entity_evaluation": "644397753ac20e36b7bfcbc6db0d8984c17de8ca55b059b5614a4968170c21b2",
+          "capture_order": "af57e39017770d46f0138584d39a6a947fb1d9d9dbe625eb1d5c205b23a1bb8c",
+          "scene_graph_judge": "29e03d8a71fb644eb9d9e433f0414f04013249559b2e6a6b822e24ac7723c470",
+          "scene_graph_read_model": "cfe86efa2a12bf8b1c28807e36a3c70f9a59cf385ebe3ff7834cf83c6aaa30c5"
+        },
+        "protocol_hash": "a756b284017a025fcba8693353fa70fe3f42f2a1d25e36e5352dfd278e54cdc4",
+        "code_hash": "7947ab63ad5c1a2b9aa2d383b57aa08cefcd9ceef5fe9d822322462fa037b937",
+        "git_head": "c5667dac058547e2bbf811e5f7bf247f6335dcbe",
+        "scene_geometry_hash": "9de2b63bc02ce86b8a3662db2b5802d816231f14ba4f6405985659363c546663",
+        "seed": 2026,
+        "route": "atrium-revisit",
+        "object_residual_guard": true
+      },
+      "native_whole_ids_at_capture": {
+        "eligible_same_instance_cross_source_view_pairs": 6748,
+        "confirmed_same_id_view_pairs": 219,
+        "correct_view_pairs": 219,
+        "precision": 1.0,
+        "recall": 0.03245,
+        "incorrect_view_pairs": 0
+      },
+      "whole_ids_at_capture": {
+        "eligible_same_instance_cross_source_view_pairs": 6748,
+        "confirmed_same_id_view_pairs": 240,
+        "correct_view_pairs": 240,
+        "precision": 1.0,
+        "recall": 0.03557,
+        "incorrect_view_pairs": 0,
+        "incorrect_examples_truncated": false
+      },
+      "whole_id_errors_at_capture": [],
+      "terminal_whole_ids": {
+        "confirmed_distinct_instances": 25,
+        "jointly_visible_instances": 65,
+        "confirmed_furnishings": [
+          "pump_gallery/control_panel",
+          "pump_gallery/electric_motor",
+          "pump_gallery/reservoir_0",
+          "pump_gallery/reservoir_2",
+          "pump_gallery/toolbox",
+          "reading_nook/book_0_10",
+          "reading_nook/book_0_4",
+          "reading_nook/book_0_9",
+          "reading_nook/book_1_10",
+          "reading_nook/book_1_2",
+          "reading_nook/book_1_4",
+          "reading_nook/book_1_5",
+          "reading_nook/book_1_6",
+          "reading_nook/book_1_7",
+          "reading_nook/book_1_8",
+          "reading_nook/book_1_9",
+          "reading_nook/lamp",
+          "tile_atrium/potting_crate",
+          "tile_atrium/watering_can"
+        ],
+        "shared_nodes_by_two_source_agreement": {
+          "correct": 28,
+          "wrong": 0,
+          "unscored": 7
+        },
+        "duplicate_shared_nodes": 3,
+        "atrium_distinct_supported_ids": {
+          "tile_atrium/bench": [],
+          "tile_atrium/potting_crate": [
+            "56191572dddaa9711f15"
+          ],
+          "tile_atrium/terracotta_0": [],
+          "tile_atrium/terracotta_1": [],
+          "tile_atrium/terracotta_2": [],
+          "tile_atrium/watering_can": [
+            "25d6910289ef7cc338ba"
+          ]
+        },
+        "co_observed": {
+          "emitted_edges": 4096,
+          "supported_edges": 1688,
+          "contradicted_edges": 148,
+          "insufficient_evidence_edges": 2260,
+          "precision_on_adjudicated": 0.91939,
+          "supported_fraction_of_all": 0.41211,
+          "distinct_true_pairs_recovered": 505,
+          "eligible_truth_pairs": 846,
+          "distinct_pair_recall": 0.59693,
+          "duplicate_supported_edges": 1183
+        },
+        "distinct_instance_rate": 0.38462,
+        "furnishings_jointly_visible": 47,
+        "repeat_supported_furnishing_rate": 0.40426,
+        "visible_furnishing_names": [
+          "atrium_rubber_plant/potted_plant",
+          "east_dispatch_dock/cargo_case_2",
+          "east_dispatch_dock/cargo_case_3",
+          "pump_gallery/control_panel",
+          "pump_gallery/electric_motor",
+          "pump_gallery/handwheel",
+          "pump_gallery/reservoir_0",
+          "pump_gallery/reservoir_1",
+          "pump_gallery/reservoir_2",
+          "pump_gallery/toolbox",
+          "reading_nook/atlas",
+          "reading_nook/book_0_10",
+          "reading_nook/book_0_11",
+          "reading_nook/book_0_2",
+          "reading_nook/book_0_3",
+          "reading_nook/book_0_4",
+          "reading_nook/book_0_5",
+          "reading_nook/book_0_6",
+          "reading_nook/book_0_7",
+          "reading_nook/book_0_8",
+          "reading_nook/book_0_9",
+          "reading_nook/book_1_0",
+          "reading_nook/book_1_1",
+          "reading_nook/book_1_10",
+          "reading_nook/book_1_11",
+          "reading_nook/book_1_12",
+          "reading_nook/book_1_2",
+          "reading_nook/book_1_3",
+          "reading_nook/book_1_4",
+          "reading_nook/book_1_5",
+          "reading_nook/book_1_6",
+          "reading_nook/book_1_7",
+          "reading_nook/book_1_8",
+          "reading_nook/book_1_9",
+          "reading_nook/bookcase",
+          "reading_nook/journal",
+          "reading_nook/lamp",
+          "reading_nook/ottoman",
+          "reading_nook/pamphlet",
+          "reading_nook/returns_table",
+          "south_archive_counter/filing_counter",
+          "tile_atrium/bench",
+          "tile_atrium/potting_crate",
+          "tile_atrium/terracotta_0",
+          "tile_atrium/terracotta_1",
+          "tile_atrium/terracotta_2",
+          "tile_atrium/watering_can"
+        ]
+      },
+      "less_strict_physical_link_judge": {
+        "by_role": {
+          "wall": {
+            "jointly_visible": 17,
+            "correct": 6
+          },
+          "floor": {
+            "jointly_visible": 1,
+            "correct": 1
+          },
+          "furnishing": {
+            "jointly_visible": 47,
+            "correct": 21
+          }
+        },
+        "furnishing_misses": {
+          "no_bilateral_segment": 6,
+          "no_bilateral_owner": 5,
+          "no_repeated_owner": 2,
+          "repeated_unlinked": 13
+        },
+        "camera_masks": {
+          "captures": 110,
+          "jointly_visible": {
+            "furnishing": 47,
+            "wall": 17,
+            "floor": 1
+          },
+          "recovered": {
+            "furnishing": 11,
+            "wall": 6,
+            "floor": 1
+          },
+          "wrong_bilateral": 0,
+          "ambiguous_or_insufficient": 13
+        }
+      },
+      "local_at_capture": {
+        "rover_a": {
+          "visible_instance_views": 506,
+          "named_owned_views": 327,
+          "owned_view_coverage": 0.64625,
+          "views_with_multiple_ids": 158,
+          "owned_instances": 60,
+          "instances_with_multiple_ids": 44,
+          "ids_with_named_support": 219,
+          "ids_with_two_names_on_two_captures_each": 0,
+          "adjacent_owned_transitions": 219,
+          "adjacent_disjoint_ids": 6,
+          "reacquired_transitions": 48,
+          "reacquired_disjoint_ids": 24
+        },
+        "rover_b": {
+          "visible_instance_views": 543,
+          "named_owned_views": 340,
+          "owned_view_coverage": 0.62615,
+          "views_with_multiple_ids": 167,
+          "owned_instances": 60,
+          "instances_with_multiple_ids": 49,
+          "ids_with_named_support": 221,
+          "ids_with_two_names_on_two_captures_each": 2,
+          "adjacent_owned_transitions": 225,
+          "adjacent_disjoint_ids": 13,
+          "reacquired_transitions": 55,
+          "reacquired_disjoint_ids": 25
+        }
+      },
+      "local_across_rovers": {
+        "visible_instance_views": 1049,
+        "named_owned_views": 667,
+        "views_with_multiple_ids": 325,
+        "owned_instances": 120,
+        "instances_with_multiple_ids": 93,
+        "ids_with_named_support": 440,
+        "ids_with_two_names_on_two_captures_each": 2,
+        "adjacent_owned_transitions": 444,
+        "adjacent_disjoint_ids": 19,
+        "reacquired_transitions": 103,
+        "reacquired_disjoint_ids": 49,
+        "ownership_rate": 0.63584,
+        "adjacent_id_loss_rate": 0.04279,
+        "postgap_id_loss_rate": 0.47573
+      },
+      "atrium_return": {
+        "cohort": 4,
+        "actual_whole_id_retention": {
+          "opportunities": 4,
+          "shared_before": 1,
+          "same_id_retained": 0,
+          "switched_id": 0,
+          "lost_shared": 1,
+          "new_shared": 0,
+          "shared_neither": 3
+        },
+        "fixture": {
+          "tile_atrium/potting_crate": {
+            "qualified_both": true,
+            "state": "lost_shared",
+            "local_sources": {
+              "rover_a": {
+                "named_before": true,
+                "named_after": true,
+                "id_retained": true
+              },
+              "rover_b": {
+                "named_before": true,
+                "named_after": true,
+                "id_retained": true
+              }
+            }
+          },
+          "tile_atrium/watering_can": {
+            "qualified_both": true,
+            "state": "shared_neither",
+            "local_sources": {
+              "rover_a": {
+                "named_before": true,
+                "named_after": true,
+                "id_retained": true
+              },
+              "rover_b": {
+                "named_before": true,
+                "named_after": true,
+                "id_retained": true
+              }
+            }
+          },
+          "tile_atrium/terracotta_0": {
+            "qualified_both": true,
+            "state": "shared_neither",
+            "local_sources": {
+              "rover_a": {
+                "named_before": true,
+                "named_after": true,
+                "id_retained": false
+              },
+              "rover_b": {
+                "named_before": true,
+                "named_after": false,
+                "id_retained": false
+              }
+            }
+          },
+          "tile_atrium/terracotta_1": {
+            "qualified_both": true,
+            "state": "shared_neither",
+            "local_sources": {
+              "rover_a": {
+                "named_before": true,
+                "named_after": false,
+                "id_retained": false
+              },
+              "rover_b": {
+                "named_before": true,
+                "named_after": false,
+                "id_retained": false
+              }
+            }
+          },
+          "tile_atrium/terracotta_2": {
+            "qualified_both": false,
+            "state": null,
+            "local_sources": {
+              "rover_a": {
+                "named_before": true,
+                "named_after": false,
+                "id_retained": false
+              },
+              "rover_b": null
+            }
+          }
+        }
+      },
+      "pose": {
+        "local": [
+          {
+            "robot_id": "rover_a",
+            "samples": 56,
+            "position_rmse_m": 0.032840620491846544,
+            "rotation_rmse_deg": 0.7666945577170936,
+            "rpe_pairs": 55,
+            "rpe_translation_rmse_m": 0.009897161801968118,
+            "rpe_rotation_rmse_deg": 0.6811676419888429,
+            "rpe_interval_s": {
+              "min": 3.666,
+              "max": 18.0
+            },
+            "turn_yaw": {
+              "left": {
+                "pairs": 12,
+                "rmse_deg": 1.429340652096474,
+                "bias_deg": -0.009671568373638214
+              },
+              "right": {
+                "pairs": 13,
+                "rmse_deg": 0.11983278552586586,
+                "bias_deg": 0.0053110542397798955
+              }
+            }
+          },
+          {
+            "robot_id": "rover_b",
+            "samples": 54,
+            "position_rmse_m": 0.0722073691338043,
+            "rotation_rmse_deg": 0.36774468633525614,
+            "rpe_pairs": 53,
+            "rpe_translation_rmse_m": 0.011180209027111547,
+            "rpe_rotation_rmse_deg": 0.3110443349059818,
+            "rpe_interval_s": {
+              "min": 3.334,
+              "max": 16.0
+            },
+            "turn_yaw": {
+              "left": {
+                "pairs": 15,
+                "rmse_deg": 0.12165087516974449,
+                "bias_deg": -0.026759839134465817
+              },
+              "right": {
+                "pairs": 8,
+                "rmse_deg": 0.5940597444439976,
+                "bias_deg": -0.17408232692436343
+              }
+            }
+          }
+        ],
+        "shared": {
+          "confirmed": {
+            "pairs": 56,
+            "translation_rmse_m": 0.053875071308255265,
+            "rotation_rmse_deg": 1.0504382799745138,
+            "capture_skew_s": {
+              "min": 1.334,
+              "max": 7.0
+            }
+          },
+          "provisional": {
+            "pairs": 0,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "capture_skew_s": null
+          }
+        },
+        "optimization": {
+          "samples": 110,
+          "raw_position_rmse_m": 0.05121762909687538,
+          "optimized_position_rmse_m": 0.054894061558991916,
+          "raw_rotation_rmse_deg": 0.6031453508795837,
+          "optimized_rotation_rmse_deg": 0.7195366227806187,
+          "label": "Local odometry with current first-keyframe alignment vs optimized"
+        },
+        "loops": {
+          "evaluated": 24,
+          "correct": 23,
+          "precision": 0.9583333333333334,
+          "translation_rmse_m": 1.1936721732536018,
+          "rotation_rmse_deg": 0.19608464869231815,
+          "accepted_evaluated": 23,
+          "accepted_correct": 23,
+          "accepted_precision": 1.0,
+          "translation_threshold_m": 0.1,
+          "rotation_threshold_deg": 5.0
+        }
+      },
+      "alignment_timing": {
+        "by_hold": [
+          {
+            "id": "separate_starts",
+            "captures": {
+              "rover_a": 2,
+              "rover_b": 2
+            },
+            "counts": {
+              "proposed": 4,
+              "verified": 0,
+              "correct_auto_accepted": 0,
+              "wrong_auto_accepted": 0
+            },
+            "first_wall_s": {
+              "proposed": 10.873387125087902,
+              "verified": null,
+              "correct_auto_accepted": null
+            },
+            "proposal_receipt_latency_s": {
+              "samples": 4,
+              "p50": 2.1806200209539384,
+              "p95": 2.2429550421074964
+            }
+          },
+          {
+            "id": "reading_nook",
+            "captures": {
+              "rover_a": 3,
+              "rover_b": 3
+            },
+            "counts": {
+              "proposed": 9,
+              "verified": 7,
+              "correct_auto_accepted": 7,
+              "wrong_auto_accepted": 0
+            },
+            "first_wall_s": {
+              "proposed": 10.271913541015238,
+              "verified": 10.474669833201915,
+              "correct_auto_accepted": 10.475550041068345
+            },
+            "proposal_receipt_latency_s": {
+              "samples": 9,
+              "p50": 3.7698186251800507,
+              "p95": 4.048794749937952
+            }
+          },
+          {
+            "id": "pump_gallery",
+            "captures": {
+              "rover_a": 2,
+              "rover_b": 3
+            },
+            "counts": {
+              "proposed": 6,
+              "verified": 4,
+              "correct_auto_accepted": 4,
+              "wrong_auto_accepted": 0
+            },
+            "first_wall_s": {
+              "proposed": 13.253962083952501,
+              "verified": 13.43944258382544,
+              "correct_auto_accepted": 13.441934542031959
+            },
+            "proposal_receipt_latency_s": {
+              "samples": 6,
+              "p50": 5.721515000099316,
+              "p95": 6.803375875402708
+            }
+          },
+          {
+            "id": "tile_atrium",
+            "captures": {
+              "rover_a": 3,
+              "rover_b": 3
+            },
+            "counts": {
+              "proposed": 9,
+              "verified": 6,
+              "correct_auto_accepted": 0,
+              "wrong_auto_accepted": 0
+            },
+            "first_wall_s": {
+              "proposed": 12.691259624902159,
+              "verified": 12.892505208961666,
+              "correct_auto_accepted": null
+            },
+            "proposal_receipt_latency_s": {
+              "samples": 9,
+              "p50": 5.755344374803826,
+              "p95": 6.1983430998399855
+            }
+          },
+          {
+            "id": "atrium_return",
+            "captures": {
+              "rover_a": 1,
+              "rover_b": 2
+            },
+            "counts": {
+              "proposed": 2,
+              "verified": 2,
+              "correct_auto_accepted": 0,
+              "wrong_auto_accepted": 0
+            },
+            "first_wall_s": {
+              "proposed": 20.331775957951322,
+              "verified": 20.55073933303356,
+              "correct_auto_accepted": null
+            },
+            "proposal_receipt_latency_s": {
+              "samples": 2,
+              "p50": 5.600610708002932,
+              "p95": 6.591338583023753
+            }
+          }
+        ],
+        "route_counts": {
+          "proposed": 963,
+          "checked": 216,
+          "verified": 46,
+          "auto_accepted": 23,
+          "correct_verified": 41,
+          "wrong_verified": 5,
+          "unscored_verified": 0,
+          "correct_auto_accepted": 23,
+          "wrong_auto_accepted": 0,
+          "unscored_auto_accepted": 0
+        },
+        "proposal_receipt_latency_s": {
+          "samples": 963,
+          "p50": 4.283825499936938,
+          "p95": 6.733755687111989
+        },
+        "first_wall_from_start_s": {
+          "proposed": 10.307679540943354,
+          "verified": 80.2195851248689,
+          "correct_auto_accepted": 96.50639641587622
+        }
+      }
+    }
+  ]
+}

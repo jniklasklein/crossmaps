@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from collab_evaluation import SimulationEvaluator, associate, error, rigid
+from collab_evaluation import SimulationEvaluator, _first_rgbd_witnesses, associate, error, rigid
 
 
 def pose(x=0., y=0., angle=0.):
@@ -19,6 +19,14 @@ def pose(x=0., y=0., angle=0.):
     result[:3, :3] = [[c, -s, 0], [s, c, 0], [0, 0, 1]]
     result[:3, 3] = [x, y, 0]
     return result
+
+
+def test_bad_first_rgbd_diagnostics_do_not_invalidate_scoring_or_claim_independent_captures():
+    a=dict(frames=['a','b'],median_residual_m=[.04,.05])
+    b=dict(frames=['c','d'],median_residual_m=[.04,.05])
+    assert _first_rgbd_witnesses({'first_capture_rgbd_witnesses':[a,b]}) == [a,b]
+    for invalid in ([a,a],[a,dict(b,median_residual_m=[True,.3])],[a,dict(b,median_residual_m=[float('nan'),0.])],[]):
+        assert _first_rgbd_witnesses({'first_capture_rgbd_witnesses':invalid}) is None
 
 
 def backend(times=(1., 9.), scale=1., b_y=2., b_angle=0.):
@@ -313,6 +321,65 @@ class SimulationEvaluationTests(unittest.TestCase):
         self.assertEqual(probe['status'],'ready')
         self.assertEqual(probe['windows'][0]['kind'],'separate_start')
         self.assertEqual(probe['scores']['geometry']['aliases']['n'],1)
+
+    def test_optical_truth_and_identity_graph_are_the_same_frozen_terminal_sample(self):
+        evaluator, graph = self.twin_fixture('rendezvous_maze_v1')
+        graph._entity_cache = [dict(id='group1', members=[dict(id='a_1', big_display_only=True), dict(id='b_3')])]
+        graph.entity_links = {'link1':dict(id='link1', members=['a_1','b_3'], active=True,
+                    alignment_valid=True, compatible_current=True, state='accepted', big_display_only=True,
+                    confirmation_method='registered_held_view')}
+        accepted=[dict(frames=['a0','b0'],median_residual_m=[.02,.01]),
+                  dict(frames=['a1','b1'],median_residual_m=[.04,.03])]
+        graph.entity_links['link1']['first_capture_rgbd_witnesses']=deepcopy(accepted)
+        graph.inferred_memberships = {('a0','7'):'2'}
+        path = self.root/'probe-keyframe-truth.json'
+        final = evaluator.snapshot(graph)
+        self.assertNotIn('entity_sample_error',final)
+        original = path.read_bytes()
+        data = json.loads(original)
+        self.assertEqual((data['run_id'],data['retained'], data['associated']),
+                         (self.root.name,final['coverage']['keyframes'],final['coverage']['associated']))
+        self.assertEqual(set(data['frames']),set(graph.keyframes))
+        for key,row in data['frames'].items():
+            self.assertEqual((row['robot'],row['stamp_ns']),(graph.keyframes[key]['robot_id'],graph.keyframes[key]['stamp_ns']))
+            np.testing.assert_allclose(row['T_world_camera'],evaluator.cache[key][1])
+        identity = data['identity_snapshot']
+        self.assertEqual((identity['run_id'],identity['sample']),(self.root.name,'terminal'))
+        self.assertEqual(identity['global_entities'],[dict(id='group1',members=[dict(id='a_1'),dict(id='b_3')])])
+        self.assertEqual(identity['inferred_memberships'],[['a0','7','2']])
+        self.assertEqual(identity['entity_links'][0]['members'],['a_1','b_3'])
+        self.assertNotIn('big_display_only',identity['entity_links'][0])
+        self.assertEqual(identity['entity_links'][0]['confirmation_method'],'registered_held_view')
+        self.assertEqual(identity['entity_links'][0]['first_capture_rgbd_witnesses'],accepted)
+        graph.entity_links.clear()
+        graph.keyframes.clear()
+        graph._entity_cache.clear()
+        graph.inferred_memberships.clear()
+        self.assertEqual(evaluator.snapshot(graph),final)
+        self.assertEqual(path.read_bytes(),original)
+
+    def test_preexisting_truth_file_is_never_replaced_or_credited(self):
+        evaluator, graph = self.twin_fixture('rendezvous_maze_v1')
+        graph._entity_cache, graph.entity_links = [], {}
+        path = self.root/'probe-keyframe-truth.json'
+        path.write_text('previous test file')
+        inventory={p.name for p in self.root.iterdir()}
+        final = evaluator.snapshot(graph)
+        self.assertEqual(final['status'],'ready')  # pose metrics survive an optional export failure
+        self.assertTrue(final.get('entity_sample_error'))
+        self.assertEqual(path.read_text(),'previous test file')
+        self.assertEqual({p.name for p in self.root.iterdir()},inventory) # no partial temporary export
+
+    def test_no_identity_sidecar_for_incomplete_or_non_maze_trials(self):
+        for scenario,status in [('twin_rooms_v1','completed'),('rendezvous_maze_v1','running'),
+                                ('rendezvous_maze_v1','failed'),('rendezvous_maze_v1','cancelled')]:
+            with self.subTest(scenario=scenario,status=status):
+                evaluator, graph=self.twin_fixture(scenario)
+                graph._entity_cache,graph.entity_links=[],{}
+                route=self.root/'route.json'
+                route.write_text(json.dumps(dict(json.loads(route.read_text()),status=status)))
+                evaluator.snapshot(graph)
+                self.assertFalse((self.root/'probe-keyframe-truth.json').exists())
 
     def test_probe_failure_does_not_hide_terminal_metrics(self):
         evaluator, graph = self.twin_fixture()

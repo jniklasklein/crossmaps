@@ -1,0 +1,915 @@
+{
+  "schema": 1,
+  "kind": "ground_truth_scene_graph_evaluation",
+  "run_id": "20261130-112831-46640",
+  "retained_captures": 128,
+  "cutoff_sha256": "41c630bcef958e8728391caefff250168b0a86f20e76d42e47c96737fe4f056e",
+  "capture_order_sha256": "bd1599f3537c5ef66b0261e7e81ab21baa995381ff336293fccfedec623db518",
+  "judge_sha256": "29e03d8a71fb644eb9d9e433f0414f04013249559b2e6a6b822e24ac7723c470",
+  "read_model_sha256": "cfe86efa2a12bf8b1c28807e36a3c70f9a59cf385ebe3ff7834cf83c6aaa30c5",
+  "policy": {
+    "support": "sparse classified measured depth; named floors and walls included",
+    "visibility_policy": {
+      "stride": 4,
+      "min_visible_fraction": 0.00075,
+      "prominent_fraction": 0.005,
+      "min_known_points": 6,
+      "min_known_fraction": 0.5,
+      "min_majority": 0.7
+    },
+    "joint_relation": "co-observed, not spatial contact",
+    "node_naming": ">=2 other named/structure captures, >=70% majority",
+    "causal_scope": "raw direct local owners and actual post-capture native decisions only",
+    "terminal_scope": "route-end membership; relations only on retained production witnesses"
+  },
+  "local_at_capture": {
+    "rover_a": {
+      "visible_instance_views": 586,
+      "named_owned_views": 389,
+      "owned_view_coverage": 0.66382,
+      "views_with_multiple_ids": 197,
+      "owned_instances": 59,
+      "instances_with_multiple_ids": 49,
+      "ids_with_named_support": 209,
+      "ids_with_two_names_on_two_captures_each": 3,
+      "adjacent_owned_transitions": 279,
+      "adjacent_disjoint_ids": 12,
+      "reacquired_transitions": 51,
+      "reacquired_disjoint_ids": 24
+    },
+    "rover_b": {
+      "visible_instance_views": 577,
+      "named_owned_views": 378,
+      "owned_view_coverage": 0.65511,
+      "views_with_multiple_ids": 195,
+      "owned_instances": 62,
+      "instances_with_multiple_ids": 51,
+      "ids_with_named_support": 235,
+      "ids_with_two_names_on_two_captures_each": 6,
+      "adjacent_owned_transitions": 252,
+      "adjacent_disjoint_ids": 17,
+      "reacquired_transitions": 64,
+      "reacquired_disjoint_ids": 29
+    }
+  },
+  "shared_at_capture": {
+    "eligible_same_instance_cross_source_view_pairs": 8758,
+    "confirmed_same_id_view_pairs": 176,
+    "correct_view_pairs": 174,
+    "precision": 0.98864,
+    "recall": 0.01987,
+    "incorrect_view_pairs": 2,
+    "incorrect_examples": [
+      {
+        "shared_ids": [
+          "a13c080b472924bfc6bf"
+        ],
+        "common_id_count": 1,
+        "source": {
+          "robot": "rover_a",
+          "session": "52c9a1fe-7619-4a2a-9920-aee0ab87dc5d",
+          "capture": "53e57c2a8683b183dff1",
+          "truth_instance": "tile_atrium/terracotta_0"
+        },
+        "target": {
+          "robot": "rover_b",
+          "session": "782d4af4-c6bb-4d9a-bdb5-107f17c759ac",
+          "capture": "67f08f8e0307649eb1b8",
+          "truth_instance": "tile_atrium/terracotta_1"
+        }
+      },
+      {
+        "shared_ids": [
+          "a13c080b472924bfc6bf"
+        ],
+        "common_id_count": 1,
+        "source": {
+          "robot": "rover_a",
+          "session": "52c9a1fe-7619-4a2a-9920-aee0ab87dc5d",
+          "capture": "131b62fde048f844c187",
+          "truth_instance": "tile_atrium/terracotta_0"
+        },
+        "target": {
+          "robot": "rover_b",
+          "session": "782d4af4-c6bb-4d9a-bdb5-107f17c759ac",
+          "capture": "67f08f8e0307649eb1b8",
+          "truth_instance": "tile_atrium/terracotta_1"
+        }
+      }
+    ],
+    "incorrect_examples_truncated": false
+  },
+  "online_unavailable_reason": null,
+  "actual_scene_shared_at_capture": {
+    "eligible_same_instance_cross_source_view_pairs": 8758,
+    "confirmed_same_id_view_pairs": 176,
+    "correct_view_pairs": 174,
+    "precision": 0.98864,
+    "recall": 0.01987,
+    "incorrect_view_pairs": 2,
+    "incorrect_examples": [
+      {
+        "shared_ids": [
+          "a13c080b472924bfc6bf"
+        ],
+        "common_id_count": 1,
+        "source": {
+          "robot": "rover_a",
+          "session": "52c9a1fe-7619-4a2a-9920-aee0ab87dc5d",
+          "capture": "53e57c2a8683b183dff1",
+          "truth_instance": "tile_atrium/terracotta_0"
+        },
+        "target": {
+          "robot": "rover_b",
+          "session": "782d4af4-c6bb-4d9a-bdb5-107f17c759ac",
+          "capture": "67f08f8e0307649eb1b8",
+          "truth_instance": "tile_atrium/terracotta_1"
+        }
+      },
+      {
+        "shared_ids": [
+          "a13c080b472924bfc6bf"
+        ],
+        "common_id_count": 1,
+        "source": {
+          "robot": "rover_a",
+          "session": "52c9a1fe-7619-4a2a-9920-aee0ab87dc5d",
+          "capture": "131b62fde048f844c187",
+          "truth_instance": "tile_atrium/terracotta_0"
+        },
+        "target": {
+          "robot": "rover_b",
+          "session": "782d4af4-c6bb-4d9a-bdb5-107f17c759ac",
+          "capture": "67f08f8e0307649eb1b8",
+          "truth_instance": "tile_atrium/terracotta_1"
+        }
+      }
+    ],
+    "incorrect_examples_truncated": false
+  },
+  "scene_history_unavailable_reason": null,
+  "prefix_replay": {
+    "local": {
+      "rover_a": {
+        "visible_instance_views": 586,
+        "named_owned_views": 389,
+        "owned_view_coverage": 0.66382,
+        "views_with_multiple_ids": 184,
+        "owned_instances": 59,
+        "instances_with_multiple_ids": 49,
+        "ids_with_named_support": 209,
+        "ids_with_two_names_on_two_captures_each": 3,
+        "adjacent_owned_transitions": 279,
+        "adjacent_disjoint_ids": 12,
+        "reacquired_transitions": 51,
+        "reacquired_disjoint_ids": 24
+      },
+      "rover_b": {
+        "visible_instance_views": 577,
+        "named_owned_views": 378,
+        "owned_view_coverage": 0.65511,
+        "views_with_multiple_ids": 190,
+        "owned_instances": 62,
+        "instances_with_multiple_ids": 51,
+        "ids_with_named_support": 235,
+        "ids_with_two_names_on_two_captures_each": 6,
+        "adjacent_owned_transitions": 252,
+        "adjacent_disjoint_ids": 17,
+        "reacquired_transitions": 64,
+        "reacquired_disjoint_ids": 29
+      }
+    },
+    "shared": {
+      "eligible_same_instance_cross_source_view_pairs": 8758,
+      "confirmed_same_id_view_pairs": 176,
+      "correct_view_pairs": 174,
+      "precision": 0.98864,
+      "recall": 0.01987,
+      "incorrect_view_pairs": 2,
+      "incorrect_examples": [
+        {
+          "shared_ids": [
+            "a13c080b472924bfc6bf"
+          ],
+          "common_id_count": 1,
+          "source": {
+            "robot": "rover_a",
+            "session": "52c9a1fe-7619-4a2a-9920-aee0ab87dc5d",
+            "capture": "53e57c2a8683b183dff1",
+            "truth_instance": "tile_atrium/terracotta_0"
+          },
+          "target": {
+            "robot": "rover_b",
+            "session": "782d4af4-c6bb-4d9a-bdb5-107f17c759ac",
+            "capture": "67f08f8e0307649eb1b8",
+            "truth_instance": "tile_atrium/terracotta_1"
+          }
+        },
+        {
+          "shared_ids": [
+            "a13c080b472924bfc6bf"
+          ],
+          "common_id_count": 1,
+          "source": {
+            "robot": "rover_a",
+            "session": "52c9a1fe-7619-4a2a-9920-aee0ab87dc5d",
+            "capture": "131b62fde048f844c187",
+            "truth_instance": "tile_atrium/terracotta_0"
+          },
+          "target": {
+            "robot": "rover_b",
+            "session": "782d4af4-c6bb-4d9a-bdb5-107f17c759ac",
+            "capture": "67f08f8e0307649eb1b8",
+            "truth_instance": "tile_atrium/terracotta_1"
+          }
+        }
+      ],
+      "incorrect_examples_truncated": false
+    },
+    "paired_transitions": {
+      "by_role": {
+        "floor": {
+          "adjacent_pairs": 117,
+          "adjacent_raw_disjoint": 1,
+          "adjacent_repaired_disjoint": 1,
+          "after_gap_pairs": 3,
+          "after_gap_raw_disjoint": 3,
+          "after_gap_repaired_disjoint": 3
+        },
+        "furnishings": {
+          "adjacent_pairs": 283,
+          "adjacent_raw_disjoint": 8,
+          "adjacent_repaired_disjoint": 8,
+          "after_gap_pairs": 54,
+          "after_gap_raw_disjoint": 24,
+          "after_gap_repaired_disjoint": 24
+        },
+        "walls": {
+          "adjacent_pairs": 131,
+          "adjacent_raw_disjoint": 20,
+          "adjacent_repaired_disjoint": 20,
+          "after_gap_pairs": 58,
+          "after_gap_raw_disjoint": 26,
+          "after_gap_repaired_disjoint": 26
+        }
+      },
+      "atrium": {
+        "tile_atrium/bench": {
+          "adjacent_pairs": 12,
+          "adjacent_raw_disjoint": 0,
+          "adjacent_repaired_disjoint": 0,
+          "after_gap_pairs": 3,
+          "after_gap_raw_disjoint": 1,
+          "after_gap_repaired_disjoint": 1
+        },
+        "tile_atrium/potting_crate": {
+          "adjacent_pairs": 15,
+          "adjacent_raw_disjoint": 1,
+          "adjacent_repaired_disjoint": 1,
+          "after_gap_pairs": 5,
+          "after_gap_raw_disjoint": 2,
+          "after_gap_repaired_disjoint": 2
+        },
+        "tile_atrium/terracotta_0": {
+          "adjacent_pairs": 11,
+          "adjacent_raw_disjoint": 0,
+          "adjacent_repaired_disjoint": 0,
+          "after_gap_pairs": 2,
+          "after_gap_raw_disjoint": 2,
+          "after_gap_repaired_disjoint": 2
+        },
+        "tile_atrium/terracotta_1": {
+          "adjacent_pairs": 11,
+          "adjacent_raw_disjoint": 0,
+          "adjacent_repaired_disjoint": 0,
+          "after_gap_pairs": 2,
+          "after_gap_raw_disjoint": 2,
+          "after_gap_repaired_disjoint": 2
+        },
+        "tile_atrium/terracotta_2": {
+          "adjacent_pairs": 8,
+          "adjacent_raw_disjoint": 1,
+          "adjacent_repaired_disjoint": 1,
+          "after_gap_pairs": 1,
+          "after_gap_raw_disjoint": 1,
+          "after_gap_repaired_disjoint": 1
+        },
+        "tile_atrium/watering_can": {
+          "adjacent_pairs": 16,
+          "adjacent_raw_disjoint": 0,
+          "adjacent_repaired_disjoint": 0,
+          "after_gap_pairs": 3,
+          "after_gap_raw_disjoint": 1,
+          "after_gap_repaired_disjoint": 1
+        }
+      },
+      "gained_adjacent": [],
+      "regressed_adjacent": [],
+      "gained_adjacent_count": 0,
+      "regressed_adjacent_count": 0,
+      "coverage_changed": {}
+    }
+  },
+  "graph_budgets": {
+    "retained_captures": 128,
+    "measured_members": 549,
+    "shared_nodes": 19,
+    "relation_owner_limit": 40,
+    "clipped_captures": 10,
+    "edges_omitted": 1605,
+    "witness_sample_limit": 8
+  },
+  "terminal_scene_graph": {
+    "nodes": 530,
+    "shared_nodes_by_two_source_agreement": {
+      "correct": 14,
+      "wrong": 1,
+      "unscored": 4
+    },
+    "wrong_shared_node_examples": [
+      {
+        "shared_id": "a13c080b472924bfc6bf",
+        "endpoints": [
+          {
+            "robot": "rover_a",
+            "truth_instance": "tile_atrium/terracotta_0",
+            "witness_captures": [
+              "944429861089db29c3e0",
+              "1f4ba355c398e82f9b6e"
+            ],
+            "named_captures": 5
+          },
+          {
+            "robot": "rover_b",
+            "truth_instance": "tile_atrium/terracotta_1",
+            "witness_captures": [
+              "a4b17e4b6a189ec2a8cc",
+              "0492a329f6c2547ffb26"
+            ],
+            "named_captures": 5
+          }
+        ]
+      }
+    ],
+    "wrong_shared_node_examples_truncated": false,
+    "confirmed_distinct_instances": 13,
+    "jointly_visible_instances": 66,
+    "duplicate_shared_nodes": 1,
+    "confirmed_furnishings": [
+      "pump_gallery/reservoir_2",
+      "pump_gallery/toolbox",
+      "reading_nook/book_0_4",
+      "reading_nook/book_1_10",
+      "reading_nook/book_1_11",
+      "reading_nook/book_1_2",
+      "reading_nook/book_1_3",
+      "reading_nook/book_1_5",
+      "reading_nook/book_1_6"
+    ],
+    "source_alias_pairs": {
+      "correct": 0,
+      "wrong": 0,
+      "unscored": 0
+    },
+    "same_view_node_collisions": {
+      "count": 0,
+      "examples": []
+    },
+    "atrium_distinct_supported_ids": {
+      "tile_atrium/bench": [],
+      "tile_atrium/potting_crate": [],
+      "tile_atrium/terracotta_0": [],
+      "tile_atrium/terracotta_1": [],
+      "tile_atrium/terracotta_2": [],
+      "tile_atrium/watering_can": []
+    },
+    "source_continuity_in_terminal_graph": {
+      "rover_a": {
+        "visible_instance_views": 586,
+        "named_owned_views": 389,
+        "owned_view_coverage": 0.66382,
+        "views_with_multiple_ids": 197,
+        "owned_instances": 59,
+        "instances_with_multiple_ids": 49,
+        "ids_with_named_support": 209,
+        "ids_with_two_names_on_two_captures_each": 3,
+        "adjacent_owned_transitions": 279,
+        "adjacent_disjoint_ids": 12,
+        "reacquired_transitions": 51,
+        "reacquired_disjoint_ids": 24
+      },
+      "rover_b": {
+        "visible_instance_views": 577,
+        "named_owned_views": 378,
+        "owned_view_coverage": 0.65511,
+        "views_with_multiple_ids": 195,
+        "owned_instances": 62,
+        "instances_with_multiple_ids": 51,
+        "ids_with_named_support": 235,
+        "ids_with_two_names_on_two_captures_each": 6,
+        "adjacent_owned_transitions": 252,
+        "adjacent_disjoint_ids": 17,
+        "reacquired_transitions": 64,
+        "reacquired_disjoint_ids": 29
+      }
+    },
+    "co_observed": {
+      "emitted_edges": 4096,
+      "supported_edges": 1673,
+      "contradicted_edges": 164,
+      "insufficient_evidence_edges": 2259,
+      "precision_on_adjudicated": 0.91072,
+      "supported_fraction_of_all": 0.40845,
+      "distinct_true_pairs_recovered": 453,
+      "eligible_truth_pairs": 873,
+      "distinct_pair_recall": 0.5189,
+      "duplicate_supported_edges": 1220
+    }
+  },
+  "repaired_graph_budgets": {
+    "retained_captures": 128,
+    "measured_members": 549,
+    "shared_nodes": 19,
+    "relation_owner_limit": 40,
+    "clipped_captures": 8,
+    "edges_omitted": 1278,
+    "witness_sample_limit": 8
+  },
+  "terminal_repaired_scene_graph": {
+    "nodes": 509,
+    "shared_nodes_by_two_source_agreement": {
+      "correct": 14,
+      "wrong": 1,
+      "unscored": 4
+    },
+    "wrong_shared_node_examples": [
+      {
+        "shared_id": "a13c080b472924bfc6bf",
+        "endpoints": [
+          {
+            "robot": "rover_a",
+            "truth_instance": "tile_atrium/terracotta_0",
+            "witness_captures": [
+              "944429861089db29c3e0",
+              "1f4ba355c398e82f9b6e"
+            ],
+            "named_captures": 5
+          },
+          {
+            "robot": "rover_b",
+            "truth_instance": "tile_atrium/terracotta_1",
+            "witness_captures": [
+              "a4b17e4b6a189ec2a8cc",
+              "0492a329f6c2547ffb26"
+            ],
+            "named_captures": 5
+          }
+        ]
+      }
+    ],
+    "wrong_shared_node_examples_truncated": false,
+    "confirmed_distinct_instances": 13,
+    "jointly_visible_instances": 66,
+    "duplicate_shared_nodes": 1,
+    "confirmed_furnishings": [
+      "pump_gallery/reservoir_2",
+      "pump_gallery/toolbox",
+      "reading_nook/book_0_4",
+      "reading_nook/book_1_10",
+      "reading_nook/book_1_11",
+      "reading_nook/book_1_2",
+      "reading_nook/book_1_3",
+      "reading_nook/book_1_5",
+      "reading_nook/book_1_6"
+    ],
+    "source_alias_pairs": {
+      "correct": 16,
+      "wrong": 0,
+      "unscored": 5
+    },
+    "same_view_node_collisions": {
+      "count": 0,
+      "examples": []
+    },
+    "atrium_distinct_supported_ids": {
+      "tile_atrium/bench": [],
+      "tile_atrium/potting_crate": [],
+      "tile_atrium/terracotta_0": [],
+      "tile_atrium/terracotta_1": [],
+      "tile_atrium/terracotta_2": [],
+      "tile_atrium/watering_can": []
+    },
+    "source_continuity_in_terminal_graph": {
+      "rover_a": {
+        "visible_instance_views": 586,
+        "named_owned_views": 389,
+        "owned_view_coverage": 0.66382,
+        "views_with_multiple_ids": 178,
+        "owned_instances": 59,
+        "instances_with_multiple_ids": 43,
+        "ids_with_named_support": 201,
+        "ids_with_two_names_on_two_captures_each": 3,
+        "adjacent_owned_transitions": 279,
+        "adjacent_disjoint_ids": 12,
+        "reacquired_transitions": 51,
+        "reacquired_disjoint_ids": 24
+      },
+      "rover_b": {
+        "visible_instance_views": 577,
+        "named_owned_views": 378,
+        "owned_view_coverage": 0.65511,
+        "views_with_multiple_ids": 187,
+        "owned_instances": 62,
+        "instances_with_multiple_ids": 50,
+        "ids_with_named_support": 227,
+        "ids_with_two_names_on_two_captures_each": 6,
+        "adjacent_owned_transitions": 252,
+        "adjacent_disjoint_ids": 17,
+        "reacquired_transitions": 64,
+        "reacquired_disjoint_ids": 29
+      }
+    },
+    "co_observed": {
+      "emitted_edges": 4096,
+      "supported_edges": 1540,
+      "contradicted_edges": 169,
+      "insufficient_evidence_edges": 2387,
+      "precision_on_adjudicated": 0.90111,
+      "supported_fraction_of_all": 0.37598,
+      "distinct_true_pairs_recovered": 469,
+      "eligible_truth_pairs": 873,
+      "distinct_pair_recall": 0.53723,
+      "duplicate_supported_edges": 1071
+    }
+  },
+  "atrium_revisit": {
+    "targets": {
+      "tile_atrium/potting_crate": {
+        "by_source": {
+          "rover_a": {
+            "qualified": true,
+            "before": "131b62fde048f844c187",
+            "after": "26959531e24a3c1ccca2",
+            "away": [
+              "3d2c5dc03b738a8ad8bf",
+              "eeab1a44d11d1f1e4da2"
+            ],
+            "elapsed_s": 66.332,
+            "raw_local": {
+              "named_before": true,
+              "named_after": true,
+              "id_retained": true
+            },
+            "prefix_repaired_local": {
+              "named_before": true,
+              "named_after": true,
+              "id_retained": true
+            }
+          },
+          "rover_b": {
+            "qualified": true,
+            "before": "67f08f8e0307649eb1b8",
+            "after": "0be217c4230f5c0c277a",
+            "away": [
+              "1ef80c902e9d6406d1a2",
+              "f73c3e96b74e34d8d72a"
+            ],
+            "elapsed_s": 66.334,
+            "raw_local": {
+              "named_before": true,
+              "named_after": true,
+              "id_retained": true
+            },
+            "prefix_repaired_local": {
+              "named_before": true,
+              "named_after": true,
+              "id_retained": true
+            }
+          }
+        },
+        "qualified_both": true,
+        "same_shared_id_on_return": {
+          "actual_native": false,
+          "actual_scene_graph": false,
+          "prefix_scene_replay": false
+        },
+        "shared_retention": {
+          "actual_native": {
+            "state": "shared_neither",
+            "before_shared_ids": [],
+            "after_shared_ids": [],
+            "surviving_shared_ids": []
+          },
+          "actual_scene_graph": {
+            "state": "shared_neither",
+            "before_shared_ids": [],
+            "after_shared_ids": [],
+            "surviving_shared_ids": []
+          },
+          "prefix_scene_replay": {
+            "state": "shared_neither",
+            "before_shared_ids": [],
+            "after_shared_ids": [],
+            "surviving_shared_ids": []
+          }
+        }
+      },
+      "tile_atrium/watering_can": {
+        "by_source": {
+          "rover_a": {
+            "qualified": true,
+            "before": "131b62fde048f844c187",
+            "after": "26959531e24a3c1ccca2",
+            "away": [
+              "3d2c5dc03b738a8ad8bf",
+              "eeab1a44d11d1f1e4da2"
+            ],
+            "elapsed_s": 66.332,
+            "raw_local": {
+              "named_before": true,
+              "named_after": true,
+              "id_retained": true
+            },
+            "prefix_repaired_local": {
+              "named_before": true,
+              "named_after": true,
+              "id_retained": true
+            }
+          },
+          "rover_b": {
+            "qualified": true,
+            "before": "67f08f8e0307649eb1b8",
+            "after": "0be217c4230f5c0c277a",
+            "away": [
+              "1ef80c902e9d6406d1a2",
+              "f73c3e96b74e34d8d72a"
+            ],
+            "elapsed_s": 66.334,
+            "raw_local": {
+              "named_before": true,
+              "named_after": false,
+              "id_retained": false
+            },
+            "prefix_repaired_local": {
+              "named_before": true,
+              "named_after": false,
+              "id_retained": false
+            }
+          }
+        },
+        "qualified_both": true,
+        "same_shared_id_on_return": {
+          "actual_native": false,
+          "actual_scene_graph": false,
+          "prefix_scene_replay": false
+        },
+        "shared_retention": {
+          "actual_native": {
+            "state": "shared_neither",
+            "before_shared_ids": [],
+            "after_shared_ids": [],
+            "surviving_shared_ids": []
+          },
+          "actual_scene_graph": {
+            "state": "shared_neither",
+            "before_shared_ids": [],
+            "after_shared_ids": [],
+            "surviving_shared_ids": []
+          },
+          "prefix_scene_replay": {
+            "state": "shared_neither",
+            "before_shared_ids": [],
+            "after_shared_ids": [],
+            "surviving_shared_ids": []
+          }
+        }
+      },
+      "tile_atrium/terracotta_0": {
+        "by_source": {
+          "rover_a": {
+            "qualified": true,
+            "before": "131b62fde048f844c187",
+            "after": "26959531e24a3c1ccca2",
+            "away": [
+              "3d2c5dc03b738a8ad8bf",
+              "eeab1a44d11d1f1e4da2"
+            ],
+            "elapsed_s": 66.332,
+            "raw_local": {
+              "named_before": true,
+              "named_after": true,
+              "id_retained": false
+            },
+            "prefix_repaired_local": {
+              "named_before": true,
+              "named_after": true,
+              "id_retained": false
+            }
+          },
+          "rover_b": {
+            "qualified": true,
+            "before": "67f08f8e0307649eb1b8",
+            "after": "0be217c4230f5c0c277a",
+            "away": [
+              "1ef80c902e9d6406d1a2",
+              "f73c3e96b74e34d8d72a"
+            ],
+            "elapsed_s": 66.334,
+            "raw_local": {
+              "named_before": true,
+              "named_after": false,
+              "id_retained": false
+            },
+            "prefix_repaired_local": {
+              "named_before": true,
+              "named_after": false,
+              "id_retained": false
+            }
+          }
+        },
+        "qualified_both": true,
+        "same_shared_id_on_return": {
+          "actual_native": false,
+          "actual_scene_graph": false,
+          "prefix_scene_replay": false
+        },
+        "shared_retention": {
+          "actual_native": {
+            "state": "shared_neither",
+            "before_shared_ids": [],
+            "after_shared_ids": [],
+            "surviving_shared_ids": []
+          },
+          "actual_scene_graph": {
+            "state": "shared_neither",
+            "before_shared_ids": [],
+            "after_shared_ids": [],
+            "surviving_shared_ids": []
+          },
+          "prefix_scene_replay": {
+            "state": "shared_neither",
+            "before_shared_ids": [],
+            "after_shared_ids": [],
+            "surviving_shared_ids": []
+          }
+        }
+      },
+      "tile_atrium/terracotta_1": {
+        "by_source": {
+          "rover_a": {
+            "qualified": true,
+            "before": "131b62fde048f844c187",
+            "after": "26959531e24a3c1ccca2",
+            "away": [
+              "3d2c5dc03b738a8ad8bf",
+              "eeab1a44d11d1f1e4da2"
+            ],
+            "elapsed_s": 66.332,
+            "raw_local": {
+              "named_before": true,
+              "named_after": true,
+              "id_retained": false
+            },
+            "prefix_repaired_local": {
+              "named_before": true,
+              "named_after": true,
+              "id_retained": false
+            }
+          },
+          "rover_b": {
+            "qualified": true,
+            "before": "67f08f8e0307649eb1b8",
+            "after": "0be217c4230f5c0c277a",
+            "away": [
+              "1ef80c902e9d6406d1a2",
+              "f73c3e96b74e34d8d72a"
+            ],
+            "elapsed_s": 66.334,
+            "raw_local": {
+              "named_before": true,
+              "named_after": false,
+              "id_retained": false
+            },
+            "prefix_repaired_local": {
+              "named_before": true,
+              "named_after": false,
+              "id_retained": false
+            }
+          }
+        },
+        "qualified_both": true,
+        "same_shared_id_on_return": {
+          "actual_native": false,
+          "actual_scene_graph": false,
+          "prefix_scene_replay": false
+        },
+        "shared_retention": {
+          "actual_native": {
+            "state": "shared_neither",
+            "before_shared_ids": [],
+            "after_shared_ids": [],
+            "surviving_shared_ids": []
+          },
+          "actual_scene_graph": {
+            "state": "shared_neither",
+            "before_shared_ids": [],
+            "after_shared_ids": [],
+            "surviving_shared_ids": []
+          },
+          "prefix_scene_replay": {
+            "state": "shared_neither",
+            "before_shared_ids": [],
+            "after_shared_ids": [],
+            "surviving_shared_ids": []
+          }
+        }
+      },
+      "tile_atrium/terracotta_2": {
+        "by_source": {
+          "rover_a": {
+            "qualified": true,
+            "before": "131b62fde048f844c187",
+            "after": "26959531e24a3c1ccca2",
+            "away": [
+              "3d2c5dc03b738a8ad8bf",
+              "eeab1a44d11d1f1e4da2"
+            ],
+            "elapsed_s": 66.332,
+            "raw_local": {
+              "named_before": true,
+              "named_after": true,
+              "id_retained": false
+            },
+            "prefix_repaired_local": {
+              "named_before": true,
+              "named_after": true,
+              "id_retained": false
+            }
+          },
+          "rover_b": {
+            "qualified": false,
+            "reason": "no_scored_gap",
+            "observed_initial": 3,
+            "observed_return": 0,
+            "away_witnesses_by_hold": [
+              2,
+              2
+            ]
+          }
+        },
+        "qualified_both": false,
+        "same_shared_id_on_return": {
+          "actual_native": null,
+          "actual_scene_graph": null,
+          "prefix_scene_replay": null
+        },
+        "shared_retention": {
+          "actual_native": null,
+          "actual_scene_graph": null,
+          "prefix_scene_replay": null
+        }
+      }
+    },
+    "eligible_both": 4,
+    "shared_on_return": {
+      "actual_native": 0,
+      "actual_scene_graph": 0,
+      "prefix_scene_replay": 0
+    },
+    "shared_retention": {
+      "actual_native": {
+        "opportunities": 4,
+        "shared_before": 0,
+        "same_id_retained": 0,
+        "switched_id": 0,
+        "lost_shared": 0,
+        "new_shared": 0,
+        "shared_neither": 4
+      },
+      "actual_scene_graph": {
+        "opportunities": 4,
+        "shared_before": 0,
+        "same_id_retained": 0,
+        "switched_id": 0,
+        "lost_shared": 0,
+        "new_shared": 0,
+        "shared_neither": 4
+      },
+      "prefix_scene_replay": {
+        "opportunities": 4,
+        "shared_before": 0,
+        "same_id_retained": 0,
+        "switched_id": 0,
+        "lost_shared": 0,
+        "new_shared": 0,
+        "shared_neither": 4
+      }
+    },
+    "status": "scored",
+    "method": "Depth-validated named before/return views; two recorded off-frustum captures from separate away holds, >=4s apart. First return and last pre-gap visibility chosen without IDs."
+  },
+  "reversible_source_repairs": {
+    "applied": 21,
+    "pending": 0
+  }
+}

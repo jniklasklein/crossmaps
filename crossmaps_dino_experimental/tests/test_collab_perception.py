@@ -88,6 +88,24 @@ class Factory:
 
 
 class FleetTests(unittest.TestCase):
+    def test_part_mask_input_is_sparse_current_pixel_support_and_simulator_opt_in(self):
+        node = SimpleNamespace(last_observation_point_segments=np.array([1]*9+[2]*9),
+                               seg_w={1:1,2:1}, dino_base_dim=2,
+                               segment_dino_embedding=lambda sid: np.ones(2),
+                               segment_embedding_and_coherence=lambda sid: (np.ones(2), 1.),
+                               entity_memory=SimpleNamespace(segment_entity={}), _effective_entity_id=lambda i:i)
+        u=np.arange(18); v=np.zeros(18,dtype=int)
+        points=np.column_stack((u,v,np.ones(18))); masks=[np.ones((2,18),dtype=bool)]
+        token=[dict(local_ids=['1','2'],joint=True,separate=False)]
+        with patch('collab_part_groups.mask_pairs_from_pixels',return_value=token) as measure:
+            args=(node,points,[],[1.],masks,u,v)
+            self.assertEqual(PerceptionFleet._surface_evidence(*args)[1],[])
+            measure.assert_not_called()
+            surfaces, measured=PerceptionFleet._surface_evidence(*args,record_parts=True)
+        self.assertEqual(measured, token)
+        self.assertEqual(len(surfaces),2)
+        np.testing.assert_array_equal(measure.call_args.args[1]['2'],np.column_stack((u[9:],v[9:])))
+
     def setUp(self):
         self.factory = Factory()
         self.fleet = PerceptionFleet(config(), node_factory=self.factory)
@@ -128,6 +146,17 @@ class FleetTests(unittest.TestCase):
         np.testing.assert_allclose(decoded[0, 0], original["rgb"][0, 0], atol=3)
         self.assertEqual(stamp, original["stamp_ns"])
 
+    def test_archive_handoff_is_current_integrated_view_only(self):
+        key='_capture_camera_ownership'
+        self.assertNotIn(key,self.fleet.process(frame()))
+        self.fleet.config['perception']['record_camera_ownership']=True
+        source=self.fleet.process(frame(seq=2))
+        self.assertIs(source[key],self.fleet.shared_projection('A','test_session'))
+        self.assertEqual(source[key].stamp_ns,source['rgb_stamp_ns'])
+        with patch.object(self.fleet._guards['A'],'check',return_value={
+                'integration_allowed':False,'status':'visual_odometry_contradiction'}):
+            self.assertNotIn(key,self.fleet.process(frame(seq=3)))
+
     def test_duplicate_cannot_update_overlay_or_accumulate_evidence(self):
         self.fleet.process(frame())
         snapshot = self.fleet.get_image("A", "rgb")
@@ -153,6 +182,48 @@ class FleetTests(unittest.TestCase):
         self.assertIs(node.model, replacement.model)
         self.assertNotEqual(first["local_world_id"], second["local_world_id"])
         self.assertEqual(replacement.seg_obs_count[101], 1)
+
+    def test_supplemental_mask_tracks_are_scoped_to_validated_session(self):
+        self.fleet.config['perception']['source_mask_tracks'] = True
+        mask = np.zeros((16, 24), bool)
+        mask[3:8, 4:10] = True
+        patch_surface = dict(local_id='maskseg:1', entity_id='mask:1',
+                             points_camera=np.empty((0, 3), np.float32))
+        with patch('collab_mask_tracks.SourceMaskTracks.observe', autospec=True,
+                   return_value=([patch_surface], [('mask:1', mask)])) as observe:
+            result = self.fleet.process(frame())
+            first_tracker = observe.call_args.args[0]
+            self.assertIn('mask:1', [s['entity_id'] for s in result['surfaces']])
+            projection = self.fleet.shared_projection('A', 'test_session')
+            self.assertEqual(projection.mask_ids, ('mask:1',))
+            np.testing.assert_array_equal(projection.mask_owners == 1, mask)
+            with patch.object(self.fleet._guards['A'], 'check', return_value={
+                    'integration_allowed': False, 'status': 'visual_odometry_contradiction'}):
+                self.fleet.process(frame(seq=2))
+            self.assertEqual(observe.call_count, 1)
+            self.fleet.process(frame(session='restarted'))
+            self.assertIsNot(observe.call_args.args[0], first_tracker)
+            self.assertIsNone(self.fleet.shared_projection('A', 'test_session'))
+
+    def test_floor_and_compact_outputs_reach_camera_only_in_their_capture_session(self):
+        self.fleet.config['backend']=dict(structural_floor=True,compact_part_links=True)
+        def result(eid):
+            m=np.ones((16,24),bool)
+            return ([dict(local_id='seg:'+eid,entity_id=eid,points_camera=np.zeros((3,3)))],[(eid,m)])
+        with patch('collab_compact_parts.CompactPartTracks.observe',autospec=True,
+                   return_value=result('mask:part:3')) as small, patch(
+                'collab_floor_tracks.SourceFloorTracks.observe',autospec=True,return_value=result('floor:1')) as floor:
+            seen=self.fleet.process(frame())
+            ids={s['entity_id'] for s in seen['surfaces']}
+            self.assertTrue({'mask:part:3','floor:1'}<=ids)
+            self.assertEqual(set(self.fleet.shared_projection('A','test_session').mask_ids),{'floor:1','mask:part:3'})
+            owners=(small.call_args.args[0],floor.call_args.args[0])
+            self.fleet.process(frame(session='new'))
+            self.assertIsNot(owners[0],small.call_args.args[0])
+            self.assertIsNot(owners[1],floor.call_args.args[0])
+            self.assertIsNone(self.fleet.shared_projection('A','test_session'))
+            self.fleet.reset_maps()
+            self.assertFalse(self.fleet._floor_tracks or self.fleet._compact_tracks)
 
     def test_no_masks_export_no_historical_or_display_support(self):
         self.fleet.process(frame())
@@ -223,6 +294,10 @@ class FleetTests(unittest.TestCase):
         initial = frame()
         initial["received_monotonic"] = 100.
         self.fleet.process(initial)
+        mapped = self.fleet.shared_projection("A", "test_session")
+        self.assertIsNotNone(mapped)
+        self.assertEqual(mapped.stamp_ns, initial["rgb_stamp_ns"])
+        self.assertIsNone(self.fleet.shared_projection("A", "other_session"))
         node = self.fleet.nodes[0]
         identity = copy.deepcopy(node.entity_memory.to_dict())
         counts = copy.deepcopy(node.seg_obs_count)
@@ -248,6 +323,10 @@ class FleetTests(unittest.TestCase):
         self.assertEqual(result["last_visual_stamp_ns"], 2_000_000_000)
         self.assertFalse(result.get("preview_only", False))
         self.assertEqual(result["timings_ms"]["fusion_ms"], 0.)
+        self.assertIs(self.fleet.shared_projection("A", "test_session"),mapped)
+        self.assertEqual(self.fleet.image_metadata("A", "test_session")["shared_entity"],100.)
+        self.fleet.reset_maps()
+        self.assertIsNone(self.fleet.shared_projection("A", "test_session"))
 
     def test_missing_tf_preview_runs_models_without_seeding_pose_or_world_state(self):
         incoming = frame()

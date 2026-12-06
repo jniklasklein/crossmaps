@@ -20,10 +20,29 @@ class SurfaceConfig:
     switch_observations: int = 3
     max_age_s: float = 15.
     max_tracks: int = 512
+    measured_fragment_recovery: bool = True
 
 
 def compact_mask(mask):
     return cv2.resize(np.asarray(mask, dtype=np.uint8), (96, 64), interpolation=cv2.INTER_NEAREST) > 0
+
+
+def _patch(points, uu, vv, indices, shape, budget):
+    if len(indices)>budget:
+        indices=indices[np.linspace(0,len(indices)-1,budget,dtype=int)]
+    # Normalized image positions, in compact-mask pixels, plus local-frame XYZ.
+    uv=np.column_stack((uu[indices]*96/shape[1],vv[indices]*64/shape[0]))
+    return np.asarray(points[indices],dtype=np.float32),np.asarray(uv,dtype=np.float32)
+
+
+def _contained_surface(now,old):
+    """A small new silhouette must actually remeasure an incumbent's footprint."""
+    p,uv=now; q,old_uv=old
+    if min(len(p),len(q))<8 or np.min(np.ptp(uv,axis=0))<2.5:return False
+    pd=(p[:,None,:]-q[None,:,:])**2
+    uv_d=(uv[:,None,:]-old_uv[None,:,:])**2
+    hits=(pd.sum(2)<=.025**2)&(uv_d.sum(2)<=1.5**2)
+    return hits.any(1).sum()>=max(8,.75*len(p)) and hits.any(0).sum()>=8
 
 
 class SurfaceConsensus:
@@ -33,6 +52,7 @@ class SurfaceConsensus:
         self.last_seq = -1
         self.switches = 0
         self.holds = 0
+        self.fragment_holds = 0
 
     def propose(self, masks, owners, points, uu, vv, now, voxel_size, alive, compatible):
         """Read-only proposals. commit() is called once after successful fusion."""
@@ -81,13 +101,27 @@ class SurfaceConsensus:
                 item['reason'] = 'appearance_conflict'
             if winner is not None:
                 item.update(winner=winner, confidence=votes[winner]/max(selected.size, 1), reason='depth_consensus')
+                if cfg.measured_fragment_recovery and item['confidence']>=.80:
+                    item['measured_patch']=_patch(points,uu,vv,selected[owners[selected]==winner],mask.shape,160)
             # Compare to compact masks, but gate on world geometry. Image IoU
             # alone must never reidentify a different object after robot motion.
-            candidates = []
+            candidates = []; fragments=[]; probe=None
+            new_size=np.count_nonzero(item['thumbnail']) if not votes and cfg.measured_fragment_recovery else 0
             for sid, old in self.records.items():
                 if sid not in alive or now-old['time'] > cfg.max_age_s or not compatible(sid, index):
                     continue
                 distance = float(np.linalg.norm(item['centroid']-old['centroid']))
+                # eSAM sometimes replaces one silhouette with several smaller
+                # ones. Their centroids shift, and whole-mask IoU rejects them.
+                # Have NO current owner votes and demand actual 3-D and pixel
+                # support from the immediately preceding directly owned view.
+                if (new_size>=8 and old.get('patch_seq')==self.last_seq and
+                        0<=now-old['time']<=cfg.max_age_s and distance<=.6):
+                    old_size=np.count_nonzero(old['thumbnail'])
+                    if .06*old_size<=new_size<=.44*old_size and (
+                            np.count_nonzero(item['thumbnail']&old['thumbnail'])>=.92*new_size):
+                        if probe is None:probe=_patch(points,uu,vv,selected,mask.shape,48)
+                        if _contained_surface(probe,old['measured_patch']):fragments.append(sid)
                 if distance > max(.08, 1.5*voxel_size):
                     continue
                 intersection = int(np.count_nonzero(item['thumbnail'] & old['thumbnail']))
@@ -96,7 +130,11 @@ class SurfaceConsensus:
                 if iou >= .45:
                     candidates.append((iou, sid, old))
             candidates.sort(key=lambda value: (-value[0], value[1]))
-            if candidates and (len(candidates) == 1 or candidates[0][0]-candidates[1][0] >= .15):
+            if not candidates and len(fragments)==1:
+                item.update(winner=fragments[0],previous=fragments[0],confidence=.5,
+                            reason='temporal_depth_hold',hold_basis='contained_measured_fragment')
+            elif candidates and not set(fragments)-{candidates[0][1]} and (
+                    len(candidates) == 1 or candidates[0][0]-candidates[1][0] >= .15):
                 _, previous, old = candidates[0]
                 item['previous'] = previous
                 if winner is None and item['reason'] != 'appearance_conflict':
@@ -122,6 +160,12 @@ class SurfaceConsensus:
                 continue
             if item['reason'] in ('temporal_depth_hold', 'pending_owner_switch'):
                 self.holds += 1
+                if item.get('hold_basis') == 'contained_measured_fragment':
+                    self.fragment_holds += 1
+                    # An inferred piece must not replace the larger directly
+                    # observed silhouette and then sustain itself indefinitely
+                    # through the ordinary whole-mask overlap rule.
+                    continue
             if item.get('previous') not in (None, sid):
                 self.switches += 1
                 replaced.add(item['previous'])
@@ -129,6 +173,8 @@ class SurfaceConsensus:
                                                   challenger=None, switch_hits=0, time=now))
             update['thumbnail'] |= item['thumbnail']
             update['centers'].append(item['centroid'])
+            if item.get('reason')=='depth_consensus' and 'measured_patch' in item:
+                update.setdefault('patches',[]).append(item['measured_patch'])
             update['challenger'] = item.get('challenger')
             update['switch_hits'] = item.get('switch_hits', 0)
         for sid in replaced - set(updates):
@@ -140,6 +186,11 @@ class SurfaceConsensus:
                 record.update(challenger=None, switch_hits=0)
         for sid, update in updates.items():
             update['centroid'] = np.mean(update.pop('centers'), axis=0)
+            patches=update.pop('patches',())
+            if patches:
+                xyz,uv=(np.concatenate(a) for a in zip(*patches))
+                take=np.linspace(0,len(xyz)-1,min(len(xyz),160),dtype=int)
+                update.update(measured_patch=(xyz[take],uv[take]),patch_seq=seq)
             self.records[sid] = update
         if len(self.records) > self.config.max_tracks:
             keep = sorted(self.records, key=lambda s: (-self.records[s]['time'], s))[:self.config.max_tracks]
@@ -148,7 +199,8 @@ class SurfaceConsensus:
 
     def diagnostics(self):
         return dict(active_mask_tracks=len(self.records), mask_owner_switches=self.switches,
-                    temporal_holds=self.holds, observation_seq=self.last_seq)
+                    temporal_holds=self.holds, measured_fragment_holds=self.fragment_holds,
+                    observation_seq=self.last_seq)
 
 
 class BoundaryOwnershipVotes:
@@ -165,7 +217,7 @@ class BoundaryOwnershipVotes:
         self.losses = Counter()
         self.budgets = {}
 
-    def update(self, seq, proposals, support_sizes):
+    def update(self, seq, proposals, support_sizes, *, retained_by_target=None):
         if seq <= self.last_seq:
             return []
         self.last_seq = seq
@@ -173,8 +225,14 @@ class BoundaryOwnershipVotes:
         self.losses = Counter({s: n for s, n in self.losses.items() if s in alive})
         self.budgets = {s: n for s, n in self.budgets.items() if s in alive}
         current, accepted = {}, []
-        for key, old, new in sorted(set(proposals))[:self.max_pending]:
-            if old == new:
+        measurements = set(proposals)
+        rivals = Counter(key for key, old, new in measurements if old != new)
+        for key, old, new in sorted(measurements)[:self.max_pending]:
+            # Overlapping masks proposing two owners are uncertainty, not two
+            # independent votes. Test this before applying the retention cap.
+            if old == new or rivals[key] != 1:
+                continue
+            if retained_by_target and new in retained_by_target and key not in retained_by_target[new]:
                 continue
             token = (tuple(key), int(old), int(new))
             hits = self.pending.get(token, 0)+1

@@ -10,7 +10,10 @@ slam_toolbox:
     ceres_loss_function: None
     odom_frame: odom
     map_frame: map
-    base_frame: base_footprint
+    # Humble 2.6.10 rejects scans by XY travel *before* the Karto yaw check.
+    # On a pivot this ground-projected axle describes an arc (no fabricated
+    # pose, no z offset). Nav2/odom still use the true chassis center.
+    base_frame: sim_front_axle_ground
     scan_topic: /scan
     use_map_saver: false
     mode: mapping
@@ -28,7 +31,7 @@ slam_toolbox:
     enable_interactive_mode: false
     use_scan_matching: true
     use_scan_barycenter: true
-    minimum_travel_distance: 0.04
+    minimum_travel_distance: 0.008
     minimum_travel_heading: 0.05
     scan_buffer_size: 10
     scan_buffer_maximum_scan_distance: 10.0

@@ -1,0 +1,7064 @@
+{
+  "schema": 1,
+  "run": "20261129-124043-21109",
+  "protocol": "Revisit exactly the same measured surface pixels with differently sized evidence sets.\n\nThe predictor sees archived RGB-D, source pixel owners, automatic confirmed\nmemberships and *estimated* poses at route cutoff. Only the final scorer opens\nGazebo geometry/poses. This is a fixed-graph boundary ablation, not a live\nclaim about when a parent ID or pose first became available.",
+  "estimator_sha256": "768889ff84afe3a140d9b17f43f74d484ae0cd851223a3bbdedce30b7cb296fd",
+  "stride": 4,
+  "captures": 111,
+  "pair": [
+    "c10ebc4eda94397e6316",
+    "4ae64f6457841dd71c2a"
+  ],
+  "voxel_m": 0.04,
+  "stats": {
+    "captures": 107,
+    "cells": 291984,
+    "evicted_captures": 0,
+    "thinned_captures": 0
+  },
+  "attribution": "Fixed unmodified full-drive bilateral-majority names from prior camera audit. No estimator input or post-hoc remapping. Ambiguous names do not earn IoU. Counts on known pixels only.",
+  "projected_as_named_furnishings": [
+    "atrium_rubber_plant/potted_plant",
+    "pump_gallery/control_panel",
+    "pump_gallery/electric_motor",
+    "pump_gallery/handwheel",
+    "pump_gallery/reservoir_0",
+    "pump_gallery/reservoir_2",
+    "pump_gallery/toolbox",
+    "reading_nook/book_0_4",
+    "reading_nook/book_1_11",
+    "reading_nook/lamp",
+    "reading_nook/returns_table",
+    "tile_atrium/potting_crate",
+    "tile_atrium/watering_can"
+  ],
+  "arms": {
+    "unmodified": {
+      "furnishing": {
+        "correct": 105722,
+        "painted_known": 113500,
+        "visible": 541970,
+        "coverage": 0.19507,
+        "precision": 0.931471,
+        "iou": 0.19231
+      },
+      "wall": {
+        "correct": 303334,
+        "painted_known": 303343,
+        "visible": 1037035,
+        "coverage": 0.292501,
+        "precision": 0.99997,
+        "iou": 0.292499
+      },
+      "floor": {
+        "correct": 858938,
+        "painted_known": 859160,
+        "visible": 1507369,
+        "coverage": 0.569826,
+        "precision": 0.999742,
+        "iou": 0.569742
+      },
+      "previously_named_furnishings": {
+        "correct": 105722,
+        "painted_known": 113500,
+        "visible": 210035,
+        "coverage": 0.503354,
+        "precision": 0.931471,
+        "iou": 0.48538
+      },
+      "withdrawn_known_shared_pixels": 0,
+      "withdrawn_unattributed_known_pixels": 0
+    },
+    "past_own": {
+      "furnishing": {
+        "correct": 105704,
+        "painted_known": 112841,
+        "visible": 541970,
+        "coverage": 0.195037,
+        "precision": 0.936752,
+        "iou": 0.192502
+      },
+      "wall": {
+        "correct": 303328,
+        "painted_known": 303337,
+        "visible": 1037035,
+        "coverage": 0.292495,
+        "precision": 0.99997,
+        "iou": 0.292493
+      },
+      "floor": {
+        "correct": 858261,
+        "painted_known": 858483,
+        "visible": 1507369,
+        "coverage": 0.569377,
+        "precision": 0.999741,
+        "iou": 0.569293
+      },
+      "previously_named_furnishings": {
+        "correct": 105704,
+        "painted_known": 112841,
+        "visible": 210035,
+        "coverage": 0.503269,
+        "precision": 0.936752,
+        "iou": 0.486729
+      },
+      "withdrawn_known_shared_pixels": 1650,
+      "withdrawn_unattributed_known_pixels": 308
+    },
+    "past_both": {
+      "furnishing": {
+        "correct": 105704,
+        "painted_known": 112804,
+        "visible": 541970,
+        "coverage": 0.195037,
+        "precision": 0.937059,
+        "iou": 0.192515
+      },
+      "wall": {
+        "correct": 303333,
+        "painted_known": 303342,
+        "visible": 1037035,
+        "coverage": 0.2925,
+        "precision": 0.99997,
+        "iou": 0.292498
+      },
+      "floor": {
+        "correct": 858261,
+        "painted_known": 858483,
+        "visible": 1507369,
+        "coverage": 0.569377,
+        "precision": 0.999741,
+        "iou": 0.569293
+      },
+      "previously_named_furnishings": {
+        "correct": 105704,
+        "painted_known": 112804,
+        "visible": 210035,
+        "coverage": 0.503269,
+        "precision": 0.937059,
+        "iou": 0.486812
+      },
+      "withdrawn_known_shared_pixels": 4100,
+      "withdrawn_unattributed_known_pixels": 2726
+    },
+    "all_own": {
+      "furnishing": {
+        "correct": 105611,
+        "painted_known": 112771,
+        "visible": 541970,
+        "coverage": 0.194865,
+        "precision": 0.936508,
+        "iou": 0.192324
+      },
+      "wall": {
+        "correct": 302629,
+        "painted_known": 302638,
+        "visible": 1037035,
+        "coverage": 0.291821,
+        "precision": 0.99997,
+        "iou": 0.291819
+      },
+      "floor": {
+        "correct": 857470,
+        "painted_known": 857692,
+        "visible": 1507369,
+        "coverage": 0.568852,
+        "precision": 0.999741,
+        "iou": 0.568768
+      },
+      "previously_named_furnishings": {
+        "correct": 105611,
+        "painted_known": 112771,
+        "visible": 210035,
+        "coverage": 0.502826,
+        "precision": 0.936508,
+        "iou": 0.48625
+      },
+      "withdrawn_known_shared_pixels": 4519,
+      "withdrawn_unattributed_known_pixels": 1617
+    },
+    "all_own_core2": {
+      "furnishing": {
+        "correct": 73896,
+        "painted_known": 74594,
+        "visible": 541970,
+        "coverage": 0.136347,
+        "precision": 0.990643,
+        "iou": 0.136172
+      },
+      "wall": {
+        "correct": 127961,
+        "painted_known": 127961,
+        "visible": 1037035,
+        "coverage": 0.123391,
+        "precision": 1.0,
+        "iou": 0.123391
+      },
+      "floor": {
+        "correct": 190521,
+        "painted_known": 190521,
+        "visible": 1507369,
+        "coverage": 0.126393,
+        "precision": 1.0,
+        "iou": 0.126393
+      },
+      "previously_named_furnishings": {
+        "correct": 73896,
+        "painted_known": 74594,
+        "visible": 210035,
+        "coverage": 0.351827,
+        "precision": 0.990643,
+        "iou": 0.350662
+      },
+      "withdrawn_known_shared_pixels": 933005,
+      "withdrawn_unattributed_known_pixels": 50078
+    },
+    "all_both": {
+      "furnishing": {
+        "correct": 105710,
+        "painted_known": 112827,
+        "visible": 541970,
+        "coverage": 0.195048,
+        "precision": 0.936921,
+        "iou": 0.19252
+      },
+      "wall": {
+        "correct": 302692,
+        "painted_known": 302701,
+        "visible": 1037035,
+        "coverage": 0.291882,
+        "precision": 0.99997,
+        "iou": 0.29188
+      },
+      "floor": {
+        "correct": 857467,
+        "painted_known": 857689,
+        "visible": 1507369,
+        "coverage": 0.56885,
+        "precision": 0.999741,
+        "iou": 0.568766
+      },
+      "previously_named_furnishings": {
+        "correct": 105710,
+        "painted_known": 112827,
+        "visible": 210035,
+        "coverage": 0.503297,
+        "precision": 0.936921,
+        "iou": 0.486802
+      },
+      "withdrawn_known_shared_pixels": 5258,
+      "withdrawn_unattributed_known_pixels": 2472
+    },
+    "all_both_core2": {
+      "furnishing": {
+        "correct": 94056,
+        "painted_known": 94945,
+        "visible": 541970,
+        "coverage": 0.173545,
+        "precision": 0.990637,
+        "iou": 0.17326
+      },
+      "wall": {
+        "correct": 151423,
+        "painted_known": 151423,
+        "visible": 1037035,
+        "coverage": 0.146015,
+        "precision": 1.0,
+        "iou": 0.146015
+      },
+      "floor": {
+        "correct": 253685,
+        "painted_known": 253685,
+        "visible": 1507369,
+        "coverage": 0.168297,
+        "precision": 1.0,
+        "iou": 0.168297
+      },
+      "previously_named_furnishings": {
+        "correct": 94056,
+        "painted_known": 94945,
+        "visible": 210035,
+        "coverage": 0.447811,
+        "precision": 0.990637,
+        "iou": 0.445924
+      },
+      "withdrawn_known_shared_pixels": 812606,
+      "withdrawn_unattributed_known_pixels": 36656
+    },
+    "all_both_core3": {
+      "furnishing": {
+        "correct": 70763,
+        "painted_known": 71245,
+        "visible": 541970,
+        "coverage": 0.130566,
+        "precision": 0.993235,
+        "iou": 0.13045
+      },
+      "wall": {
+        "correct": 67400,
+        "painted_known": 67400,
+        "visible": 1037035,
+        "coverage": 0.064993,
+        "precision": 1.0,
+        "iou": 0.064993
+      },
+      "floor": {
+        "correct": 70696,
+        "painted_known": 70696,
+        "visible": 1507369,
+        "coverage": 0.0469,
+        "precision": 1.0,
+        "iou": 0.0469
+      },
+      "previously_named_furnishings": {
+        "correct": 70763,
+        "painted_known": 71245,
+        "visible": 210035,
+        "coverage": 0.336911,
+        "precision": 0.993235,
+        "iou": 0.336139
+      },
+      "withdrawn_known_shared_pixels": 1115356,
+      "withdrawn_unattributed_known_pixels": 48694
+    }
+  },
+  "objects": {
+    "unmodified": {
+      "architecture/floor/parquet": {
+        "correct": 858938,
+        "painted_known": 859160,
+        "visible": 1507369,
+        "coverage": 0.569826,
+        "precision": 0.999742,
+        "iou": 0.569742
+      },
+      "architecture/wall/east": {
+        "correct": 82968,
+        "painted_known": 82968,
+        "visible": 119045,
+        "coverage": 0.696947,
+        "precision": 1.0,
+        "iou": 0.696947
+      },
+      "architecture/wall/east_loading_door": {
+        "correct": 22939,
+        "painted_known": 22947,
+        "visible": 41169,
+        "coverage": 0.557191,
+        "precision": 0.999651,
+        "iou": 0.557083
+      },
+      "architecture/wall/east_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 26492,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/east_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 32561,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_alcove": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 27935,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 77167,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/loading_bay_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 40236,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/nook_back": {
+        "correct": 37366,
+        "painted_known": 37366,
+        "visible": 127132,
+        "coverage": 0.293915,
+        "precision": 1.0,
+        "iou": 0.293915
+      },
+      "architecture/wall/north": {
+        "correct": 29268,
+        "painted_known": 29268,
+        "visible": 67702,
+        "coverage": 0.432306,
+        "precision": 1.0,
+        "iou": 0.432306
+      },
+      "architecture/wall/pump_back": {
+        "correct": 86553,
+        "painted_known": 86554,
+        "visible": 195406,
+        "coverage": 0.442939,
+        "precision": 0.999988,
+        "iou": 0.442937
+      },
+      "architecture/wall/south": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11542,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/stack_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 16033,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/start_separator": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 55981,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west": {
+        "correct": 30614,
+        "painted_known": 30614,
+        "visible": 72580,
+        "coverage": 0.421797,
+        "precision": 1.0,
+        "iou": 0.421797
+      },
+      "architecture/wall/west_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 13644,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 89849,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_stack_door": {
+        "correct": 13626,
+        "painted_known": 13626,
+        "visible": 22561,
+        "coverage": 0.603963,
+        "precision": 1.0,
+        "iou": 0.603963
+      },
+      "atrium_rubber_plant/potted_plant": {
+        "correct": 3777,
+        "painted_known": 3807,
+        "visible": 6366,
+        "coverage": 0.593308,
+        "precision": 0.99212,
+        "iou": 0.590525
+      },
+      "east_dispatch_dock/cargo_case_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 36013,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "east_dispatch_dock/cargo_case_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 12160,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/control_panel": {
+        "correct": 17746,
+        "painted_known": 18635,
+        "visible": 24386,
+        "coverage": 0.727713,
+        "precision": 0.952294,
+        "iou": 0.702117
+      },
+      "pump_gallery/electric_motor": {
+        "correct": 578,
+        "painted_known": 740,
+        "visible": 22776,
+        "coverage": 0.025378,
+        "precision": 0.781081,
+        "iou": 0.025198
+      },
+      "pump_gallery/handwheel": {
+        "correct": 1414,
+        "painted_known": 1565,
+        "visible": 3433,
+        "coverage": 0.411885,
+        "precision": 0.903514,
+        "iou": 0.394531
+      },
+      "pump_gallery/reservoir_0": {
+        "correct": 3601,
+        "painted_known": 3657,
+        "visible": 14676,
+        "coverage": 0.245367,
+        "precision": 0.984687,
+        "iou": 0.244434
+      },
+      "pump_gallery/reservoir_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 6845,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/reservoir_2": {
+        "correct": 5782,
+        "painted_known": 5902,
+        "visible": 16824,
+        "coverage": 0.343676,
+        "precision": 0.979668,
+        "iou": 0.341242
+      },
+      "pump_gallery/toolbox": {
+        "correct": 10385,
+        "painted_known": 10397,
+        "visible": 31744,
+        "coverage": 0.327148,
+        "precision": 0.998846,
+        "iou": 0.327025
+      },
+      "reading_nook/atlas": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2947,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3733,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_11": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3909,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2415,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 915,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1889,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_4": {
+        "correct": 837,
+        "painted_known": 840,
+        "visible": 2224,
+        "coverage": 0.376349,
+        "precision": 0.996429,
+        "iou": 0.375842
+      },
+      "reading_nook/book_0_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1613,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2732,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3077,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3114,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3358,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2550,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4395,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 5362,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_11": {
+        "correct": 1165,
+        "painted_known": 1165,
+        "visible": 4078,
+        "coverage": 0.285679,
+        "precision": 1.0,
+        "iou": 0.285679
+      },
+      "reading_nook/book_1_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2521,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2282,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4429,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_4": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3882,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3865,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4587,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2573,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3230,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2657,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/bookcase": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 99309,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/journal": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2085,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/lamp": {
+        "correct": 4423,
+        "painted_known": 4471,
+        "visible": 9384,
+        "coverage": 0.471334,
+        "precision": 0.989264,
+        "iou": 0.468936
+      },
+      "reading_nook/ottoman": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 14232,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/pamphlet": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 616,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/returns_table": {
+        "correct": 14143,
+        "painted_known": 15962,
+        "visible": 24379,
+        "coverage": 0.58013,
+        "precision": 0.886042,
+        "iou": 0.53985
+      },
+      "south_archive_counter/filing_counter": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 71008,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/bench": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11089,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/potting_crate": {
+        "correct": 28387,
+        "painted_known": 32814,
+        "visible": 31154,
+        "coverage": 0.911183,
+        "precision": 0.865088,
+        "iou": 0.797813
+      },
+      "tile_atrium/terracotta_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2319,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3483,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 741,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/watering_can": {
+        "correct": 13484,
+        "painted_known": 13545,
+        "visible": 18611,
+        "coverage": 0.724518,
+        "precision": 0.995496,
+        "iou": 0.722151
+      }
+    },
+    "past_own": {
+      "architecture/floor/parquet": {
+        "correct": 858261,
+        "painted_known": 858483,
+        "visible": 1507369,
+        "coverage": 0.569377,
+        "precision": 0.999741,
+        "iou": 0.569293
+      },
+      "architecture/wall/east": {
+        "correct": 82968,
+        "painted_known": 82968,
+        "visible": 119045,
+        "coverage": 0.696947,
+        "precision": 1.0,
+        "iou": 0.696947
+      },
+      "architecture/wall/east_loading_door": {
+        "correct": 22938,
+        "painted_known": 22946,
+        "visible": 41169,
+        "coverage": 0.557167,
+        "precision": 0.999651,
+        "iou": 0.557059
+      },
+      "architecture/wall/east_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 26492,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/east_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 32561,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_alcove": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 27935,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 77167,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/loading_bay_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 40236,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/nook_back": {
+        "correct": 37366,
+        "painted_known": 37366,
+        "visible": 127132,
+        "coverage": 0.293915,
+        "precision": 1.0,
+        "iou": 0.293915
+      },
+      "architecture/wall/north": {
+        "correct": 29268,
+        "painted_known": 29268,
+        "visible": 67702,
+        "coverage": 0.432306,
+        "precision": 1.0,
+        "iou": 0.432306
+      },
+      "architecture/wall/pump_back": {
+        "correct": 86548,
+        "painted_known": 86549,
+        "visible": 195406,
+        "coverage": 0.442914,
+        "precision": 0.999988,
+        "iou": 0.442911
+      },
+      "architecture/wall/south": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11542,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/stack_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 16033,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/start_separator": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 55981,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west": {
+        "correct": 30614,
+        "painted_known": 30614,
+        "visible": 72580,
+        "coverage": 0.421797,
+        "precision": 1.0,
+        "iou": 0.421797
+      },
+      "architecture/wall/west_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 13644,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 89849,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_stack_door": {
+        "correct": 13626,
+        "painted_known": 13626,
+        "visible": 22561,
+        "coverage": 0.603963,
+        "precision": 1.0,
+        "iou": 0.603963
+      },
+      "atrium_rubber_plant/potted_plant": {
+        "correct": 3777,
+        "painted_known": 3807,
+        "visible": 6366,
+        "coverage": 0.593308,
+        "precision": 0.99212,
+        "iou": 0.590525
+      },
+      "east_dispatch_dock/cargo_case_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 36013,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "east_dispatch_dock/cargo_case_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 12160,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/control_panel": {
+        "correct": 17746,
+        "painted_known": 18605,
+        "visible": 24386,
+        "coverage": 0.727713,
+        "precision": 0.95383,
+        "iou": 0.702951
+      },
+      "pump_gallery/electric_motor": {
+        "correct": 578,
+        "painted_known": 740,
+        "visible": 22776,
+        "coverage": 0.025378,
+        "precision": 0.781081,
+        "iou": 0.025198
+      },
+      "pump_gallery/handwheel": {
+        "correct": 1414,
+        "painted_known": 1565,
+        "visible": 3433,
+        "coverage": 0.411885,
+        "precision": 0.903514,
+        "iou": 0.394531
+      },
+      "pump_gallery/reservoir_0": {
+        "correct": 3601,
+        "painted_known": 3657,
+        "visible": 14676,
+        "coverage": 0.245367,
+        "precision": 0.984687,
+        "iou": 0.244434
+      },
+      "pump_gallery/reservoir_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 6845,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/reservoir_2": {
+        "correct": 5782,
+        "painted_known": 5902,
+        "visible": 16824,
+        "coverage": 0.343676,
+        "precision": 0.979668,
+        "iou": 0.341242
+      },
+      "pump_gallery/toolbox": {
+        "correct": 10385,
+        "painted_known": 10397,
+        "visible": 31744,
+        "coverage": 0.327148,
+        "precision": 0.998846,
+        "iou": 0.327025
+      },
+      "reading_nook/atlas": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2947,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3733,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_11": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3909,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2415,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 915,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1889,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_4": {
+        "correct": 819,
+        "painted_known": 820,
+        "visible": 2224,
+        "coverage": 0.368255,
+        "precision": 0.99878,
+        "iou": 0.36809
+      },
+      "reading_nook/book_0_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1613,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2732,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3077,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3114,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3358,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2550,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4395,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 5362,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_11": {
+        "correct": 1165,
+        "painted_known": 1165,
+        "visible": 4078,
+        "coverage": 0.285679,
+        "precision": 1.0,
+        "iou": 0.285679
+      },
+      "reading_nook/book_1_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2521,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2282,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4429,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_4": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3882,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3865,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4587,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2573,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3230,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2657,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/bookcase": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 99309,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/journal": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2085,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/lamp": {
+        "correct": 4423,
+        "painted_known": 4471,
+        "visible": 9384,
+        "coverage": 0.471334,
+        "precision": 0.989264,
+        "iou": 0.468936
+      },
+      "reading_nook/ottoman": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 14232,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/pamphlet": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 616,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/returns_table": {
+        "correct": 14143,
+        "painted_known": 15354,
+        "visible": 24379,
+        "coverage": 0.58013,
+        "precision": 0.921128,
+        "iou": 0.552677
+      },
+      "south_archive_counter/filing_counter": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 71008,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/bench": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11089,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/potting_crate": {
+        "correct": 28387,
+        "painted_known": 32813,
+        "visible": 31154,
+        "coverage": 0.911183,
+        "precision": 0.865114,
+        "iou": 0.797836
+      },
+      "tile_atrium/terracotta_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2319,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3483,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 741,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/watering_can": {
+        "correct": 13484,
+        "painted_known": 13545,
+        "visible": 18611,
+        "coverage": 0.724518,
+        "precision": 0.995496,
+        "iou": 0.722151
+      }
+    },
+    "past_both": {
+      "architecture/floor/parquet": {
+        "correct": 858261,
+        "painted_known": 858483,
+        "visible": 1507369,
+        "coverage": 0.569377,
+        "precision": 0.999741,
+        "iou": 0.569293
+      },
+      "architecture/wall/east": {
+        "correct": 82968,
+        "painted_known": 82968,
+        "visible": 119045,
+        "coverage": 0.696947,
+        "precision": 1.0,
+        "iou": 0.696947
+      },
+      "architecture/wall/east_loading_door": {
+        "correct": 22938,
+        "painted_known": 22946,
+        "visible": 41169,
+        "coverage": 0.557167,
+        "precision": 0.999651,
+        "iou": 0.557059
+      },
+      "architecture/wall/east_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 26492,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/east_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 32561,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_alcove": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 27935,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 77167,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/loading_bay_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 40236,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/nook_back": {
+        "correct": 37366,
+        "painted_known": 37366,
+        "visible": 127132,
+        "coverage": 0.293915,
+        "precision": 1.0,
+        "iou": 0.293915
+      },
+      "architecture/wall/north": {
+        "correct": 29268,
+        "painted_known": 29268,
+        "visible": 67702,
+        "coverage": 0.432306,
+        "precision": 1.0,
+        "iou": 0.432306
+      },
+      "architecture/wall/pump_back": {
+        "correct": 86553,
+        "painted_known": 86554,
+        "visible": 195406,
+        "coverage": 0.442939,
+        "precision": 0.999988,
+        "iou": 0.442937
+      },
+      "architecture/wall/south": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11542,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/stack_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 16033,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/start_separator": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 55981,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west": {
+        "correct": 30614,
+        "painted_known": 30614,
+        "visible": 72580,
+        "coverage": 0.421797,
+        "precision": 1.0,
+        "iou": 0.421797
+      },
+      "architecture/wall/west_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 13644,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 89849,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_stack_door": {
+        "correct": 13626,
+        "painted_known": 13626,
+        "visible": 22561,
+        "coverage": 0.603963,
+        "precision": 1.0,
+        "iou": 0.603963
+      },
+      "atrium_rubber_plant/potted_plant": {
+        "correct": 3777,
+        "painted_known": 3807,
+        "visible": 6366,
+        "coverage": 0.593308,
+        "precision": 0.99212,
+        "iou": 0.590525
+      },
+      "east_dispatch_dock/cargo_case_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 36013,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "east_dispatch_dock/cargo_case_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 12160,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/control_panel": {
+        "correct": 17746,
+        "painted_known": 18587,
+        "visible": 24386,
+        "coverage": 0.727713,
+        "precision": 0.954753,
+        "iou": 0.703453
+      },
+      "pump_gallery/electric_motor": {
+        "correct": 578,
+        "painted_known": 737,
+        "visible": 22776,
+        "coverage": 0.025378,
+        "precision": 0.784261,
+        "iou": 0.025202
+      },
+      "pump_gallery/handwheel": {
+        "correct": 1414,
+        "painted_known": 1565,
+        "visible": 3433,
+        "coverage": 0.411885,
+        "precision": 0.903514,
+        "iou": 0.394531
+      },
+      "pump_gallery/reservoir_0": {
+        "correct": 3601,
+        "painted_known": 3657,
+        "visible": 14676,
+        "coverage": 0.245367,
+        "precision": 0.984687,
+        "iou": 0.244434
+      },
+      "pump_gallery/reservoir_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 6845,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/reservoir_2": {
+        "correct": 5782,
+        "painted_known": 5888,
+        "visible": 16824,
+        "coverage": 0.343676,
+        "precision": 0.981997,
+        "iou": 0.341524
+      },
+      "pump_gallery/toolbox": {
+        "correct": 10385,
+        "painted_known": 10397,
+        "visible": 31744,
+        "coverage": 0.327148,
+        "precision": 0.998846,
+        "iou": 0.327025
+      },
+      "reading_nook/atlas": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2947,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3733,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_11": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3909,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2415,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 915,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1889,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_4": {
+        "correct": 819,
+        "painted_known": 820,
+        "visible": 2224,
+        "coverage": 0.368255,
+        "precision": 0.99878,
+        "iou": 0.36809
+      },
+      "reading_nook/book_0_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1613,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2732,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3077,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3114,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3358,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2550,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4395,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 5362,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_11": {
+        "correct": 1165,
+        "painted_known": 1165,
+        "visible": 4078,
+        "coverage": 0.285679,
+        "precision": 1.0,
+        "iou": 0.285679
+      },
+      "reading_nook/book_1_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2521,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2282,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4429,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_4": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3882,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3865,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4587,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2573,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3230,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2657,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/bookcase": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 99309,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/journal": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2085,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/lamp": {
+        "correct": 4423,
+        "painted_known": 4471,
+        "visible": 9384,
+        "coverage": 0.471334,
+        "precision": 0.989264,
+        "iou": 0.468936
+      },
+      "reading_nook/ottoman": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 14232,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/pamphlet": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 616,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/returns_table": {
+        "correct": 14143,
+        "painted_known": 15354,
+        "visible": 24379,
+        "coverage": 0.58013,
+        "precision": 0.921128,
+        "iou": 0.552677
+      },
+      "south_archive_counter/filing_counter": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 71008,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/bench": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11089,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/potting_crate": {
+        "correct": 28387,
+        "painted_known": 32811,
+        "visible": 31154,
+        "coverage": 0.911183,
+        "precision": 0.865167,
+        "iou": 0.797881
+      },
+      "tile_atrium/terracotta_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2319,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3483,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 741,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/watering_can": {
+        "correct": 13484,
+        "painted_known": 13545,
+        "visible": 18611,
+        "coverage": 0.724518,
+        "precision": 0.995496,
+        "iou": 0.722151
+      }
+    },
+    "all_own": {
+      "architecture/floor/parquet": {
+        "correct": 857470,
+        "painted_known": 857692,
+        "visible": 1507369,
+        "coverage": 0.568852,
+        "precision": 0.999741,
+        "iou": 0.568768
+      },
+      "architecture/wall/east": {
+        "correct": 82963,
+        "painted_known": 82963,
+        "visible": 119045,
+        "coverage": 0.696905,
+        "precision": 1.0,
+        "iou": 0.696905
+      },
+      "architecture/wall/east_loading_door": {
+        "correct": 22770,
+        "painted_known": 22778,
+        "visible": 41169,
+        "coverage": 0.553086,
+        "precision": 0.999649,
+        "iou": 0.552979
+      },
+      "architecture/wall/east_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 26492,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/east_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 32561,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_alcove": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 27935,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 77167,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/loading_bay_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 40236,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/nook_back": {
+        "correct": 37294,
+        "painted_known": 37294,
+        "visible": 127132,
+        "coverage": 0.293349,
+        "precision": 1.0,
+        "iou": 0.293349
+      },
+      "architecture/wall/north": {
+        "correct": 29268,
+        "painted_known": 29268,
+        "visible": 67702,
+        "coverage": 0.432306,
+        "precision": 1.0,
+        "iou": 0.432306
+      },
+      "architecture/wall/pump_back": {
+        "correct": 86163,
+        "painted_known": 86164,
+        "visible": 195406,
+        "coverage": 0.440943,
+        "precision": 0.999988,
+        "iou": 0.440941
+      },
+      "architecture/wall/south": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11542,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/stack_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 16033,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/start_separator": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 55981,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west": {
+        "correct": 30614,
+        "painted_known": 30614,
+        "visible": 72580,
+        "coverage": 0.421797,
+        "precision": 1.0,
+        "iou": 0.421797
+      },
+      "architecture/wall/west_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 13644,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 89849,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_stack_door": {
+        "correct": 13557,
+        "painted_known": 13557,
+        "visible": 22561,
+        "coverage": 0.600904,
+        "precision": 1.0,
+        "iou": 0.600904
+      },
+      "atrium_rubber_plant/potted_plant": {
+        "correct": 3777,
+        "painted_known": 3807,
+        "visible": 6366,
+        "coverage": 0.593308,
+        "precision": 0.99212,
+        "iou": 0.590525
+      },
+      "east_dispatch_dock/cargo_case_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 36013,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "east_dispatch_dock/cargo_case_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 12160,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/control_panel": {
+        "correct": 17746,
+        "painted_known": 18605,
+        "visible": 24386,
+        "coverage": 0.727713,
+        "precision": 0.95383,
+        "iou": 0.702951
+      },
+      "pump_gallery/electric_motor": {
+        "correct": 578,
+        "painted_known": 740,
+        "visible": 22776,
+        "coverage": 0.025378,
+        "precision": 0.781081,
+        "iou": 0.025198
+      },
+      "pump_gallery/handwheel": {
+        "correct": 1414,
+        "painted_known": 1565,
+        "visible": 3433,
+        "coverage": 0.411885,
+        "precision": 0.903514,
+        "iou": 0.394531
+      },
+      "pump_gallery/reservoir_0": {
+        "correct": 3506,
+        "painted_known": 3562,
+        "visible": 14676,
+        "coverage": 0.238893,
+        "precision": 0.984278,
+        "iou": 0.237985
+      },
+      "pump_gallery/reservoir_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 6845,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/reservoir_2": {
+        "correct": 5782,
+        "painted_known": 5881,
+        "visible": 16824,
+        "coverage": 0.343676,
+        "precision": 0.983166,
+        "iou": 0.341665
+      },
+      "pump_gallery/toolbox": {
+        "correct": 10385,
+        "painted_known": 10397,
+        "visible": 31744,
+        "coverage": 0.327148,
+        "precision": 0.998846,
+        "iou": 0.327025
+      },
+      "reading_nook/atlas": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2947,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3733,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_11": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3909,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2415,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 915,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1889,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_4": {
+        "correct": 821,
+        "painted_known": 822,
+        "visible": 2224,
+        "coverage": 0.369155,
+        "precision": 0.998783,
+        "iou": 0.368989
+      },
+      "reading_nook/book_0_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1613,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2732,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3077,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3114,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3358,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2550,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4395,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 5362,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_11": {
+        "correct": 1165,
+        "painted_known": 1165,
+        "visible": 4078,
+        "coverage": 0.285679,
+        "precision": 1.0,
+        "iou": 0.285679
+      },
+      "reading_nook/book_1_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2521,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2282,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4429,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_4": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3882,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3865,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4587,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2573,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3230,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2657,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/bookcase": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 99309,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/journal": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2085,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/lamp": {
+        "correct": 4423,
+        "painted_known": 4471,
+        "visible": 9384,
+        "coverage": 0.471334,
+        "precision": 0.989264,
+        "iou": 0.468936
+      },
+      "reading_nook/ottoman": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 14232,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/pamphlet": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 616,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/returns_table": {
+        "correct": 14143,
+        "painted_known": 15400,
+        "visible": 24379,
+        "coverage": 0.58013,
+        "precision": 0.918377,
+        "iou": 0.551685
+      },
+      "south_archive_counter/filing_counter": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 71008,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/bench": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11089,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/potting_crate": {
+        "correct": 28387,
+        "painted_known": 32811,
+        "visible": 31154,
+        "coverage": 0.911183,
+        "precision": 0.865167,
+        "iou": 0.797881
+      },
+      "tile_atrium/terracotta_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2319,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3483,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 741,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/watering_can": {
+        "correct": 13484,
+        "painted_known": 13545,
+        "visible": 18611,
+        "coverage": 0.724518,
+        "precision": 0.995496,
+        "iou": 0.722151
+      }
+    },
+    "all_own_core2": {
+      "architecture/floor/parquet": {
+        "correct": 190521,
+        "painted_known": 190521,
+        "visible": 1507369,
+        "coverage": 0.126393,
+        "precision": 1.0,
+        "iou": 0.126393
+      },
+      "architecture/wall/east": {
+        "correct": 13056,
+        "painted_known": 13056,
+        "visible": 119045,
+        "coverage": 0.109673,
+        "precision": 1.0,
+        "iou": 0.109673
+      },
+      "architecture/wall/east_loading_door": {
+        "correct": 14659,
+        "painted_known": 14659,
+        "visible": 41169,
+        "coverage": 0.356069,
+        "precision": 1.0,
+        "iou": 0.356069
+      },
+      "architecture/wall/east_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 26492,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/east_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 32561,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_alcove": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 27935,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 77167,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/loading_bay_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 40236,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/nook_back": {
+        "correct": 22611,
+        "painted_known": 22611,
+        "visible": 127132,
+        "coverage": 0.177855,
+        "precision": 1.0,
+        "iou": 0.177855
+      },
+      "architecture/wall/north": {
+        "correct": 13591,
+        "painted_known": 13591,
+        "visible": 67702,
+        "coverage": 0.200747,
+        "precision": 1.0,
+        "iou": 0.200747
+      },
+      "architecture/wall/pump_back": {
+        "correct": 45399,
+        "painted_known": 45399,
+        "visible": 195406,
+        "coverage": 0.232332,
+        "precision": 1.0,
+        "iou": 0.232332
+      },
+      "architecture/wall/south": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11542,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/stack_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 16033,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/start_separator": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 55981,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west": {
+        "correct": 18321,
+        "painted_known": 18321,
+        "visible": 72580,
+        "coverage": 0.252425,
+        "precision": 1.0,
+        "iou": 0.252425
+      },
+      "architecture/wall/west_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 13644,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 89849,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_stack_door": {
+        "correct": 324,
+        "painted_known": 324,
+        "visible": 22561,
+        "coverage": 0.014361,
+        "precision": 1.0,
+        "iou": 0.014361
+      },
+      "atrium_rubber_plant/potted_plant": {
+        "correct": 1566,
+        "painted_known": 1566,
+        "visible": 6366,
+        "coverage": 0.245994,
+        "precision": 1.0,
+        "iou": 0.245994
+      },
+      "east_dispatch_dock/cargo_case_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 36013,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "east_dispatch_dock/cargo_case_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 12160,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/control_panel": {
+        "correct": 14904,
+        "painted_known": 14904,
+        "visible": 24386,
+        "coverage": 0.61117,
+        "precision": 1.0,
+        "iou": 0.61117
+      },
+      "pump_gallery/electric_motor": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 22776,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/handwheel": {
+        "correct": 1011,
+        "painted_known": 1011,
+        "visible": 3433,
+        "coverage": 0.294495,
+        "precision": 1.0,
+        "iou": 0.294495
+      },
+      "pump_gallery/reservoir_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 14676,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/reservoir_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 6845,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/reservoir_2": {
+        "correct": 1613,
+        "painted_known": 1613,
+        "visible": 16824,
+        "coverage": 0.095875,
+        "precision": 1.0,
+        "iou": 0.095875
+      },
+      "pump_gallery/toolbox": {
+        "correct": 8314,
+        "painted_known": 8314,
+        "visible": 31744,
+        "coverage": 0.261908,
+        "precision": 1.0,
+        "iou": 0.261908
+      },
+      "reading_nook/atlas": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2947,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3733,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_11": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3909,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2415,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 915,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1889,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_4": {
+        "correct": 426,
+        "painted_known": 426,
+        "visible": 2224,
+        "coverage": 0.191547,
+        "precision": 1.0,
+        "iou": 0.191547
+      },
+      "reading_nook/book_0_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1613,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2732,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3077,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3114,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3358,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2550,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4395,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 5362,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_11": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4078,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2521,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2282,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4429,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_4": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3882,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3865,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4587,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2573,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3230,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2657,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/bookcase": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 99309,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/journal": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2085,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/lamp": {
+        "correct": 3269,
+        "painted_known": 3269,
+        "visible": 9384,
+        "coverage": 0.348359,
+        "precision": 1.0,
+        "iou": 0.348359
+      },
+      "reading_nook/ottoman": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 14232,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/pamphlet": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 616,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/returns_table": {
+        "correct": 10944,
+        "painted_known": 10952,
+        "visible": 24379,
+        "coverage": 0.448911,
+        "precision": 0.99927,
+        "iou": 0.448764
+      },
+      "south_archive_counter/filing_counter": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 71008,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/bench": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11089,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/potting_crate": {
+        "correct": 19151,
+        "painted_known": 19841,
+        "visible": 31154,
+        "coverage": 0.61472,
+        "precision": 0.965224,
+        "iou": 0.601401
+      },
+      "tile_atrium/terracotta_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2319,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3483,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 741,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/watering_can": {
+        "correct": 12698,
+        "painted_known": 12698,
+        "visible": 18611,
+        "coverage": 0.682285,
+        "precision": 1.0,
+        "iou": 0.682285
+      }
+    },
+    "all_both": {
+      "architecture/floor/parquet": {
+        "correct": 857467,
+        "painted_known": 857689,
+        "visible": 1507369,
+        "coverage": 0.56885,
+        "precision": 0.999741,
+        "iou": 0.568766
+      },
+      "architecture/wall/east": {
+        "correct": 82965,
+        "painted_known": 82965,
+        "visible": 119045,
+        "coverage": 0.696921,
+        "precision": 1.0,
+        "iou": 0.696921
+      },
+      "architecture/wall/east_loading_door": {
+        "correct": 22789,
+        "painted_known": 22797,
+        "visible": 41169,
+        "coverage": 0.553548,
+        "precision": 0.999649,
+        "iou": 0.55344
+      },
+      "architecture/wall/east_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 26492,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/east_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 32561,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_alcove": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 27935,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 77167,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/loading_bay_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 40236,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/nook_back": {
+        "correct": 37314,
+        "painted_known": 37314,
+        "visible": 127132,
+        "coverage": 0.293506,
+        "precision": 1.0,
+        "iou": 0.293506
+      },
+      "architecture/wall/north": {
+        "correct": 29268,
+        "painted_known": 29268,
+        "visible": 67702,
+        "coverage": 0.432306,
+        "precision": 1.0,
+        "iou": 0.432306
+      },
+      "architecture/wall/pump_back": {
+        "correct": 86185,
+        "painted_known": 86186,
+        "visible": 195406,
+        "coverage": 0.441056,
+        "precision": 0.999988,
+        "iou": 0.441054
+      },
+      "architecture/wall/south": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11542,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/stack_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 16033,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/start_separator": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 55981,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west": {
+        "correct": 30614,
+        "painted_known": 30614,
+        "visible": 72580,
+        "coverage": 0.421797,
+        "precision": 1.0,
+        "iou": 0.421797
+      },
+      "architecture/wall/west_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 13644,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 89849,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_stack_door": {
+        "correct": 13557,
+        "painted_known": 13557,
+        "visible": 22561,
+        "coverage": 0.600904,
+        "precision": 1.0,
+        "iou": 0.600904
+      },
+      "atrium_rubber_plant/potted_plant": {
+        "correct": 3777,
+        "painted_known": 3807,
+        "visible": 6366,
+        "coverage": 0.593308,
+        "precision": 0.99212,
+        "iou": 0.590525
+      },
+      "east_dispatch_dock/cargo_case_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 36013,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "east_dispatch_dock/cargo_case_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 12160,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/control_panel": {
+        "correct": 17746,
+        "painted_known": 18586,
+        "visible": 24386,
+        "coverage": 0.727713,
+        "precision": 0.954805,
+        "iou": 0.703481
+      },
+      "pump_gallery/electric_motor": {
+        "correct": 578,
+        "painted_known": 740,
+        "visible": 22776,
+        "coverage": 0.025378,
+        "precision": 0.781081,
+        "iou": 0.025198
+      },
+      "pump_gallery/handwheel": {
+        "correct": 1414,
+        "painted_known": 1565,
+        "visible": 3433,
+        "coverage": 0.411885,
+        "precision": 0.903514,
+        "iou": 0.394531
+      },
+      "pump_gallery/reservoir_0": {
+        "correct": 3589,
+        "painted_known": 3645,
+        "visible": 14676,
+        "coverage": 0.244549,
+        "precision": 0.984636,
+        "iou": 0.243619
+      },
+      "pump_gallery/reservoir_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 6845,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/reservoir_2": {
+        "correct": 5782,
+        "painted_known": 5859,
+        "visible": 16824,
+        "coverage": 0.343676,
+        "precision": 0.986858,
+        "iou": 0.34211
+      },
+      "pump_gallery/toolbox": {
+        "correct": 10385,
+        "painted_known": 10397,
+        "visible": 31744,
+        "coverage": 0.327148,
+        "precision": 0.998846,
+        "iou": 0.327025
+      },
+      "reading_nook/atlas": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2947,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3733,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_11": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3909,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2415,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 915,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1889,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_4": {
+        "correct": 837,
+        "painted_known": 838,
+        "visible": 2224,
+        "coverage": 0.376349,
+        "precision": 0.998807,
+        "iou": 0.37618
+      },
+      "reading_nook/book_0_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1613,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2732,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3077,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3114,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3358,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2550,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4395,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 5362,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_11": {
+        "correct": 1165,
+        "painted_known": 1165,
+        "visible": 4078,
+        "coverage": 0.285679,
+        "precision": 1.0,
+        "iou": 0.285679
+      },
+      "reading_nook/book_1_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2521,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2282,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4429,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_4": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3882,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3865,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4587,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2573,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3230,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2657,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/bookcase": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 99309,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/journal": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2085,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/lamp": {
+        "correct": 4423,
+        "painted_known": 4471,
+        "visible": 9384,
+        "coverage": 0.471334,
+        "precision": 0.989264,
+        "iou": 0.468936
+      },
+      "reading_nook/ottoman": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 14232,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/pamphlet": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 616,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/returns_table": {
+        "correct": 14143,
+        "painted_known": 15400,
+        "visible": 24379,
+        "coverage": 0.58013,
+        "precision": 0.918377,
+        "iou": 0.551685
+      },
+      "south_archive_counter/filing_counter": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 71008,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/bench": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11089,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/potting_crate": {
+        "correct": 28387,
+        "painted_known": 32809,
+        "visible": 31154,
+        "coverage": 0.911183,
+        "precision": 0.86522,
+        "iou": 0.797926
+      },
+      "tile_atrium/terracotta_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2319,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3483,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 741,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/watering_can": {
+        "correct": 13484,
+        "painted_known": 13545,
+        "visible": 18611,
+        "coverage": 0.724518,
+        "precision": 0.995496,
+        "iou": 0.722151
+      }
+    },
+    "all_both_core2": {
+      "architecture/floor/parquet": {
+        "correct": 253685,
+        "painted_known": 253685,
+        "visible": 1507369,
+        "coverage": 0.168297,
+        "precision": 1.0,
+        "iou": 0.168297
+      },
+      "architecture/wall/east": {
+        "correct": 20805,
+        "painted_known": 20805,
+        "visible": 119045,
+        "coverage": 0.174766,
+        "precision": 1.0,
+        "iou": 0.174766
+      },
+      "architecture/wall/east_loading_door": {
+        "correct": 15755,
+        "painted_known": 15755,
+        "visible": 41169,
+        "coverage": 0.382691,
+        "precision": 1.0,
+        "iou": 0.382691
+      },
+      "architecture/wall/east_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 26492,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/east_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 32561,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_alcove": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 27935,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 77167,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/loading_bay_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 40236,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/nook_back": {
+        "correct": 24921,
+        "painted_known": 24921,
+        "visible": 127132,
+        "coverage": 0.196025,
+        "precision": 1.0,
+        "iou": 0.196025
+      },
+      "architecture/wall/north": {
+        "correct": 16329,
+        "painted_known": 16329,
+        "visible": 67702,
+        "coverage": 0.241189,
+        "precision": 1.0,
+        "iou": 0.241189
+      },
+      "architecture/wall/pump_back": {
+        "correct": 54456,
+        "painted_known": 54456,
+        "visible": 195406,
+        "coverage": 0.278681,
+        "precision": 1.0,
+        "iou": 0.278681
+      },
+      "architecture/wall/south": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11542,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/stack_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 16033,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/start_separator": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 55981,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west": {
+        "correct": 18321,
+        "painted_known": 18321,
+        "visible": 72580,
+        "coverage": 0.252425,
+        "precision": 1.0,
+        "iou": 0.252425
+      },
+      "architecture/wall/west_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 13644,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 89849,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_stack_door": {
+        "correct": 836,
+        "painted_known": 836,
+        "visible": 22561,
+        "coverage": 0.037055,
+        "precision": 1.0,
+        "iou": 0.037055
+      },
+      "atrium_rubber_plant/potted_plant": {
+        "correct": 2718,
+        "painted_known": 2718,
+        "visible": 6366,
+        "coverage": 0.426956,
+        "precision": 1.0,
+        "iou": 0.426956
+      },
+      "east_dispatch_dock/cargo_case_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 36013,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "east_dispatch_dock/cargo_case_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 12160,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/control_panel": {
+        "correct": 16796,
+        "painted_known": 16796,
+        "visible": 24386,
+        "coverage": 0.688756,
+        "precision": 1.0,
+        "iou": 0.688756
+      },
+      "pump_gallery/electric_motor": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 22776,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/handwheel": {
+        "correct": 1071,
+        "painted_known": 1071,
+        "visible": 3433,
+        "coverage": 0.311972,
+        "precision": 1.0,
+        "iou": 0.311972
+      },
+      "pump_gallery/reservoir_0": {
+        "correct": 2557,
+        "painted_known": 2557,
+        "visible": 14676,
+        "coverage": 0.17423,
+        "precision": 1.0,
+        "iou": 0.17423
+      },
+      "pump_gallery/reservoir_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 6845,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/reservoir_2": {
+        "correct": 4300,
+        "painted_known": 4300,
+        "visible": 16824,
+        "coverage": 0.255587,
+        "precision": 1.0,
+        "iou": 0.255587
+      },
+      "pump_gallery/toolbox": {
+        "correct": 8564,
+        "painted_known": 8564,
+        "visible": 31744,
+        "coverage": 0.269783,
+        "precision": 1.0,
+        "iou": 0.269783
+      },
+      "reading_nook/atlas": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2947,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3733,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_11": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3909,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2415,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 915,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1889,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_4": {
+        "correct": 753,
+        "painted_known": 753,
+        "visible": 2224,
+        "coverage": 0.338579,
+        "precision": 1.0,
+        "iou": 0.338579
+      },
+      "reading_nook/book_0_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1613,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2732,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3077,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3114,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3358,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2550,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4395,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 5362,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_11": {
+        "correct": 1058,
+        "painted_known": 1058,
+        "visible": 4078,
+        "coverage": 0.259441,
+        "precision": 1.0,
+        "iou": 0.259441
+      },
+      "reading_nook/book_1_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2521,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2282,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4429,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_4": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3882,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3865,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4587,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2573,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3230,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2657,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/bookcase": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 99309,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/journal": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2085,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/lamp": {
+        "correct": 3931,
+        "painted_known": 3931,
+        "visible": 9384,
+        "coverage": 0.418905,
+        "precision": 1.0,
+        "iou": 0.418905
+      },
+      "reading_nook/ottoman": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 14232,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/pamphlet": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 616,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/returns_table": {
+        "correct": 12069,
+        "painted_known": 12077,
+        "visible": 24379,
+        "coverage": 0.495057,
+        "precision": 0.999338,
+        "iou": 0.494895
+      },
+      "south_archive_counter/filing_counter": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 71008,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/bench": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11089,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/potting_crate": {
+        "correct": 27062,
+        "painted_known": 27943,
+        "visible": 31154,
+        "coverage": 0.868653,
+        "precision": 0.968472,
+        "iou": 0.844764
+      },
+      "tile_atrium/terracotta_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2319,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3483,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 741,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/watering_can": {
+        "correct": 13177,
+        "painted_known": 13177,
+        "visible": 18611,
+        "coverage": 0.708022,
+        "precision": 1.0,
+        "iou": 0.708022
+      }
+    },
+    "all_both_core3": {
+      "architecture/floor/parquet": {
+        "correct": 70696,
+        "painted_known": 70696,
+        "visible": 1507369,
+        "coverage": 0.0469,
+        "precision": 1.0,
+        "iou": 0.0469
+      },
+      "architecture/wall/east": {
+        "correct": 5446,
+        "painted_known": 5446,
+        "visible": 119045,
+        "coverage": 0.045747,
+        "precision": 1.0,
+        "iou": 0.045747
+      },
+      "architecture/wall/east_loading_door": {
+        "correct": 10746,
+        "painted_known": 10746,
+        "visible": 41169,
+        "coverage": 0.261022,
+        "precision": 1.0,
+        "iou": 0.261022
+      },
+      "architecture/wall/east_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 26492,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/east_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 32561,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_alcove": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 27935,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/garden_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 77167,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/loading_bay_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 40236,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/nook_back": {
+        "correct": 15685,
+        "painted_known": 15685,
+        "visible": 127132,
+        "coverage": 0.123376,
+        "precision": 1.0,
+        "iou": 0.123376
+      },
+      "architecture/wall/north": {
+        "correct": 5338,
+        "painted_known": 5338,
+        "visible": 67702,
+        "coverage": 0.078846,
+        "precision": 1.0,
+        "iou": 0.078846
+      },
+      "architecture/wall/pump_back": {
+        "correct": 30163,
+        "painted_known": 30163,
+        "visible": 195406,
+        "coverage": 0.154361,
+        "precision": 1.0,
+        "iou": 0.154361
+      },
+      "architecture/wall/south": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11542,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/stack_return": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 16033,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/start_separator": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 55981,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 72580,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_passage": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 13644,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_service_baffle": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 89849,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "architecture/wall/west_stack_door": {
+        "correct": 22,
+        "painted_known": 22,
+        "visible": 22561,
+        "coverage": 0.000975,
+        "precision": 1.0,
+        "iou": 0.000975
+      },
+      "atrium_rubber_plant/potted_plant": {
+        "correct": 1835,
+        "painted_known": 1835,
+        "visible": 6366,
+        "coverage": 0.28825,
+        "precision": 1.0,
+        "iou": 0.28825
+      },
+      "east_dispatch_dock/cargo_case_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 36013,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "east_dispatch_dock/cargo_case_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 12160,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/control_panel": {
+        "correct": 13201,
+        "painted_known": 13201,
+        "visible": 24386,
+        "coverage": 0.541335,
+        "precision": 1.0,
+        "iou": 0.541335
+      },
+      "pump_gallery/electric_motor": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 22776,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/handwheel": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3433,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/reservoir_0": {
+        "correct": 1205,
+        "painted_known": 1205,
+        "visible": 14676,
+        "coverage": 0.082107,
+        "precision": 1.0,
+        "iou": 0.082107
+      },
+      "pump_gallery/reservoir_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 6845,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "pump_gallery/reservoir_2": {
+        "correct": 1828,
+        "painted_known": 1828,
+        "visible": 16824,
+        "coverage": 0.108654,
+        "precision": 1.0,
+        "iou": 0.108654
+      },
+      "pump_gallery/toolbox": {
+        "correct": 5799,
+        "painted_known": 5799,
+        "visible": 31744,
+        "coverage": 0.18268,
+        "precision": 1.0,
+        "iou": 0.18268
+      },
+      "reading_nook/atlas": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2947,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3733,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_11": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3909,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2415,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 915,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1889,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_4": {
+        "correct": 654,
+        "painted_known": 654,
+        "visible": 2224,
+        "coverage": 0.294065,
+        "precision": 1.0,
+        "iou": 0.294065
+      },
+      "reading_nook/book_0_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 1613,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2732,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3077,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3114,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_0_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3358,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2550,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4395,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_10": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 5362,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_11": {
+        "correct": 1032,
+        "painted_known": 1032,
+        "visible": 4078,
+        "coverage": 0.253065,
+        "precision": 1.0,
+        "iou": 0.253065
+      },
+      "reading_nook/book_1_12": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2521,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2282,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_3": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4429,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_4": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3882,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_5": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3865,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_6": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 4587,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_7": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2573,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_8": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3230,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/book_1_9": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2657,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/bookcase": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 99309,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/journal": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2085,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/lamp": {
+        "correct": 2415,
+        "painted_known": 2415,
+        "visible": 9384,
+        "coverage": 0.257353,
+        "precision": 1.0,
+        "iou": 0.257353
+      },
+      "reading_nook/ottoman": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 14232,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/pamphlet": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 616,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "reading_nook/returns_table": {
+        "correct": 9286,
+        "painted_known": 9292,
+        "visible": 24379,
+        "coverage": 0.380902,
+        "precision": 0.999354,
+        "iou": 0.380808
+      },
+      "south_archive_counter/filing_counter": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 71008,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/bench": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 11089,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/potting_crate": {
+        "correct": 21088,
+        "painted_known": 21564,
+        "visible": 31154,
+        "coverage": 0.676895,
+        "precision": 0.977926,
+        "iou": 0.666709
+      },
+      "tile_atrium/terracotta_0": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 2319,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_1": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 3483,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/terracotta_2": {
+        "correct": 0,
+        "painted_known": 0,
+        "visible": 741,
+        "coverage": 0.0,
+        "precision": null,
+        "iou": 0.0
+      },
+      "tile_atrium/watering_can": {
+        "correct": 12420,
+        "painted_known": 12420,
+        "visible": 18611,
+        "coverage": 0.667347,
+        "precision": 1.0,
+        "iou": 0.667347
+      }
+    }
+  },
+  "midpoint": {
+    "rover_b": {
+      "unmodified": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 0,
+          "coverage": null,
+          "precision": null,
+          "iou": null
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 2200,
+          "painted_known": 2318,
+          "visible": 2235,
+          "coverage": 0.98434,
+          "precision": 0.949094,
+          "iou": 0.934977
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 126,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 332,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 37,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1404,
+          "painted_known": 1412,
+          "visible": 1811,
+          "coverage": 0.775262,
+          "precision": 0.994334,
+          "iou": 0.771853
+        },
+        "crate_paints_by_actual_object": {
+          "<structure>": 1,
+          "architecture/floor/parquet": 2,
+          "tile_atrium/potting_crate": 2200,
+          "tile_atrium/terracotta_0": 88,
+          "tile_atrium/terracotta_1": 1,
+          "tile_atrium/terracotta_2": 26
+        }
+      },
+      "past_own": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 0,
+          "coverage": null,
+          "precision": null,
+          "iou": null
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 2200,
+          "painted_known": 2318,
+          "visible": 2235,
+          "coverage": 0.98434,
+          "precision": 0.949094,
+          "iou": 0.934977
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 126,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 332,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 37,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1404,
+          "painted_known": 1412,
+          "visible": 1811,
+          "coverage": 0.775262,
+          "precision": 0.994334,
+          "iou": 0.771853
+        },
+        "crate_paints_by_actual_object": {
+          "<structure>": 1,
+          "architecture/floor/parquet": 2,
+          "tile_atrium/potting_crate": 2200,
+          "tile_atrium/terracotta_0": 88,
+          "tile_atrium/terracotta_1": 1,
+          "tile_atrium/terracotta_2": 26
+        }
+      },
+      "past_both": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 0,
+          "coverage": null,
+          "precision": null,
+          "iou": null
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 2200,
+          "painted_known": 2318,
+          "visible": 2235,
+          "coverage": 0.98434,
+          "precision": 0.949094,
+          "iou": 0.934977
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 126,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 332,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 37,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1404,
+          "painted_known": 1412,
+          "visible": 1811,
+          "coverage": 0.775262,
+          "precision": 0.994334,
+          "iou": 0.771853
+        },
+        "crate_paints_by_actual_object": {
+          "<structure>": 1,
+          "architecture/floor/parquet": 2,
+          "tile_atrium/potting_crate": 2200,
+          "tile_atrium/terracotta_0": 88,
+          "tile_atrium/terracotta_1": 1,
+          "tile_atrium/terracotta_2": 26
+        }
+      },
+      "all_own": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 0,
+          "coverage": null,
+          "precision": null,
+          "iou": null
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 2200,
+          "painted_known": 2318,
+          "visible": 2235,
+          "coverage": 0.98434,
+          "precision": 0.949094,
+          "iou": 0.934977
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 126,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 332,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 37,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1404,
+          "painted_known": 1412,
+          "visible": 1811,
+          "coverage": 0.775262,
+          "precision": 0.994334,
+          "iou": 0.771853
+        },
+        "crate_paints_by_actual_object": {
+          "<structure>": 1,
+          "architecture/floor/parquet": 2,
+          "tile_atrium/potting_crate": 2200,
+          "tile_atrium/terracotta_0": 88,
+          "tile_atrium/terracotta_1": 1,
+          "tile_atrium/terracotta_2": 26
+        }
+      },
+      "all_own_core2": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 0,
+          "coverage": null,
+          "precision": null,
+          "iou": null
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 2065,
+          "painted_known": 2118,
+          "visible": 2235,
+          "coverage": 0.923937,
+          "precision": 0.974976,
+          "iou": 0.902535
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 126,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 332,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 37,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1305,
+          "painted_known": 1305,
+          "visible": 1811,
+          "coverage": 0.720596,
+          "precision": 1.0,
+          "iou": 0.720596
+        },
+        "crate_paints_by_actual_object": {
+          "tile_atrium/potting_crate": 2065,
+          "tile_atrium/terracotta_0": 53
+        }
+      },
+      "all_both": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 0,
+          "coverage": null,
+          "precision": null,
+          "iou": null
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 2200,
+          "painted_known": 2318,
+          "visible": 2235,
+          "coverage": 0.98434,
+          "precision": 0.949094,
+          "iou": 0.934977
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 126,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 332,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 37,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1404,
+          "painted_known": 1412,
+          "visible": 1811,
+          "coverage": 0.775262,
+          "precision": 0.994334,
+          "iou": 0.771853
+        },
+        "crate_paints_by_actual_object": {
+          "<structure>": 1,
+          "architecture/floor/parquet": 2,
+          "tile_atrium/potting_crate": 2200,
+          "tile_atrium/terracotta_0": 88,
+          "tile_atrium/terracotta_1": 1,
+          "tile_atrium/terracotta_2": 26
+        }
+      },
+      "all_both_core2": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 0,
+          "coverage": null,
+          "precision": null,
+          "iou": null
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 2132,
+          "painted_known": 2205,
+          "visible": 2235,
+          "coverage": 0.953915,
+          "precision": 0.966893,
+          "iou": 0.923744
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 126,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 332,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 37,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1385,
+          "painted_known": 1385,
+          "visible": 1811,
+          "coverage": 0.764771,
+          "precision": 1.0,
+          "iou": 0.764771
+        },
+        "crate_paints_by_actual_object": {
+          "tile_atrium/potting_crate": 2132,
+          "tile_atrium/terracotta_0": 73
+        }
+      },
+      "all_both_core3": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 0,
+          "coverage": null,
+          "precision": null,
+          "iou": null
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 1571,
+          "painted_known": 1622,
+          "visible": 2235,
+          "coverage": 0.702908,
+          "precision": 0.968557,
+          "iou": 0.687227
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 126,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 332,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 37,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1304,
+          "painted_known": 1304,
+          "visible": 1811,
+          "coverage": 0.720044,
+          "precision": 1.0,
+          "iou": 0.720044
+        },
+        "crate_paints_by_actual_object": {
+          "tile_atrium/potting_crate": 1571,
+          "tile_atrium/terracotta_0": 51
+        }
+      }
+    },
+    "rover_a": {
+      "unmodified": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 1431,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 2887,
+          "painted_known": 3499,
+          "visible": 2908,
+          "coverage": 0.992779,
+          "precision": 0.825093,
+          "iou": 0.82017
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 237,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 313,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 91,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1486,
+          "painted_known": 1492,
+          "visible": 1707,
+          "coverage": 0.870533,
+          "precision": 0.995979,
+          "iou": 0.867484
+        },
+        "crate_paints_by_actual_object": {
+          "<structure>": 10,
+          "architecture/floor/parquet": 42,
+          "tile_atrium/bench": 551,
+          "tile_atrium/potting_crate": 2887,
+          "tile_atrium/terracotta_0": 5,
+          "tile_atrium/terracotta_1": 4
+        }
+      },
+      "past_own": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 1431,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 2887,
+          "painted_known": 3499,
+          "visible": 2908,
+          "coverage": 0.992779,
+          "precision": 0.825093,
+          "iou": 0.82017
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 237,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 313,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 91,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1486,
+          "painted_known": 1492,
+          "visible": 1707,
+          "coverage": 0.870533,
+          "precision": 0.995979,
+          "iou": 0.867484
+        },
+        "crate_paints_by_actual_object": {
+          "<structure>": 10,
+          "architecture/floor/parquet": 42,
+          "tile_atrium/bench": 551,
+          "tile_atrium/potting_crate": 2887,
+          "tile_atrium/terracotta_0": 5,
+          "tile_atrium/terracotta_1": 4
+        }
+      },
+      "past_both": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 1431,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 2887,
+          "painted_known": 3499,
+          "visible": 2908,
+          "coverage": 0.992779,
+          "precision": 0.825093,
+          "iou": 0.82017
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 237,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 313,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 91,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1486,
+          "painted_known": 1492,
+          "visible": 1707,
+          "coverage": 0.870533,
+          "precision": 0.995979,
+          "iou": 0.867484
+        },
+        "crate_paints_by_actual_object": {
+          "<structure>": 10,
+          "architecture/floor/parquet": 42,
+          "tile_atrium/bench": 551,
+          "tile_atrium/potting_crate": 2887,
+          "tile_atrium/terracotta_0": 5,
+          "tile_atrium/terracotta_1": 4
+        }
+      },
+      "all_own": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 1431,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 2887,
+          "painted_known": 3498,
+          "visible": 2908,
+          "coverage": 0.992779,
+          "precision": 0.825329,
+          "iou": 0.820404
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 237,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 313,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 91,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1486,
+          "painted_known": 1492,
+          "visible": 1707,
+          "coverage": 0.870533,
+          "precision": 0.995979,
+          "iou": 0.867484
+        },
+        "crate_paints_by_actual_object": {
+          "<structure>": 10,
+          "architecture/floor/parquet": 41,
+          "tile_atrium/bench": 551,
+          "tile_atrium/potting_crate": 2887,
+          "tile_atrium/terracotta_0": 5,
+          "tile_atrium/terracotta_1": 4
+        }
+      },
+      "all_own_core2": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 1431,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 2834,
+          "painted_known": 2941,
+          "visible": 2908,
+          "coverage": 0.974553,
+          "precision": 0.963618,
+          "iou": 0.939967
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 237,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 313,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 91,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1468,
+          "painted_known": 1468,
+          "visible": 1707,
+          "coverage": 0.859988,
+          "precision": 1.0,
+          "iou": 0.859988
+        },
+        "crate_paints_by_actual_object": {
+          "tile_atrium/bench": 107,
+          "tile_atrium/potting_crate": 2834
+        }
+      },
+      "all_both": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 1431,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 2887,
+          "painted_known": 3498,
+          "visible": 2908,
+          "coverage": 0.992779,
+          "precision": 0.825329,
+          "iou": 0.820404
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 237,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 313,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 91,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1486,
+          "painted_known": 1492,
+          "visible": 1707,
+          "coverage": 0.870533,
+          "precision": 0.995979,
+          "iou": 0.867484
+        },
+        "crate_paints_by_actual_object": {
+          "<structure>": 10,
+          "architecture/floor/parquet": 41,
+          "tile_atrium/bench": 551,
+          "tile_atrium/potting_crate": 2887,
+          "tile_atrium/terracotta_0": 5,
+          "tile_atrium/terracotta_1": 4
+        }
+      },
+      "all_both_core2": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 1431,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 2886,
+          "painted_known": 2998,
+          "visible": 2908,
+          "coverage": 0.992435,
+          "precision": 0.962642,
+          "iou": 0.955629
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 237,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 313,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 91,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1478,
+          "painted_known": 1478,
+          "visible": 1707,
+          "coverage": 0.865847,
+          "precision": 1.0,
+          "iou": 0.865847
+        },
+        "crate_paints_by_actual_object": {
+          "tile_atrium/bench": 107,
+          "tile_atrium/potting_crate": 2886,
+          "tile_atrium/terracotta_0": 5
+        }
+      },
+      "all_both_core3": {
+        "tile_atrium/bench": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 1431,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/potting_crate": {
+          "correct": 2822,
+          "painted_known": 2920,
+          "visible": 2908,
+          "coverage": 0.970426,
+          "precision": 0.966438,
+          "iou": 0.938789
+        },
+        "tile_atrium/terracotta_0": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 237,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_1": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 313,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/terracotta_2": {
+          "correct": 0,
+          "painted_known": 0,
+          "visible": 91,
+          "coverage": 0.0,
+          "precision": null,
+          "iou": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "correct": 1418,
+          "painted_known": 1418,
+          "visible": 1707,
+          "coverage": 0.830697,
+          "precision": 1.0,
+          "iou": 0.830697
+        },
+        "crate_paints_by_actual_object": {
+          "tile_atrium/bench": 95,
+          "tile_atrium/potting_crate": 2822,
+          "tile_atrium/terracotta_0": 3
+        }
+      }
+    }
+  },
+  "fixed_midpoint_evidence_fraction": {
+    "25%": {
+      "rover_b": {
+        "veto": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 0,
+            "coverage": null,
+            "precision": null,
+            "iou": null
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2200,
+            "painted_known": 2318,
+            "visible": 2235,
+            "coverage": 0.98434,
+            "precision": 0.949094,
+            "iou": 0.934977
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 126,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 332,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 37,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1404,
+            "painted_known": 1412,
+            "visible": 1811,
+            "coverage": 0.775262,
+            "precision": 0.994334,
+            "iou": 0.771853
+          },
+          "crate_paints_by_actual_object": {
+            "<structure>": 1,
+            "architecture/floor/parquet": 2,
+            "tile_atrium/potting_crate": 2200,
+            "tile_atrium/terracotta_0": 88,
+            "tile_atrium/terracotta_1": 1,
+            "tile_atrium/terracotta_2": 26
+          }
+        },
+        "core2": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 0,
+            "coverage": null,
+            "precision": null,
+            "iou": null
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 2235,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 126,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 332,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 37,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1811,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "crate_paints_by_actual_object": {}
+        }
+      },
+      "rover_a": {
+        "veto": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1431,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2887,
+            "painted_known": 3499,
+            "visible": 2908,
+            "coverage": 0.992779,
+            "precision": 0.825093,
+            "iou": 0.82017
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 237,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 313,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 91,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1486,
+            "painted_known": 1492,
+            "visible": 1707,
+            "coverage": 0.870533,
+            "precision": 0.995979,
+            "iou": 0.867484
+          },
+          "crate_paints_by_actual_object": {
+            "<structure>": 10,
+            "architecture/floor/parquet": 42,
+            "tile_atrium/bench": 551,
+            "tile_atrium/potting_crate": 2887,
+            "tile_atrium/terracotta_0": 5,
+            "tile_atrium/terracotta_1": 4
+          }
+        },
+        "core2": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1431,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 2908,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 237,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 313,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 91,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1707,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "crate_paints_by_actual_object": {}
+        }
+      }
+    },
+    "50%": {
+      "rover_b": {
+        "veto": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 0,
+            "coverage": null,
+            "precision": null,
+            "iou": null
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2200,
+            "painted_known": 2318,
+            "visible": 2235,
+            "coverage": 0.98434,
+            "precision": 0.949094,
+            "iou": 0.934977
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 126,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 332,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 37,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1404,
+            "painted_known": 1412,
+            "visible": 1811,
+            "coverage": 0.775262,
+            "precision": 0.994334,
+            "iou": 0.771853
+          },
+          "crate_paints_by_actual_object": {
+            "<structure>": 1,
+            "architecture/floor/parquet": 2,
+            "tile_atrium/potting_crate": 2200,
+            "tile_atrium/terracotta_0": 88,
+            "tile_atrium/terracotta_1": 1,
+            "tile_atrium/terracotta_2": 26
+          }
+        },
+        "core2": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 0,
+            "coverage": null,
+            "precision": null,
+            "iou": null
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 2235,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 126,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 332,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 37,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1811,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "crate_paints_by_actual_object": {}
+        }
+      },
+      "rover_a": {
+        "veto": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1431,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2887,
+            "painted_known": 3499,
+            "visible": 2908,
+            "coverage": 0.992779,
+            "precision": 0.825093,
+            "iou": 0.82017
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 237,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 313,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 91,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1486,
+            "painted_known": 1492,
+            "visible": 1707,
+            "coverage": 0.870533,
+            "precision": 0.995979,
+            "iou": 0.867484
+          },
+          "crate_paints_by_actual_object": {
+            "<structure>": 10,
+            "architecture/floor/parquet": 42,
+            "tile_atrium/bench": 551,
+            "tile_atrium/potting_crate": 2887,
+            "tile_atrium/terracotta_0": 5,
+            "tile_atrium/terracotta_1": 4
+          }
+        },
+        "core2": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1431,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 2908,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 237,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 313,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 91,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1707,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "crate_paints_by_actual_object": {}
+        }
+      }
+    },
+    "75%": {
+      "rover_b": {
+        "veto": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 0,
+            "coverage": null,
+            "precision": null,
+            "iou": null
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2200,
+            "painted_known": 2318,
+            "visible": 2235,
+            "coverage": 0.98434,
+            "precision": 0.949094,
+            "iou": 0.934977
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 126,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 332,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 37,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1404,
+            "painted_known": 1412,
+            "visible": 1811,
+            "coverage": 0.775262,
+            "precision": 0.994334,
+            "iou": 0.771853
+          },
+          "crate_paints_by_actual_object": {
+            "<structure>": 1,
+            "architecture/floor/parquet": 2,
+            "tile_atrium/potting_crate": 2200,
+            "tile_atrium/terracotta_0": 88,
+            "tile_atrium/terracotta_1": 1,
+            "tile_atrium/terracotta_2": 26
+          }
+        },
+        "core2": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 0,
+            "coverage": null,
+            "precision": null,
+            "iou": null
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 2235,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 126,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 332,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 37,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1811,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "crate_paints_by_actual_object": {}
+        }
+      },
+      "rover_a": {
+        "veto": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1431,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2887,
+            "painted_known": 3499,
+            "visible": 2908,
+            "coverage": 0.992779,
+            "precision": 0.825093,
+            "iou": 0.82017
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 237,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 313,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 91,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1486,
+            "painted_known": 1492,
+            "visible": 1707,
+            "coverage": 0.870533,
+            "precision": 0.995979,
+            "iou": 0.867484
+          },
+          "crate_paints_by_actual_object": {
+            "<structure>": 10,
+            "architecture/floor/parquet": 42,
+            "tile_atrium/bench": 551,
+            "tile_atrium/potting_crate": 2887,
+            "tile_atrium/terracotta_0": 5,
+            "tile_atrium/terracotta_1": 4
+          }
+        },
+        "core2": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1431,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 2908,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 237,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 313,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 91,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1707,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "crate_paints_by_actual_object": {}
+        }
+      }
+    },
+    "90%": {
+      "rover_b": {
+        "veto": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 0,
+            "coverage": null,
+            "precision": null,
+            "iou": null
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2200,
+            "painted_known": 2318,
+            "visible": 2235,
+            "coverage": 0.98434,
+            "precision": 0.949094,
+            "iou": 0.934977
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 126,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 332,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 37,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1404,
+            "painted_known": 1412,
+            "visible": 1811,
+            "coverage": 0.775262,
+            "precision": 0.994334,
+            "iou": 0.771853
+          },
+          "crate_paints_by_actual_object": {
+            "<structure>": 1,
+            "architecture/floor/parquet": 2,
+            "tile_atrium/potting_crate": 2200,
+            "tile_atrium/terracotta_0": 88,
+            "tile_atrium/terracotta_1": 1,
+            "tile_atrium/terracotta_2": 26
+          }
+        },
+        "core2": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 0,
+            "coverage": null,
+            "precision": null,
+            "iou": null
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 1163,
+            "painted_known": 1163,
+            "visible": 2235,
+            "coverage": 0.520358,
+            "precision": 1.0,
+            "iou": 0.520358
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 126,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 332,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 37,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 154,
+            "painted_known": 154,
+            "visible": 1811,
+            "coverage": 0.085036,
+            "precision": 1.0,
+            "iou": 0.085036
+          },
+          "crate_paints_by_actual_object": {
+            "tile_atrium/potting_crate": 1163
+          }
+        }
+      },
+      "rover_a": {
+        "veto": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1431,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2887,
+            "painted_known": 3499,
+            "visible": 2908,
+            "coverage": 0.992779,
+            "precision": 0.825093,
+            "iou": 0.82017
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 237,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 313,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 91,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1486,
+            "painted_known": 1492,
+            "visible": 1707,
+            "coverage": 0.870533,
+            "precision": 0.995979,
+            "iou": 0.867484
+          },
+          "crate_paints_by_actual_object": {
+            "<structure>": 10,
+            "architecture/floor/parquet": 42,
+            "tile_atrium/bench": 551,
+            "tile_atrium/potting_crate": 2887,
+            "tile_atrium/terracotta_0": 5,
+            "tile_atrium/terracotta_1": 4
+          }
+        },
+        "core2": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1431,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2121,
+            "painted_known": 2121,
+            "visible": 2908,
+            "coverage": 0.729367,
+            "precision": 1.0,
+            "iou": 0.729367
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 237,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 313,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 91,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 210,
+            "painted_known": 210,
+            "visible": 1707,
+            "coverage": 0.123023,
+            "precision": 1.0,
+            "iou": 0.123023
+          },
+          "crate_paints_by_actual_object": {
+            "tile_atrium/potting_crate": 2121
+          }
+        }
+      }
+    },
+    "95%": {
+      "rover_b": {
+        "veto": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 0,
+            "coverage": null,
+            "precision": null,
+            "iou": null
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2200,
+            "painted_known": 2318,
+            "visible": 2235,
+            "coverage": 0.98434,
+            "precision": 0.949094,
+            "iou": 0.934977
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 126,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 332,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 37,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1404,
+            "painted_known": 1412,
+            "visible": 1811,
+            "coverage": 0.775262,
+            "precision": 0.994334,
+            "iou": 0.771853
+          },
+          "crate_paints_by_actual_object": {
+            "<structure>": 1,
+            "architecture/floor/parquet": 2,
+            "tile_atrium/potting_crate": 2200,
+            "tile_atrium/terracotta_0": 88,
+            "tile_atrium/terracotta_1": 1,
+            "tile_atrium/terracotta_2": 26
+          }
+        },
+        "core2": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 0,
+            "coverage": null,
+            "precision": null,
+            "iou": null
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 1571,
+            "painted_known": 1615,
+            "visible": 2235,
+            "coverage": 0.702908,
+            "precision": 0.972755,
+            "iou": 0.689337
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 126,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 332,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 37,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1302,
+            "painted_known": 1302,
+            "visible": 1811,
+            "coverage": 0.71894,
+            "precision": 1.0,
+            "iou": 0.71894
+          },
+          "crate_paints_by_actual_object": {
+            "tile_atrium/potting_crate": 1571,
+            "tile_atrium/terracotta_0": 44
+          }
+        }
+      },
+      "rover_a": {
+        "veto": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1431,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2887,
+            "painted_known": 3499,
+            "visible": 2908,
+            "coverage": 0.992779,
+            "precision": 0.825093,
+            "iou": 0.82017
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 237,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 313,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 91,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1486,
+            "painted_known": 1492,
+            "visible": 1707,
+            "coverage": 0.870533,
+            "precision": 0.995979,
+            "iou": 0.867484
+          },
+          "crate_paints_by_actual_object": {
+            "<structure>": 10,
+            "architecture/floor/parquet": 42,
+            "tile_atrium/bench": 551,
+            "tile_atrium/potting_crate": 2887,
+            "tile_atrium/terracotta_0": 5,
+            "tile_atrium/terracotta_1": 4
+          }
+        },
+        "core2": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1431,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2881,
+            "painted_known": 2980,
+            "visible": 2908,
+            "coverage": 0.990715,
+            "precision": 0.966779,
+            "iou": 0.958098
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 237,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 313,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 91,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1469,
+            "painted_known": 1469,
+            "visible": 1707,
+            "coverage": 0.860574,
+            "precision": 1.0,
+            "iou": 0.860574
+          },
+          "crate_paints_by_actual_object": {
+            "tile_atrium/bench": 95,
+            "tile_atrium/potting_crate": 2881,
+            "tile_atrium/terracotta_0": 4
+          }
+        }
+      }
+    },
+    "100%": {
+      "rover_b": {
+        "veto": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 0,
+            "coverage": null,
+            "precision": null,
+            "iou": null
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2200,
+            "painted_known": 2318,
+            "visible": 2235,
+            "coverage": 0.98434,
+            "precision": 0.949094,
+            "iou": 0.934977
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 126,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 332,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 37,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1404,
+            "painted_known": 1412,
+            "visible": 1811,
+            "coverage": 0.775262,
+            "precision": 0.994334,
+            "iou": 0.771853
+          },
+          "crate_paints_by_actual_object": {
+            "<structure>": 1,
+            "architecture/floor/parquet": 2,
+            "tile_atrium/potting_crate": 2200,
+            "tile_atrium/terracotta_0": 88,
+            "tile_atrium/terracotta_1": 1,
+            "tile_atrium/terracotta_2": 26
+          }
+        },
+        "core2": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 0,
+            "coverage": null,
+            "precision": null,
+            "iou": null
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2132,
+            "painted_known": 2205,
+            "visible": 2235,
+            "coverage": 0.953915,
+            "precision": 0.966893,
+            "iou": 0.923744
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 126,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 332,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 37,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1385,
+            "painted_known": 1385,
+            "visible": 1811,
+            "coverage": 0.764771,
+            "precision": 1.0,
+            "iou": 0.764771
+          },
+          "crate_paints_by_actual_object": {
+            "tile_atrium/potting_crate": 2132,
+            "tile_atrium/terracotta_0": 73
+          }
+        }
+      },
+      "rover_a": {
+        "veto": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1431,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2887,
+            "painted_known": 3498,
+            "visible": 2908,
+            "coverage": 0.992779,
+            "precision": 0.825329,
+            "iou": 0.820404
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 237,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 313,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 91,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1486,
+            "painted_known": 1492,
+            "visible": 1707,
+            "coverage": 0.870533,
+            "precision": 0.995979,
+            "iou": 0.867484
+          },
+          "crate_paints_by_actual_object": {
+            "<structure>": 10,
+            "architecture/floor/parquet": 41,
+            "tile_atrium/bench": 551,
+            "tile_atrium/potting_crate": 2887,
+            "tile_atrium/terracotta_0": 5,
+            "tile_atrium/terracotta_1": 4
+          }
+        },
+        "core2": {
+          "tile_atrium/bench": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 1431,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/potting_crate": {
+            "correct": 2886,
+            "painted_known": 2998,
+            "visible": 2908,
+            "coverage": 0.992435,
+            "precision": 0.962642,
+            "iou": 0.955629
+          },
+          "tile_atrium/terracotta_0": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 237,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_1": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 313,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/terracotta_2": {
+            "correct": 0,
+            "painted_known": 0,
+            "visible": 91,
+            "coverage": 0.0,
+            "precision": null,
+            "iou": 0.0
+          },
+          "tile_atrium/watering_can": {
+            "correct": 1478,
+            "painted_known": 1478,
+            "visible": 1707,
+            "coverage": 0.865847,
+            "precision": 1.0,
+            "iou": 0.865847
+          },
+          "crate_paints_by_actual_object": {
+            "tile_atrium/bench": 107,
+            "tile_atrium/potting_crate": 2886,
+            "tile_atrium/terracotta_0": 5
+          }
+        }
+      }
+    }
+  },
+  "midpoint_crate_ballots": {
+    "rover_b": {
+      "actual_crate": {
+        "pixels": 2200,
+        "raw_support": {
+          "at_least_one": 2196,
+          "at_least_two": 2196,
+          "max": 11
+        },
+        "raw_peer_shared_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "raw_own_shared_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "raw_own_local_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "raw_ignored_peer_local": {
+          "at_least_one": 366,
+          "at_least_two": 0,
+          "max": 1
+        },
+        "independent_support": {
+          "at_least_one": 2196,
+          "at_least_two": 2132,
+          "max": 6
+        },
+        "independent_best_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "independent_total": {
+          "at_least_one": 2196,
+          "at_least_two": 2132,
+          "max": 6
+        }
+      },
+      "actually_pot": {
+        "pixels": 115,
+        "raw_support": {
+          "at_least_one": 110,
+          "at_least_two": 97,
+          "max": 6
+        },
+        "raw_peer_shared_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "raw_own_shared_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "raw_own_local_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "raw_ignored_peer_local": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "independent_support": {
+          "at_least_one": 110,
+          "at_least_two": 73,
+          "max": 3
+        },
+        "independent_best_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "independent_total": {
+          "at_least_one": 110,
+          "at_least_two": 73,
+          "max": 3
+        }
+      }
+    },
+    "rover_a": {
+      "actual_crate": {
+        "pixels": 2887,
+        "raw_support": {
+          "at_least_one": 2887,
+          "at_least_two": 2887,
+          "max": 11
+        },
+        "raw_peer_shared_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "raw_own_shared_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "raw_own_local_opposition": {
+          "at_least_one": 935,
+          "at_least_two": 0,
+          "max": 1
+        },
+        "raw_ignored_peer_local": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "independent_support": {
+          "at_least_one": 2887,
+          "at_least_two": 2886,
+          "max": 6
+        },
+        "independent_best_opposition": {
+          "at_least_one": 935,
+          "at_least_two": 0,
+          "max": 1
+        },
+        "independent_total": {
+          "at_least_one": 2887,
+          "at_least_two": 2886,
+          "max": 7
+        }
+      },
+      "actually_bench": {
+        "pixels": 551,
+        "raw_support": {
+          "at_least_one": 544,
+          "at_least_two": 468,
+          "max": 6
+        },
+        "raw_peer_shared_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "raw_own_shared_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "raw_own_local_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "raw_ignored_peer_local": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "independent_support": {
+          "at_least_one": 544,
+          "at_least_two": 107,
+          "max": 3
+        },
+        "independent_best_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "independent_total": {
+          "at_least_one": 544,
+          "at_least_two": 107,
+          "max": 3
+        }
+      },
+      "actually_pot": {
+        "pixels": 9,
+        "raw_support": {
+          "at_least_one": 5,
+          "at_least_two": 5,
+          "max": 7
+        },
+        "raw_peer_shared_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "raw_own_shared_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "raw_own_local_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "raw_ignored_peer_local": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "independent_support": {
+          "at_least_one": 5,
+          "at_least_two": 5,
+          "max": 3
+        },
+        "independent_best_opposition": {
+          "at_least_one": 0,
+          "at_least_two": 0,
+          "max": 0
+        },
+        "independent_total": {
+          "at_least_one": 5,
+          "at_least_two": 5,
+          "max": 3
+        }
+      }
+    }
+  }
+}

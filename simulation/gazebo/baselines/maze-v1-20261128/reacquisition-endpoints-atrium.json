@@ -1,0 +1,591 @@
+{
+  "run": "20261128-211856-88832",
+  "captures": 100,
+  "added_observations": 19,
+  "added_grade": {
+    "agreement": 16,
+    "unscored": 1,
+    "no_unambiguous_reference": 2
+  },
+  "added_labels": {
+    "reading_nook/book_1_6": 5,
+    "reading_nook/book_1_10": 2,
+    "reading_nook/book_0_11": 1,
+    "reading_nook/book_1_5": 1,
+    "reading_nook/book_1_1": 1,
+    "reading_nook/book_1_0": 1,
+    "<structure>": 2,
+    "tile_atrium/bench": 2,
+    "tile_atrium/terracotta_2": 1
+  },
+  "known_points_vs_unambiguous_incumbent": [
+    1325,
+    1325
+  ],
+  "wrong_additions": [],
+  "unresolved_additions": [
+    {
+      "robot": "rover_b",
+      "seq": 517,
+      "eid": "mask:part:238",
+      "reference": "tile_atrium/terracotta_2",
+      "new_label": null,
+      "known_votes": {
+        "tile_atrium/terracotta_2": 5
+      }
+    },
+    {
+      "robot": "rover_b",
+      "seq": 531,
+      "eid": "mask:part:231",
+      "reference": null,
+      "new_label": null,
+      "known_votes": {}
+    },
+    {
+      "robot": "rover_b",
+      "seq": 531,
+      "eid": "mask:part:239",
+      "reference": null,
+      "new_label": null,
+      "known_votes": {}
+    }
+  ],
+  "less_than_80pct_point_purity": [],
+  "arms": {
+    "control": {
+      "continuity": {
+        "same_object": 201
+      },
+      "endpoints": {
+        "tile_atrium/potting_crate": [
+          [
+            [
+              "rover_a",
+              "57"
+            ],
+            [
+              "rover_b",
+              "60"
+            ]
+          ]
+        ],
+        "reading_nook/returns_table": [
+          [
+            [
+              "rover_a",
+              "11"
+            ],
+            [
+              "rover_b",
+              "9"
+            ]
+          ]
+        ],
+        "pump_gallery/reservoir_1": [
+          [
+            [
+              "rover_a",
+              "mask:105"
+            ],
+            [
+              "rover_b",
+              "mask:144"
+            ]
+          ]
+        ],
+        "pump_gallery/reservoir_0": [
+          [
+            [
+              "rover_a",
+              "mask:104"
+            ],
+            [
+              "rover_b",
+              "mask:138"
+            ]
+          ]
+        ],
+        "pump_gallery/reservoir_2": [
+          [
+            [
+              "rover_a",
+              "mask:107"
+            ],
+            [
+              "rover_b",
+              "mask:133"
+            ]
+          ],
+          [
+            [
+              "rover_b",
+              "mask:part:175"
+            ],
+            [
+              "rover_a",
+              "mask:part:119"
+            ]
+          ]
+        ],
+        "pump_gallery/toolbox": [
+          [
+            [
+              "rover_a",
+              "mask:113"
+            ],
+            [
+              "rover_b",
+              "mask:139"
+            ]
+          ]
+        ],
+        "tile_atrium/watering_can": [
+          [
+            [
+              "rover_b",
+              "mask:188"
+            ],
+            [
+              "rover_a",
+              "60"
+            ]
+          ]
+        ],
+        "reading_nook/lamp": [
+          [
+            [
+              "rover_a",
+              "23"
+            ],
+            [
+              "rover_b",
+              "26"
+            ]
+          ]
+        ],
+        "architecture/floor/parquet": [
+          [
+            [
+              "rover_a",
+              "floor:4"
+            ],
+            [
+              "rover_b",
+              "floor:5"
+            ]
+          ]
+        ],
+        "tile_atrium/terracotta_1": [
+          [
+            [
+              "rover_b",
+              "mask:part:220"
+            ],
+            [
+              "rover_a",
+              "mask:part:166"
+            ]
+          ]
+        ],
+        "reading_nook/book_1_2": [
+          [
+            [
+              "rover_a",
+              "mask:part:51"
+            ],
+            [
+              "rover_b",
+              "mask:part:93"
+            ]
+          ]
+        ],
+        "reading_nook/book_1_7": [
+          [
+            [
+              "rover_b",
+              "mask:part:88"
+            ],
+            [
+              "rover_a",
+              "mask:part:52"
+            ]
+          ]
+        ],
+        "reading_nook/book_0_9": [
+          [
+            [
+              "rover_a",
+              "mask:part:60"
+            ],
+            [
+              "rover_b",
+              "mask:part:97"
+            ]
+          ]
+        ],
+        "reading_nook/book_1_8": [
+          [
+            [
+              "rover_b",
+              "mask:part:101"
+            ],
+            [
+              "rover_a",
+              "mask:part:75"
+            ]
+          ]
+        ],
+        "reading_nook/book_1_4": [
+          [
+            [
+              "rover_a",
+              "mask:part:47"
+            ],
+            [
+              "rover_b",
+              "mask:part:115"
+            ]
+          ]
+        ],
+        "reading_nook/book_1_9": [
+          [
+            [
+              "rover_a",
+              "mask:part:61"
+            ],
+            [
+              "rover_b",
+              "mask:part:104"
+            ]
+          ]
+        ],
+        "reading_nook/book_0_6": [
+          [
+            [
+              "rover_a",
+              "mask:part:62"
+            ],
+            [
+              "rover_b",
+              "mask:part:89"
+            ]
+          ]
+        ]
+      },
+      "furnishings": {
+        "recovered": 16,
+        "jointly_visible": 48,
+        "recovered_names": [
+          "pump_gallery/reservoir_0",
+          "pump_gallery/reservoir_1",
+          "pump_gallery/reservoir_2",
+          "pump_gallery/toolbox",
+          "reading_nook/book_0_6",
+          "reading_nook/book_0_9",
+          "reading_nook/book_1_2",
+          "reading_nook/book_1_4",
+          "reading_nook/book_1_7",
+          "reading_nook/book_1_8",
+          "reading_nook/book_1_9",
+          "reading_nook/lamp",
+          "reading_nook/returns_table",
+          "tile_atrium/potting_crate",
+          "tile_atrium/terracotta_1",
+          "tile_atrium/watering_can"
+        ]
+      },
+      "architecture": {
+        "recovered": 1,
+        "jointly_visible": 18,
+        "recovered_names": [
+          "architecture/floor/parquet"
+        ]
+      },
+      "wrong_links": 0,
+      "mixed_endpoint_links": 1,
+      "unscored_links": 1,
+      "effective_links": 21
+    },
+    "reacquisition": {
+      "continuity": {
+        "same_object": 221
+      },
+      "endpoints": {
+        "tile_atrium/potting_crate": [
+          [
+            [
+              "rover_a",
+              "57"
+            ],
+            [
+              "rover_b",
+              "60"
+            ]
+          ]
+        ],
+        "reading_nook/returns_table": [
+          [
+            [
+              "rover_a",
+              "11"
+            ],
+            [
+              "rover_b",
+              "9"
+            ]
+          ]
+        ],
+        "pump_gallery/reservoir_1": [
+          [
+            [
+              "rover_a",
+              "mask:105"
+            ],
+            [
+              "rover_b",
+              "mask:144"
+            ]
+          ]
+        ],
+        "pump_gallery/reservoir_0": [
+          [
+            [
+              "rover_a",
+              "mask:104"
+            ],
+            [
+              "rover_b",
+              "mask:138"
+            ]
+          ]
+        ],
+        "pump_gallery/reservoir_2": [
+          [
+            [
+              "rover_a",
+              "mask:107"
+            ],
+            [
+              "rover_b",
+              "mask:133"
+            ]
+          ],
+          [
+            [
+              "rover_b",
+              "mask:part:175"
+            ],
+            [
+              "rover_a",
+              "mask:part:119"
+            ]
+          ]
+        ],
+        "pump_gallery/toolbox": [
+          [
+            [
+              "rover_a",
+              "mask:113"
+            ],
+            [
+              "rover_b",
+              "mask:139"
+            ]
+          ]
+        ],
+        "tile_atrium/watering_can": [
+          [
+            [
+              "rover_b",
+              "mask:188"
+            ],
+            [
+              "rover_a",
+              "60"
+            ]
+          ]
+        ],
+        "reading_nook/lamp": [
+          [
+            [
+              "rover_a",
+              "23"
+            ],
+            [
+              "rover_b",
+              "26"
+            ]
+          ]
+        ],
+        "architecture/floor/parquet": [
+          [
+            [
+              "rover_a",
+              "floor:4"
+            ],
+            [
+              "rover_b",
+              "floor:5"
+            ]
+          ]
+        ],
+        "reading_nook/book_1_6": [
+          [
+            [
+              "rover_a",
+              "mask:part:55"
+            ],
+            [
+              "rover_b",
+              "mask:part:94"
+            ]
+          ]
+        ],
+        "tile_atrium/terracotta_1": [
+          [
+            [
+              "rover_b",
+              "mask:part:220"
+            ],
+            [
+              "rover_a",
+              "mask:part:166"
+            ]
+          ]
+        ],
+        "reading_nook/book_1_2": [
+          [
+            [
+              "rover_a",
+              "mask:part:51"
+            ],
+            [
+              "rover_b",
+              "mask:part:93"
+            ]
+          ]
+        ],
+        "reading_nook/book_1_1": [
+          [
+            [
+              "rover_b",
+              "mask:part:111"
+            ],
+            [
+              "rover_a",
+              "mask:part:53"
+            ]
+          ]
+        ],
+        "reading_nook/book_1_7": [
+          [
+            [
+              "rover_b",
+              "mask:part:88"
+            ],
+            [
+              "rover_a",
+              "mask:part:52"
+            ]
+          ]
+        ],
+        "reading_nook/book_0_9": [
+          [
+            [
+              "rover_a",
+              "mask:part:60"
+            ],
+            [
+              "rover_b",
+              "mask:part:97"
+            ]
+          ]
+        ],
+        "reading_nook/book_1_8": [
+          [
+            [
+              "rover_b",
+              "mask:part:101"
+            ],
+            [
+              "rover_a",
+              "mask:part:75"
+            ]
+          ]
+        ],
+        "reading_nook/book_1_4": [
+          [
+            [
+              "rover_a",
+              "mask:part:47"
+            ],
+            [
+              "rover_b",
+              "mask:part:115"
+            ]
+          ]
+        ],
+        "reading_nook/book_1_9": [
+          [
+            [
+              "rover_a",
+              "mask:part:61"
+            ],
+            [
+              "rover_b",
+              "mask:part:104"
+            ]
+          ]
+        ],
+        "reading_nook/book_0_6": [
+          [
+            [
+              "rover_a",
+              "mask:part:62"
+            ],
+            [
+              "rover_b",
+              "mask:part:89"
+            ]
+          ]
+        ]
+      },
+      "furnishings": {
+        "recovered": 18,
+        "jointly_visible": 48,
+        "recovered_names": [
+          "pump_gallery/reservoir_0",
+          "pump_gallery/reservoir_1",
+          "pump_gallery/reservoir_2",
+          "pump_gallery/toolbox",
+          "reading_nook/book_0_6",
+          "reading_nook/book_0_9",
+          "reading_nook/book_1_1",
+          "reading_nook/book_1_2",
+          "reading_nook/book_1_4",
+          "reading_nook/book_1_6",
+          "reading_nook/book_1_7",
+          "reading_nook/book_1_8",
+          "reading_nook/book_1_9",
+          "reading_nook/lamp",
+          "reading_nook/returns_table",
+          "tile_atrium/potting_crate",
+          "tile_atrium/terracotta_1",
+          "tile_atrium/watering_can"
+        ]
+      },
+      "architecture": {
+        "recovered": 1,
+        "jointly_visible": 18,
+        "recovered_names": [
+          "architecture/floor/parquet"
+        ]
+      },
+      "wrong_links": 0,
+      "mixed_endpoint_links": 1,
+      "unscored_links": 1,
+      "effective_links": 23
+    }
+  }
+}

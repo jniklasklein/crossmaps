@@ -1,0 +1,72 @@
+{
+  "run": "20261128-170245-54430",
+  "target": "architecture/floor/parquet",
+  "sources": {
+    "rover_b": {
+      "captures": 59,
+      "known_floor_pixels": 800271,
+      "local_mask_captures": 56,
+      "local_floor_correct": 751506,
+      "local_floor_wrong": 38,
+      "local_floor_void": 16590,
+      "shared_mask_captures": 50,
+      "shared_floor_correct": 672972,
+      "shared_floor_wrong": 38,
+      "shared_floor_void": 15137
+    },
+    "rover_a": {
+      "captures": 56,
+      "known_floor_pixels": 769871,
+      "local_mask_captures": 55,
+      "local_floor_correct": 753890,
+      "local_floor_wrong": 0,
+      "local_floor_void": 16256,
+      "shared_mask_captures": 52,
+      "shared_floor_correct": 717761,
+      "shared_floor_wrong": 0,
+      "shared_floor_void": 16256
+    }
+  },
+  "floor_members": {
+    "rover_b": {
+      "floor:3": "c087df38006bfdf4979c"
+    },
+    "rover_a": {
+      "floor:2": "c087df38006bfdf4979c"
+    }
+  },
+  "shared_captures_by_id": {
+    "c087df38006bfdf4979c": {
+      "rover_a": 52,
+      "rover_b": 50
+    }
+  },
+  "source_track_captures": {
+    "rover_b": {
+      "floor:1": 3,
+      "floor:2": 3,
+      "floor:3": 50
+    },
+    "rover_a": {
+      "floor:1": 3,
+      "floor:2": 52
+    }
+  },
+  "unlinked_final": [],
+  "other_links_with_floor_support": {
+    "ffb5670e477c4de5607c": [
+      [
+        "pump_gallery/electric_motor",
+        1174
+      ],
+      [
+        "architecture/wall/pump_back",
+        24
+      ],
+      [
+        "architecture/floor/parquet",
+        6
+      ]
+    ]
+  }
+}

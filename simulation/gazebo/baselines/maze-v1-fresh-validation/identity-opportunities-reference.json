@@ -1,0 +1,574 @@
+{
+  "schema": 1,
+  "run_id": "20261130-112831-46640",
+  "estimator_cutoff_sha256": "41c630bcef958e8728391caefff250168b0a86f20e76d42e47c96737fe4f056e",
+  "retained_captures": 128,
+  "clock": "seconds of coordinator receipt time on retained captures; not inference latency",
+  "scope": "First matching whole-ID observation on both cameras within the same unrevoked group history. Does not require recognition to persist; excludes patch IDs.",
+  "all": {
+    "visible_on_both": 66,
+    "classified_segment_on_both": 58,
+    "classified_local_owner_on_both": 54,
+    "correct_shared_id_seen_on_both": 13,
+    "not_observed_before_cutoff": 53,
+    "median_s_among_successes_only": 58.795,
+    "at_30s": {
+      "success": 1,
+      "observable": 66
+    }
+  },
+  "furnishings": {
+    "visible_on_both": 48,
+    "classified_segment_on_both": 40,
+    "classified_local_owner_on_both": 37,
+    "correct_shared_id_seen_on_both": 11,
+    "not_observed_before_cutoff": 37,
+    "median_s_among_successes_only": 58.795,
+    "at_30s": {
+      "success": 1,
+      "observable": 48
+    }
+  },
+  "architecture": {
+    "visible_on_both": 18,
+    "classified_segment_on_both": 18,
+    "classified_local_owner_on_both": 17,
+    "correct_shared_id_seen_on_both": 2,
+    "not_observed_before_cutoff": 16,
+    "median_s_among_successes_only": 65.1,
+    "at_30s": {
+      "success": 0,
+      "observable": 18
+    }
+  },
+  "instances": [
+    {
+      "instance": "architecture/floor/parquet",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 472.141,
+      "first_matching_id_s": 78.44
+    },
+    {
+      "instance": "architecture/wall/east",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 410.75,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "architecture/wall/east_loading_door",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 423.766,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "architecture/wall/east_passage",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": false,
+      "followup_s": 292.802,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "architecture/wall/east_service_baffle",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 316.85,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "architecture/wall/garden_alcove",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 166.097,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "architecture/wall/garden_baffle",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 178.858,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "architecture/wall/loading_bay_return",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 423.766,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "architecture/wall/nook_back",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 449.142,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "architecture/wall/north",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 174.506,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "architecture/wall/pump_back",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 332.882,
+      "first_matching_id_s": 51.76
+    },
+    {
+      "instance": "architecture/wall/south",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 413.41,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "architecture/wall/stack_return",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 348.903,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "architecture/wall/start_separator",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 443.456,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "architecture/wall/west",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 355.259,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "architecture/wall/west_passage",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 222.099,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "architecture/wall/west_service_baffle",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 408.389,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "architecture/wall/west_stack_door",
+      "role": "architecture",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 434.447,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "atrium_rubber_plant/potted_plant",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 158.763,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "east_dispatch_dock/cargo_case_2",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": false,
+      "followup_s": 415.432,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "east_dispatch_dock/cargo_case_3",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": false,
+      "followup_s": 410.75,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "pump_gallery/control_panel",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 316.85,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "pump_gallery/electric_motor",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 313.176,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "pump_gallery/handwheel",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 313.176,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "pump_gallery/reservoir_0",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 313.176,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "pump_gallery/reservoir_1",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 304.818,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "pump_gallery/reservoir_2",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 298.488,
+      "first_matching_id_s": 53.044
+    },
+    {
+      "instance": "pump_gallery/toolbox",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 313.176,
+      "first_matching_id_s": 67.733
+    },
+    {
+      "instance": "reading_nook/atlas",
+      "role": "furnishing",
+      "jointly_segmented": false,
+      "jointly_owned": false,
+      "followup_s": 421.752,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_0_10",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 430.112,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_0_11",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": false,
+      "followup_s": 430.112,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_0_12",
+      "role": "furnishing",
+      "jointly_segmented": false,
+      "jointly_owned": false,
+      "followup_s": 402.73,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_0_2",
+      "role": "furnishing",
+      "jointly_segmented": false,
+      "jointly_owned": false,
+      "followup_s": 408.389,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_0_3",
+      "role": "furnishing",
+      "jointly_segmented": false,
+      "jointly_owned": false,
+      "followup_s": 408.389,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_0_4",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 436.457,
+      "first_matching_id_s": 51.795
+    },
+    {
+      "instance": "reading_nook/book_0_5",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 405.064,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_0_6",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 405.064,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_0_7",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 405.064,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_0_8",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 440.804,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_0_9",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 430.112,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_1_0",
+      "role": "furnishing",
+      "jointly_segmented": false,
+      "jointly_owned": false,
+      "followup_s": 436.457,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_1_1",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 436.457,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_1_10",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 440.804,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_1_11",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 443.456,
+      "first_matching_id_s": 58.795
+    },
+    {
+      "instance": "reading_nook/book_1_12",
+      "role": "furnishing",
+      "jointly_segmented": false,
+      "jointly_owned": false,
+      "followup_s": 440.804,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_1_2",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 421.752,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_1_3",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 436.457,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_1_4",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 436.457,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_1_5",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 408.389,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/book_1_6",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 423.766,
+      "first_matching_id_s": 65.18
+    },
+    {
+      "instance": "reading_nook/book_1_7",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 408.389,
+      "first_matching_id_s": 27.407
+    },
+    {
+      "instance": "reading_nook/book_1_8",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 430.112,
+      "first_matching_id_s": 49.129
+    },
+    {
+      "instance": "reading_nook/book_1_9",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 440.804,
+      "first_matching_id_s": 59.822
+    },
+    {
+      "instance": "reading_nook/bookcase",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 443.456,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/journal",
+      "role": "furnishing",
+      "jointly_segmented": false,
+      "jointly_owned": false,
+      "followup_s": 421.752,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/lamp",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 440.804,
+      "first_matching_id_s": 59.822
+    },
+    {
+      "instance": "reading_nook/ottoman",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 443.456,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/pamphlet",
+      "role": "furnishing",
+      "jointly_segmented": false,
+      "jointly_owned": false,
+      "followup_s": 405.064,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "reading_nook/returns_table",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 440.804,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "south_archive_counter/filing_counter",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 417.423,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "tile_atrium/bench",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 174.506,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "tile_atrium/potting_crate",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 174.506,
+      "first_matching_id_s": 72.876
+    },
+    {
+      "instance": "tile_atrium/terracotta_0",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 131.01,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "tile_atrium/terracotta_1",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 131.01,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "tile_atrium/terracotta_2",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 131.01,
+      "first_matching_id_s": null
+    },
+    {
+      "instance": "tile_atrium/watering_can",
+      "role": "furnishing",
+      "jointly_segmented": true,
+      "jointly_owned": true,
+      "followup_s": 150.687,
+      "first_matching_id_s": 57.409
+    }
+  ]
+}

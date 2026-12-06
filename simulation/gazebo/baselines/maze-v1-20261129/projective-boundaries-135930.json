@@ -1,0 +1,4503 @@
+{
+  "schema": 1,
+  "run": "20261129-135930-25713",
+  "kind": "offline_held_out_surface_ownership",
+  "stride": 4,
+  "policy": "registered-independent-depth-anchors-and-target-outline-v1",
+  "estimates": "terminal estimated poses and canonical graph in every arm, not a causal graph replay",
+  "named_using": "bilateral 70% native majority on donors only, at least 24 known samples and 50% known on each rover; no query pixels used for naming",
+  "donors": 69,
+  "held_out_queries": 37,
+  "eligible_captures": 106,
+  "named_id_count": 9,
+  "digest": "a23b7f23ce3d9662b2303ead5c1fc02c068b97e8318f69acdd36ca23b40fd8a8",
+  "joint_midpoint_frames": [
+    "a927ed8e59eadcb1fc88",
+    "e69ff75eca3286377437"
+  ],
+  "roles": {
+    "native": {
+      "wall": {
+        "tp": 43507,
+        "fp": 0,
+        "fn": 268394,
+        "iou": 0.13949,
+        "precision": 1.0,
+        "recall": 0.13949
+      },
+      "floor": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 504862,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "furnishing": {
+        "tp": 1038,
+        "fp": 17,
+        "fn": 183405,
+        "iou": 0.00563,
+        "precision": 0.98389,
+        "recall": 0.00563
+      }
+    },
+    "earlier_same": {
+      "wall": {
+        "tp": 43507,
+        "fp": 0,
+        "fn": 268394,
+        "iou": 0.13949,
+        "precision": 1.0,
+        "recall": 0.13949
+      },
+      "floor": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 504862,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "furnishing": {
+        "tp": 1038,
+        "fp": 17,
+        "fn": 183405,
+        "iou": 0.00563,
+        "precision": 0.98389,
+        "recall": 0.00563
+      }
+    },
+    "earlier_both": {
+      "wall": {
+        "tp": 43510,
+        "fp": 0,
+        "fn": 268391,
+        "iou": 0.1395,
+        "precision": 1.0,
+        "recall": 0.1395
+      },
+      "floor": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 504862,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "furnishing": {
+        "tp": 1166,
+        "fp": 17,
+        "fn": 183277,
+        "iou": 0.00632,
+        "precision": 0.98563,
+        "recall": 0.00632
+      }
+    },
+    "all_both": {
+      "wall": {
+        "tp": 43599,
+        "fp": 0,
+        "fn": 268302,
+        "iou": 0.13978,
+        "precision": 1.0,
+        "recall": 0.13978
+      },
+      "floor": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 504862,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "furnishing": {
+        "tp": 1369,
+        "fp": 17,
+        "fn": 183074,
+        "iou": 0.00742,
+        "precision": 0.98773,
+        "recall": 0.00742
+      }
+    },
+    "all_require_peer": {
+      "wall": {
+        "tp": 43594,
+        "fp": 0,
+        "fn": 268307,
+        "iou": 0.13977,
+        "precision": 1.0,
+        "recall": 0.13977
+      },
+      "floor": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 504862,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "furnishing": {
+        "tp": 1369,
+        "fp": 17,
+        "fn": 183074,
+        "iou": 0.00742,
+        "precision": 0.98773,
+        "recall": 0.00742
+      }
+    },
+    "unguarded": {
+      "wall": {
+        "tp": 50206,
+        "fp": 0,
+        "fn": 261695,
+        "iou": 0.16097,
+        "precision": 1.0,
+        "recall": 0.16097
+      },
+      "floor": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 504862,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "furnishing": {
+        "tp": 1707,
+        "fp": 17,
+        "fn": 182736,
+        "iou": 0.00925,
+        "precision": 0.99014,
+        "recall": 0.00925
+      }
+    },
+    "no_target_outline": {
+      "wall": {
+        "tp": 45177,
+        "fp": 0,
+        "fn": 266724,
+        "iou": 0.14484,
+        "precision": 1.0,
+        "recall": 0.14484
+      },
+      "floor": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 504862,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "furnishing": {
+        "tp": 1470,
+        "fp": 17,
+        "fn": 182973,
+        "iou": 0.00797,
+        "precision": 0.98857,
+        "recall": 0.00797
+      }
+    }
+  },
+  "edits": {
+    "native": {
+      "changed": 0,
+      "right_after": 0,
+      "right_before": 0,
+      "unknown_name": 0,
+      "replaced_positive": 0
+    },
+    "earlier_same": {
+      "changed": 0,
+      "right_after": 0,
+      "right_before": 0,
+      "unknown_name": 0,
+      "replaced_positive": 0
+    },
+    "earlier_both": {
+      "changed": 131,
+      "right_after": 131,
+      "right_before": 0,
+      "unknown_name": 0,
+      "replaced_positive": 0
+    },
+    "all_both": {
+      "changed": 423,
+      "right_after": 423,
+      "right_before": 0,
+      "unknown_name": 0,
+      "replaced_positive": 0
+    },
+    "all_require_peer": {
+      "changed": 418,
+      "right_after": 418,
+      "right_before": 0,
+      "unknown_name": 0,
+      "replaced_positive": 0
+    },
+    "unguarded": {
+      "changed": 12135,
+      "right_after": 7368,
+      "right_before": 0,
+      "unknown_name": 4767,
+      "replaced_positive": 0
+    },
+    "no_target_outline": {
+      "changed": 2337,
+      "right_after": 2102,
+      "right_before": 0,
+      "unknown_name": 235,
+      "replaced_positive": 0
+    }
+  },
+  "by_name": {
+    "native": {
+      "architecture/floor/parquet": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 504862,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east": {
+        "tp": 10272,
+        "fp": 0,
+        "fn": 39190,
+        "iou": 0.20767,
+        "precision": 1.0,
+        "recall": 0.20767
+      },
+      "east_dispatch_dock/cargo_case_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3198,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5448,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9220,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2810,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/bench": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5701,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/potting_crate": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12964,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1072,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1440,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 313,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/watering_can": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7799,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/north": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 18901,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "south_archive_counter/filing_counter": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 20159,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/pump_back": {
+        "tp": 12418,
+        "fp": 0,
+        "fn": 59751,
+        "iou": 0.17207,
+        "precision": 1.0,
+        "recall": 0.17207
+      },
+      "pump_gallery/control_panel": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9436,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/electric_motor": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8279,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/handwheel": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1338,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6012,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3018,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6908,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/toolbox": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9446,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_loading_door": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16080,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/loading_bay_return": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16612,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/nook_back": {
+        "tp": 12695,
+        "fp": 0,
+        "fn": 17072,
+        "iou": 0.42648,
+        "precision": 1.0,
+        "recall": 0.42648
+      },
+      "reading_nook/ottoman": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3219,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_passage": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8160,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_service_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8706,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/garden_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3438,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_10": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 863,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_11": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 886,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_12": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 598,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/south": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3706,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/start_separator": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 17358,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_10": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1250,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_11": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 901,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_12": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 564,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/bookcase": {
+        "tp": 152,
+        "fp": 0,
+        "fn": 27528,
+        "iou": 0.00549,
+        "precision": 1.0,
+        "recall": 0.00549
+      },
+      "reading_nook/lamp": {
+        "tp": 196,
+        "fp": 0,
+        "fn": 2307,
+        "iou": 0.07831,
+        "precision": 1.0,
+        "recall": 0.07831
+      },
+      "reading_nook/returns_table": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9122,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/garden_alcove": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8463,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_passage": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4270,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_service_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 30224,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_stack_door": {
+        "tp": 8122,
+        "fp": 0,
+        "fn": 6368,
+        "iou": 0.56052,
+        "precision": 1.0,
+        "recall": 0.56052
+      },
+      "architecture/wall/west": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9628,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/stack_return": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 467,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/atlas": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1208,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 627,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 334,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 767,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_4": {
+        "tp": 287,
+        "fp": 0,
+        "fn": 618,
+        "iou": 0.31713,
+        "precision": 1.0,
+        "recall": 0.31713
+      },
+      "reading_nook/book_1_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 922,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1693,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_2": {
+        "tp": 403,
+        "fp": 17,
+        "fn": 444,
+        "iou": 0.46644,
+        "precision": 0.95952,
+        "recall": 0.4758
+      },
+      "reading_nook/book_1_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1722,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_4": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1568,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/journal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 801,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/pamphlet": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 197,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 481,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 484,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_6": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 775,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_7": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 775,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_8": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 796,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_9": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 838,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1124,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_6": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1311,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_7": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 707,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_8": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 771,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_9": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 694,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "atrium_rubber_plant/potted_plant": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1949,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "earlier_same": {
+      "architecture/floor/parquet": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 504862,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east": {
+        "tp": 10272,
+        "fp": 0,
+        "fn": 39190,
+        "iou": 0.20767,
+        "precision": 1.0,
+        "recall": 0.20767
+      },
+      "east_dispatch_dock/cargo_case_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3198,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5448,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9220,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2810,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/bench": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5701,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/potting_crate": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12964,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1072,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1440,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 313,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/watering_can": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7799,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/north": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 18901,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "south_archive_counter/filing_counter": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 20159,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/pump_back": {
+        "tp": 12418,
+        "fp": 0,
+        "fn": 59751,
+        "iou": 0.17207,
+        "precision": 1.0,
+        "recall": 0.17207
+      },
+      "pump_gallery/control_panel": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9436,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/electric_motor": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8279,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/handwheel": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1338,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6012,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3018,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6908,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/toolbox": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9446,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_loading_door": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16080,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/loading_bay_return": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16612,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/nook_back": {
+        "tp": 12695,
+        "fp": 0,
+        "fn": 17072,
+        "iou": 0.42648,
+        "precision": 1.0,
+        "recall": 0.42648
+      },
+      "reading_nook/ottoman": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3219,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_passage": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8160,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_service_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8706,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/garden_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3438,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_10": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 863,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_11": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 886,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_12": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 598,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/south": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3706,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/start_separator": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 17358,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_10": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1250,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_11": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 901,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_12": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 564,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/bookcase": {
+        "tp": 152,
+        "fp": 0,
+        "fn": 27528,
+        "iou": 0.00549,
+        "precision": 1.0,
+        "recall": 0.00549
+      },
+      "reading_nook/lamp": {
+        "tp": 196,
+        "fp": 0,
+        "fn": 2307,
+        "iou": 0.07831,
+        "precision": 1.0,
+        "recall": 0.07831
+      },
+      "reading_nook/returns_table": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9122,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/garden_alcove": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8463,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_passage": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4270,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_service_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 30224,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_stack_door": {
+        "tp": 8122,
+        "fp": 0,
+        "fn": 6368,
+        "iou": 0.56052,
+        "precision": 1.0,
+        "recall": 0.56052
+      },
+      "architecture/wall/west": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9628,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/stack_return": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 467,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/atlas": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1208,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 627,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 334,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 767,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_4": {
+        "tp": 287,
+        "fp": 0,
+        "fn": 618,
+        "iou": 0.31713,
+        "precision": 1.0,
+        "recall": 0.31713
+      },
+      "reading_nook/book_1_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 922,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1693,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_2": {
+        "tp": 403,
+        "fp": 17,
+        "fn": 444,
+        "iou": 0.46644,
+        "precision": 0.95952,
+        "recall": 0.4758
+      },
+      "reading_nook/book_1_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1722,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_4": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1568,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/journal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 801,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/pamphlet": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 197,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 481,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 484,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_6": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 775,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_7": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 775,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_8": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 796,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_9": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 838,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1124,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_6": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1311,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_7": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 707,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_8": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 771,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_9": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 694,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "atrium_rubber_plant/potted_plant": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1949,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "earlier_both": {
+      "architecture/floor/parquet": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 504862,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east": {
+        "tp": 10272,
+        "fp": 0,
+        "fn": 39190,
+        "iou": 0.20767,
+        "precision": 1.0,
+        "recall": 0.20767
+      },
+      "east_dispatch_dock/cargo_case_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3198,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5448,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9220,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2810,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/bench": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5701,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/potting_crate": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12964,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1072,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1440,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 313,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/watering_can": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7799,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/north": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 18901,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "south_archive_counter/filing_counter": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 20159,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/pump_back": {
+        "tp": 12421,
+        "fp": 0,
+        "fn": 59748,
+        "iou": 0.17211,
+        "precision": 1.0,
+        "recall": 0.17211
+      },
+      "pump_gallery/control_panel": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9436,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/electric_motor": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8279,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/handwheel": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1338,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6012,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3018,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6908,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/toolbox": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9446,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_loading_door": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16080,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/loading_bay_return": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16612,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/nook_back": {
+        "tp": 12695,
+        "fp": 0,
+        "fn": 17072,
+        "iou": 0.42648,
+        "precision": 1.0,
+        "recall": 0.42648
+      },
+      "reading_nook/ottoman": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3219,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_passage": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8160,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_service_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8706,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/garden_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3438,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_10": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 863,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_11": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 886,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_12": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 598,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/south": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3706,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/start_separator": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 17358,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_10": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1250,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_11": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 901,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_12": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 564,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/bookcase": {
+        "tp": 152,
+        "fp": 0,
+        "fn": 27528,
+        "iou": 0.00549,
+        "precision": 1.0,
+        "recall": 0.00549
+      },
+      "reading_nook/lamp": {
+        "tp": 196,
+        "fp": 0,
+        "fn": 2307,
+        "iou": 0.07831,
+        "precision": 1.0,
+        "recall": 0.07831
+      },
+      "reading_nook/returns_table": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9122,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/garden_alcove": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8463,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_passage": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4270,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_service_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 30224,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_stack_door": {
+        "tp": 8122,
+        "fp": 0,
+        "fn": 6368,
+        "iou": 0.56052,
+        "precision": 1.0,
+        "recall": 0.56052
+      },
+      "architecture/wall/west": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9628,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/stack_return": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 467,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/atlas": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1208,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 627,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 334,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 767,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_4": {
+        "tp": 287,
+        "fp": 0,
+        "fn": 618,
+        "iou": 0.31713,
+        "precision": 1.0,
+        "recall": 0.31713
+      },
+      "reading_nook/book_1_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 922,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1693,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_2": {
+        "tp": 531,
+        "fp": 17,
+        "fn": 316,
+        "iou": 0.61458,
+        "precision": 0.96898,
+        "recall": 0.62692
+      },
+      "reading_nook/book_1_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1722,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_4": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1568,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/journal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 801,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/pamphlet": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 197,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 481,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 484,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_6": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 775,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_7": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 775,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_8": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 796,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_9": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 838,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1124,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_6": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1311,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_7": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 707,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_8": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 771,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_9": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 694,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "atrium_rubber_plant/potted_plant": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1949,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "all_both": {
+      "architecture/floor/parquet": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 504862,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east": {
+        "tp": 10272,
+        "fp": 0,
+        "fn": 39190,
+        "iou": 0.20767,
+        "precision": 1.0,
+        "recall": 0.20767
+      },
+      "east_dispatch_dock/cargo_case_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3198,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5448,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9220,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2810,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/bench": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5701,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/potting_crate": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12964,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1072,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1440,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 313,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/watering_can": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7799,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/north": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 18901,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "south_archive_counter/filing_counter": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 20159,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/pump_back": {
+        "tp": 12505,
+        "fp": 0,
+        "fn": 59664,
+        "iou": 0.17327,
+        "precision": 1.0,
+        "recall": 0.17327
+      },
+      "pump_gallery/control_panel": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9436,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/electric_motor": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8279,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/handwheel": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1338,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6012,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3018,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6908,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/toolbox": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9446,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_loading_door": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16080,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/loading_bay_return": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16612,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/nook_back": {
+        "tp": 12700,
+        "fp": 0,
+        "fn": 17067,
+        "iou": 0.42665,
+        "precision": 1.0,
+        "recall": 0.42665
+      },
+      "reading_nook/ottoman": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3219,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_passage": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8160,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_service_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8706,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/garden_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3438,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_10": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 863,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_11": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 886,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_12": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 598,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/south": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3706,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/start_separator": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 17358,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_10": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1250,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_11": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 901,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_12": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 564,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/bookcase": {
+        "tp": 206,
+        "fp": 0,
+        "fn": 27474,
+        "iou": 0.00744,
+        "precision": 1.0,
+        "recall": 0.00744
+      },
+      "reading_nook/lamp": {
+        "tp": 204,
+        "fp": 0,
+        "fn": 2299,
+        "iou": 0.0815,
+        "precision": 1.0,
+        "recall": 0.0815
+      },
+      "reading_nook/returns_table": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9122,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/garden_alcove": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8463,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_passage": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4270,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_service_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 30224,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_stack_door": {
+        "tp": 8122,
+        "fp": 0,
+        "fn": 6368,
+        "iou": 0.56052,
+        "precision": 1.0,
+        "recall": 0.56052
+      },
+      "architecture/wall/west": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9628,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/stack_return": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 467,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/atlas": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1208,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 627,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 334,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 767,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_4": {
+        "tp": 287,
+        "fp": 0,
+        "fn": 618,
+        "iou": 0.31713,
+        "precision": 1.0,
+        "recall": 0.31713
+      },
+      "reading_nook/book_1_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 922,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1693,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_2": {
+        "tp": 672,
+        "fp": 17,
+        "fn": 175,
+        "iou": 0.77778,
+        "precision": 0.97533,
+        "recall": 0.79339
+      },
+      "reading_nook/book_1_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1722,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_4": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1568,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/journal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 801,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/pamphlet": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 197,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 481,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 484,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_6": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 775,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_7": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 775,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_8": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 796,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_9": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 838,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1124,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_6": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1311,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_7": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 707,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_8": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 771,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_9": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 694,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "atrium_rubber_plant/potted_plant": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1949,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "all_require_peer": {
+      "architecture/floor/parquet": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 504862,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east": {
+        "tp": 10272,
+        "fp": 0,
+        "fn": 39190,
+        "iou": 0.20767,
+        "precision": 1.0,
+        "recall": 0.20767
+      },
+      "east_dispatch_dock/cargo_case_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3198,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5448,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9220,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2810,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/bench": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5701,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/potting_crate": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12964,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1072,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1440,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 313,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/watering_can": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7799,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/north": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 18901,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "south_archive_counter/filing_counter": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 20159,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/pump_back": {
+        "tp": 12505,
+        "fp": 0,
+        "fn": 59664,
+        "iou": 0.17327,
+        "precision": 1.0,
+        "recall": 0.17327
+      },
+      "pump_gallery/control_panel": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9436,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/electric_motor": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8279,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/handwheel": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1338,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6012,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3018,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6908,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/toolbox": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9446,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_loading_door": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16080,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/loading_bay_return": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16612,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/nook_back": {
+        "tp": 12695,
+        "fp": 0,
+        "fn": 17072,
+        "iou": 0.42648,
+        "precision": 1.0,
+        "recall": 0.42648
+      },
+      "reading_nook/ottoman": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3219,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_passage": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8160,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_service_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8706,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/garden_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3438,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_10": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 863,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_11": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 886,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_12": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 598,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/south": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3706,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/start_separator": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 17358,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_10": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1250,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_11": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 901,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_12": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 564,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/bookcase": {
+        "tp": 206,
+        "fp": 0,
+        "fn": 27474,
+        "iou": 0.00744,
+        "precision": 1.0,
+        "recall": 0.00744
+      },
+      "reading_nook/lamp": {
+        "tp": 204,
+        "fp": 0,
+        "fn": 2299,
+        "iou": 0.0815,
+        "precision": 1.0,
+        "recall": 0.0815
+      },
+      "reading_nook/returns_table": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9122,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/garden_alcove": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8463,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_passage": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4270,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_service_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 30224,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_stack_door": {
+        "tp": 8122,
+        "fp": 0,
+        "fn": 6368,
+        "iou": 0.56052,
+        "precision": 1.0,
+        "recall": 0.56052
+      },
+      "architecture/wall/west": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9628,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/stack_return": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 467,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/atlas": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1208,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 627,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 334,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 767,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_4": {
+        "tp": 287,
+        "fp": 0,
+        "fn": 618,
+        "iou": 0.31713,
+        "precision": 1.0,
+        "recall": 0.31713
+      },
+      "reading_nook/book_1_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 922,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1693,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_2": {
+        "tp": 672,
+        "fp": 17,
+        "fn": 175,
+        "iou": 0.77778,
+        "precision": 0.97533,
+        "recall": 0.79339
+      },
+      "reading_nook/book_1_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1722,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_4": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1568,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/journal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 801,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/pamphlet": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 197,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 481,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 484,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_6": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 775,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_7": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 775,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_8": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 796,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_9": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 838,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1124,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_6": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1311,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_7": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 707,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_8": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 771,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_9": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 694,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "atrium_rubber_plant/potted_plant": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1949,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "unguarded": {
+      "architecture/floor/parquet": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 504862,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east": {
+        "tp": 10272,
+        "fp": 0,
+        "fn": 39190,
+        "iou": 0.20767,
+        "precision": 1.0,
+        "recall": 0.20767
+      },
+      "east_dispatch_dock/cargo_case_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3198,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5448,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9220,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2810,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/bench": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5701,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/potting_crate": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12964,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1072,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1440,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 313,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/watering_can": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7799,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/north": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 18901,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "south_archive_counter/filing_counter": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 20159,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/pump_back": {
+        "tp": 17822,
+        "fp": 0,
+        "fn": 54347,
+        "iou": 0.24695,
+        "precision": 1.0,
+        "recall": 0.24695
+      },
+      "pump_gallery/control_panel": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9436,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/electric_motor": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8279,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/handwheel": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1338,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6012,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3018,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6908,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/toolbox": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9446,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_loading_door": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16080,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/loading_bay_return": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16612,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/nook_back": {
+        "tp": 13776,
+        "fp": 0,
+        "fn": 15991,
+        "iou": 0.46279,
+        "precision": 1.0,
+        "recall": 0.46279
+      },
+      "reading_nook/ottoman": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3219,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_passage": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8160,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_service_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8706,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/garden_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3438,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_10": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 863,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_11": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 886,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_12": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 598,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/south": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3706,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/start_separator": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 17358,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_10": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1250,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_11": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 901,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_12": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 564,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/bookcase": {
+        "tp": 254,
+        "fp": 0,
+        "fn": 27426,
+        "iou": 0.00918,
+        "precision": 1.0,
+        "recall": 0.00918
+      },
+      "reading_nook/lamp": {
+        "tp": 205,
+        "fp": 0,
+        "fn": 2298,
+        "iou": 0.0819,
+        "precision": 1.0,
+        "recall": 0.0819
+      },
+      "reading_nook/returns_table": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9122,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/garden_alcove": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8463,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_passage": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4270,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_service_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 30224,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_stack_door": {
+        "tp": 8336,
+        "fp": 0,
+        "fn": 6154,
+        "iou": 0.57529,
+        "precision": 1.0,
+        "recall": 0.57529
+      },
+      "architecture/wall/west": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9628,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/stack_return": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 467,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/atlas": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1208,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 627,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 334,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 767,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_4": {
+        "tp": 524,
+        "fp": 0,
+        "fn": 381,
+        "iou": 0.57901,
+        "precision": 1.0,
+        "recall": 0.57901
+      },
+      "reading_nook/book_1_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 922,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1693,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_2": {
+        "tp": 724,
+        "fp": 17,
+        "fn": 123,
+        "iou": 0.83796,
+        "precision": 0.97706,
+        "recall": 0.85478
+      },
+      "reading_nook/book_1_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1722,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_4": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1568,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/journal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 801,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/pamphlet": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 197,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 481,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 484,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_6": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 775,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_7": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 775,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_8": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 796,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_9": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 838,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1124,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_6": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1311,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_7": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 707,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_8": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 771,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_9": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 694,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "atrium_rubber_plant/potted_plant": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1949,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "no_target_outline": {
+      "architecture/floor/parquet": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 504862,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east": {
+        "tp": 10272,
+        "fp": 0,
+        "fn": 39190,
+        "iou": 0.20767,
+        "precision": 1.0,
+        "recall": 0.20767
+      },
+      "east_dispatch_dock/cargo_case_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3198,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5448,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9220,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "east_dispatch_dock/cargo_case_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2810,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/bench": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5701,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/potting_crate": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12964,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1072,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1440,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/terracotta_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 313,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "tile_atrium/watering_can": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7799,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/north": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 18901,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "south_archive_counter/filing_counter": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 20159,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/pump_back": {
+        "tp": 14005,
+        "fp": 0,
+        "fn": 58164,
+        "iou": 0.19406,
+        "precision": 1.0,
+        "recall": 0.19406
+      },
+      "pump_gallery/control_panel": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9436,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/electric_motor": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8279,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/handwheel": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1338,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6012,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3018,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/reservoir_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6908,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "pump_gallery/toolbox": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9446,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_loading_door": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16080,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/loading_bay_return": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16612,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/nook_back": {
+        "tp": 12743,
+        "fp": 0,
+        "fn": 17024,
+        "iou": 0.42809,
+        "precision": 1.0,
+        "recall": 0.42809
+      },
+      "reading_nook/ottoman": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3219,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_passage": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8160,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/east_service_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8706,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/garden_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3438,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_10": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 863,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_11": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 886,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_12": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 598,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/south": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3706,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/start_separator": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 17358,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_10": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1250,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_11": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 901,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_12": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 564,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/bookcase": {
+        "tp": 254,
+        "fp": 0,
+        "fn": 27426,
+        "iou": 0.00918,
+        "precision": 1.0,
+        "recall": 0.00918
+      },
+      "reading_nook/lamp": {
+        "tp": 205,
+        "fp": 0,
+        "fn": 2298,
+        "iou": 0.0819,
+        "precision": 1.0,
+        "recall": 0.0819
+      },
+      "reading_nook/returns_table": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9122,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/garden_alcove": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8463,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_passage": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4270,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_service_baffle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 30224,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/west_stack_door": {
+        "tp": 8157,
+        "fp": 0,
+        "fn": 6333,
+        "iou": 0.56294,
+        "precision": 1.0,
+        "recall": 0.56294
+      },
+      "architecture/wall/west": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9628,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "architecture/wall/stack_return": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 467,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/atlas": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1208,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 627,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 334,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 767,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_4": {
+        "tp": 287,
+        "fp": 0,
+        "fn": 618,
+        "iou": 0.31713,
+        "precision": 1.0,
+        "recall": 0.31713
+      },
+      "reading_nook/book_1_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 922,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1693,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_2": {
+        "tp": 724,
+        "fp": 17,
+        "fn": 123,
+        "iou": 0.83796,
+        "precision": 0.97706,
+        "recall": 0.85478
+      },
+      "reading_nook/book_1_3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1722,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_4": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1568,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/journal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 801,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/pamphlet": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 197,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 481,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 484,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_6": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 775,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_7": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 775,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_8": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 796,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_0_9": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 838,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_5": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1124,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_6": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1311,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_7": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 707,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_8": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 771,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "reading_nook/book_1_9": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 694,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "atrium_rubber_plant/potted_plant": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1949,
+        "iou": 0.0,
+        "precision": null,
+        "recall": 0.0
+      }
+    }
+  },
+  "midpoint": {
+    "a927ed8e59eadcb1fc88": {
+      "native": {
+        "tile_atrium/potting_crate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2911,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1716,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "earlier_same": {
+        "tile_atrium/potting_crate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2911,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1716,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "earlier_both": {
+        "tile_atrium/potting_crate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2911,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1716,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "all_both": {
+        "tile_atrium/potting_crate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2911,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1716,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "all_require_peer": {
+        "tile_atrium/potting_crate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2911,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1716,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "unguarded": {
+        "tile_atrium/potting_crate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2911,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1716,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "no_target_outline": {
+        "tile_atrium/potting_crate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2911,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1716,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        }
+      }
+    },
+    "e69ff75eca3286377437": {
+      "native": {
+        "tile_atrium/potting_crate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2380,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1812,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "atrium_rubber_plant/potted_plant": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 156,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "earlier_same": {
+        "tile_atrium/potting_crate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2380,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1812,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "atrium_rubber_plant/potted_plant": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 156,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "earlier_both": {
+        "tile_atrium/potting_crate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2380,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1812,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "atrium_rubber_plant/potted_plant": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 156,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "all_both": {
+        "tile_atrium/potting_crate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2380,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1812,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "atrium_rubber_plant/potted_plant": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 156,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "all_require_peer": {
+        "tile_atrium/potting_crate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2380,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1812,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "atrium_rubber_plant/potted_plant": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 156,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "unguarded": {
+        "tile_atrium/potting_crate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2380,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1812,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "atrium_rubber_plant/potted_plant": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 156,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "no_target_outline": {
+        "tile_atrium/potting_crate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2380,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "tile_atrium/watering_can": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1812,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "atrium_rubber_plant/potted_plant": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 156,
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0
+        }
+      }
+    }
+  }
+}

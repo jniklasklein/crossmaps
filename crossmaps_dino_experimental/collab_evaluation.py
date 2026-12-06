@@ -9,13 +9,33 @@ from copy import deepcopy
 import bisect
 import json
 import math
+import os
 from pathlib import Path
+import tempfile
 import time
 
 import cv2
 import numpy as np
 
 from collab_benchmark import BenchmarkReport, TERMINAL
+
+
+def _first_rgbd_witnesses(link):
+    """Four frame IDs and four metric distances, never images or later witnesses."""
+    pairs = link.get('first_capture_rgbd_witnesses')
+    if not isinstance(pairs, list) or len(pairs) != 2:
+        return None
+    clean = []
+    for p in pairs:
+        if not isinstance(p, dict):return None
+        frames, residual = p.get('frames'), p.get('median_residual_m')
+        if (not isinstance(frames, list) or len(frames) != 2 or frames[0] == frames[1] or
+                not all(isinstance(f,str) and 0<len(f)<=80 for f in frames) or
+                not isinstance(residual, list) or len(residual)!=2 or
+                not all(type(d) in (float,int) and math.isfinite(d) and d>=0 for d in residual)):
+            return None
+        clean.append(dict(frames=list(frames),median_residual_m=list(residual)))
+    return clean if all(clean[0]['frames'][i] != clean[1]['frames'][i] for i in (0,1)) else None
 
 
 def rigid(value):
@@ -212,9 +232,64 @@ class SimulationEvaluator:
                 report['terminal_sample'] = True
                 if terminal == 'completed':
                     report['benchmark']['separation'] = self._separation_probe(backend, report)
+                    if report['benchmark'].get('scenario_id') == 'rendezvous_maze_v1' and report['status'] == 'ready':
+                        try:
+                            self._freeze_identity_sample(backend, report)
+                        except (ValueError, OSError, KeyError, AttributeError, TypeError) as exc:
+                            report['entity_sample_error'] = str(exc)[:240]
                 report['reason'] = f'Trial {terminal}. Frozen at first terminal evaluation sample. ' + report['reason']
                 self._terminal_sample = deepcopy(report)
         return report
+
+    def _freeze_identity_sample(self, backend, report):
+        """Record the identical terminal graph/pose sample for the offline scene oracle."""
+        dest = self.truth_path.with_name('probe-keyframe-truth.json')
+        if self.truth_path.parent.name != self.run_id:
+            raise ValueError('Oracle sample directory does not match simulator run')
+        frames = {k: dict(robot=identity[0], stamp_ns=int(identity[2]), T_world_camera=tf.tolist())
+                  for k, (identity, tf) in self.cache.items()}
+        groups = [dict(id=g['id'], members=[dict(id=m['id']) for m in g['members']])
+                  for g in backend._entity_cache]
+        links = [{k: link.get(k) for k in ('id', 'members', 'active', 'alignment_valid', 'compatible_current', 'state')}
+                 for link in backend.entity_links.values()]
+        # Diagnostics too must come from the terminal instant, not the later
+        # checkpoint after the robots were parked. Do not copy image payloads.
+        for row,link in zip(links,backend.entity_links.values()):
+            for key in ('reason','confirmation_method'):
+                if isinstance(link.get(key),str):row[key]=link[key][:240]
+            first=_first_rgbd_witnesses(link)
+            if first is not None:
+                row['first_capture_rgbd_witnesses']=first
+        payload = dict(schema=1, run_id=self.run_id, frames=frames, associated=len(frames),
+                       retained=report['coverage']['keyframes'],
+                       identity_snapshot=dict(schema=1, run_id=self.run_id, sample='terminal',
+                                              global_entities=groups, entity_links=links,
+                                              inferred_memberships=[[k, sid, eid] for (k, sid), eid in
+                                                                    getattr(backend, 'inferred_memberships', {}).items()]))
+        # A later parked camera constraint can change earlier estimated poses.
+        # Preserve a bounded graph input, never a second RGB-D store. Optional:
+        # an unavailable cutoff must not hide a valid actual terminal score.
+        if not dest.exists():
+            try:
+                from collab_replay_cutoff import write_cutoff
+                payload['estimator_cutoff_sha256']=write_cutoff(backend,dest.parent,self.run_id,frames)
+            except (ValueError,OSError,KeyError,AttributeError,TypeError) as exc:
+                report['estimator_cutoff_unavailable']=str(exc)[:160]
+        data = json.dumps(payload, separators=(',', ':'), allow_nan=False)
+        if len(data.encode()) > 2*1024**2 and any('first_capture_rgbd_witnesses' in r for r in links):
+            # Optional diagnostics must not displace the route's primary map score.
+            for r in links:r.pop('first_capture_rgbd_witnesses',None)
+            payload['identity_snapshot']['first_rgbd_witnesses_omitted']='size_limit'
+            data=json.dumps(payload,separators=(',',':'),allow_nan=False)
+        if len(data.encode()) > 2*1024**2:
+            raise ValueError('Entity evaluation sample exceeded size limit')
+        with tempfile.NamedTemporaryFile('w', dir=dest.parent, delete=False) as f:
+            try:
+                f.write(data)
+                f.flush()
+                os.link(f.name, dest)  # atomic, never replace another sample
+            finally:
+                Path(f.name).unlink(missing_ok=True)
 
     @staticmethod
     def _separation_probe(backend, report):

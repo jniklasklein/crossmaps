@@ -3,11 +3,19 @@ import copy
 import math
 import unittest
 
-from collab_config import DEFAULT_CONFIG, validate_config
+from collab_config import DEFAULT_CONFIG, ROOT, load_config, validate_config
 from collab_runtime import CycleTiming, FairLatestScheduler
 
 
 class ConfigurationTests(unittest.TestCase):
+    def test_packaged_simulator_can_record_bounded_part_evidence(self):
+        sim = load_config(ROOT/'config'/'collaborative_gazebo.json')['perception']
+        for name in ('record_part_mask_pairs', 'record_capture_dino'):
+            self.assertIs(sim[name], True)
+            self.assertIs(validate_config({})['perception'][name], False)
+            with self.assertRaises(ValueError):
+                validate_config({'perception': {name: 'false'}})
+
     def test_camera_relay_is_explicit_compressed_only_and_has_no_credential_fields(self):
         def robot(**opts):
             return dict(id="alpha", domain=1, **opts)

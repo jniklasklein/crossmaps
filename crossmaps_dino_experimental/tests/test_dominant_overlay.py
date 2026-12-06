@@ -55,13 +55,23 @@ class DominantOverlayTests(unittest.TestCase):
             result = memory.update(2, 2., [item], lambda s: None if mode == 'retired' and s == 1 else s, .1)
             self.assertEqual(result[0]['display_owner'], 2 if mode in ('motion', 'retired') else None)
 
-    def test_render_has_one_interior_color_despite_mixed_seeds(self):
+    def test_segment_display_respects_competing_measurements_but_entity_display_can_unify_parts(self):
         mask = np.ones((40, 60), dtype=bool)
-        result = DominantOverlay().update(1, 1., [decision({1: 60, 2: 40})], lambda s: s, .1)
+        competing = [decision({1: 60, 2: 40})]
+        result = DominantOverlay().update(1, 1., competing, lambda s: s, .1)
         seeds = np.zeros(mask.shape, dtype=np.int32)
         seeds[10, 10], seeds[10, 45] = 1, 2
         view = render_mask_consensus(mask.shape, [mask], result, None, lambda s: s,
-                                     id_color, seeds=seeds, dominant=True)
+                                     id_color, seeds=seeds, dominant=True, prefix='S')
+        self.assertFalse(np.array_equal(view[10, 10], view[10, 45]))
+        neither = view[20, 30]
+        self.assertEqual(neither.max(), neither.min())
+        # Both parts genuinely map to this same entity. Its existing consensus
+        # display must *not* split the entity using local segment numbers.
+        owner = lambda s: 9
+        entity = DominantOverlay().update(1, 1., competing, owner, .1)
+        view = render_mask_consensus(mask.shape, [mask], entity, None, owner,
+                                     id_color, seeds=seeds, dominant=True, prefix='E')
         np.testing.assert_array_equal(view[10, 10], view[10, 45])
         self.assertEqual(seeds[10, 45], 2)
 

@@ -117,6 +117,9 @@ check("the latest comparison is match-scoped and remains meaningful after its ca
 check("shadow decision and supplied anchor are not mistaken for failed verification", () => {
   const shadow = alignmentEvidence({ shadow_mode: true, alignment_evidence: { retrieved: 1, checked: 1, verified: 1, active: 0 } });
   assert.match(shadow.title, /awaiting a decision/); assert.match(shadow.next, /Shadow mode prevents/);
+  const refined = alignmentEvidence({alignment_evidence:{active:1},stats:{graph:{rendezvous_refinement_edges:["x","y"]}}});
+  assert.equal(refined.active,1);
+  assert.match(refined.next,/2 locally rechecked rendezvous/);
   const anchored = alignmentEvidence({ constraints: [{ kind: "anchor", active: true }], candidates: [] });
   assert.equal(anchored.title, "Supplied alignment active"); assert.match(anchored.next, /Object identity still needs/);
 });

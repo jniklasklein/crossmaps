@@ -156,6 +156,48 @@ class CollaborativeBackendTests(unittest.TestCase):
     def backend(self, **config):
         return Backend(dict(verifications_per_keyframe=0, **config))
 
+    def test_local_refinement_uses_baseline_and_withdraws_without_overwriting_source(self):
+        backend = self.backend(shadow_mode=False, rendezvous_registration=True)
+        for robot in ('A','B'):
+            for seq in (1,2):
+                backend.ingest(observation(robot,seq,local_pose=pose(.3*(seq-1))))
+        (a0,a1),(b0,b1) = [s['keyframe_ids'] for s in backend.sessions.values()]
+        def loop(eid,a,b,measurement,active):
+            fa,fb = (backend.keyframes[k] for k in (a,b))
+            return dict(id=eid,kind='loop',source_frame=a,target_frame=b,
+                        source=fa['submap_id'],target=fb['submap_id'],
+                        source_session=fa['source_id'],target_session=fb['source_id'],
+                        T_targetcamera_sourcecamera=measurement,active=active,
+                        state='accepted' if active else 'conflicting',
+                        translation_sigma=.02,rotation_sigma=.02)
+        # Cross-session anchor at the first meeting. The second loop measures a
+        # smaller separation than the two trajectories predict.
+        backend.constraints.update(first=loop('first',a0,b0,pose(),True),
+                                   second=loop('second',a1,b1,pose(.10),False))
+        def relative():
+            def world(k):
+                f=backend.keyframes[k]
+                return backend.submaps[f['submap_id']]['T_world_submap'] @ f['T_submap_camera']
+            return (np.linalg.inv(world(b1)) @ world(a1))[0,3]
+        with patch('collab_backend.RendezvousRegistration') as registered:
+            registered.return_value.validated_edges.return_value=('second',)
+            backend._optimize()
+            corrected=relative()
+            self.assertGreater(corrected,.06)
+            backend._optimize()
+            self.assertAlmostEqual(relative(),corrected,places=6)
+            self.assertEqual(backend.graph_status['rendezvous_refinement_edges'],['second'])
+            self.assertFalse(backend.constraints['second']['active'])
+            np.testing.assert_array_equal(backend.keyframes[b1]['T_local_camera'],pose(.3))
+            registered.return_value.validated_edges.return_value=()
+            backend._optimize()
+            self.assertAlmostEqual(relative(),0,places=6)
+            self.assertEqual(backend.graph_status['rendezvous_refinement_edges'],[])
+            backend.config['shadow_mode']=True
+            registered.reset_mock()
+            backend._optimize()
+            registered.assert_not_called()
+
     def test_domains_are_not_identity_and_restarts_get_new_ownership(self):
         backend = self.backend()
         backend.ingest(observation('A'))
@@ -193,6 +235,27 @@ class CollaborativeBackendTests(unittest.TestCase):
         self.assertFalse(snapshot['robots'][1]['aligned'])
         self.assertEqual(snapshot['stats']['accepted_loops'], 0)
         json.dumps(snapshot, allow_nan=False)
+
+    def test_additive_local_owners_do_not_evict_legacy_tracks_or_change_retrieval(self):
+        f=observation()
+        def surface(owner):
+            return dict(f['surfaces'][0],local_id=owner,entity_id=owner)
+        native=[surface(k) for k in ['A1','A2','mask:old']]
+        extras=[surface('floor:1'),*[surface(f'mask:part:{i}') for i in range(131)]]
+        def evidence(with_extras):
+            b=Backend(dict(max_entities=3,compact_part_links=with_extras,structural_floor=with_extras))
+            b.ingest(dict(f,surfaces=(extras if with_extras else [])+native))
+            frame=next(iter(b.keyframes.values()))
+            return {e['local_id'] for e in b._entity_evidence().values()},frame
+        control,before=evidence(False)
+        augmented,after=evidence(True)
+        self.assertEqual(control,{'A1','A2','mask:old'})
+        self.assertTrue(control<=augmented)
+        self.assertIn('floor:1',augmented)
+        self.assertEqual(sum(k.startswith('mask:part:') for k in augmented),24)
+        for space in ('dino','clip'):
+            np.testing.assert_allclose(before['_surface_features'][space],after['_surface_features'][space])
+        np.testing.assert_allclose(before['geometry_descriptor'],after['geometry_descriptor'])
 
     def test_first_map_rejection_checkpoint_survives_diagnostic_event_rollover(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -243,6 +306,40 @@ class CollaborativeBackendTests(unittest.TestCase):
         backend.ingest(observation('A')); backend.ingest(observation('B'))
         self.assertTrue(backend.snapshot()['robots'][1]['aligned'])
 
+    def test_capture_certificate_uses_existing_ids_and_respects_shadow_unlink_and_revocation(self):
+        backend = self.backend(object_rgbd_certificates=True, shadow_mode=True)
+        backend.ingest(observation('A')); backend.ingest(observation('B'))
+        backend.command(dict(action='anchor', robot_id='B', reference_robot_id='A', T_reference_local=np.eye(4)))
+        lid,link=next(iter(backend.entity_links.items()))
+        cert={k:link[k] for k in ('members','dino','clip','overlap','confidence','witnesses','capture_examples','witness_surfaces','capture_pairs','best_capture_overlap')}
+        cert['independently_corroborated']=True
+        first=[dict(frames=['A1','B2'],median_residual_m=[.045,.055]),
+               dict(frames=['A2','B1'],median_residual_m=[.050,.051])]
+        cert['capture_examples']=[dict(w, fine_overlap=.75) for w in first]
+        with patch('collab_backend.object_certificates',return_value=[cert]):
+            backend._update_entities()
+            self.assertFalse(backend.entity_links[lid]['active'])
+            self.assertEqual(backend.entity_links[lid]['state'],'corroborated')
+            self.assertNotIn('first_capture_rgbd_witnesses',backend.entity_links[lid])
+            backend.config['shadow_mode']=False
+            backend._update_entities()
+            self.assertTrue(backend.entity_links[lid]['active'])
+            self.assertTrue(backend.entity_links[lid]['compatible_current'])
+            self.assertEqual(backend.entity_links[lid]['first_capture_rgbd_witnesses'],first)
+            cert['capture_examples']=[dict(w,frames=['A3','B3'],median_residual_m=[.001,.002]) for w in first]
+            backend._update_entities()
+            self.assertEqual(backend.entity_links[lid]['first_capture_rgbd_witnesses'],first)
+            self.assertNotEqual(backend.entity_links[lid]['capture_examples'][0]['frames'],first[0]['frames'])
+        with patch('collab_backend.object_certificates',return_value=[]):
+            backend._update_entities()
+            self.assertFalse(backend.entity_links[lid]['compatible_current'])
+            self.assertEqual(backend.entity_links[lid]['first_capture_rgbd_witnesses'],first)
+        backend.command(dict(action='unlink_entities',id=lid))
+        with patch('collab_backend.object_certificates',return_value=[cert]):
+            backend._update_entities()
+            self.assertFalse(backend.entity_links[lid]['active'])
+            self.assertFalse(any(len(g['members']) > 1 for g in backend.snapshot()['global_entities']))
+
     def test_pose_revision_suspends_contradicted_entity_link_without_deleting_history(self):
         backend = self.backend()
         backend.ingest(observation('A')); backend.ingest(observation('B'))
@@ -255,6 +352,26 @@ class CollaborativeBackendTests(unittest.TestCase):
         link = backend.snapshot()['entity_links'][0]
         self.assertTrue(link['active'])  # explicit decision retained, current grouping suspended
         self.assertFalse(link['compatible_current'])
+        self.assertIn('m apart', link['reason'])
+
+    def test_recent_compact_disagreement_veto_is_reversible_but_never_a_vote(self):
+        backend = self.backend(entity_view_diversity=True)
+        backend.ingest(observation('A')); backend.ingest(observation('B'))
+        backend.command(dict(action='anchor', robot_id='B', reference_robot_id='A', T_reference_local=np.eye(4)))
+        link_id = backend.snapshot()['entity_links'][0]['id']
+        backend.command(dict(action='accept_entity_link', id=link_id))
+        with patch('collab_backend.direct_entity_contradiction', return_value=True):
+            backend._update_entities()
+        suspended = backend.entity_links[link_id]
+        self.assertTrue(suspended['active'])
+        self.assertFalse(suspended['compatible_current'])
+        self.assertIn('different locations', suspended['reason'])
+        self.assertEqual(len(backend.snapshot()['global_entities']), 2)
+        backend._update_entities()
+        self.assertTrue(backend.entity_links[link_id]['compatible_current'])
+        backend.command(dict(action='unlink_entities', id=link_id))
+        backend._update_entities()
+        self.assertEqual(len(backend.snapshot()['global_entities']), 2)
 
     def test_external_yaw_drift_is_not_independent_visual_evidence(self):
         backend = self.backend()

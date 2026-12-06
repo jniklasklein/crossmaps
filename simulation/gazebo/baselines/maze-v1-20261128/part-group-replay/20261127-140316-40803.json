@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "run_id": "20261127-140316-40803",
+  "scope": "terminal captures; reconstructed checkpoint poses; fresh one-pass shared matcher",
+  "historical_link_decisions_reused": false,
+  "mask_witnesses": true,
+  "frames_with_mask_votes": 13,
+  "modeled_objects": 55,
+  "scored_frames": 120,
+  "checkpoint_frames": 126,
+  "late_bound_surfaces": 67,
+  "policy_sha256": "2e771845dbd998ea3ea12801101db86ecd3cdd247e1261fec45bc6d11ecbfdb2",
+  "scorer_sha256": "d97aad46f0ab5068afe588191280583c005f7b57463c231ae7d05eb38e3abc14",
+  "arms": {
+    "baseline": {
+      "local": {
+        "rover_b": {
+          "visible_object_views": 400,
+          "entity_object_views": 69,
+          "correct_pairs": 127,
+          "predicted_same_pairs": 159,
+          "true_same_pairs": 486,
+          "pair_precision": 0.7987421383647799,
+          "pair_recall": 0.2613168724279835,
+          "fragmented_objects": 6,
+          "ids_spanning_multiple_objects": 4
+        },
+        "rover_a": {
+          "visible_object_views": 327,
+          "entity_object_views": 38,
+          "correct_pairs": 80,
+          "predicted_same_pairs": 85,
+          "true_same_pairs": 539,
+          "pair_precision": 0.9411764705882353,
+          "pair_recall": 0.14842300556586271,
+          "fragmented_objects": 2,
+          "ids_spanning_multiple_objects": 2
+        }
+      },
+      "pooled_local": {
+        "correct_pairs": 207,
+        "predicted_same_pairs": 244,
+        "true_same_pairs": 1025,
+        "fragmented_objects": 8,
+        "ids_spanning_multiple_objects": 6,
+        "entity_object_views": 107,
+        "visible_object_views": 727,
+        "pair_precision": 0.8483606557377049,
+        "pair_recall": 0.20195121951219513
+      },
+      "shared": {
+        "correct_links": 0,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 1,
+        "effective_links": 1,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 5,
+        "recovered_shared_visible_objects": 0,
+        "recovered_names": [],
+        "objects_gained_vs_baseline": [],
+        "objects_lost_vs_baseline": []
+      },
+      "proposed_links": 0,
+      "currently_supported_pending": {
+        "same_object": 0,
+        "different": 0,
+        "structure_only": 0,
+        "unscored": 0
+      },
+      "total_links": 1,
+      "scored_local_groups": {
+        "counts": {
+          "same_object": 0,
+          "different": 0,
+          "structure_only": 0,
+          "unscored": 0
+        },
+        "pairs": []
+      },
+      "transferred_surface_observations": 0
+    },
+    "dino": {
+      "local": {
+        "rover_b": {
+          "visible_object_views": 400,
+          "entity_object_views": 69,
+          "correct_pairs": 164,
+          "predicted_same_pairs": 220,
+          "true_same_pairs": 486,
+          "pair_precision": 0.7454545454545455,
+          "pair_recall": 0.3374485596707819,
+          "fragmented_objects": 6,
+          "ids_spanning_multiple_objects": 4
+        },
+        "rover_a": {
+          "visible_object_views": 327,
+          "entity_object_views": 38,
+          "correct_pairs": 80,
+          "predicted_same_pairs": 85,
+          "true_same_pairs": 539,
+          "pair_precision": 0.9411764705882353,
+          "pair_recall": 0.14842300556586271,
+          "fragmented_objects": 2,
+          "ids_spanning_multiple_objects": 2
+        }
+      },
+      "pooled_local": {
+        "correct_pairs": 244,
+        "predicted_same_pairs": 305,
+        "true_same_pairs": 1025,
+        "fragmented_objects": 8,
+        "ids_spanning_multiple_objects": 6,
+        "entity_object_views": 107,
+        "visible_object_views": 727,
+        "pair_precision": 0.8,
+        "pair_recall": 0.23804878048780487
+      },
+      "shared": {
+        "correct_links": 0,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 1,
+        "effective_links": 1,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 5,
+        "recovered_shared_visible_objects": 0,
+        "recovered_names": [],
+        "objects_gained_vs_baseline": [],
+        "objects_lost_vs_baseline": []
+      },
+      "proposed_links": 0,
+      "currently_supported_pending": {
+        "same_object": 0,
+        "different": 0,
+        "structure_only": 0,
+        "unscored": 0
+      },
+      "total_links": 1,
+      "scored_local_groups": {
+        "counts": {
+          "same_object": 1,
+          "different": 0,
+          "structure_only": 2,
+          "unscored": 1
+        },
+        "pairs": [
+          {
+            "robot": "rover_a",
+            "source": [
+              "entity",
+              "11"
+            ],
+            "target_entity": "10",
+            "outcome": "structure_only",
+            "truth": [
+              "<structure>",
+              "<structure>"
+            ],
+            "labeled_captures": [
+              5,
+              8
+            ]
+          },
+          {
+            "robot": "rover_b",
+            "source": [
+              "entity",
+              "6"
+            ],
+            "target_entity": "2",
+            "outcome": "same_object",
+            "truth": [
+              "east_dispatch_dock/cargo_case_2",
+              "east_dispatch_dock/cargo_case_2"
+            ],
+            "labeled_captures": [
+              4,
+              5
+            ]
+          },
+          {
+            "robot": "rover_b",
+            "source": [
+              "segment",
+              "100"
+            ],
+            "target_entity": "32",
+            "outcome": "unscored",
+            "truth": [
+              null,
+              null
+            ],
+            "labeled_captures": [
+              6,
+              6
+            ]
+          },
+          {
+            "robot": "rover_b",
+            "source": [
+              "segment",
+              "144"
+            ],
+            "target_entity": "53",
+            "outcome": "structure_only",
+            "truth": [
+              "<structure>",
+              "<structure>"
+            ],
+            "labeled_captures": [
+              7,
+              7
+            ]
+          }
+        ]
+      },
+      "transferred_surface_observations": 22
+    },
+    "geometry": {
+      "local": {
+        "rover_b": {
+          "visible_object_views": 400,
+          "entity_object_views": 69,
+          "correct_pairs": 127,
+          "predicted_same_pairs": 159,
+          "true_same_pairs": 486,
+          "pair_precision": 0.7987421383647799,
+          "pair_recall": 0.2613168724279835,
+          "fragmented_objects": 6,
+          "ids_spanning_multiple_objects": 4
+        },
+        "rover_a": {
+          "visible_object_views": 327,
+          "entity_object_views": 38,
+          "correct_pairs": 80,
+          "predicted_same_pairs": 85,
+          "true_same_pairs": 539,
+          "pair_precision": 0.9411764705882353,
+          "pair_recall": 0.14842300556586271,
+          "fragmented_objects": 2,
+          "ids_spanning_multiple_objects": 2
+        }
+      },
+      "pooled_local": {
+        "correct_pairs": 207,
+        "predicted_same_pairs": 244,
+        "true_same_pairs": 1025,
+        "fragmented_objects": 8,
+        "ids_spanning_multiple_objects": 6,
+        "entity_object_views": 107,
+        "visible_object_views": 727,
+        "pair_precision": 0.8483606557377049,
+        "pair_recall": 0.20195121951219513
+      },
+      "shared": {
+        "correct_links": 0,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 1,
+        "effective_links": 1,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 5,
+        "recovered_shared_visible_objects": 0,
+        "recovered_names": [],
+        "objects_gained_vs_baseline": [],
+        "objects_lost_vs_baseline": []
+      },
+      "proposed_links": 0,
+      "currently_supported_pending": {
+        "same_object": 0,
+        "different": 0,
+        "structure_only": 0,
+        "unscored": 0
+      },
+      "total_links": 1,
+      "scored_local_groups": {
+        "counts": {
+          "same_object": 0,
+          "different": 0,
+          "structure_only": 0,
+          "unscored": 0
+        },
+        "pairs": []
+      },
+      "transferred_surface_observations": 0
+    },
+    "guarded": {
+      "local": {
+        "rover_b": {
+          "visible_object_views": 400,
+          "entity_object_views": 69,
+          "correct_pairs": 148,
+          "predicted_same_pairs": 204,
+          "true_same_pairs": 486,
+          "pair_precision": 0.7254901960784313,
+          "pair_recall": 0.3045267489711934,
+          "fragmented_objects": 6,
+          "ids_spanning_multiple_objects": 4
+        },
+        "rover_a": {
+          "visible_object_views": 327,
+          "entity_object_views": 38,
+          "correct_pairs": 80,
+          "predicted_same_pairs": 85,
+          "true_same_pairs": 539,
+          "pair_precision": 0.9411764705882353,
+          "pair_recall": 0.14842300556586271,
+          "fragmented_objects": 2,
+          "ids_spanning_multiple_objects": 2
+        }
+      },
+      "pooled_local": {
+        "correct_pairs": 228,
+        "predicted_same_pairs": 289,
+        "true_same_pairs": 1025,
+        "fragmented_objects": 8,
+        "ids_spanning_multiple_objects": 6,
+        "entity_object_views": 107,
+        "visible_object_views": 727,
+        "pair_precision": 0.7889273356401384,
+        "pair_recall": 0.2224390243902439
+      },
+      "shared": {
+        "correct_links": 0,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 1,
+        "effective_links": 1,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 5,
+        "recovered_shared_visible_objects": 0,
+        "recovered_names": [],
+        "objects_gained_vs_baseline": [],
+        "objects_lost_vs_baseline": []
+      },
+      "proposed_links": 0,
+      "currently_supported_pending": {
+        "same_object": 0,
+        "different": 0,
+        "structure_only": 0,
+        "unscored": 0
+      },
+      "total_links": 1,
+      "scored_local_groups": {
+        "counts": {
+          "same_object": 0,
+          "different": 0,
+          "structure_only": 0,
+          "unscored": 1
+        },
+        "pairs": [
+          {
+            "robot": "rover_b",
+            "source": [
+              "segment",
+              "100"
+            ],
+            "target_entity": "32",
+            "outcome": "unscored",
+            "truth": [
+              null,
+              null
+            ],
+            "labeled_captures": [
+              6,
+              6
+            ]
+          }
+        ]
+      },
+      "transferred_surface_observations": 6
+    }
+  }
+}

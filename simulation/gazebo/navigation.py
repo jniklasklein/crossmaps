@@ -22,6 +22,7 @@ import time
 
 from run import (ScopedLogBudget, apply_environment, environments, ros_python,
                  stop_owned, validate_simulation_config)
+import scan_tracking
 
 HERE = Path(__file__).resolve().parent
 DOMAINS = {"rover_a": 80, "rover_b": 81}
@@ -114,7 +115,7 @@ def dependency_check(python, *, slam_only=False):
                 raise RuntimeError(f"{name} must use simulation time")
     slam = yaml.safe_load((HERE / "slam_params.yaml").read_text())["slam_toolbox"]["ros__parameters"]
     if (slam.get("use_sim_time") is not True or slam.get("scan_topic") != "/scan" or slam.get("mode") != "mapping"
-            or slam.get("base_frame") != "base_footprint" or slam.get("odom_frame") != "odom"
+            or slam.get("base_frame") != scan_tracking.FRAME or slam.get("odom_frame") != "odom"
             or slam.get("map_frame") != "map" or slam.get("use_scan_matching") is not True or slam.get("map_file_name")):
         raise RuntimeError("Expected fresh online laser mapping from local /scan + odom on simulation time")
     return found

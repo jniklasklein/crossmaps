@@ -1,4 +1,5 @@
 import unittest
+from segment_overlay import mask_consensus_ids, measured_segment_display
 import numpy as np
 from segment_overlay import dense_display_ids, id_color, render_overlay
 
@@ -58,6 +59,33 @@ class OverlayTests(unittest.TestCase):
         out = render_overlay(ids, [], rgb, id_color)
         self.assertTrue(np.all(out.max(axis=2) >= 198))
         self.assertTrue(np.all(rgb == 0))
+
+
+def test_missing_boundary_cannot_transfer_a_neighbor_to_the_dominant_segment():
+    shape=(48,48)
+    left=np.zeros(shape,bool);left[:,:24]=True
+    right=~left;full=np.ones(shape,bool)
+    seeds=np.zeros(shape,np.int32)
+    seeds[2::4,2:24:4]=11;seeds[2::4,26::4]=22
+    split=[dict(mask=i,display_owner=s,segments=[s],reason='depth_consensus') for i,s in enumerate((11,22))]
+    merged=[dict(mask=0,display_owner=11,segments=[11,22],reason='multiple_supported_owners',display_provisional=True)]
+    previous,_=mask_consensus_ids(shape,[left,right],split,dominant=True)
+    old,_=mask_consensus_ids(shape,[full],merged,dominant=True)
+    new,unknown=measured_segment_display(shape,[full],merged,seeds,2)
+    assert np.count_nonzero((old!=previous)&(seeds>0))==72
+    assert np.array_equal(new[seeds>0],seeds[seeds>0])
+    assert (unknown==(new==0)).all()
+    # An unowned inner silhouette never borrows its enclosing surface.
+    child=np.zeros(shape,bool);child[14:26,14:26]=True
+    actual,_=measured_segment_display(shape,[full,child],merged,seeds,2)
+    assert np.array_equal(actual[child],seeds[child])
+
+
+def test_raw_observations_win_over_pure_mask_guess_but_retired_seeds_are_hidden():
+    shape=(8,8);mask=np.ones(shape,bool);seeds=np.zeros(shape,np.int32);seeds[1,2]=3;seeds[6,7]=4
+    raw=[dict(mask=0,display_owner=1,segments=[1],reason='depth_consensus')]
+    out,_=measured_segment_display(shape,[mask],raw,seeds,0,map_id=lambda s:None if s==4 else s)
+    assert out[1,2]==3 and out[6,7]==1 and out[0,0]==1
 
 
 if __name__ == '__main__':

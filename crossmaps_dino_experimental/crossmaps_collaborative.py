@@ -7,8 +7,9 @@ python3 crossmaps_dino_experimental/crossmaps_collaborative.py --config ...json
 from __future__ import annotations
 
 import argparse
-from collections import deque
+from collections import OrderedDict, deque
 from copy import deepcopy
+import hashlib
 import importlib.util
 import json
 import multiprocessing as mp
@@ -27,6 +28,12 @@ import numpy as np
 from collab_backend import Backend, revision_summary
 from collab_config import CLIP_PRESETS, ROOT, configure_shared_clip, load_config, owned_run_directory
 from collab_dashboard import CollaborativeDashboard
+from collab_clip_query import (TextQueryEncoder, QueryUnavailable, camera_entities, camera_heatmap,
+                               effective_space, request_fields)
+from collab_entity_report import attach_entity_score
+from collab_shared_ids import effective_groups, shared_camera_ids, shared_identity_counts
+from collab_scene_graph import attach_scene_geometry, build_scene_graph
+from collab_shared_projection import projection_from_keyframe, render_shared_projection_with_ids
 from collab_log_budget import ScopedLogBudget
 from collab_runtime import FairLatestScheduler, CycleTiming
 from collab_transport import require_compressed_transport, run_adapter
@@ -73,6 +80,19 @@ class FleetApplication:
         self.telemetry = {r['id']: dict(id=r['id'], robot_id=r['id'], domain=r['domain'],
             status='waiting_for_input', frame_age_s=None, observation_age_s=None) for r in config['robots']}
         self.images = {}
+        # At most one source projection and one rendered shared JPEG per rover;
+        # no overlay is written to the recording. The live projection lives in
+        # the perception fleet; demo/replay use measured keyframe support.
+        self._source_projections = {}
+        self._shared_jpegs = {}
+        self._shared_graph_source = self._shared_scope = None
+        self._shared_tables = {}
+        self._scene_export_lock = threading.Lock()
+        self._scene_overlay_export = None
+        self._scene_export = None
+        self._query_encoder = TextQueryEncoder()  # does not initialize or download any model
+        self._query_lock = threading.Lock()
+        self._query_tiles = OrderedDict()  # <= 4 sets of 15 image vectors, no RGB or prompt history
         self.events = deque(maxlen=40)
         self.stop_event = threading.Event()
         self.context = None
@@ -84,6 +104,9 @@ class FleetApplication:
         self.dashboard = CollaborativeDashboard(self.snapshot, self.command, self._image_response,
                                                 identity_provider=self.identity_inspection,
                                                 witness_provider=self.witness_image,
+                                                scene_graph_provider=self.scene_graph,
+                                                scene_overlay_provider=lambda:self.scene_graph(overlay=True),
+                                                text_query_provider=self.text_query,
                                                 **config['dashboard'])
         self.active_robot = None
         self.active_since = None
@@ -105,8 +128,12 @@ class FleetApplication:
             for source in self.cached.get('robots', []):
                 self.telemetry.setdefault(source['robot_id'], {}).update(
                     session_id=source['session_id'], status='recorded')
-            for frame in self.backend.keyframes.values():
-                robot = frame['robot_id']
+                robot=source['robot_id']
+                keys=self.backend.sessions[source['source_id']]['keyframe_ids']
+                if not keys:
+                    continue
+                frame=self.backend.keyframes[keys[-1]]
+                self._source_projections[robot]=projection_from_keyframe(frame,self.started)
                 ok, image = cv2.imencode('.jpg', frame['rgb'])
                 if ok:
                     self.images[(robot, 'rgb')] = (image.tobytes(), self.started)
@@ -211,6 +238,8 @@ class FleetApplication:
                     with self.state_lock:
                         self.cached = snapshot
             finished = time.monotonic()
+            demo_projection=(projection_from_keyframe(enriched,observation['received_monotonic'])
+                             if self.demo and not preview_only and enriched.get('integration_allowed',True) else None)
             with self.state_lock:
                 self.timing[robot].add(finished-started, inference_elapsed,
                                       finished-observation['received_monotonic'])
@@ -234,6 +263,8 @@ class FleetApplication:
                     counts=dict(masks=enriched.get('mask_count'), segments=enriched.get('segment_count'),
                                 entities=enriched.get('entity_count')))
                 if self.demo:
+                    if allowed:
+                        self._source_projections[robot]=demo_projection
                     for view, bgr in enriched.get('demo_images', {}).items():
                         ok, image = cv2.imencode('.jpg', bgr)
                         if ok:
@@ -381,6 +412,7 @@ class FleetApplication:
             indexed = {r['robot_id']: r for r in snapshot.get('robots', [])}
             replaced = set()
             robots = []
+            identity_tables = {}
             for settings in self.config['robots']:
                 robot = settings['id']
                 data = dict(indexed.get(robot, {}))
@@ -392,6 +424,9 @@ class FleetApplication:
                                 T_world_local=None, T_world_camera=None, trajectory=None, keyframes=0, submaps=0,
                                 mapping_status='new_session_pending')
                 data.update(deepcopy(self.telemetry[robot]))
+                table, data['shared_entity_revision'] = self._shared_table_locked(robot)
+                if data.get('session_id'):
+                    identity_tables[robot] = table
                 advanced = data.get('health', {}).get('rgb_advanced_monotonic', data.get('last_frame_monotonic'))
                 data['frame_age_s'] = None if advanced is None else round(now-advanced, 2)
                 data['observation_age_s'] = None if 'last_processed_monotonic' not in data else round(now-data['last_processed_monotonic'], 2)
@@ -406,6 +441,10 @@ class FleetApplication:
                 data['timing'] = self.timing[robot].snapshot()
                 data['timing_ms'] = data['timing']
                 data['image_age_s'] = {view: round(now-stamp, 2) for (source, view), (_, stamp) in self.images.items() if source == robot}
+                frame=self._source_projections.get(robot)
+                if frame is not None and frame.session_id==data.get('session_id'):
+                    data['image_age_s']['shared_entity']=round(max(0.,now-frame.received_monotonic),2)
+                    if self.replay:data['recorded_ownership_kind']=frame.evidence_kind
                 sim_clock = data.get('health', {}).get('simulation_clock_status')
                 if (self.config['input'].get('use_sim_time', False) and sim_clock in
                         ('waiting_for_clock', 'paused_or_stalled', 'reset_restart_required') and
@@ -449,8 +488,11 @@ class FleetApplication:
                 uptime_s=round(now-self.started, 1), timing=self.total_timing.snapshot(),
                 active_robot=self.active_robot,
                 processing_age_s=None if self.active_since is None else round(now-self.active_since, 1))
+            snapshot['shared_identity_counts'] = (shared_identity_counts(identity_tables)
+                if identity_tables and not self.map_reset_error else None)
             snapshot['events'] = (snapshot.get('events', [])+list(self.events))[-80:]
             snapshot['simulation_evaluation'] = deepcopy(self.evaluation_snapshot)
+            attach_entity_score(snapshot['simulation_evaluation'], self.run_dir / 'evidence')
         scheduler = self.scheduler.snapshot()
         fleet_health = self.fleet.health() if self.fleet and not self.map_reset_error else {}
         for data in snapshot['robots']:
@@ -474,9 +516,53 @@ class FleetApplication:
         response = self._image_response(robot, view)
         return response[:2] if response is not None else None
 
+    def _shared_table_locked(self, robot):
+        """Caller holds state_lock. Never take the backend/inference lock to serve cameras."""
+        sessions={r:t.get('session_id') for r,t in self.telemetry.items()}
+        scope=(self.map_generation,tuple(sorted(sessions.items())))
+        if self._shared_graph_source is not self.cached or self._shared_scope!=scope:
+            self._shared_graph_source,self._shared_scope=self.cached,scope
+            self._shared_tables.clear()
+        if robot not in self._shared_tables:
+            ids=shared_camera_ids(self.cached,robot,sessions.get(robot),sessions)
+            token=json.dumps([scope,robot,sorted(ids.items())],separators=(',',':')).encode()
+            self._shared_tables[robot]=(ids,hashlib.sha256(token).hexdigest()[:32])
+        return self._shared_tables[robot]
+
+    def _shared_image(self,robot):
+        for _ in range(2):  # A concurrent operator unlink must win over an in-flight render.
+            with self.state_lock:
+                session=self.telemetry[robot].get('session_id')
+                if not session or self.map_reset_error or self._simulation_reset_blocked(robot):
+                    return None
+                frame=self._source_projections.get(robot)
+                if self.fleet is not None and not (self.demo or self.replay):
+                    frame=self.fleet.shared_projection(robot,session)
+                if (frame is None or frame.robot_id!=robot or frame.session_id!=session or
+                        frame.received_monotonic<self.map_epoch_started):
+                    return None
+                ids,revision=self._shared_table_locked(robot)
+                def response(rendered):
+                    data,visible,truncated=rendered
+                    age=None if self.replay else max(0.,time.monotonic()-frame.received_monotonic)
+                    return data,'image/jpeg',age,revision,visible,truncated
+                cached=self._shared_jpegs.get(robot)
+                if cached and cached[0] is frame and cached[1]==revision:
+                    return response(cached[2])
+            rendered=render_shared_projection_with_ids(frame,ids)
+            with self.state_lock:
+                if (self.map_reset_error or self._simulation_reset_blocked(robot)
+                        or self._shared_table_locked(robot)[1]!=revision):
+                    continue
+                self._shared_jpegs[robot]=(frame,revision,rendered)
+                return response(rendered)
+        return None
+
     def _image_response(self, robot, view):
         if robot not in self.telemetry:
             return None
+        if view=='shared_entity':
+            return self._shared_image(robot)
         if self.map_reset_error and view not in ('rgb', 'depth'):
             return None
         with self.state_lock:
@@ -487,6 +573,152 @@ class FleetApplication:
         if result is None:
             return None
         return (result[0], 'image/jpeg', None if self.replay else max(0., time.monotonic() - result[1]))
+
+    def text_query(self, request):
+        text,robot,mode=request_fields(request,self.telemetry)
+        if self.demo:
+            raise QueryUnavailable('Synthetic demo: no real CLIP features. Use a recording or live run.')
+        if not self._query_lock.acquire(blocking=False):
+            raise QueryUnavailable('Another text query is running. Retry when it finishes.')
+        try:
+            with self.backend_lock,self.state_lock:
+                backend=self.backend
+                sessions={r:t['session_id'] for r,t in self.telemetry.items() if t.get('session_id')}
+                if self.map_reset_error or not sessions or (robot!='map' and robot not in sessions):
+                    raise QueryUnavailable('No current source session or map for the requested query.')
+                sources=sorted(sessions) if robot=='map' else [robot]
+                if any(self._simulation_reset_blocked(r) for r in sources):
+                    raise QueryUnavailable('Simulation clock reset; start a fresh map before querying.')
+                spaces={r:effective_space(self.config,r) for r in sources}
+                model_key=spaces[sources[0]][0]
+                if any(row[0]!=model_key for row in spaces.values()):
+                    raise QueryUnavailable('Source encoders are incompatible; no cross-model search.')
+                generation,revision=self.map_generation,backend.revision
+                frames=[f for f in backend.keyframes.values() if f['robot_id'] in spaces
+                        and sessions[f['robot_id']]==f['session_id']]
+                if robot!='map' and frames:frames=[max(frames,key=lambda f:f['stamp_ns'])]
+                if not frames:raise QueryUnavailable('No retained capture in the current session.')
+                if any(f['feature_space_id']!=spaces[f['robot_id']][1] for f in frames):
+                    raise QueryUnavailable('Saved visual feature signature does not match the configured encoder. Cannot compare safely.')
+                needs_owners=robot=='map' or mode=='entities'
+                state=backend.scene_inputs() if needs_owners else None
+                tables={r:shared_camera_ids(state,r,sessions[r],sessions) for r in sources} if needs_owners else {}
+                poses={}
+                if robot=='map':
+                    _,poses=self._text_query_poses(backend,frames)
+                    frames=[f for f in frames if f['id'] in poses]
+                    if not frames:raise QueryUnavailable('No confirmed map poses for the measured entities.')
+                else:
+                    f=frames[0]
+                    age=None if self.replay else max(0.,time.monotonic()-float(f['received_monotonic']))
+                    if age is not None and age>30:
+                        raise QueryUnavailable('Latest retained camera capture is over 30 seconds old. Search the map or open a recorded replay instead.')
+            bundle=self._query_encoder.bundle(model_key,self.fleet,self.replay)
+            v=self._query_encoder.text(bundle,text)
+            if robot=='map':
+                from collab_map_text_query import score_map_query
+                result=score_map_query(frames,poses,tables,v,mode)
+            elif mode=='heatmap':
+                # Source-only features: repeated phrases on the same immutable image
+                # don't run another image-model pass or pause live mapping again.
+                tile_key=(generation,robot,sessions[robot],f['id'],f['stamp_ns'],model_key)
+                def tiles(patches):
+                    if tile_key not in self._query_tiles:
+                        self._query_tiles[tile_key]=self._query_encoder.images(bundle,patches)
+                        if len(self._query_tiles)>4:self._query_tiles.popitem(last=False)
+                    self._query_tiles.move_to_end(tile_key)
+                    return self._query_tiles[tile_key]
+                result=camera_heatmap(f['rgb'],v,tiles)
+            else:
+                result=camera_entities(f,projection_from_keyframe(f,time.monotonic()),v,tables[robot])
+            # Never send a stale label or pose after an unlink/reset/session swap
+            # while the text tower was warming up. New captures alone need not
+            # invalidate a timestamped snapshot if its measurements are unchanged.
+            with self.backend_lock,self.state_lock:
+                now_sessions={r:t['session_id'] for r,t in self.telemetry.items() if t.get('session_id')}
+                if (self.backend is not backend or self.map_generation!=generation or self.map_reset_error
+                        or now_sessions!=sessions or any(self._simulation_reset_blocked(r) for r in sources)
+                        or any(backend.keyframes.get(k['id']) is not k for k in frames)):
+                    raise QueryUnavailable('Source or identity graph changed during search; retry.')
+                if needs_owners:
+                    now=backend.scene_inputs()
+                    if any(shared_camera_ids(now,r,sessions[r],sessions)!=tables[r] for r in sources):
+                        raise QueryUnavailable('Source or identity graph changed during search; retry.')
+                if robot=='map':
+                    _,current=self._text_query_poses(backend,frames)
+                    if poses.keys()!=current.keys() or any(not np.allclose(p,current[k],rtol=0,atol=1e-7) for k,p in poses.items()):
+                        raise QueryUnavailable('Map alignment changed during search; retry.')
+                else:
+                    age=None if self.replay else max(0.,time.monotonic()-float(f['received_monotonic']))
+                    if age is not None and age>30:raise QueryUnavailable('Camera capture is now stale. Retry on a fresh capture.')
+                    result.update(capture_id=f['id'],session_id=f['session_id'],age_s=age,stamp_ns=str(f.get('rgb_stamp_ns') or f['stamp_ns']))
+            result.setdefault('capture_count',len(frames))
+            return dict(result,ok=True,text=text,robot=robot,mode=mode,model='/'.join(model_key),recorded=self.replay,
+                        revision=revision,generation=generation,retained_capture_count=len(frames),confidence_guided=False)
+        finally:
+            self._query_lock.release()
+
+    @staticmethod
+    def _text_query_poses(backend,frames):
+        aligned={(r['robot_id'],r['session_id']) for r in backend.scene_inputs()['robots']
+                 if r.get('aligned') and r.get('alignment_state')=='confirmed'}
+        poses={f['id']:sm['T_world_submap'] @ f['T_submap_camera'] for f in frames
+               if (f['robot_id'],f['session_id']) in aligned and (sm:=backend.submaps.get(f['submap_id'])) and sm['aligned']}
+        return aligned,poses
+
+    def scene_graph(self, *, overlay=False):
+        """Build only on inspection. Don't block the mapper while counting co-observations."""
+        if not self._scene_export_lock.acquire(blocking=False):
+            return None
+        try:
+            with self.backend_lock, self.state_lock:
+                if self.map_reset_error:
+                    return None
+                backend = self.backend
+                identity_epoch = backend._entity_cache
+                generation, revision = self.map_generation, backend.revision
+                sessions = {r:t['session_id'] for r,t in self.telemetry.items() if t.get('session_id')}
+                key = (generation, revision, tuple(sorted(sessions.items())))
+                cached = self._scene_overlay_export if overlay else self._scene_export
+                if cached and cached[0] == key:
+                    return cached[1]
+                # Freeze current poses/factors under lock. Capture arrays are
+                # immutable; photometric checks run outside the coordinator lock.
+                frames = [{k:f[k] for k in ('id','robot_id','session_id','stamp_ns','surfaces','T_local_camera',
+                                            'rgb','depth','K','feature_space_id') if k in f}
+                          for f in backend.keyframes.values()]
+                factors = [dict(e) for e in backend.constraints.values() if e.get('kind')=='loop']
+                state = backend.scene_inputs()
+                groups = effective_groups(state, sessions)
+                aligned = {(r['robot_id'],r['session_id']) for r in state['robots']
+                           if r['aligned'] and r['alignment_state']=='confirmed'}
+                poses = {f['id']:sm['T_world_submap'] @ f['T_submap_camera'] for f in backend.keyframes.values()
+                         if (f['robot_id'],f['session_id']) in aligned and (sm:=backend.submaps[f['submap_id']])['aligned']}
+                repairs = list(backend.scene_local_equivalences)
+                extend_shared = not backend.config['shadow_mode']
+                blocked, registry = set(backend.entity_exclusions), dict(backend.entity_registry)
+            graph = build_scene_graph(frames, sessions, groups, registry, local_equivalences=repairs,
+                                      blocked_links=blocked, revision=revision, generation=generation, extend_shared=extend_shared)
+            attach_scene_geometry(graph,frames,poses)
+            if overlay:
+                # Never rerun the dense patch matcher just to paint dots on a map.
+                graph = {k: graph[k] for k in ('schema','generation','revision','sessions','nodes','edges')}
+                graph['nodes']=[{k:n[k] for k in ('id','scope','members','capture_count','measured_geometry') if k in n} for n in graph['nodes']]
+                graph['edges']=[{k:e[k] for k in ('source','target','type','capture_count')} for e in graph['edges']]
+            else:
+                from collab_surface_correspondence import surface_correspondences
+                graph['surface_correspondences'] = surface_correspondences(frames,poses,sessions,factors=factors,
+                                                     excluded=blocked,enabled=extend_shared)
+            with self.backend_lock, self.state_lock:
+                now = {r:t['session_id'] for r,t in self.telemetry.items() if t.get('session_id')}
+                if (self.map_generation != generation or now != sessions or self.map_reset_error or
+                        backend is not self.backend or backend._entity_cache is not identity_epoch or backend.revision!=revision):
+                    return None
+                if overlay:self._scene_overlay_export = (key, graph)
+                else:self._scene_export = (key, graph)
+                return graph
+        finally:
+            self._scene_export_lock.release()
 
     def identity_inspection(self, link):
         with self.backend_lock:
@@ -575,6 +807,8 @@ class FleetApplication:
                             state.pop(key, None)
                         state['status'] = 'waiting_for_input'
                     self.images = {key: value for key, value in self.images.items() if key[1] in ('rgb', 'depth')}
+                    self._source_projections.clear()
+                    self._shared_jpegs.clear()
                 warnings = [result['warning']] if result.get('warning') else []
                 try:
                     if self.fleet:

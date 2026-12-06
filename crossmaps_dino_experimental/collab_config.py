@@ -19,7 +19,7 @@ DEFAULT_CONFIG = {
         "tf_timeout_s": 0.08, "tf_wait_budget_s": 6.0, "qos_depth": 5, "max_pixels": 2073600,
         "min_depth_m": 0.2, "max_depth_m": 8.0,
     },
-    "perception": {"parameters": {
+    "perception": {"record_part_mask_pairs": False, "record_capture_dino": False, "record_camera_ownership": False, "rgbd_detail_regions": 0, "source_mask_tracks": False, "local_surface_boundaries": False, "compact_reacquisition": False, "parameters": {
         # Preserve the meaning of older partial configs. Only the packaged
         # fresh-run profile opts into the MobileCLIP2 trial.
         "esam_variant": "vitt", **CLIP_PRESETS["vit-l-14"], "dinov2_model_name": "dinov2_vits14",
@@ -106,6 +106,12 @@ def validate_config(config):
             raise ValueError(f'{section} must be an object')
         if section != 'backend' and set(config[section])-set(DEFAULT_CONFIG[section]):
             raise ValueError(f'unknown fields in {section}')
+    for name in ('record_part_mask_pairs', 'record_capture_dino','record_camera_ownership','source_mask_tracks','local_surface_boundaries','compact_reacquisition'):
+        if type(config['perception'][name]) is not bool:
+            raise ValueError(f'perception.{name} must be boolean')
+    budget = config['perception']['rgbd_detail_regions']
+    if type(budget) is not int or not 0 <= budget <= 12:
+        raise ValueError('perception.rgbd_detail_regions must be an integer between 0 and 12')
     for name, bounds in {'max_total_bytes': (1024**2, 64 * 1024**3),
                          'min_free_bytes': (0, 64 * 1024**3), 'max_runs': (1, 100)}.items():
         value = config['storage'][name]

@@ -70,6 +70,29 @@ class StorageApplicationTests(unittest.TestCase):
         self.assertIsNotNone(rows['rover_b']['local_map_update_age_s'])
         self.assertEqual(rows['rover_b']['mapping_status'], 'capacity_reached')
 
+    def test_scene_export_tracks_current_adapter_epoch_and_map_reset(self):
+        self.ingest()
+        original=self.app.scene_graph()
+        self.assertEqual(original['coverage']['retained_captures'],2)
+        self.assertIs(original,self.app.scene_graph())  # no rebuild on HTTP polls
+        compact=self.app.scene_graph(overlay=True)
+        self.assertIs(compact,self.app.scene_graph(overlay=True))
+        self.assertEqual([(n['id'],n.get('measured_geometry')) for n in compact['nodes']],
+                         [(n['id'],n.get('measured_geometry')) for n in original['nodes']])
+        self.assertNotIn('surface_correspondences',compact)
+        native={m['robot_id'] for n in original['nodes'] for m in n['members']}
+        self.assertEqual(native, {'rover_a','rover_b'})
+        self.app.telemetry['rover_b']['session_id']='replacement-before-first-pose'
+        graph=self.app.scene_graph()
+        self.assertEqual(graph['coverage']['retained_captures'],1)
+        self.assertTrue(all(m['robot_id']=='rover_a' for n in graph['nodes'] for m in n['members']))
+        self.assertFalse(any(n['scope']=='shared' for n in graph['nodes']))
+        self.app.command({'action':'confirm_storage','token':self.prepare_reset()['token']})
+        empty=self.app.scene_graph()
+        self.assertNotEqual(empty['generation'],original['generation'])
+        self.assertEqual(empty['nodes'],[])
+        self.assertEqual(self.app.scene_graph(overlay=True)['nodes'],[])
+
     def test_only_explicit_selected_inactive_recording_is_deleted(self):
         for name in ('old', 'keep'):
             with StorageManager(self.root, self.root / name, min_free_bytes=0):

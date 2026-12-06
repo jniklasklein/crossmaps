@@ -20,7 +20,7 @@ LANDMARKS = {
     "tile_atrium": ("Tiled winter garden", (.05, 7.38, .48)),
 }
 FURNISHINGS = ("original", "detailed")
-ROUTE_VARIANTS = ("single-view", "two-view", "parallel-view")
+ROUTE_VARIANTS = ("single-view", "two-view", "parallel-view", "atrium-revisit")
 
 
 def itinerary(route_variant="two-view"):
@@ -35,7 +35,7 @@ def itinerary(route_variant="two-view"):
         def face(point):
             x,y=point
             return x,y,math.atan2(target[1]-y,target[0]-x)
-        if route_variant == "parallel-view":
+        if route_variant in ("parallel-view","atrium-revisit"):
             # Side-by-side at the three galleries. Exact same landmark / dwell
             # as the wide-baseline course; the estimator gets no route hint.
             # Leave a physical gap even if one rover reaches a turn early.
@@ -77,6 +77,17 @@ def itinerary(route_variant="two-view"):
                                   [setback("rover_a")], [setback("rover_b")],
                                   opportunity="unscored_shared_approach"))
         expanded.append(stop)
+    if route_variant == "atrium-revisit":
+        # The entire standard parallel-view route is an unchanged prefix.
+        # Two distinct away positions, rather than treating a long parked
+        # hold as multiple observations. Neither is a known negative: only
+        # independently validated captured camera views establish absence.
+        expanded.extend([
+            phase("atrium_face_away","transit",18,[(-.34,5.55,S)],[(.34,5.55,S)]),
+            phase("atrium_away_baseline","transit",18,[(-.48,4.74,S)],[(.48,4.74,S)]),
+            phase("atrium_return","rendezvous",30,
+                  [(-.56,5.42,math.atan2(7.-5.42,.56))],
+                  [(.56,5.42,math.atan2(7.-5.42,-.56))],place_id="tile_atrium")])
     return expanded
 
 
@@ -203,6 +214,8 @@ def _atrium(r):
 def build_maze(world,assets,materials,furnishings="detailed",route_variant="two-view"):
     if furnishings not in FURNISHINGS:
         raise ValueError("Unknown maze furnishing treatment")
+    if route_variant=="atrium-revisit" and furnishings!="detailed":
+        raise ValueError("Atrium revisit requires the detailed crate, watering can and pots")
     r=Room(world,assets,materials)
     scene=_node(world,"scene")
     _node(scene,"ambient",".56 .55 .53 1"); _node(scene,"background",".69 .73 .77 1")

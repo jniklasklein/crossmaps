@@ -112,8 +112,43 @@ class SurfaceTests(unittest.TestCase):
                                        2., .1, {2}, lambda *_: True)
         self.assertIsNone(decision[0]['winner'])
 
+    def test_unowned_split_fragment_requires_unique_recent_measured_surface(self):
+        self.commit(1,self.propose(1))
+        fragment=self.mask.copy()
+        fragment[:,35:]=False
+        def ask(z=0.,owners=None,compatible=lambda *_:True):
+            return self.memory.propose([fragment],np.zeros_like(self.owners) if owners is None else owners,
+                self.points+[0,0,z],self.uu,self.vv,2.,.1,{1,2},compatible)[0]
+        # The centroid shifted by ~30 cm and whole-silhouette IoU is <.4.
+        held=ask()
+        self.assertEqual((held.get('hold_basis'),held['winner']),('contained_measured_fragment',1))
+        self.assertIsNone(ask(.04)['winner'])       # occluder in front/behind
+        self.assertIsNone(ask(compatible=lambda *_:False)['winner'])
+        self.assertEqual(ask(owners=np.full_like(self.owners,2))['winner'],2)
+        self.memory.records[2]=copy.deepcopy(self.memory.records[1])
+        self.assertIsNone(ask()['winner'])          # two plausible old surfaces
+        del self.memory.records[2]
+        self.memory.commit(2,2.,[held],[fragment],{1,2})
+        self.assertEqual(self.memory.diagnostics()['measured_fragment_holds'],1)
+        self.assertIsNone(ask()['winner'])         # inferred name cannot seed another recovery
+
 
 class CorrectionTests(unittest.TestCase):
+    def test_competing_or_nonretained_repairs_reset_without_charging_an_owner(self):
+        votes = BoundaryOwnershipVotes(required=2)
+        key = (1, 2, 3)
+        propose = [(key, 2, 1)]
+        sizes = {1:30, 2:30, 3:30}
+        self.assertFalse(votes.update(1, propose, sizes))
+        # Even if only one of the destinations has free capacity, two masks
+        # claiming this point are not unambiguous evidence against the owner.
+        self.assertFalse(votes.update(2, propose + [(key, 2, 3)], sizes, retained_by_target={3:set()}))
+        self.assertFalse(votes.pending)
+        self.assertFalse(votes.update(3, propose, sizes, retained_by_target={1:set()}))
+        self.assertEqual(votes.losses[2], 0)
+        self.assertFalse(votes.update(4, propose, sizes))
+        self.assertEqual(votes.update(5, propose, sizes), propose)
+
     def test_repeated_votes_and_duplicate_protection(self):
         votes = BoundaryOwnershipVotes()
         proposal = [((0,0,0), 2, 1)]

@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "kind": "ground_truth_scene_graph_evaluation",
+  "run_id": "20261129-135930-25713",
+  "retained_captures": 106,
+  "cutoff_sha256": "a23b7f23ce3d9662b2303ead5c1fc02c068b97e8318f69acdd36ca23b40fd8a8",
+  "capture_order_sha256": "21409d61bd50d1e511a82313d5b3c6972a6c742166b0cc85704375f07b82854b",
+  "judge_sha256": "aadedf0ca18cb76a2b287a3f5f37196a1072881da717cce714b2978a1fd185a2",
+  "read_model_sha256": "2415461531b71a47fe744e59b8d491fc80ac965bd63084509a80347848abdb34",
+  "policy": {
+    "support": "sparse classified measured depth; named floors and walls included",
+    "visibility_policy": {
+      "stride": 4,
+      "min_visible_fraction": 0.00075,
+      "prominent_fraction": 0.005,
+      "min_known_points": 6,
+      "min_known_fraction": 0.5,
+      "min_majority": 0.7
+    },
+    "joint_relation": "co-observed, not spatial contact",
+    "node_naming": ">=2 other named/structure captures, >=70% majority",
+    "causal_scope": "raw direct local owners and actual post-capture native decisions only",
+    "terminal_scope": "route-end membership; relations only on retained production witnesses"
+  },
+  "local_at_capture": {
+    "rover_a": {
+      "visible_instance_views": 520,
+      "named_owned_views": 327,
+      "owned_view_coverage": 0.62885,
+      "views_with_multiple_ids": 162,
+      "owned_instances": 60,
+      "instances_with_multiple_ids": 47,
+      "ids_with_named_support": 209,
+      "ids_with_two_names_on_two_captures_each": 2,
+      "adjacent_owned_transitions": 229,
+      "adjacent_disjoint_ids": 15,
+      "reacquired_transitions": 38,
+      "reacquired_disjoint_ids": 24
+    },
+    "rover_b": {
+      "visible_instance_views": 537,
+      "named_owned_views": 351,
+      "owned_view_coverage": 0.65363,
+      "views_with_multiple_ids": 186,
+      "owned_instances": 65,
+      "instances_with_multiple_ids": 47,
+      "ids_with_named_support": 221,
+      "ids_with_two_names_on_two_captures_each": 2,
+      "adjacent_owned_transitions": 241,
+      "adjacent_disjoint_ids": 11,
+      "reacquired_transitions": 45,
+      "reacquired_disjoint_ids": 20
+    }
+  },
+  "shared_at_capture": {
+    "eligible_same_instance_cross_source_view_pairs": 6549,
+    "confirmed_same_id_view_pairs": 140,
+    "correct_view_pairs": 140,
+    "precision": 1.0,
+    "recall": 0.02138
+  },
+  "online_unavailable_reason": null,
+  "actual_scene_shared_at_capture": null,
+  "scene_history_unavailable_reason": "no_complete_scene_owner_history",
+  "prefix_replay": {
+    "local": {
+      "rover_a": {
+        "visible_instance_views": 520,
+        "named_owned_views": 327,
+        "owned_view_coverage": 0.62885,
+        "views_with_multiple_ids": 153,
+        "owned_instances": 60,
+        "instances_with_multiple_ids": 47,
+        "ids_with_named_support": 209,
+        "ids_with_two_names_on_two_captures_each": 2,
+        "adjacent_owned_transitions": 229,
+        "adjacent_disjoint_ids": 15,
+        "reacquired_transitions": 38,
+        "reacquired_disjoint_ids": 24
+      },
+      "rover_b": {
+        "visible_instance_views": 537,
+        "named_owned_views": 351,
+        "owned_view_coverage": 0.65363,
+        "views_with_multiple_ids": 163,
+        "owned_instances": 65,
+        "instances_with_multiple_ids": 47,
+        "ids_with_named_support": 221,
+        "ids_with_two_names_on_two_captures_each": 2,
+        "adjacent_owned_transitions": 241,
+        "adjacent_disjoint_ids": 11,
+        "reacquired_transitions": 45,
+        "reacquired_disjoint_ids": 20
+      }
+    },
+    "shared": {
+      "eligible_same_instance_cross_source_view_pairs": 6549,
+      "confirmed_same_id_view_pairs": 146,
+      "correct_view_pairs": 146,
+      "precision": 1.0,
+      "recall": 0.02229
+    },
+    "paired_transitions": {
+      "by_role": {
+        "floor": {
+          "adjacent_pairs": 92,
+          "adjacent_raw_disjoint": 3,
+          "adjacent_repaired_disjoint": 3,
+          "after_gap_pairs": 5,
+          "after_gap_raw_disjoint": 5,
+          "after_gap_repaired_disjoint": 5
+        },
+        "furnishings": {
+          "adjacent_pairs": 267,
+          "adjacent_raw_disjoint": 8,
+          "adjacent_repaired_disjoint": 8,
+          "after_gap_pairs": 34,
+          "after_gap_raw_disjoint": 20,
+          "after_gap_repaired_disjoint": 20
+        },
+        "walls": {
+          "adjacent_pairs": 111,
+          "adjacent_raw_disjoint": 15,
+          "adjacent_repaired_disjoint": 15,
+          "after_gap_pairs": 44,
+          "after_gap_raw_disjoint": 19,
+          "after_gap_repaired_disjoint": 19
+        }
+      },
+      "atrium": {
+        "tile_atrium/bench": {
+          "adjacent_pairs": 6,
+          "adjacent_raw_disjoint": 2,
+          "adjacent_repaired_disjoint": 2,
+          "after_gap_pairs": 2,
+          "after_gap_raw_disjoint": 2,
+          "after_gap_repaired_disjoint": 2
+        },
+        "tile_atrium/potting_crate": {
+          "adjacent_pairs": 9,
+          "adjacent_raw_disjoint": 0,
+          "adjacent_repaired_disjoint": 0,
+          "after_gap_pairs": 2,
+          "after_gap_raw_disjoint": 1,
+          "after_gap_repaired_disjoint": 1
+        },
+        "tile_atrium/terracotta_0": {
+          "adjacent_pairs": 5,
+          "adjacent_raw_disjoint": 0,
+          "adjacent_repaired_disjoint": 0
+        },
+        "tile_atrium/terracotta_1": {
+          "adjacent_pairs": 6,
+          "adjacent_raw_disjoint": 0,
+          "adjacent_repaired_disjoint": 0
+        },
+        "tile_atrium/terracotta_2": {
+          "adjacent_pairs": 3,
+          "adjacent_raw_disjoint": 0,
+          "adjacent_repaired_disjoint": 0
+        },
+        "tile_atrium/watering_can": {
+          "adjacent_pairs": 10,
+          "adjacent_raw_disjoint": 0,
+          "adjacent_repaired_disjoint": 0,
+          "after_gap_pairs": 1,
+          "after_gap_raw_disjoint": 0,
+          "after_gap_repaired_disjoint": 0
+        }
+      },
+      "gained_adjacent": [],
+      "regressed_adjacent": [],
+      "gained_adjacent_count": 0,
+      "regressed_adjacent_count": 0,
+      "coverage_changed": {}
+    }
+  },
+  "graph_budgets": {
+    "retained_captures": 106,
+    "measured_members": 525,
+    "shared_nodes": 23,
+    "relation_owner_limit": 40,
+    "clipped_captures": 16,
+    "edges_omitted": 1749,
+    "witness_sample_limit": 8
+  },
+  "terminal_scene_graph": {
+    "nodes": 502,
+    "shared_nodes_by_two_source_agreement": {
+      "correct": 20,
+      "wrong": 0,
+      "unscored": 3
+    },
+    "confirmed_distinct_instances": 19,
+    "jointly_visible_instances": 65,
+    "duplicate_shared_nodes": 1,
+    "confirmed_furnishings": [
+      "reading_nook/book_0_10",
+      "reading_nook/book_0_4",
+      "reading_nook/book_0_9",
+      "reading_nook/book_1_2",
+      "reading_nook/book_1_4",
+      "reading_nook/book_1_5",
+      "reading_nook/book_1_6",
+      "reading_nook/book_1_7",
+      "reading_nook/book_1_8",
+      "reading_nook/book_1_9",
+      "reading_nook/bookcase",
+      "reading_nook/lamp",
+      "tile_atrium/terracotta_1",
+      "tile_atrium/watering_can"
+    ],
+    "source_alias_pairs": {
+      "correct": 0,
+      "wrong": 0,
+      "unscored": 0
+    },
+    "same_view_node_collisions": {
+      "count": 0,
+      "examples": []
+    },
+    "atrium_distinct_supported_ids": {
+      "tile_atrium/bench": [],
+      "tile_atrium/potting_crate": [],
+      "tile_atrium/terracotta_0": [],
+      "tile_atrium/terracotta_1": [
+        "9c36b2806c7235e0fe16"
+      ],
+      "tile_atrium/terracotta_2": [],
+      "tile_atrium/watering_can": [
+        "116b22ecdd91fd675d63",
+        "fd7c0e2a79fd913ad25b"
+      ]
+    },
+    "source_continuity_in_terminal_graph": {
+      "rover_a": {
+        "visible_instance_views": 520,
+        "named_owned_views": 327,
+        "owned_view_coverage": 0.62885,
+        "views_with_multiple_ids": 162,
+        "owned_instances": 60,
+        "instances_with_multiple_ids": 47,
+        "ids_with_named_support": 209,
+        "ids_with_two_names_on_two_captures_each": 2,
+        "adjacent_owned_transitions": 229,
+        "adjacent_disjoint_ids": 15,
+        "reacquired_transitions": 38,
+        "reacquired_disjoint_ids": 24
+      },
+      "rover_b": {
+        "visible_instance_views": 537,
+        "named_owned_views": 351,
+        "owned_view_coverage": 0.65363,
+        "views_with_multiple_ids": 186,
+        "owned_instances": 65,
+        "instances_with_multiple_ids": 47,
+        "ids_with_named_support": 221,
+        "ids_with_two_names_on_two_captures_each": 2,
+        "adjacent_owned_transitions": 241,
+        "adjacent_disjoint_ids": 11,
+        "reacquired_transitions": 45,
+        "reacquired_disjoint_ids": 20
+      }
+    },
+    "co_observed": {
+      "emitted_edges": 4096,
+      "supported_edges": 1855,
+      "contradicted_edges": 212,
+      "insufficient_evidence_edges": 2029,
+      "precision_on_adjudicated": 0.89744,
+      "supported_fraction_of_all": 0.45288,
+      "distinct_true_pairs_recovered": 431,
+      "eligible_truth_pairs": 872,
+      "distinct_pair_recall": 0.49427,
+      "duplicate_supported_edges": 1424
+    }
+  },
+  "repaired_graph_budgets": {
+    "retained_captures": 106,
+    "measured_members": 525,
+    "shared_nodes": 23,
+    "relation_owner_limit": 40,
+    "clipped_captures": 8,
+    "edges_omitted": 1201,
+    "witness_sample_limit": 8
+  },
+  "terminal_repaired_scene_graph": {
+    "nodes": 474,
+    "shared_nodes_by_two_source_agreement": {
+      "correct": 20,
+      "wrong": 0,
+      "unscored": 3
+    },
+    "confirmed_distinct_instances": 19,
+    "jointly_visible_instances": 65,
+    "duplicate_shared_nodes": 1,
+    "confirmed_furnishings": [
+      "reading_nook/book_0_10",
+      "reading_nook/book_0_4",
+      "reading_nook/book_0_9",
+      "reading_nook/book_1_2",
+      "reading_nook/book_1_4",
+      "reading_nook/book_1_5",
+      "reading_nook/book_1_6",
+      "reading_nook/book_1_7",
+      "reading_nook/book_1_8",
+      "reading_nook/book_1_9",
+      "reading_nook/bookcase",
+      "reading_nook/lamp",
+      "tile_atrium/terracotta_1",
+      "tile_atrium/watering_can"
+    ],
+    "source_alias_pairs": {
+      "correct": 24,
+      "wrong": 0,
+      "unscored": 4
+    },
+    "same_view_node_collisions": {
+      "count": 0,
+      "examples": []
+    },
+    "atrium_distinct_supported_ids": {
+      "tile_atrium/bench": [],
+      "tile_atrium/potting_crate": [],
+      "tile_atrium/terracotta_0": [],
+      "tile_atrium/terracotta_1": [
+        "9c36b2806c7235e0fe16"
+      ],
+      "tile_atrium/terracotta_2": [],
+      "tile_atrium/watering_can": [
+        "116b22ecdd91fd675d63",
+        "fd7c0e2a79fd913ad25b"
+      ]
+    },
+    "source_continuity_in_terminal_graph": {
+      "rover_a": {
+        "visible_instance_views": 520,
+        "named_owned_views": 327,
+        "owned_view_coverage": 0.62885,
+        "views_with_multiple_ids": 150,
+        "owned_instances": 60,
+        "instances_with_multiple_ids": 46,
+        "ids_with_named_support": 197,
+        "ids_with_two_names_on_two_captures_each": 2,
+        "adjacent_owned_transitions": 229,
+        "adjacent_disjoint_ids": 15,
+        "reacquired_transitions": 38,
+        "reacquired_disjoint_ids": 24
+      },
+      "rover_b": {
+        "visible_instance_views": 537,
+        "named_owned_views": 351,
+        "owned_view_coverage": 0.65363,
+        "views_with_multiple_ids": 155,
+        "owned_instances": 65,
+        "instances_with_multiple_ids": 41,
+        "ids_with_named_support": 208,
+        "ids_with_two_names_on_two_captures_each": 2,
+        "adjacent_owned_transitions": 241,
+        "adjacent_disjoint_ids": 11,
+        "reacquired_transitions": 45,
+        "reacquired_disjoint_ids": 20
+      }
+    },
+    "co_observed": {
+      "emitted_edges": 4096,
+      "supported_edges": 1605,
+      "contradicted_edges": 173,
+      "insufficient_evidence_edges": 2318,
+      "precision_on_adjudicated": 0.9027,
+      "supported_fraction_of_all": 0.39185,
+      "distinct_true_pairs_recovered": 440,
+      "eligible_truth_pairs": 872,
+      "distinct_pair_recall": 0.50459,
+      "duplicate_supported_edges": 1165
+    }
+  },
+  "atrium_revisit": null,
+  "reversible_source_repairs": {
+    "applied": 28,
+    "pending": 0
+  }
+}

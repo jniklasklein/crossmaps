@@ -77,6 +77,14 @@ class CompareTests(unittest.TestCase):
         self.assertIn('perspective_checks, witness_search vary',show(report))
         self.assertFalse(report['trials'][0]['perspective_checks'])
 
+    def test_entity_view_diversity_is_a_distinct_pairing_factor(self):
+        a,b=fixture('before'),fixture('after')
+        b['benchmark']['experiment'].update(entity_view_diversity=True,witness_search=True)
+        report=compare([self.save('before',a),self.save('after',b)])
+        self.assertIn('witness_search, entity_view_diversity vary',show(report))
+        self.assertFalse(report['trials'][0]['entity_view_diversity'])  # historical arm
+        self.assertIn('entity view diversity True',show(report))
+
     def test_maze_pose_ab_is_one_treatment_and_displays_turn_errors(self):
         f=fixture('wheel'); f['benchmark']['scenario_id']='rendezvous_maze_v1'
         f['benchmark']['planned_phases'][0]['kind']=f['benchmark']['windows'][0]['kind']='separate_start'

@@ -17,6 +17,7 @@ from typing import Dict, List, Optional, Tuple
 from identity_graph import IdentityConfig, ObservationEdges, PersistentEntities
 from object_assembly import AssemblyConfig
 from segment_overlay import dense_display_ids, id_color, render_overlay, render_mask_consensus
+from segment_prompts import detail_prompts
 from surface_tracking import SurfaceConfig, SurfaceConsensus, BoundaryOwnershipVotes
 from dominant_overlay import DominantOverlay
 from world_model import new_world_id, validate_world_id, node_uid, interior_descriptor, surface_role, dominant_surface_core, EvidenceRecorder
@@ -373,6 +374,9 @@ class CrossMapsNode(Node):
         self.declare_parameter("esam_input_max_side", 640)
         self.declare_parameter("esam_prompt_grid_x", 10)
         self.declare_parameter("esam_prompt_grid_y", 6)
+        # Opt-in on the simulator profile. Extra interior point prompts share
+        # the image embedding; zero keeps the historical proposal policy.
+        self.declare_parameter("esam_detail_prompts", 0)
         self.declare_parameter("esam_max_masks", 36)
         self.declare_parameter("esam_min_mask_area_px", 400)
         self.declare_parameter("esam_max_mask_area_frac", 0.75)
@@ -526,6 +530,7 @@ class CrossMapsNode(Node):
         self.declare_parameter("segment_mask_min_depth_points", 3)
         self.declare_parameter("segment_mask_min_support_voxels", 1)
         self.declare_parameter("segment_temporal_consensus", True)
+        self.declare_parameter("segment_measured_fragment_recovery", True)
         self.declare_parameter("segment_mask_interior_px", 3)
         self.declare_parameter("segment_mask_vote_dominance", 0.75)
         self.declare_parameter("segment_owner_switch_observations", 3)
@@ -1494,8 +1499,11 @@ class CrossMapsNode(Node):
             if idx >= owner_values.shape[0]:
                 break
             sid = int(owner_values[idx])
-            if sid in self.seg_w:
-                self.voxel_segment_id[(int(key_arr[0]), int(key_arr[1]), int(key_arr[2]))] = sid
+            key = tuple(map(int, key_arr))
+            # A legacy projection index may include a discarded observation.
+            # Only restore ownership backed by that segment's retained geometry.
+            if key in self.seg_support_voxels.get(sid, ()):
+                self.voxel_segment_id[key] = sid
 
         if ids.size > 0:
             self.seg_next_id = max(self.seg_next_id, int(ids.max()) + 1)
@@ -2393,7 +2401,7 @@ class CrossMapsNode(Node):
                 if stability_scores is not None and idx < int(stability_scores.shape[0])
                 else 1.0
             )
-            area = int(mask.sum())
+            area = int(np.count_nonzero(mask))
             if score < min_iou_pred or stability < min_stability or area < min_area:
                 continue
             if (
@@ -2408,14 +2416,14 @@ class CrossMapsNode(Node):
         candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
         kept = []
         kept_scores = []
+        kept_areas = []
         for score, area, mask in candidates:
             duplicate = False
-            for old in kept:
-                inter = int(np.logical_and(mask, old).sum())
-                old_area = int(old.sum())
+            for old, old_area in zip(kept, kept_areas):
+                inter = int(np.count_nonzero(np.logical_and(mask, old)))
                 containment = float(inter / max(min(area, old_area), 1))
                 area_ratio = float(min(area, old_area) / max(max(area, old_area), 1))
-                if self._mask_iou(mask, old) >= nms_iou or (
+                if inter / max(1,area+old_area-inter) >= nms_iou or (
                     containment >= nms_containment
                     and area_ratio >= containment_min_area_ratio
                 ):
@@ -2425,6 +2433,7 @@ class CrossMapsNode(Node):
                 continue
             kept.append(mask)
             kept_scores.append(score)
+            kept_areas.append(area)
             if len(kept) >= max_masks:
                 break
 
@@ -2453,20 +2462,30 @@ class CrossMapsNode(Node):
         prompts = self.make_esam_grid_prompts(run_w, run_h)
         if prompts.shape[0] == 0:
             return [], np.zeros((0,), dtype=np.float32)
+        extra = detail_prompts(rgb_run, prompts, int(self.get_parameter("esam_detail_prompts").value))
 
         img = torch.from_numpy(rgb_run.astype(np.float32) / 255.0).permute(2, 0, 1).unsqueeze(0).to(self.device)
-        input_points = torch.from_numpy(prompts).view(1, prompts.shape[0], 1, 2).to(self.device)
-        input_labels = torch.ones((1, prompts.shape[0], 1), dtype=torch.int64, device=self.device)
-
-        with self.inference_lock:
-            with torch.no_grad():
-                logits, pred_iou = self.esam_model(img, input_points, input_labels)
+        batches = (prompts, extra) if len(extra) else (prompts,)
+        selected_logits, selected_scores = [], []
+        with self.inference_lock, torch.no_grad():
+            # Keep the original peak query batch and run the costly encoder
+            # exactly once, even if there are additional detail queries.
+            embedding = self.esam_model.get_image_embeddings(img) if len(extra) else None
+            for batch in batches:
+                points = torch.from_numpy(batch).view(1, len(batch), 1, 2).to(self.device)
+                labels = torch.ones((1, len(batch), 1), dtype=torch.int64, device=self.device)
+                if embedding is None:
+                    logits, pred_iou = self.esam_model(img, points, labels)
+                else:
+                    logits, pred_iou = self.esam_model.predict_masks(
+                        embedding, points, labels, True, run_h, run_w, run_h, run_w)
                 best = torch.argmax(pred_iou, dim=2)
                 gather_idx = best[:, :, None, None, None].expand(-1, -1, 1, logits.shape[-2], logits.shape[-1])
-                best_logits = torch.gather(logits, 2, gather_idx).squeeze(2)
-                best_scores = torch.gather(pred_iou, 2, best[:, :, None]).squeeze(2)
+                selected_logits.append(torch.gather(logits, 2, gather_idx)[0,:,0].float().cpu().numpy())
+                selected_scores.append(torch.gather(pred_iou, 2, best[:, :, None])[0,:,0].float().cpu().numpy())
+                del logits, pred_iou
 
-        best_logits_np = best_logits[0].detach().float().cpu().numpy()
+        best_logits_np = np.concatenate(selected_logits) if len(extra) else selected_logits[0]
         masks = best_logits_np >= 0.0
         stability_offset = max(
             1e-4, float(self.get_parameter("esam_stability_logit_offset").value)
@@ -2484,7 +2503,7 @@ class CrossMapsNode(Node):
                 resized_masks.append(np.asarray(mask_img) > 0)
             masks = np.stack(resized_masks, axis=0) if resized_masks else np.zeros((0, H, W), dtype=bool)
 
-        scores = best_scores[0].detach().float().cpu().numpy()
+        scores = np.concatenate(selected_scores) if len(extra) else selected_scores[0]
         return self.filter_esam_masks(masks, scores, H * W, stability_scores=stability_scores)
 
     def exclusive_mask_assignment_for_points(
@@ -4453,6 +4472,7 @@ class CrossMapsNode(Node):
             self.surface_consensus = SurfaceConsensus()
             self.boundary_votes = BoundaryOwnershipVotes()
         self.surface_consensus.config = SurfaceConfig(
+            measured_fragment_recovery=bool(self.get_parameter("segment_measured_fragment_recovery").value),
             min_samples=max(3, int(self.get_parameter("segment_mask_min_depth_points").value)),
             interior_px=max(0, int(self.get_parameter("segment_mask_interior_px").value)),
             dominance=float(np.clip(self.get_parameter("segment_mask_vote_dominance").value, .6, .98)),
@@ -4499,17 +4519,27 @@ class CrossMapsNode(Node):
                     if old in self.entity_memory.assembly_exclusions or target in self.entity_memory.assembly_exclusions:
                         continue
                     proposals.extend((key, old, target) for key in keys)
-        changes = self.boundary_votes.update(seq, proposals, {s: len(v) for s,v in self.seg_support_voxels.items()})
+        by_target = {}
+        for key, _, target in proposals:
+            by_target.setdefault(target, set()).add(key)
+        limit = int(self.get_parameter("segment_support_max_voxels").value)
+        retention = {target: self._bounded_support_union(self.seg_support_voxels.get(target, set()), keys, limit)
+                     for target, keys in by_target.items()
+                     if limit > 0 and len(self.seg_support_voxels.get(target, ())) + len(keys) > limit}
+        changes = self.boundary_votes.update(seq, proposals, {s: len(v) for s,v in self.seg_support_voxels.items()},
+                                             retained_by_target=retention)
         changed = set()
+        transfers = {}
         for key, old, target in changes:
-            if self.voxel_segment_id.get(key) != old or target not in self.seg_w:
-                continue
-            self._claim_segment_voxels(target, {key})
-            self.seg_support_voxels.setdefault(target, set()).add(key)
-            self.seg_support_cells[target] = self._support_cells_from_voxels(self.seg_support_voxels[target])
-            self.entity_memory.lineage.append(dict(event="boundary_owner_corrected", voxel=list(key),
-                from_segment=old, to_segment=target, seq=seq, basis="repeated_interior_depth_consensus"))
-            changed.update((old, target))
+            if self.voxel_segment_id.get(key) == old and target in self.seg_w:
+                transfers.setdefault(target, []).append((key, old))
+        for target, moves in transfers.items():
+            # Cut once per destination; transfer only real, retained geometry.
+            self._integrate_measured_segment_support(target, {"support_voxels": {k for k, _ in moves}})
+            for key, old in moves:
+                self.entity_memory.lineage.append(dict(event="boundary_owner_corrected", voxel=list(key),
+                    from_segment=old, to_segment=target, seq=seq, basis="repeated_interior_depth_consensus"))
+                changed.update((old, target))
         if changed:
             for sid in changed:
                 self._refresh_segment_geometry_from_support(sid)
@@ -4560,6 +4590,7 @@ class CrossMapsNode(Node):
         obs_seq: int,
         projected_ctx,
         header_msg: Header,
+        boundary_guard=None,
     ) -> dict:
         h, w = image_shape
         masks = [np.asarray(m, dtype=bool) if m is not None and np.shape(m) == (h, w) else None
@@ -4935,6 +4966,8 @@ class CrossMapsNode(Node):
                 dino_quality,
             )
 
+        if boundary_guard is not None:
+            boundary_guard.prepare(groups)
         accepted_point_sid = np.zeros((n_points,), dtype=np.int32)
         accepted_point_mask_idx = np.full((n_points,), -1, dtype=np.int32)
         frame_sids = set()
@@ -4954,6 +4987,10 @@ class CrossMapsNode(Node):
             exact_owners = np.asarray([self.voxel_segment_id.get(
                 self.xyz_to_voxel(*map(float, pts_int[i])), 0) for i in point_idxs], dtype=np.int32)
             keep = (exact_owners == 0) | (exact_owners == int(sid))
+            if boundary_guard is not None:
+                blocked=boundary_guard.excluded(sid,point_idxs)
+                if blocked is not None:
+                    keep &= ~blocked
             point_idxs, point_mask_idxs = point_idxs[keep], point_mask_idxs[keep]
             if int(point_idxs.size) < min_points:
                 rejects["small_assigned_support"] = int(rejects.get("small_assigned_support", 0)) + 1
@@ -5141,10 +5178,10 @@ class CrossMapsNode(Node):
 
         max_cells = int(self.get_parameter("segment_support_max_cells").value)
         if max_cells > 0 and len(cells) > max_cells:
-            cells = set(sorted(cells)[:: max(1, int(math.ceil(len(cells) / max_cells)))])
+            cells = self._bounded_support_union(set(), cells, max_cells)
         max_voxels = int(self.get_parameter("segment_support_max_voxels").value)
         if max_voxels > 0 and len(voxels) > max_voxels:
-            voxels = set(sorted(voxels)[:: max(1, int(math.ceil(len(voxels) / max_voxels)))])
+            voxels = self._bounded_support_union(set(), voxels, max_voxels)
 
         q_low = float(np.clip(float(self.get_parameter("segment_bbox_percentile_low").value), 0.0, 49.0))
         q_high = float(np.clip(float(self.get_parameter("segment_bbox_percentile_high").value), 51.0, 100.0))
@@ -5507,6 +5544,9 @@ class CrossMapsNode(Node):
         if carved_sid is None:
             return None, len(key_to_point), len(ready_keys), np.zeros((0,), dtype=np.int64)
 
+        # The observation builder can limit support. A neighboring pixel whose
+        # voxel stayed with the old track is not part of the carved region.
+        ready_keys = [key for key in ready_keys if self.voxel_segment_id.get(key) == carved_sid]
         old_support = {
             key for key in self.seg_support_voxels.get(sid, set())
             if int(self.voxel_segment_id.get(key, -1)) == sid
@@ -6245,8 +6285,7 @@ class CrossMapsNode(Node):
                     sid, obs.get("dino_embedding"), dino_w,
                     obs_seq if float(obs.get("dino_quality", 1.0)) >= float(self.get_parameter("dinov2_assoc_min_quality").value) else None
                 )
-            self._claim_segment_voxels(sid, set(obs.get("support_voxels", set())))
-            self._set_segment_support(sid, set(obs.get("support_voxels", set())), set(obs.get("support_cells", set())))
+            self._integrate_measured_segment_support(sid, obs)
             self.update_segment_viewmask(sid, cam_xy_int, (float(obs["centroid"][0]), float(obs["centroid"][1])))
             self._mark_state_dirty()
             return sid
@@ -6300,15 +6339,21 @@ class CrossMapsNode(Node):
             self._update_segment_dino_memory(int(sid), obs_dino, dino_weight,
                 obs_seq if float(obs.get("dino_quality", 1.0)) >= float(self.get_parameter("dinov2_assoc_min_quality").value) else None)
 
-        obs_voxels = set(obs.get("support_voxels", set()))
-        old_voxels = {key for key in self.seg_support_voxels.get(int(sid), set()) if self.voxel_segment_id.get(key) == int(sid)}
-        self._claim_segment_voxels(int(sid), obs_voxels)
-        max_voxels = int(self.get_parameter("segment_support_max_voxels").value)
-        merged_voxels = self._bounded_support_union(old_voxels, obs_voxels, max_voxels)
-        self._set_segment_support(int(sid), merged_voxels, set(obs.get("support_cells", set())))
+        self._integrate_measured_segment_support(int(sid), obs)
         self.update_segment_viewmask(int(sid), cam_xy_int, (float(self.seg_centroid[int(sid)][0]), float(self.seg_centroid[int(sid)][1])))
         self._mark_state_dirty()
         return int(sid)
+
+    def _integrate_measured_segment_support(self, sid, obs):
+        observed = set(obs.get("support_voxels", ()))
+        old = {k for k in self.seg_support_voxels.get(sid, ()) if self.voxel_segment_id.get(k) == sid}
+        limit = int(self.get_parameter("segment_support_max_voxels").value)
+        kept = self._bounded_support_union(old, observed, limit)
+        # The ownership/projection index must never acquire a voxel that did not
+        # enter the segment's bounded support. Retained history is not a new
+        # observation and must not reset free-space/conflict evidence.
+        self._claim_segment_voxels(sid, observed & kept)
+        self._set_segment_support(sid, kept, set(obs.get("support_cells", ())))
 
     def _segment_metrics(self, sid: int):
         emb_u, coh, w = self.segment_embedding_and_coherence(int(sid))
@@ -7093,6 +7138,7 @@ class CrossMapsNode(Node):
                     obs_seq,
                     segment_projected_ctx,
                     rgb_header,
+                    boundary_guard=result.get('local_boundary_guard'),
                 )
                 self._profile_add_elapsed(f"{profile_prefix}.segment_frame_assignment", t_assign)
                 segment_obs_attempted = int(assignment_stats.get("attempted", 0))
@@ -8043,20 +8089,27 @@ class CrossMapsNode(Node):
         return cells
 
     def _bounded_support_union(self, old_support: set, new_support: set, max_items: int) -> set:
-        old_support = set(old_support)
-        new_support = set(new_support)
-        if max_items <= 0:
-            return old_support | new_support
-        if len(new_support) >= max_items:
-            new_sorted = sorted(new_support)
-            step = max(1, int(math.ceil(len(new_sorted) / max_items)))
-            return set(new_sorted[::step][:max_items])
-        budget_old = max_items - len(new_support)
-        old_only = sorted(old_support - new_support)
-        if len(old_only) > budget_old:
-            step = max(1, int(math.ceil(len(old_only) / max(budget_old, 1))))
-            old_only = old_only[::step][:budget_old]
-        return set(new_support) | set(old_only)
+        """Keep a deterministic bottom-k sample of *distinct* measured cells.
+
+        Facing the same surface repeatedly cannot displace another face:
+        bottom_k(bottom_k(A) | B) == bottom_k(A | B). Free-space carving
+        and explicit owner repairs can still remove contradicted cells.
+        """
+        support = old_support | new_support
+        if max_items <= 0 or len(support) <= max_items:
+            return support
+        keys = list(support)
+        coords = np.asarray(keys, dtype=np.int64)
+        # Coordinate hash and SplitMix64 finalizer; intentional unsigned wrap.
+        salt = np.array([0x9e3779b97f4a7c15, 0xd6e8feb86659fd93,
+                         0xa5a3564e27f8862f], dtype=np.uint64)[:coords.shape[1]]
+        h = np.bitwise_xor.reduce(coords.view(np.uint64) * salt, axis=1)
+        h = (h ^ (h >> 30)) * np.uint64(0xbf58476d1ce4e5b9)
+        h = (h ^ (h >> 27)) * np.uint64(0x94d049bb133111eb)
+        h ^= h >> 31
+        # Break even a hash collision deterministically, independent of input order.
+        keep = np.lexsort((*coords.T[::-1], h))[:max_items]
+        return {keys[i] for i in keep}
 
     def _point_msg(self, xyz):
         p = Point()

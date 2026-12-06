@@ -6,6 +6,10 @@ import json
 import math
 from pathlib import Path
 import stat
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'crossmaps_dino_experimental'))
+from collab_entity_report import attach_entity_score
 
 
 def mapping(value):
@@ -57,11 +61,26 @@ def summarize(path):
                    protocol_clean=b.get('protocol_clean') if type(b.get('protocol_clean')) is bool else None,
                    appearance=exp.get('appearance'), retrieval=exp.get('retrieval_mode'), seed=exp.get('noise_seed'),
                    local_pose=exp.get('local_pose','wheel'), alignment_mode=exp.get('alignment_mode','automatic'),
+                   laser_slam_profile=exp.get('laser_slam_profile'), esam_detail_prompts=exp.get('esam_detail_prompts'),
                    perspective_checks=exp.get('perspective_checks',False), witness_search=exp.get('witness_search',False),
+                   entity_view_diversity=exp.get('entity_view_diversity',False),
+                   rendezvous_registration=exp.get('rendezvous_registration',False),
+                   local_surface_boundaries=exp.get('local_surface_boundaries',False),
+                   compact_reacquisition=exp.get('compact_reacquisition',False),
+                   scene_identity_repairs=exp.get('scene_identity_repairs',False),
+                   object_residual_guard=exp.get('object_residual_guard',False),
+                   registered_held_view=exp.get('registered_held_view',False),
+                   structural_floor=exp.get('structural_floor',False),compact_part_links=exp.get('compact_part_links',False),
+                   structural_walls=exp.get('structural_walls',False),
+                   record_camera_ownership=exp.get('record_camera_ownership',False),
+                   object_rgbd_certificates=exp.get('object_rgbd_certificates',False),
+                   rgbd_detail_regions=exp.get('rgbd_detail_regions',0),source_mask_tracks=exp.get('source_mask_tracks',False),
                    maze_route=exp.get('route_variant'), furnishings=exp.get('furnishings'),
                    protocol_hash=exp.get('protocol_hash'), code_hash=exp.get('code_hash'),
                    associated=count(cov.get('associated')), retained=count(cov.get('keyframes')), windows=[])
         all_counts = mapping(mapping(b.get('overall')).get('counts'))
+        attach_entity_score(report, path.parent)
+        row['entities'] = report.get('entity_accuracy')
         row['local'] = [dict(robot_id=r.get('robot_id'), samples=count(r.get('samples')),
                              position_rmse_m=seconds(r.get('position_rmse_m')), rotation_rmse_deg=seconds(r.get('rotation_rmse_deg')),
                              turn_yaw={k:dict(pairs=count(mapping(v).get('pairs')), rmse_deg=seconds(mapping(v).get('rmse_deg')))
@@ -119,7 +138,13 @@ def compare(paths):
             reasons.append('different or unknown protocol (includes seed); not a paired comparison')
         if not a['code_hash'] or a['code_hash']!=b['code_hash']:
             reasons.append('different or unknown source revisions; isolate code changes before attributing a gain')
-        factors = [k for k in ('appearance','retrieval','local_pose','alignment_mode','perspective_checks','witness_search','maze_route','furnishings') if a[k]!=b[k]]
+        factors = [k for k in ('appearance','retrieval','local_pose','alignment_mode','perspective_checks','witness_search','rendezvous_registration','local_surface_boundaries','structural_floor','compact_part_links','entity_view_diversity','object_rgbd_certificates','rgbd_detail_regions','source_mask_tracks','maze_route','furnishings','laser_slam_profile','esam_detail_prompts') if a.get(k)!=b.get(k)]
+        if a.get('structural_walls')!=b.get('structural_walls'):factors.append('structural_walls')
+        if a.get('record_camera_ownership')!=b.get('record_camera_ownership'):factors.append('record_camera_ownership')
+        if a.get('compact_reacquisition')!=b.get('compact_reacquisition'):factors.append('compact_reacquisition')
+        if a.get('scene_identity_repairs')!=b.get('scene_identity_repairs'):factors.append('scene_identity_repairs')
+        if a.get('object_residual_guard')!=b.get('object_residual_guard'):factors.append('object_residual_guard')
+        if a.get('registered_held_view')!=b.get('registered_held_view'):factors.append('registered_held_view')
         if len(factors)>1:
             reasons.append(', '.join(factors)+' vary; not a single-factor contrast')
         if reasons:
@@ -136,11 +161,21 @@ def show(data):
         lines.append(f"\n{t.get('run_id',t['source'])}  [{t['status']}]")
         if t['status']!='unreadable':
             lines.append(f"  {t['scenario']}; {t['appearance']} / {t['retrieval']}; local pose {t['local_pose']}; alignment {t['alignment_mode']}; seed {t['seed']}; GT {val(t['associated'])}/{val(t['retained'])} retained keyframes; wrong/unscored automatic constraints {val(t['wrong_auto_accepted'])}/{val(t['unscored_auto_accepted'])}")
-            if t['maze_route'] or t['perspective_checks'] or t['witness_search']:
-                lines.append(f"    route {t['maze_route'] or 'unspecified'}; perspective checks {t['perspective_checks']}; witness search {t['witness_search']}")
+            if t['maze_route'] or t['perspective_checks'] or t['witness_search'] or t['entity_view_diversity']:
+                lines.append(f"    route {t['maze_route'] or 'unspecified'}; perspective checks {t['perspective_checks']}; witness search {t['witness_search']}; entity view diversity {t['entity_view_diversity']}")
             for r in t['local']:
                 turns = ', '.join(f"{side} {val(yaw['rmse_deg'])}° (n={val(yaw['pairs'])})" for side,yaw in r['turn_yaw'].items())
                 lines.append(f"    {r['robot_id']} local RMSE {val(r['position_rmse_m'])} m / {val(r['rotation_rmse_deg'])}°; {val(r['samples'])} captures" + (f"; turn yaw RMSE: {turns}" if turns else ''))
+            entities = t.get('entities') or {}
+            if entities.get('status') == 'ready':
+                shared = entities['collaborative']
+                lines.append(f"    Entities: {shared['recovered_shared_visible_objects']}/{shared['shared_visible_objects']} jointly visible objects linked; {shared['wrong_links']} wrong, {shared['structure_only_links']} structure-only, {shared['unscored_links']} unscored.")
+                actual=entities.get('physical_terminal')
+                if actual:
+                    families=', '.join(f"{k} {actual['counts'][k][0]}/{actual['counts'][k][1]}" for k in ('furnishing','wall','floor'))
+                    lines.append(f"    Actual shared IDs at route end: {families}; {actual['excess_confirmed_ids']} excess IDs, {actual['mixed_endpoint_links']} mixed links.")
+                for robot, local in entities['local'].items():
+                    lines.append(f"      {robot}: {local['detected_object_views']} segmented / {local['entity_object_views']} with ID / {local['visible_object_views']} visible object-views")
             for w in t['windows']:
                 times = ' / '.join(val(v) for v in w['first_wall_s'].values())
                 lines.append(f"  {w['id']} [{w['kind']}, {w['status']}]: candidate / verified / correct automatic = {times} s; wrong/unscored = {val(w['wrong_auto_accepted'])}/{val(w['unscored_auto_accepted'])}")

@@ -1,0 +1,1475 @@
+{
+  "schema": 1,
+  "run": "20261128-165411-52512",
+  "captures": 123,
+  "scored_links_only_at_fixed_estimated_poses": true,
+  "surfaces": 1140,
+  "surfaces_with_parent": 677,
+  "local_owners_sha256": "efb1509242fa13a15ab505835dc0d9258c4888833713e6a18ea56c5e774a53af",
+  "local_membership_changes": 0,
+  "scorer_sha256": "af2efa2ba91e859586c0266f1ff3c3a06bd5635b4cd2ba1140c6aa3f5ae8843a",
+  "source_hashes": {
+    "replay_part_links.py": "0a04e867615b868bb013f7e71aeb916adbdf7aa21b8d9365c310b4bb16a473af",
+    "collab_backend.py": "f01ec3b025291d0ffdb95ad4a2c6ac697baa9e1d559ecb97b45a2ac0b4b23fb9",
+    "collab_membership.py": "6f5e7caaf902535065615c2af7f734d93a64bd66c89b3a2e380b9a9fbf1d2d80",
+    "collab_part_links.py": "bd325c924f8f5c6b0e8cde3544c88728e61fa16fb7bb98aae7deaeecaab6023e",
+    "collab_anchor_parts.py": "243f5dc596e6182dc8d1979cb03c0ef5647ef08e55016265706d80e3f589d7d3"
+  },
+  "arms": {
+    "baseline": {
+      "accepted": {
+        "correct_links": 2,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "recovered_shared_visible_objects": 2,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 7,
+        "recovered_names": [
+          "pump_gallery/electric_motor",
+          "tile_atrium/watering_can"
+        ]
+      },
+      "pending": {
+        "correct": 0,
+        "wrong": 0,
+        "structure_only": 1,
+        "unscored": 1
+      },
+      "compute_s": 0.1898,
+      "links": [
+        {
+          "id": "c45635fb9247f5679eb6",
+          "members": [
+            "0f7f2ab10b266fa4fb30",
+            "44ef8a6292afa69d2138"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 179,
+                "known_votes": {
+                  "<structure>": 179
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 5,
+                "points": 900,
+                "labeled_points": 900,
+                "known_votes": {
+                  "<structure>": 844,
+                  "tile_atrium/potting_crate": 48,
+                  "tile_atrium/watering_can": 8
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 5
+            }
+          },
+          "witnesses_reported": 5,
+          "witnesses_passing": 5
+        },
+        {
+          "id": "6c952b46cc72422880c8",
+          "members": [
+            "a82015f5a427b1ca3088",
+            "ffca8e39e92c6c6bef15"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "tile_atrium/watering_can",
+            "tile_atrium/watering_can"
+          ],
+          "parent_class": "same_object",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 5,
+                "points": 343,
+                "labeled_points": 331,
+                "known_votes": {
+                  "tile_atrium/watering_can": 331
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 5,
+                "points": 539,
+                "labeled_points": 527,
+                "known_votes": {
+                  "tile_atrium/watering_can": 521,
+                  "<structure>": 6
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "same_object": 25
+            }
+          },
+          "witnesses_reported": 25,
+          "witnesses_passing": 25
+        },
+        {
+          "id": "6b272b9ee4df543b021a",
+          "members": [
+            "11940e6fe1d95a164861",
+            "135aa8d332a04b67fbe1"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            null
+          ],
+          "parent_class": "unscored",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 4,
+                "points": 401,
+                "labeled_points": 390,
+                "known_votes": {
+                  "pump_gallery/reservoir_0": 198,
+                  "pump_gallery/reservoir_1": 156,
+                  "pump_gallery/toolbox": 36
+                },
+                "neighbor_spill": true
+              },
+              {
+                "surface_observations": 4,
+                "points": 312,
+                "labeled_points": 312,
+                "known_votes": {
+                  "pump_gallery/reservoir_0": 202,
+                  "<structure>": 58,
+                  "pump_gallery/reservoir_1": 52
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "unscored": 8
+            }
+          },
+          "witnesses_reported": 8,
+          "witnesses_passing": 8
+        },
+        {
+          "id": "e289ad7037d3b0b952c7",
+          "members": [
+            "3b45133985c9c6e5932f",
+            "c875bc92f6a8b4e88a86"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "pump_gallery/electric_motor",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "same_object",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 3,
+                "points": 365,
+                "labeled_points": 359,
+                "known_votes": {
+                  "pump_gallery/electric_motor": 276,
+                  "pump_gallery/handwheel": 37,
+                  "pump_gallery/reservoir_0": 27,
+                  "pump_gallery/reservoir_1": 19
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 4,
+                "points": 672,
+                "labeled_points": 672,
+                "known_votes": {
+                  "pump_gallery/electric_motor": 466,
+                  "pump_gallery/control_panel": 120,
+                  "pump_gallery/reservoir_2": 86
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "same_object": 9,
+              "unscored": 2
+            }
+          },
+          "witnesses_reported": 11,
+          "witnesses_passing": 11
+        }
+      ],
+      "objects_gained": [],
+      "objects_lost": []
+    },
+    "symmetric": {
+      "accepted": {
+        "correct_links": 2,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "recovered_shared_visible_objects": 2,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 7,
+        "recovered_names": [
+          "pump_gallery/electric_motor",
+          "tile_atrium/watering_can"
+        ]
+      },
+      "pending": {
+        "correct": 1,
+        "wrong": 0,
+        "structure_only": 5,
+        "unscored": 1
+      },
+      "compute_s": 0.1844,
+      "links": [
+        {
+          "id": "bb0d91eea81597be326a",
+          "members": [
+            "0755684f576b6b1f451f",
+            "27fddb5348bbd1116562"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 19,
+                "labeled_points": 19,
+                "known_votes": {
+                  "<structure>": 19
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 1,
+                "points": 33,
+                "labeled_points": 33,
+                "known_votes": {
+                  "<structure>": 33
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 1
+            }
+          },
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1
+        },
+        {
+          "id": "9ba22e014ab835d20110",
+          "members": [
+            "0c90d8ad6a182546f3b3",
+            "1d284228bffc41f073fc"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 2,
+                "points": 360,
+                "labeled_points": 360,
+                "known_votes": {
+                  "<structure>": 360
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 180,
+                "known_votes": {
+                  "<structure>": 180
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 2
+            }
+          },
+          "reason": "competing_parent",
+          "witnesses_reported": 2,
+          "witnesses_passing": 2
+        },
+        {
+          "id": "c45635fb9247f5679eb6",
+          "members": [
+            "0f7f2ab10b266fa4fb30",
+            "44ef8a6292afa69d2138"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 165,
+                "known_votes": {
+                  "<structure>": 165
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 161,
+                "known_votes": {
+                  "<structure>": 161
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 1
+            }
+          },
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1
+        },
+        {
+          "id": "6b272b9ee4df543b021a",
+          "members": [
+            "11940e6fe1d95a164861",
+            "135aa8d332a04b67fbe1"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            null
+          ],
+          "parent_class": "unscored",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 4,
+                "points": 401,
+                "labeled_points": 390,
+                "known_votes": {
+                  "pump_gallery/reservoir_0": 198,
+                  "pump_gallery/reservoir_1": 156,
+                  "pump_gallery/toolbox": 36
+                },
+                "neighbor_spill": true
+              },
+              {
+                "surface_observations": 5,
+                "points": 321,
+                "labeled_points": 321,
+                "known_votes": {
+                  "pump_gallery/reservoir_0": 202,
+                  "pump_gallery/reservoir_1": 60,
+                  "<structure>": 59
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "same_object": 2,
+              "unscored": 12
+            }
+          },
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 14,
+          "witnesses_passing": 14
+        },
+        {
+          "id": "b9590cb0f19a75a4b90d",
+          "members": [
+            "11940e6fe1d95a164861",
+            "d72fd30cf546f45cb04a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 103,
+                "labeled_points": 95,
+                "known_votes": {
+                  "pump_gallery/reservoir_0": 89,
+                  "pump_gallery/reservoir_1": 6
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 1,
+                "points": 47,
+                "labeled_points": 46,
+                "known_votes": {
+                  "pump_gallery/reservoir_0": 29,
+                  "<structure>": 17
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "unscored": 1
+            }
+          },
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1
+        },
+        {
+          "id": "4473fff9dae815bdde50",
+          "members": [
+            "1d284228bffc41f073fc",
+            "f2b56c51ecf334ed027f"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 179,
+                "known_votes": {
+                  "<structure>": 179
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 176,
+                "known_votes": {
+                  "<structure>": 176
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 1
+            }
+          },
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1
+        },
+        {
+          "id": "e289ad7037d3b0b952c7",
+          "members": [
+            "3b45133985c9c6e5932f",
+            "c875bc92f6a8b4e88a86"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "pump_gallery/electric_motor",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "same_object",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 3,
+                "points": 365,
+                "labeled_points": 359,
+                "known_votes": {
+                  "pump_gallery/electric_motor": 276,
+                  "pump_gallery/handwheel": 37,
+                  "pump_gallery/reservoir_0": 27,
+                  "pump_gallery/reservoir_1": 19
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 4,
+                "points": 672,
+                "labeled_points": 672,
+                "known_votes": {
+                  "pump_gallery/electric_motor": 466,
+                  "pump_gallery/control_panel": 120,
+                  "pump_gallery/reservoir_2": 86
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "same_object": 9,
+              "unscored": 3
+            }
+          },
+          "reason": "distinct_part_views",
+          "witnesses_reported": 12,
+          "witnesses_passing": 12
+        },
+        {
+          "id": "69c1505f557f99545ee5",
+          "members": [
+            "a3c84b869e0b4ded49be",
+            "c88ff51b1ff718907a14"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 180,
+                "known_votes": {
+                  "<structure>": 180
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 2,
+                "points": 360,
+                "labeled_points": 360,
+                "known_votes": {
+                  "<structure>": 360
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 2
+            }
+          },
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 2,
+          "witnesses_passing": 2
+        },
+        {
+          "id": "6c952b46cc72422880c8",
+          "members": [
+            "a82015f5a427b1ca3088",
+            "ffca8e39e92c6c6bef15"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "tile_atrium/watering_can",
+            "tile_atrium/watering_can"
+          ],
+          "parent_class": "same_object",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 5,
+                "points": 343,
+                "labeled_points": 331,
+                "known_votes": {
+                  "tile_atrium/watering_can": 331
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 5,
+                "points": 539,
+                "labeled_points": 527,
+                "known_votes": {
+                  "tile_atrium/watering_can": 521,
+                  "<structure>": 6
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "same_object": 25
+            }
+          },
+          "reason": "distinct_part_views",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25
+        }
+      ],
+      "objects_gained": [],
+      "objects_lost": []
+    },
+    "anchor": {
+      "accepted": {
+        "correct_links": 2,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "recovered_shared_visible_objects": 2,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 7,
+        "recovered_names": [
+          "pump_gallery/electric_motor",
+          "tile_atrium/watering_can"
+        ]
+      },
+      "pending": {
+        "correct": 1,
+        "wrong": 0,
+        "structure_only": 5,
+        "unscored": 1
+      },
+      "compute_s": 0.1718,
+      "links": [
+        {
+          "id": "bb0d91eea81597be326a",
+          "members": [
+            "0755684f576b6b1f451f",
+            "27fddb5348bbd1116562"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 19,
+                "labeled_points": 19,
+                "known_votes": {
+                  "<structure>": 19
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 1,
+                "points": 33,
+                "labeled_points": 33,
+                "known_votes": {
+                  "<structure>": 33
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 1
+            }
+          },
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1
+        },
+        {
+          "id": "9ba22e014ab835d20110",
+          "members": [
+            "0c90d8ad6a182546f3b3",
+            "1d284228bffc41f073fc"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 2,
+                "points": 360,
+                "labeled_points": 360,
+                "known_votes": {
+                  "<structure>": 360
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 180,
+                "known_votes": {
+                  "<structure>": 180
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 2
+            }
+          },
+          "reason": "competing_parent",
+          "witnesses_reported": 2,
+          "witnesses_passing": 2
+        },
+        {
+          "id": "c45635fb9247f5679eb6",
+          "members": [
+            "0f7f2ab10b266fa4fb30",
+            "44ef8a6292afa69d2138"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 165,
+                "known_votes": {
+                  "<structure>": 165
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 161,
+                "known_votes": {
+                  "<structure>": 161
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 1
+            }
+          },
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1
+        },
+        {
+          "id": "6b272b9ee4df543b021a",
+          "members": [
+            "11940e6fe1d95a164861",
+            "135aa8d332a04b67fbe1"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            null
+          ],
+          "parent_class": "unscored",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 4,
+                "points": 401,
+                "labeled_points": 390,
+                "known_votes": {
+                  "pump_gallery/reservoir_0": 198,
+                  "pump_gallery/reservoir_1": 156,
+                  "pump_gallery/toolbox": 36
+                },
+                "neighbor_spill": true
+              },
+              {
+                "surface_observations": 5,
+                "points": 321,
+                "labeled_points": 321,
+                "known_votes": {
+                  "pump_gallery/reservoir_0": 202,
+                  "pump_gallery/reservoir_1": 60,
+                  "<structure>": 59
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "same_object": 2,
+              "unscored": 12
+            }
+          },
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 14,
+          "witnesses_passing": 14
+        },
+        {
+          "id": "b9590cb0f19a75a4b90d",
+          "members": [
+            "11940e6fe1d95a164861",
+            "d72fd30cf546f45cb04a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 103,
+                "labeled_points": 95,
+                "known_votes": {
+                  "pump_gallery/reservoir_0": 89,
+                  "pump_gallery/reservoir_1": 6
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 1,
+                "points": 47,
+                "labeled_points": 46,
+                "known_votes": {
+                  "pump_gallery/reservoir_0": 29,
+                  "<structure>": 17
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "unscored": 1
+            }
+          },
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1
+        },
+        {
+          "id": "4473fff9dae815bdde50",
+          "members": [
+            "1d284228bffc41f073fc",
+            "f2b56c51ecf334ed027f"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 179,
+                "known_votes": {
+                  "<structure>": 179
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 176,
+                "known_votes": {
+                  "<structure>": 176
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 1
+            }
+          },
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1
+        },
+        {
+          "id": "e289ad7037d3b0b952c7",
+          "members": [
+            "3b45133985c9c6e5932f",
+            "c875bc92f6a8b4e88a86"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "pump_gallery/electric_motor",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "same_object",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 3,
+                "points": 365,
+                "labeled_points": 359,
+                "known_votes": {
+                  "pump_gallery/electric_motor": 276,
+                  "pump_gallery/handwheel": 37,
+                  "pump_gallery/reservoir_0": 27,
+                  "pump_gallery/reservoir_1": 19
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 4,
+                "points": 672,
+                "labeled_points": 672,
+                "known_votes": {
+                  "pump_gallery/electric_motor": 466,
+                  "pump_gallery/control_panel": 120,
+                  "pump_gallery/reservoir_2": 86
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "same_object": 9,
+              "unscored": 3
+            }
+          },
+          "reason": "distinct_part_views",
+          "witnesses_reported": 12,
+          "witnesses_passing": 12
+        },
+        {
+          "id": "69c1505f557f99545ee5",
+          "members": [
+            "a3c84b869e0b4ded49be",
+            "c88ff51b1ff718907a14"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 180,
+                "known_votes": {
+                  "<structure>": 180
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 2,
+                "points": 360,
+                "labeled_points": 360,
+                "known_votes": {
+                  "<structure>": 360
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 2
+            }
+          },
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 2,
+          "witnesses_passing": 2
+        },
+        {
+          "id": "6c952b46cc72422880c8",
+          "members": [
+            "a82015f5a427b1ca3088",
+            "ffca8e39e92c6c6bef15"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "tile_atrium/watering_can",
+            "tile_atrium/watering_can"
+          ],
+          "parent_class": "same_object",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 5,
+                "points": 343,
+                "labeled_points": 331,
+                "known_votes": {
+                  "tile_atrium/watering_can": 331
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 5,
+                "points": 539,
+                "labeled_points": 527,
+                "known_votes": {
+                  "tile_atrium/watering_can": 521,
+                  "<structure>": 6
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "same_object": 25
+            }
+          },
+          "reason": "distinct_part_views",
+          "witnesses_reported": 25,
+          "witnesses_passing": 25
+        }
+      ],
+      "objects_gained": [],
+      "objects_lost": []
+    },
+    "additive": {
+      "accepted": {
+        "correct_links": 2,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 0,
+        "recovered_shared_visible_objects": 2,
+        "shared_visible_objects": 48,
+        "both_rovers_entity_support": 7,
+        "recovered_names": [
+          "pump_gallery/electric_motor",
+          "tile_atrium/watering_can"
+        ]
+      },
+      "pending": {
+        "correct": 1,
+        "wrong": 0,
+        "structure_only": 5,
+        "unscored": 1
+      },
+      "compute_s": 0.3631,
+      "links": [
+        {
+          "id": "c45635fb9247f5679eb6",
+          "members": [
+            "0f7f2ab10b266fa4fb30",
+            "44ef8a6292afa69d2138"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 165,
+                "known_votes": {
+                  "<structure>": 165
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 161,
+                "known_votes": {
+                  "<structure>": 161
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 1
+            }
+          },
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1
+        },
+        {
+          "id": "6c952b46cc72422880c8",
+          "members": [
+            "a82015f5a427b1ca3088",
+            "ffca8e39e92c6c6bef15"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "tile_atrium/watering_can",
+            "tile_atrium/watering_can"
+          ],
+          "parent_class": "same_object",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 5,
+                "points": 343,
+                "labeled_points": 331,
+                "known_votes": {
+                  "tile_atrium/watering_can": 331
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 5,
+                "points": 539,
+                "labeled_points": 527,
+                "known_votes": {
+                  "tile_atrium/watering_can": 521,
+                  "<structure>": 6
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "same_object": 25
+            }
+          },
+          "witnesses_reported": 25,
+          "witnesses_passing": 25
+        },
+        {
+          "id": "6b272b9ee4df543b021a",
+          "members": [
+            "11940e6fe1d95a164861",
+            "135aa8d332a04b67fbe1"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            null
+          ],
+          "parent_class": "unscored",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 4,
+                "points": 401,
+                "labeled_points": 390,
+                "known_votes": {
+                  "pump_gallery/reservoir_0": 198,
+                  "pump_gallery/reservoir_1": 156,
+                  "pump_gallery/toolbox": 36
+                },
+                "neighbor_spill": true
+              },
+              {
+                "surface_observations": 5,
+                "points": 321,
+                "labeled_points": 321,
+                "known_votes": {
+                  "pump_gallery/reservoir_0": 202,
+                  "pump_gallery/reservoir_1": 60,
+                  "<structure>": 59
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "same_object": 2,
+              "unscored": 12
+            }
+          },
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 14,
+          "witnesses_passing": 14
+        },
+        {
+          "id": "e289ad7037d3b0b952c7",
+          "members": [
+            "3b45133985c9c6e5932f",
+            "c875bc92f6a8b4e88a86"
+          ],
+          "state": "accepted",
+          "effective": true,
+          "truth": [
+            "pump_gallery/electric_motor",
+            "pump_gallery/electric_motor"
+          ],
+          "parent_class": "same_object",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 3,
+                "points": 365,
+                "labeled_points": 359,
+                "known_votes": {
+                  "pump_gallery/electric_motor": 276,
+                  "pump_gallery/handwheel": 37,
+                  "pump_gallery/reservoir_0": 27,
+                  "pump_gallery/reservoir_1": 19
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 4,
+                "points": 672,
+                "labeled_points": 672,
+                "known_votes": {
+                  "pump_gallery/electric_motor": 466,
+                  "pump_gallery/control_panel": 120,
+                  "pump_gallery/reservoir_2": 86
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "same_object": 9,
+              "unscored": 2
+            }
+          },
+          "witnesses_reported": 11,
+          "witnesses_passing": 11
+        },
+        {
+          "id": "bb0d91eea81597be326a",
+          "members": [
+            "0755684f576b6b1f451f",
+            "27fddb5348bbd1116562"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 19,
+                "labeled_points": 19,
+                "known_votes": {
+                  "<structure>": 19
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 1,
+                "points": 33,
+                "labeled_points": 33,
+                "known_votes": {
+                  "<structure>": 33
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 1
+            }
+          },
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1
+        },
+        {
+          "id": "9ba22e014ab835d20110",
+          "members": [
+            "0c90d8ad6a182546f3b3",
+            "1d284228bffc41f073fc"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 2,
+                "points": 360,
+                "labeled_points": 360,
+                "known_votes": {
+                  "<structure>": 360
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 180,
+                "known_votes": {
+                  "<structure>": 180
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 2
+            }
+          },
+          "reason": "competing_parent",
+          "witnesses_reported": 2,
+          "witnesses_passing": 2
+        },
+        {
+          "id": "b9590cb0f19a75a4b90d",
+          "members": [
+            "11940e6fe1d95a164861",
+            "d72fd30cf546f45cb04a"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "pump_gallery/reservoir_0",
+            "pump_gallery/reservoir_0"
+          ],
+          "parent_class": "same_object",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 103,
+                "labeled_points": 95,
+                "known_votes": {
+                  "pump_gallery/reservoir_0": 89,
+                  "pump_gallery/reservoir_1": 6
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 1,
+                "points": 47,
+                "labeled_points": 46,
+                "known_votes": {
+                  "pump_gallery/reservoir_0": 29,
+                  "<structure>": 17
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "unscored": 1
+            }
+          },
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1
+        },
+        {
+          "id": "4473fff9dae815bdde50",
+          "members": [
+            "1d284228bffc41f073fc",
+            "f2b56c51ecf334ed027f"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 179,
+                "known_votes": {
+                  "<structure>": 179
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 176,
+                "known_votes": {
+                  "<structure>": 176
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 1
+            }
+          },
+          "reason": "competing_parent",
+          "witnesses_reported": 1,
+          "witnesses_passing": 1
+        },
+        {
+          "id": "69c1505f557f99545ee5",
+          "members": [
+            "a3c84b869e0b4ded49be",
+            "c88ff51b1ff718907a14"
+          ],
+          "state": "proposed",
+          "effective": false,
+          "truth": [
+            "<structure>",
+            "<structure>"
+          ],
+          "parent_class": "structure_only",
+          "witness": {
+            "endpoints": [
+              {
+                "surface_observations": 1,
+                "points": 180,
+                "labeled_points": 180,
+                "known_votes": {
+                  "<structure>": 180
+                },
+                "neighbor_spill": false
+              },
+              {
+                "surface_observations": 2,
+                "points": 360,
+                "labeled_points": 360,
+                "known_votes": {
+                  "<structure>": 360
+                },
+                "neighbor_spill": false
+              }
+            ],
+            "pair_views": {
+              "structure_only": 2
+            }
+          },
+          "reason": "insufficient_independent_part_views",
+          "witnesses_reported": 2,
+          "witnesses_passing": 2
+        }
+      ],
+      "objects_gained": [],
+      "objects_lost": []
+    }
+  }
+}

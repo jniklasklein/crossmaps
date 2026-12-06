@@ -24,6 +24,69 @@ def number(value):
     return type(value) in (float, int) and math.isfinite(value) and value >= 0
 
 
+class _CaptureOwnerHistory:
+    """Bounded, causal telemetry. An unavailable roster is never an empty roster."""
+    FRAME_LIMIT = 2048
+    CHANGE_LIMIT = 16384
+
+    def __init__(self, kind):
+        self.kind = kind
+        self.complete = True
+        self.previous = {}
+        self.steps = []
+        self.ids = set()
+        self.changes = 0
+
+    def _invalidate(self):
+        self.complete = False
+        self.steps.clear()
+        self.ids.clear()
+        self.previous.clear()
+
+    def mark(self, fid, groups):
+        if not self.complete:
+            return
+        if groups is None or not isinstance(fid, str) or not 0 < len(fid) <= 128 or fid in self.ids or len(self.steps) >= self.FRAME_LIMIT:
+            self._invalidate()
+            return
+        current, gids = {}, set()
+        for group in groups:
+            members = group['members']
+            if len(members) < 2 or group.get('scope') == 'local':
+                continue
+            robots = {m.get('robot_id') for m in members}
+            if None not in robots and len(robots) < 2:
+                continue  # source-only aliases are not cross-rover ownership
+            gid = group['id']
+            if not isinstance(gid, str) or not 0 < len(gid) <= 128 or gid in gids:
+                self._invalidate()
+                return
+            gids.add(gid)
+            for m in members:
+                u = m['id']
+                if not isinstance(u, str) or not 0 < len(u) <= 128 or u in current:
+                    self._invalidate()
+                    return
+                current[u] = gid
+                if len(current) > self.CHANGE_LIMIT:
+                    self._invalidate()
+                    return
+        delta = sorted([u, current.get(u)] for u in current.keys() | self.previous.keys()
+                       if current.get(u) != self.previous.get(u))
+        if self.changes + len(delta) > self.CHANGE_LIMIT:
+            self._invalidate()
+            return
+        self.ids.add(fid)
+        self.steps.append([fid, delta])
+        self.changes += len(delta)
+        self.previous = current
+
+    def freeze(self, cohort):
+        if not self.complete or not self.steps or len(self.steps) != len(cohort) or self.ids != set(cohort):
+            return None
+        return dict(kind=self.kind, steps=self.steps)
+
+
 class MatchEventLog:
     """Actual first transition for each unordered cross-rover frame pair.
 
@@ -38,6 +101,62 @@ class MatchEventLog:
         self.drops = 0
         self.cutoff = None
         self.first_intervention = None
+        self._native_owners = _CaptureOwnerHistory('post_capture_confirmed_owners_v1')
+        self._scene_owners = _CaptureOwnerHistory('post_capture_scene_shared_owners_v1')
+        # Optional explanation of *actual* online endpoint conflicts. Bound in
+        # transitions, omit on overflow or incomplete cohort, never infer from
+        # final optimized poses. It has lower priority than either owner log.
+        self._contested_last={}
+        self._contest_steps=[]
+        self._contest_changes=0
+
+    def mark_capture_contests(self,fid,links):
+        if self.cutoff is not None or self._contest_steps is None:return
+        if not isinstance(fid,str) or not 0<len(fid)<=128:
+            self._contest_steps=None;self._contested_last.clear();return
+        current={}
+        for lid,l in links.items():
+            native=l.get('retained_over_native_claims')
+            peers=native or l.get('competing_link_ids')
+            if not peers:continue
+            if (len(peers)>4 or len(lid)>32 or any(len(k)>32 for k in peers) or len(current)>=256):
+                self._contest_steps=None;self._contested_last.clear();return
+            outcome='retained_rgbd' if native else ('occupied_manual' if any(
+                links.get(k,{}).get('operator_decision') for k in peers) else 'occupied')
+            current[lid]=(outcome,tuple(sorted(peers)))
+        diffs=[[k,current.get(k)] for k in sorted(current.keys()|self._contested_last.keys())
+               if current.get(k)!=self._contested_last.get(k)]
+        if self._contest_changes+len(diffs)>512 or len(self._contest_steps)>=2048:
+            self._contest_steps=None;self._contested_last.clear();return
+        self._contest_changes+=len(diffs)
+        self._contest_steps.append([fid,diffs])
+        self._contested_last=current
+
+    def capture_contests(self,cohort):
+        rows=self._contest_steps
+        if (not rows or len(rows)!=len(cohort) or {r[0] for r in rows}!=set(cohort)):return None
+        return dict(kind='post_capture_endpoint_contests_v1',changes=[r for r in rows if r[1]])
+
+    def mark_capture_owners(self, fid, groups):
+        """Post-capture native ownership, before any future frames; telemetry only."""
+        if self.cutoff is None:
+            self._native_owners.mark(fid, groups)
+
+    def capture_owner_history(self, cohort):
+        return self._native_owners.freeze(cohort)
+
+    def mark_capture_scene_owners(self, fid, groups):
+        """Post-capture confirmed shared IDs, including proven source-local aliases.
+
+        Supply only *effective shared* groups. An unavailable measurement (None)
+        invalidates the series; [] explicitly means no shared owners at that capture.
+        Independent of the native ledger; never used to make an identity decision.
+        """
+        if self.cutoff is None:
+            self._scene_owners.mark(fid, groups)
+
+    def capture_scene_owner_history(self, cohort):
+        return self._scene_owners.freeze(cohort)
 
     def operator_command(self, action):
         if self.first_intervention is None and action in ('anchor', 'clear_anchor', 'accept_constraint',

@@ -28,6 +28,11 @@ def coordinator_config(args, base_config, *, scenario_id=None):
         config['backend']['perspective_checks'] = True
     if getattr(args, 'witness_search', False):
         config['backend']['witness_search'] = True
+    config['backend']['entity_view_diversity'] = getattr(args, 'entity_view_diversity', False)
+    if getattr(args, 'furnishing_identity', None) is not None:
+        enabled=args.furnishing_identity
+        config['backend']['object_rgbd_certificates']=enabled
+        config['perception'].update(rgbd_detail_regions=10 if enabled else 0,source_mask_tracks=enabled)
     pose_arm = getattr(args, 'local_pose', 'wheel')
     frame = {'wheel':'odom', 'scan':'map'}[pose_arm]
     for robot in config['robots']:
@@ -37,6 +42,16 @@ def coordinator_config(args, base_config, *, scenario_id=None):
     if local_only:
         config['backend']['provisional_enabled'] = False
     maze = (scenario_id == MAZE_ID) if scenario_id is not None else getattr(args, 'course', None) == 'maze'
+    override = getattr(args, 'rendezvous_registration', None)
+    config['backend']['rendezvous_registration'] = maze if override is None else override
+    for group, key in [('perception','local_surface_boundaries'),('perception','record_camera_ownership'),('backend','structural_floor'),('backend','structural_walls'),
+                       ('backend','compact_part_links'),('backend','scene_identity_repairs'),('backend','object_residual_guard')]:
+        override = getattr(args, key, None)
+        config[group][key] = maze if override is None else override
+    held = getattr(args, 'registered_held_view', None)
+    reacquire = getattr(args, 'compact_reacquisition', None)
+    config['perception']['compact_reacquisition'] = maze if reacquire is None else reacquire
+    config['backend']['registered_held_view'] = maze if held is None else held
     if maze:
         config['perception']['parameters']['grid_size_m'] = MAZE_GRID_SIZE_M
         for robot in config['robots']:
@@ -93,14 +108,31 @@ def experiment(args, scene_path, base_config, root, logs):
         workspace.update({key:route[key] for key in ('furnishings','route_variant') if key in route})
         paired['mapping_workspace'] = workspace
     settings = dict(appearance=route.get('appearance', args.appearance), retrieval_mode=args.retrieval_mode,
+                    local_surface_boundaries=config['perception']['local_surface_boundaries'],
+                    record_camera_ownership=config['perception']['record_camera_ownership'],
+                    compact_reacquisition=config['perception']['compact_reacquisition'],
+                    structural_floor=config['backend']['structural_floor'],
+                    structural_walls=config['backend']['structural_walls'],
+                    compact_part_links=config['backend']['compact_part_links'],
+                    scene_identity_repairs=config['backend']['scene_identity_repairs'],
+                    object_residual_guard=config['backend']['object_residual_guard'],
+                    registered_held_view=config['backend']['registered_held_view'],
+                    esam_detail_prompts=config['perception']['parameters'].get('esam_detail_prompts', 0),
                     perspective_checks=config['backend'].get('perspective_checks', False),
                     witness_search=config['backend'].get('witness_search', False),
+                    rendezvous_registration=config['backend'].get('rendezvous_registration', False),
+                    entity_view_diversity=config['backend']['entity_view_diversity'],
+                    object_rgbd_certificates=config['backend'].get('object_rgbd_certificates',False),
+                    rgbd_detail_regions=config['perception'].get('rgbd_detail_regions',0),
+                    source_mask_tracks=config['perception'].get('source_mask_tracks',False),
                     local_pose=pose_arm, alignment_mode='shadow' if local_only else 'automatic',
                     noise_seed=args.noise_seed, sensor_profile=args.sensor_profile,
                     camera_width=args.camera_width, protocol_hash=digest(paired),
                     code_hash=code_hash, git_head=head,
                     scene_geometry_hash=paired['scene_geometry_hash'], renderer=args.render_engine,
                     platform=platform.platform(), **workspace)
+    if pose_arm == 'scan':
+        settings['laser_slam_profile'] = 'front-axle-pivot-v1'
     route['experiment'] = settings
     scene_path.write_text(json.dumps(scene, indent=2)+'\n')
     path = logs/'coordinator-config.json'

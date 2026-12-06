@@ -19,6 +19,7 @@ import time
 from bridge_codec import (CAMERA_FRAME, LIDAR_FRAME, SIM_DOMAINS, LatestRgbdPair, camera_calibration,
                           camera_extrinsic, encode_depth,
                           encode_rgb, laser_scan, lidar_extrinsic, safe_velocity, stamp_ns, stamp_parts)
+import scan_tracking
 
 
 def main(argv=None):
@@ -141,7 +142,12 @@ def main(argv=None):
      laser_static.transform.translation.z) = laser_mount["translation"]
     (laser_static.transform.rotation.x, laser_static.transform.rotation.y,
      laser_static.transform.rotation.z, laser_static.transform.rotation.w) = laser_mount["quaternion_xyzw"]
-    static_pub.sendTransform([static, laser_static])
+    # A forward, ground-plane point translates even on a pure pivot. Keep the
+    # SLAM scan admission gate meaningful without accumulating parked scans.
+    front = TransformStamped()
+    front.header.frame_id, front.child_frame_id = "base_footprint", scan_tracking.FRAME
+    front.transform.translation.x, front.transform.rotation.w = scan_tracking.FRONT_X_M, 1.
+    static_pub.sendTransform([static, laser_static, front])
 
     def make_info(stamp):
         msg = CameraInfo()

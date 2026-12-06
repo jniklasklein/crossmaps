@@ -21,9 +21,15 @@ import numpy as np
 
 from collab_geometry import (depth_points, geometry_descriptor, nearest, optimize_pose_graph,
                              pose_delta, transform, valid_transform, verify_rgbd, voxel_sample)
+from collab_entity_recency import direct_entity_contradiction, recent_entity_support
+from collab_object_certificates import object_certificates
 from collab_identity_inspector import inspect_link, render_witness
+from collab_membership import delayed_memberships, retained_surfaces
+from collab_part_appearance import CAPTURE_DINO_VERSION, MAX_CAPTURE_DINO_SURFACES, descriptor as capture_descriptor, retained_support
 from collab_provisional import derive_previews, quality_summary
 from collab_retrieval import VerificationSchedule, pair_key
+from collab_rendezvous_registration import RendezvousRegistration
+import collab_camera_archive as camera_archive
 from collab_revision import decide_revision
 
 
@@ -34,17 +40,18 @@ TRAIL_STEP_M = .04
 TRAIL_GAP_NS = 10_000_000_000
 
 
-DEFAULTS = dict(shadow_mode=True, provisional_enabled=True, perspective_checks=False, witness_search=False, retrieval_mode='multicue', keyframe_seconds=8., keyframe_translation=.15,
+DEFAULTS = dict(shadow_mode=True, provisional_enabled=True, perspective_checks=False, witness_search=False, object_rgbd_certificates=False, structural_floor=False, compact_part_links=False, registered_held_view=False, rendezvous_registration=False, retrieval_mode='multicue', keyframe_seconds=8., keyframe_translation=.15,
                 keyframe_rotation_deg=8., submap_translation=1., submap_rotation_deg=20.,
                 submap_seconds=90., submap_keyframes=10, stationary_bootstrap_keyframes=6,
-                max_keyframes=256, max_submaps=64,
+                max_keyframes=256, max_submaps=64, structural_walls=False, occluded_parent_shadow=False,
+                scene_identity_repairs=False, object_residual_guard=False,
                 max_store_bytes=2*1024**3, keyframe_points=2400, submap_points=5000,
                 snapshot_points=16000, candidate_top_k=3, verifications_per_keyframe=2,
                 min_visual_inliers=12, min_overlap=.25, max_registration_rmse=.065,
                 corroboration_translation=.12, corroboration_rotation_deg=6.,
                 transform_agreement_translation=.18, transform_agreement_rotation_deg=7.,
                 entity_dino_similarity=.80, entity_clip_similarity=.50,
-                entity_overlap=.25, entity_distance=.12, max_entities=256)
+                entity_overlap=.25, entity_distance=.12, max_entities=256, entity_view_diversity=False)
 
 
 def plain(value):
@@ -79,6 +86,49 @@ def identifier(*parts):
     return hashlib.sha256(json.dumps(parts, separators=(',', ':')).encode()).hexdigest()[:20]
 
 
+def reverified_incumbent(link_id, members, evidence, conflicts, previous_rgbd, protected, links, entities):
+    """Keep an established pairing only if its current RGB-D proof tested every rival.
+
+    Never displace manual decisions, other sensor-backed claims, or links to a
+    third source. No grace period: if today's proof fails, yesterday's result
+    grants no current membership.
+    """
+    if link_id not in previous_rgbd or not conflicts or protected.intersection(conflicts):
+        return False
+    weaker={tuple(r['members']):r for r in evidence.get('weaker_native_claims',())}
+    prior_comparison=links[link_id].get('retained_over_native_claims',())
+    sources={(entities[u]['robot_id'],entities[u]['session_id']) for u in members}
+    for lid in conflicts:
+        rival=links[lid]
+        if (rival.get('operator_decision') or rival.get('confirmation_method')!='paired_geometry_and_appearance'
+                or tuple(rival['members']) not in weaker or
+                {(entities[u]['robot_id'],entities[u]['session_id']) for u in rival['members']}!=sources):
+            return False
+        # A previous *measured* competition may roll out of the five-capture
+        # window. No passing pixel comparison now is not by itself a veto.
+        # Continue only the SAME decision, with fresh independent RGB-D proof,
+        # repeated tests on both sides and no new independent pooled claim.
+        if weaker[tuple(rival['members'])]['best_score'] is None and (
+                lid not in prior_comparison or rival.get('independently_corroborated')):
+            return False
+    return True
+
+
+def entity_frame_window(frame_ids, distinct, diverse, limit=5):
+    """A fixed capture budget per entity, newest first. No ground truth or shared IDs."""
+    if not diverse:
+        return list(frame_ids)[:limit]
+    chosen, repeats = [], []
+    for fid in frame_ids:
+        if all(distinct(fid, older) for older in chosen):
+            chosen.append(fid)
+            if len(chosen) == limit:
+                break
+        elif len(repeats) < limit:
+            repeats.append(fid)
+    return (chosen + repeats)[:limit]
+
+
 def revision_summary(pairs, history):
     order = ('withdrawn', 'challenged', 'switched', 'pinned', 'stable', 'waiting')
     focus = min(pairs, key=lambda p: order.index(p['status'])) if pairs else dict(status='waiting')
@@ -92,7 +142,7 @@ def validate_config(config):
     values = dict(DEFAULTS, **config)
     if values['retrieval_mode'] not in ('multicue', 'geometry'):
         raise ValueError('retrieval_mode must be multicue or geometry')
-    for key in ('shadow_mode', 'provisional_enabled', 'perspective_checks', 'witness_search'):
+    for key in ('shadow_mode', 'provisional_enabled', 'perspective_checks', 'witness_search', 'entity_view_diversity', 'object_rgbd_certificates', 'structural_floor', 'structural_walls', 'compact_part_links', 'registered_held_view', 'rendezvous_registration','occluded_parent_shadow','scene_identity_repairs','object_residual_guard'):
         if type(values[key]) is not bool:
             raise ValueError(f'{key} must be a JSON boolean')
     integers = dict(submap_keyframes=(1, 64), stationary_bootstrap_keyframes=(1, 32),
@@ -145,8 +195,10 @@ class Backend:
         # One transient lead, not a graph edge. Losing it on restart is safe.
         self._deferred_witness = None
         self.entity_links = {}
+        self.floor_patch_overlaps = []  # Diagnostic, recomputed; never an identity registry.
         self.entity_exclusions = set()
         self.entity_registry = {}
+        self._occluded_shadows = {}
         self.entity_aliases = {}
         self._revision_pairs = {}
         self._revision_history = deque(maxlen=32)
@@ -158,6 +210,9 @@ class Backend:
         self.store_bytes = 0
         self.capacity_reason = None
         self._entity_cache = []
+        self.scene_local_equivalences = []
+        self._scene_floor_cache = None
+        self._scene_furnishing_cache = None
         self._preview_cache = ([], {})
         self._preview_key = None
         if self.store_dir:
@@ -261,7 +316,8 @@ class Backend:
 
     def _cache_features(self, frame):
         matrix = {}
-        reliable = sorted((surface for surface in frame['surfaces'] if surface['quality'] >= .3), key=lambda surface: -surface['quality'])[:32]
+        reliable = sorted((surface for surface in frame['surfaces'] if surface['quality'] >= .3
+                           and not str(surface.get('entity_id')).startswith(('mask:', 'floor:', 'wall:'))), key=lambda surface: -surface['quality'])[:32]
         for name in ('dino', 'clip'):
             vectors = [surface[name] for surface in reliable if surface[name] is not None]
             matrix[name] = np.vstack(vectors) if vectors and all(vector.shape == vectors[0].shape for vector in vectors) else None
@@ -426,19 +482,55 @@ class Backend:
         result['points_camera'], result['colors'] = voxel_sample(points, np.asarray(colors, dtype=np.uint8), limit=self.config['keyframe_points'])
         result['geometry_descriptor'] = geometry_descriptor(result['points_camera'])
         surfaces = []
-        for item in result.get('surfaces', [])[:256]:
-            support, _ = voxel_sample(item.get('points_camera', []), size=.04, limit=180)
+        if result.get('capture_dino_version') != CAPTURE_DINO_VERSION:
+            result.pop('capture_dino_version',None)
+        have_capture_encoding='capture_dino_version' in result
+        capture_count=0
+        for item in retained_surfaces(result.get('surfaces', [])):
+            if self.config['compact_part_links'] and str(item.get('entity_id')).startswith('mask:part:'):
+                from collab_compact_parts import compact_support
+                support=compact_support(item.get('points_camera', []))
+            else:
+                support = retained_support(item.get('points_camera', []))
             if len(support) < 3:
                 continue
             surfaces.append(dict(local_id=str(item['local_id']), entity_id=None if item.get('entity_id') is None else str(item['entity_id']),
                                  points_camera=support, dino=unit(item.get('dino')), clip=unit(item.get('clip')),
                                  quality=float(np.clip(item.get('quality', 0.), 0, 1))))
+            if (self.config['occluded_parent_shadow'] and str(item.get('entity_id')).startswith('mask:part:')
+                    and item.get('observation_support')=='current_mask_depth'):
+                surfaces[-1]['observation_support']='current_mask_depth'
+            if have_capture_encoding and capture_count<MAX_CAPTURE_DINO_SURFACES:
+                cap=capture_descriptor(item.get('capture_dino'))
+                if cap is not None:
+                    surfaces[-1]['capture_dino']=cap
+                    capture_count+=1
         result['surfaces'] = surfaces
+        # Pair votes are scoped to measured segments from this capture only.
+        # Older recordings have no such evidence; missing is not a negative.
+        raw_pairs = result.get('part_mask_pairs')
+        if raw_pairs is not None:
+            retained = {s['local_id'] for s in surfaces}
+            votes = {}
+            for row in raw_pairs[:64]:
+                ids = row.get('local_ids') if isinstance(row, dict) else None
+                if not isinstance(ids, (list, tuple)) or len(ids) != 2 or not all(isinstance(s,str) and s in retained for s in ids) or ids[0] == ids[1]:
+                    continue
+                key = tuple(sorted(ids))
+                joint, separate = row.get('joint') is True, row.get('separate') is True
+                if joint or separate:
+                    prev = votes.get(key, (False, False))
+                    votes[key] = (prev[0] or joint, prev[1] or separate)
+            result['part_mask_pairs'] = [dict(local_ids=list(k), joint=v[0], separate=v[1]) for k,v in sorted(votes.items())]
         self._cache_features(result)
         return result
 
     def ingest(self, observation):
         obs = self._validated(observation)
+        capture=obs.pop('_capture_camera_ownership',None)
+        # Only the calibrated in-process capture may attach optional camera
+        # evidence. Never ingest a pre-encoded ownership claim over a transport.
+        obs.pop(camera_archive.FIELD,None);obs.pop(camera_archive.STATUS,None)
         robot, session = obs['robot_id'], obs['session_id']
         source_id = self._session(robot, session)
         source = self.sessions.get(source_id)
@@ -447,6 +539,11 @@ class Backend:
                 last_seq=-1, last_stamp_ns=-1, keyframe_ids=[], submap_ids=[], status='observing', rejected_poses=0)
             previous = self.robots.get(robot)
             self.robots[robot] = source_id
+            if previous:
+                # Even if the first new-session input is pose-rejected and no
+                # graph solve happens, do not display the old source's swatch.
+                self.floor_patch_overlaps = [r for r in self.floor_patch_overlaps if robot not in r['robot_ids']]
+            if previous:self._occluded_shadows.pop(previous,None)
             if previous:
                 self._revision_pairs = {k: d for k, d in self._revision_pairs.items()
                                         if previous not in d['sessions']}
@@ -508,13 +605,24 @@ class Backend:
                      if new_submap else submap['id'])
         obs['id'] = identifier('keyframe', robot, session, obs['seq'])
         obs['source_id'], obs['submap_id'] = source_id, submap_id
-        payload = self._encode_frame(obs)
-        if self.store_bytes + len(payload) > self.config['max_store_bytes']:
-            return self._capacity_reached(source, 'Retained evidence byte limit would be exceeded; existing evidence preserved.', 'max_store_bytes')
-        if self.evidence_budget is not None:
-            allowed, reason = self.evidence_budget(len(payload))
-            if not allowed:
-                return self._capacity_reached(source, str(reason), 'external_storage_budget')
+        if capture is not None and self.store_dir is not None:
+            packet,status=camera_archive.encode(obs,capture)
+            obs[camera_archive.STATUS]=status
+            if packet is not None:obs[camera_archive.FIELD]=packet
+        def admit(n):
+            if self.store_bytes+n>self.config['max_store_bytes']:
+                return False,'Retained evidence byte limit would be exceeded; existing evidence preserved.','max_store_bytes'
+            if self.evidence_budget is not None:
+                allow,reason=self.evidence_budget(n)
+                if not allow:return False,str(reason),'external_storage_budget'
+            return True,None,None
+        payload=self._encode_frame(obs);allowed,reason,code=admit(len(payload))
+        if not allowed and camera_archive.STATUS in obs:
+            # A display supplement may use spare space, never take the last
+            # admissible graph keyframe away. Re-check the exact reduced NPZ.
+            obs.pop(camera_archive.FIELD,None);obs.pop(camera_archive.STATUS,None)
+            payload=self._encode_frame(obs);allowed,reason,code=admit(len(payload))
+        if not allowed:return self._capacity_reached(source,reason,code)
         # Write before publishing the corresponding graph mutation. I/O failures
         # leave the in-memory graph unchanged (a recoverable orphan frame is safer
         # than a checkpoint referencing an unwritten frame).
@@ -543,6 +651,7 @@ class Backend:
         self.keyframes[obs['id']] = obs
         source['keyframe_ids'].append(obs['id'])
         submap['keyframe_ids'].append(obs['id'])
+        self._observe_occlusion_shadow(obs)
         self._evidence_outcome(source, 'retained', retention_reason,
                                last_retained_stamp_ns=obs['stamp_ns'],
                                last_retained_received_monotonic=obs.get('received_monotonic'),
@@ -553,9 +662,23 @@ class Backend:
         self._apply_pending_anchors()
         self._optimize()
         self._update_entities()
+        if self.match_events is not None:
+            self.match_events.mark_capture_owners(obs['id'],self._entity_cache)
+            self.match_events.mark_capture_contests(obs['id'],self.entity_links)
+            from collab_shared_ids import effective_shared_roster
+            current = {r:self.sessions[src]['session_id'] for r,src in self.robots.items()}
+            self.match_events.mark_capture_scene_owners(obs['id'], effective_shared_roster(self.scene_inputs(), current))
         self.revision += 1
         self._persist_state()
         return self.snapshot()
+
+    def _observe_occlusion_shadow(self,frame):
+        if not self.config['occluded_parent_shadow']:return
+        src=frame['source_id']
+        if self.robots.get(frame['robot_id'])!=src:return
+        from collab_occluded_parts import SourceOcclusionParents
+        if src not in self._occluded_shadows:self._occluded_shadows[src]=SourceOcclusionParents(src)
+        self._occluded_shadows[src].observe(frame,lambda a,b:self._distinct_views(self.keyframes[a],self.keyframes[b]))
 
     def _rebuild_submap(self, submap):
         points, colors = [], []
@@ -1070,6 +1193,20 @@ class Backend:
                 break
         relevant = [edge for edge in active if edge['source'] in known and edge['target'] in known]
         optimized, self.graph_status = optimize_pose_graph(poses, relevant, fixed=[roots[0]], iterations=4)
+        # A session-origin disagreement can be local trajectory drift. Re-test the
+        # original measured loop against the *baseline* solve, not last update's
+        # corrected world poses. This cannot initialize a new map or persist a
+        # previously rejected link. Re-evaluate from scratch even after undo.
+        extra = []
+        if self.config['rendezvous_registration'] and not self.config['shadow_mode']:
+            for eid in RendezvousRegistration(self, poses=optimized).validated_edges():
+                edge = self.constraints[eid]
+                a, b = edge['source_frame'], edge['target_frame']
+                if a in optimized and b in optimized:
+                    extra.append(dict(edge, source=a, target=b, T_target_source=edge['T_targetcamera_sourcecamera']))
+        if extra:
+            optimized, self.graph_status = optimize_pose_graph(optimized, relevant + extra, fixed=[roots[0]], iterations=4)
+        self.graph_status['rendezvous_refinement_edges'] = [edge['id'] for edge in extra]
         rebuilt = corrected = 0
         for submap in self.submaps.values():
             origin = submap['keyframe_ids'][0]
@@ -1089,39 +1226,169 @@ class Backend:
         self.graph_status.update(corrected_internal_keyframes=int(corrected), rebuilt_submaps=rebuilt)
 
     def _entity_evidence(self):
-        entities = {}
-        # Latest observations dominate geometry without deleting source history.
+        primary, supplemental, floors, walls, compact = {}, {}, {}, {}, {}
+        wall_counts={}
+        compact_counts = {}
+        self.inferred_memberships = delayed_memberships(self.keyframes.values())
+        # Index existing surface references, not duplicate clouds. Transform
+        # only the selected captures, using this solve's current optimized poses.
+        capture_poses, view_pairs, source_latest = {}, {}, {}
+        def distinct(left, right):
+            key=(left,right)
+            if key not in view_pairs:
+                view_pairs[key]=self._distinct_views(self.keyframes[left], self.keyframes[right])
+            return view_pairs[key]
         for frame in reversed(list(self.keyframes.values())):
             submap = self.submaps[frame['submap_id']]
             if not submap['aligned']:
                 continue
-            camera_world = submap['T_world_submap'] @ frame.get('T_submap_camera', np.linalg.inv(submap['T_local_submap']) @ frame['T_local_camera'])
+            relative = frame.get('T_submap_camera')
+            if relative is None:
+                relative = np.linalg.inv(submap['T_local_submap']) @ frame['T_local_camera']
+            camera_world = submap['T_world_submap'] @ relative
+            capture_poses[frame['id']] = camera_world
+            source = (frame['robot_id'], frame['session_id'])
+            source_latest[source] = max(frame['stamp_ns'], source_latest.get(source, frame['stamp_ns']))
             for surface in frame['surfaces']:
-                if surface['entity_id'] is None or surface['quality'] < .3:
+                local_id = surface['entity_id']
+                if local_id is None:
+                    local_id = self.inferred_memberships.get((frame['id'], str(surface['local_id'])))
+                if local_id is None or surface['quality'] < .3:
                     continue
-                uid = identifier('entity', frame['robot_id'], frame['session_id'], surface['entity_id'])
+                uid = identifier('entity', frame['robot_id'], frame['session_id'], local_id)
+                is_mask = str(local_id).startswith('mask:')
+                is_floor = str(local_id).startswith('floor:')
+                is_wall = str(local_id).startswith('wall:')
+                is_compact = str(local_id).startswith('mask:part:')
+                if is_compact and (not self.config['compact_part_links'] or
+                        self.robots.get(frame['robot_id'])!=frame['source_id']):
+                    continue
+                if is_floor and (not self.config['structural_floor'] or
+                        self.robots.get(frame['robot_id'])!=frame['source_id']):
+                    continue
+                entities = supplemental if is_mask else primary
+                limit=self.config['max_entities']//3 if is_mask else self.config['max_entities']
+                if is_floor:
+                    entities, limit = floors, 16
+                if is_wall:
+                    if not self.config['structural_walls'] or self.robots.get(frame['robot_id'])!=frame['source_id']:continue
+                    entities,limit=walls,128
+                    if uid not in walls:
+                        if wall_counts.get(source,0)>=64:continue
+                        wall_counts[source]=wall_counts.get(source,0)+1
+                if is_compact:
+                    entities, limit = compact, 256
+                    if uid not in compact:
+                        if compact_counts.get(source,0)>=128:continue
+                        compact_counts[source]=compact_counts.get(source,0)+1
+                if uid not in entities and len(entities) >= limit:
+                    continue
                 entry = entities.setdefault(uid, dict(id=uid, robot_id=frame['robot_id'], session_id=frame['session_id'],
-                    local_id=surface['entity_id'], points=[], dino=[], clip=[], frames=[], feature_space_id=frame['feature_space_id']))
-                if len(entry['frames']) >= 5 and frame['id'] not in entry['frames']:
+                    local_id=local_id, points=[], dino=[], clip=[], frames=[], captures={}, witness_points={}, witness_appearance={}, witness_surfaces={}, feature_space_id=frame['feature_space_id']))
+                if frame['feature_space_id'] != entry['feature_space_id']:
                     continue
-                entry['points'].append(transform(surface['points_camera'], camera_world))
-                for name in ('dino', 'clip'):
-                    if surface[name] is not None:
-                        entry[name].append(surface[name])
-                if frame['id'] not in entry['frames']:
-                    entry['frames'].append(frame['id'])
-        bounded = dict(list(entities.items())[:self.config['max_entities']])
-        for entry in bounded.values():
+                if (not self.config['entity_view_diversity'] and len(entry['captures']) >= 5
+                        and frame['id'] not in entry['captures']):
+                    continue
+                entry['captures'].setdefault(frame['id'], []).append(surface)
+        # Measurement-only local tracks must never evict the original E identities.
+        room=self.config['max_entities']-len(primary)
+        entities={**primary,**dict(list(supplemental.items())[:room]),**floors,**compact,**walls}
+        for entry in entities.values():
+            captures = entry.pop('captures')
+            entry['frames'] = entity_frame_window(captures, distinct, self.config['entity_view_diversity'])
+            if self.config['entity_view_diversity']:
+                # Preserve a separate newest-only negative check. Historical witnesses
+                # should not overrule two fresh, distinct observations at different
+                # places. Inferred IDs or a missing view cannot be used as a veto.
+                recent = []
+                latest = source_latest[entry['robot_id'],entry['session_id']]
+                for fid in list(captures)[:5]:
+                    f = self.keyframes[fid]
+                    if not 0 <= latest - f['stamp_ns'] <= 30_000_000_000:
+                        continue
+                    direct = [s['points_camera'] for s in captures[fid] if s['entity_id'] == entry['local_id']]
+                    if direct:
+                        recent.append((fid, f['stamp_ns'], transform(np.vstack(direct), capture_poses[fid]),
+                                       f.get('received_monotonic')))
+                entry['recent_support'] = recent_entity_support(recent, distinct=distinct,
+                        source_latest_ns=latest)
+            for fid in entry['frames']:
+                clouds, surface_ids, witness = [], [], dict(dino=[], clip=[])
+                for surface in captures[fid]:
+                    points = transform(surface['points_camera'], capture_poses[fid])
+                    clouds.append(points)
+                    entry['points'].append(points)
+                    surface_ids.append(surface['local_id'])
+                    for name in ('dino', 'clip'):
+                        if surface[name] is not None:
+                            entry[name].append(surface[name])
+                            witness[name].append(surface[name])
+                entry['witness_points'][fid] = clouds
+                entry['witness_surfaces'][fid] = surface_ids
+                entry['witness_appearance'][fid] = witness
+            for witness in entry['witness_appearance'].values():
+                for name, values in witness.items():
+                    witness[name] = unit(np.mean(values, axis=0)) if values and all(v.shape == values[0].shape for v in values) else None
+            entry['witness_points'] = {k:voxel_sample(np.vstack(clouds), size=.05, limit=180)[0]
+                                       for k,clouds in entry['witness_points'].items()}
             entry['points'], _ = voxel_sample(np.vstack(entry['points']), size=.06, limit=400)
             for name in ('dino', 'clip'):
                 values = entry[name]
                 entry[name] = unit(np.mean(values, axis=0)) if values and all(v.shape == values[0].shape for v in values) else None
-        return bounded
+        return entities
+
+    def _paired_witness(self, a, b):
+        """Which actual capture pairs agree in appearance AND spatial support?
+
+        Pooled geometry can overlap even when each constituent surface only
+        grazes a different part of a neighboring object. Recheck a finer
+        contact patch in the bounded five-capture window of each member.
+        """
+        slots, substantiated = [], []
+        radius = .5*self.config['entity_distance']
+        for fa, ca in a['witness_points'].items():
+            for fb, cb in b['witness_points'].items():
+                if min(len(ca),len(cb)) < 3:
+                    continue
+                da,db = a['witness_appearance'][fa],b['witness_appearance'][fb]
+                sim = cosine(da['dino'],db['dino'])
+                sem = cosine(da['clip'],db['clip'])
+                if sim is None or sim < self.config['entity_dino_similarity'] or (
+                        sem is not None and sem < self.config['entity_clip_similarity']):
+                    continue
+                delta = ca[:,None,:]-cb[None,:,:]
+                square = np.einsum('ijk,ijk->ij',delta,delta)
+                fine = (square.min(axis=1) < radius**2, square.min(axis=0) < radius**2)
+                close = min(float(m.mean()) for m in fine)
+                matched = min(int(m.sum()) for m in fine)
+                if matched < 3 or close < self.config['entity_overlap']:
+                    continue
+                slots.append((fa,fb,close))
+                if matched >= 6:
+                    substantiated.append(slots[-1])
+        independent = any(self._distinct_views(self.keyframes[left],self.keyframes[left2]) and
+                          self._distinct_views(self.keyframes[right],self.keyframes[right2])
+                          for i,(left,right,_) in enumerate(substantiated)
+                          for left2,right2,_ in substantiated[:i] if left != left2 and right != right2)
+        return slots,independent
 
     def _update_entities(self):
+        self.floor_patch_overlaps = []
         entities = self._entity_evidence()
-        values = list(entities.values())
+        # Independent local hypotheses get a separate budget and require
+        # reprojection, so don't enumerate them in the coarse native pair loop.
+        values = [e for e in entities.values() if not e['local_id'].startswith(('mask:', 'floor:', 'wall:'))]
         observed = set()
+        retained_over={}
+        competing={}
+        previous_rgbd={lid for lid,link in self.entity_links.items() if link.get('active')
+                       and link.get('first_capture_rgbd_witnesses') and not link.get('operator_decision')}
+        protected=previous_rgbd|{lid for lid,link in self.entity_links.items() if link.get('active')
+                                 and link.get('confirmation_method') not in (None,'paired_geometry_and_appearance')}
+        # Diagnose an existing decision without materializing every rejected
+        # candidate or overwriting its last verified witness examples.
+        blocked = {}
         for index, a in enumerate(values):
             for b in values[index+1:]:
                 if a['robot_id'] == b['robot_id'] or a['feature_space_id'] != b['feature_space_id']:
@@ -1130,39 +1397,178 @@ class Backend:
                 link_id = identifier('entity_link', *pair)
                 if link_id in self.entity_exclusions:
                     continue
-                if np.linalg.norm(np.median(a['points'], axis=0)-np.median(b['points'], axis=0)) > 1.5:
+                known = link_id in self.entity_links
+                separation = np.linalg.norm(np.median(a['points'], axis=0)-np.median(b['points'], axis=0))
+                if separation > 1.5:
+                    if known: blocked[link_id] = f"Current support centers are {separation:.2f} m apart (limit 1.50 m)."
+                    continue
+                if self.config['entity_view_diversity'] and direct_entity_contradiction(
+                        a.get('recent_support'), b.get('recent_support')):
+                    if known: blocked[link_id] = "Repeated recent observations place these compact objects in different locations."
                     continue
                 appearance, semantic = cosine(a['dino'], b['dino']), cosine(a['clip'], b['clip'])
                 if appearance is None or appearance < self.config['entity_dino_similarity']:
+                    if known: blocked[link_id] = "Current DINO appearance evidence is missing or below the matching threshold."
                     continue
                 if semantic is not None and semantic < self.config['entity_clip_similarity']:
+                    if known: blocked[link_id] = "Current CLIP evidence falls below the semantic matching threshold."
                     continue
                 forward, _ = nearest(a['points'], b['points'])
                 reverse, _ = nearest(b['points'], a['points'])
                 overlap = min(float((forward < self.config['entity_distance']).mean()), float((reverse < self.config['entity_distance']).mean()))
                 if overlap < self.config['entity_overlap']:
+                    if known: blocked[link_id] = f"Current 3-D overlap is {overlap:.0%} (minimum {self.config['entity_overlap']:.0%})."
+                    continue
+                captures,independent = self._paired_witness(a,b)
+                if not captures:
+                    if known: blocked[link_id] = "No current capture pair passes both the fine 3-D overlap and appearance checks."
+                    continue
+                if (not independent and known and self.entity_links[link_id].get('confirmation_method') in ('capture_rgbd','registered_held_view')):
+                    blocked[link_id] = "The earlier RGB-D identity needs a current independent pair of witnesses."
                     continue
                 observed.add(link_id)
-                witnesses = sorted(set(a['frames']+b['frames']))
+                witnesses = sorted({k for left,right,_ in captures for k in (left,right)})
                 link = self.entity_links.get(link_id, dict(id=link_id, members=pair, state='proposed', active=False,
                                                          provenance='aligned_geometry_and_appearance', witnesses=[]))
                 link.update(dino=appearance, clip=semantic, overlap=overlap, confidence=min(appearance, overlap), witnesses=witnesses)
-                # Independent viewpoints in both sources, not repeated static/cached frames.
-                diverse = []
-                for entity in (a, b):
-                    frames = [self.keyframes[k] for k in entity['frames']]
-                    diverse.append(any(self._distinct_views(x, y) for x in frames for y in frames))
-                if all(diverse) and link['state'] not in ('rejected', 'accepted'):
+                link.update(capture_pairs=len(captures), best_capture_overlap=max(c[2] for c in captures),
+                            independently_corroborated=independent)
+                if independent: link['confirmation_method'] = 'paired_geometry_and_appearance'
+                # A set of contributing frames is not a list of matching pairs.
+                # Keep the actual pair and the observed surfaces as of this
+                # decision, including on suspension. Never store a second image.
+                capture_examples = []
+                for fa, fb, fine in captures:
+                    da, db = a['witness_appearance'][fa], b['witness_appearance'][fb]
+                    capture_examples.append(dict(frames=[fa, fb] if pair[0] == a['id'] else [fb, fa],
+                                                 fine_overlap=float(fine), dino=cosine(da['dino'], db['dino'])))
+                link['capture_examples'] = sorted(capture_examples, key=lambda row:(-row['fine_overlap'],row['frames']))[:25]
+                link['witness_surfaces'] = {e['id']:{k:v for k,v in e['witness_surfaces'].items() if k in witnesses} for e in (a,b)}
+                if independent and link['state'] not in ('rejected', 'accepted'):
                     link['state'] = 'corroborated'
                     if not self.config['shadow_mode']:
                         link.update(active=True, state='accepted')
                 self.entity_links[link_id] = link
+        if any(self.config[k] for k in ('object_rgbd_certificates','structural_floor','structural_walls','compact_part_links','registered_held_view')):
+            # Confirms *existing local entity IDs*. No scorer, simulation object names,
+            # proposal-only map transform, or painting a whole ambiguous region.
+            occupied = {}
+            for lid in sorted(observed):
+                if self.entity_links[lid]['active']:
+                    for uid in self.entity_links[lid]['members']:occupied.setdefault(uid,set()).add(lid)
+            def primary_members():
+                return [self.entity_links[lid]['members'] for lid in sorted({k for ids in occupied.values() for k in ids})]
+            # Ordinary associations keep their existing memory and verification
+            # budgets. Only then can the foreground-part pass use unoccupied IDs.
+            def certificates():
+                nonwall={k:e for k,e in entities.items() if not e['local_id'].startswith('wall:')}
+                if self.config['object_rgbd_certificates']:
+                    objects={k:e for k,e in nonwall.items() if not e['local_id'].startswith(('floor:','mask:part:'))}
+                    claims={tuple(pair) for pair in primary_members()} if previous_rgbd else set()
+                    yield from object_certificates(self, objects,native_claims=claims)
+                if self.config['structural_floor']:
+                    from collab_floor_tracks import floor_certificates
+                    def report_overlap(e):
+                        # Retain measured witnesses only: never added to
+                        # observed, occupied, entity_links or shared groups.
+                        members = e['members']
+                        lid = identifier('entity_link', *members)
+                        if (len(self.floor_patch_overlaps) >= 16 or lid in self.entity_exclusions or
+                                self.entity_links.get(lid, {}).get('state') == 'rejected'):
+                            return
+                        self.floor_patch_overlaps.append(dict(
+                            members=list(members), robot_ids=[nonwall[u]['robot_id'] for u in members],
+                            local_ids=[nonwall[u]['local_id'] for u in members],
+                            reason='competing_floor_footprints', overlap=e['overlap'], capture_pairs=e['capture_pairs'],
+                            capture_examples=[dict(frames=list(x['frames']),fine_overlap=x['fine_overlap'])
+                                              for x in e['capture_examples'][:2]]))
+                    yield from floor_certificates(self, nonwall, primary_members=primary_members(), overlap_sink=report_overlap)
+                if self.config['compact_part_links']:
+                    from collab_compact_links import compact_certificates
+                    yield from compact_certificates(self, nonwall, set(occupied))
+                if self.config['registered_held_view']:
+                    from collab_registered_links import registered_certificates
+                    yield from registered_certificates(self, nonwall, set(occupied))
+                if self.config['structural_walls']:
+                    from collab_wall_tracks import wall_certificates
+                    yield from wall_certificates(self, entities, primary_members=primary_members())
+            for evidence in certificates():
+                left,right = evidence['members']
+                lid = identifier('entity_link',left,right)
+                link = self.entity_links.get(lid)
+                if (lid in self.entity_exclusions or (link and link.get('state')=='rejected')
+                        or direct_entity_contradiction(entities[left].get('recent_support'),entities[right].get('recent_support'))):
+                    continue
+                conflicts=(occupied.get(left,set())|occupied.get(right,set()))-{lid}
+                if conflicts:
+                    if (self.config['shadow_mode'] or not reverified_incumbent(lid,(left,right),evidence,conflicts,
+                            previous_rgbd,protected,self.entity_links,entities)):
+                        if link is None:
+                            # A verified but occupied alternative is useful in
+                            # the inspector. It never grants a shared ID.
+                            link=dict(evidence,id=lid,state='proposed',active=False,
+                                      provenance='competing_current_certificate')
+                            self.entity_links[lid]=link
+                        if not link['active']:observed.discard(lid)
+                        competing[lid]=sorted(conflicts)
+                        owners=', '.join(k+(' (operator accepted)' if self.entity_links[k].get('operator_decision') else '')
+                                         for k in sorted(conflicts))
+                        blocked[lid]=f"Current certificate conflicts with occupied local endpoint(s): {owners}."
+                        continue
+                    retained_over[lid]=sorted(conflicts)
+                    for rival in conflicts:
+                        observed.discard(rival)
+                        competing[rival]=[lid]
+                        blocked[rival]=f"Current RGB-D comparison favors the reverified link {lid} over this pooled match."
+                        for uid in self.entity_links[rival]['members']:
+                            occupied[uid].discard(rival)
+                            if not occupied[uid]:del occupied[uid]
+                if lid in observed and link.get('independently_corroborated'):
+                    continue
+                if link is None:
+                    link = dict(id=lid, state='corroborated', active=False)
+                    self.entity_links[lid] = link
+                floor = all(entities[k]['local_id'].startswith('floor:') for k in (left,right))
+                method='floor_rgbd' if floor else evidence.get('confirmation_method','capture_rgbd')
+                link.update(evidence, provenance=('footprint_and_measured_floor_overlap' if floor else
+                            'registered_overlapping_wall_faces' if method=='wall_rgbd' else 'bidirectional_capture_rgbd_and_appearance'),
+                            confirmation_method=method)
+                if not self.config['shadow_mode']:
+                    # Preserve the two immutable witness measurements at first
+                    # automatic activation. Do not backfill older or manually
+                    # accepted links with evidence from a later solve.
+                    if (method=='capture_rgbd' and not link['active'] and not link.get('operator_decision')
+                            and 'first_capture_rgbd_witnesses' not in link):
+                        examples=evidence.get('capture_examples',())
+                        if len(examples)==2 and all('median_residual_m' in w for w in examples):
+                            link['first_capture_rgbd_witnesses']=[
+                                dict(frames=list(w['frames']),median_residual_m=list(w['median_residual_m']))
+                                for w in examples]
+                    link.update(state='accepted', active=True)
+                elif not link['active']:
+                    link['state'] = 'corroborated'
+                observed.add(lid)
+                if link['active']:
+                    for uid in (left,right):occupied.setdefault(uid,set()).add(lid)
         # A missing entity is not negative evidence. Lack of *alignment* suspends links.
         for link in self.entity_links.values():
+            # Narrow matcher comparison rows are per-solve inputs. Store only
+            # decisions and link references, not an ever-growing rival roster.
+            link.pop('weaker_native_claims',None)
+            if link['id'] in competing:
+                link['competing_link_ids']=competing[link['id']]
+            else:
+                link.pop('competing_link_ids',None)
+            if link['id'] in retained_over:
+                link['retained_over_native_claims']=retained_over[link['id']]
+            else:
+                link.pop('retained_over_native_claims',None)
             link['alignment_valid'] = all(member in entities for member in link['members'])
             link['compatible_current'] = link['id'] in observed if link['alignment_valid'] else None
             if link['alignment_valid'] and not link['compatible_current']:
-                link['reason'] = 'current_aligned_evidence_contradicts_link; historical_decision_retained'
+                link['reason'] = blocked.get(link['id'], 'No eligible current paired evidence.') + ' Historical decision retained.'
+            elif link['compatible_current']:
+                link.pop('reason',None)
         groups = {uid: {uid} for uid in entities}
         for link in self.entity_links.values():
             if not link.get('active') or not link.get('alignment_valid') or not link.get('compatible_current'):
@@ -1196,6 +1602,35 @@ class Backend:
                 members=[dict(id=key, robot_id=entities[key]['robot_id'], session_id=entities[key]['session_id'], local_id=entities[key]['local_id']) for key in sorted(group)],
                 points=points, aligned=True, objectness='unverified',
                 confidence='cross_source_linked_hypothesis' if len(group)>1 else 'source_hypothesis'))
+
+        # Reconstruct from retained *source-local* measurements. No cross-rover
+        # pose, graph naming, or simulator object ever informs a local repair.
+        self.scene_local_equivalences = []
+        if self.config.get('scene_identity_repairs'):
+            from collab_floor_equivalence import FloorEquivalenceCache, floor_equivalences
+            from collab_furnishing_aliases import FurnishingAliasCache, furnishing_aliases
+            frames = [f for f in self.keyframes.values() if self.robots.get(f['robot_id']) == f['source_id']]
+            if self.config.get('structural_floor'):
+                if self._scene_floor_cache is None:
+                    self._scene_floor_cache = FloorEquivalenceCache(self.config['max_keyframes'])
+                self.scene_local_equivalences.extend(floor_equivalences(frames, cache=self._scene_floor_cache))
+            if self.config.get('compact_part_links'):
+                if self._scene_furnishing_cache is None:
+                    self._scene_furnishing_cache = FurnishingAliasCache()
+                self.scene_local_equivalences.extend(furnishing_aliases(frames, cache=self._scene_furnishing_cache))
+
+    def scene_inputs(self):
+        """Cheap source session/confirmation state from THIS solve, not an older UI poll."""
+        robots = []
+        for r, src in self.robots.items():
+            session = self.sessions[src]
+            maps = session['submap_ids']
+            aligned = bool(maps and self.submaps[maps[-1]]['aligned'])
+            robots.append(dict(robot_id=r,session_id=session['session_id'],aligned=aligned,
+                               alignment_state='confirmed' if aligned else 'unaligned'))
+        return dict(global_entities=self._entity_cache, entity_links=list(self.entity_links.values()),
+                    scene_local_equivalences=self.scene_local_equivalences, scene_excluded_links=self.entity_exclusions,
+                    shadow_mode=self.config['shadow_mode'], robots=robots)
 
     def _anchor(self, command):
         robot, reference = str(command['robot_id']), str(command.get('reference_robot_id') or '')
@@ -1353,9 +1788,13 @@ class Backend:
             reference_session=self.reference_session, robots=robots, submaps=maps,
             alignment_evidence=evidence, alignment_revision=self._revision_summary(),
             candidates=list(self.candidates.values())[-100:], constraints=list(self.constraints.values()),
-            global_entities=self._entity_cache, entity_links=list(self.entity_links.values()), entity_aliases=self.entity_aliases,
+            global_entities=self._entity_cache, floor_patch_overlaps=self.floor_patch_overlaps,
+            scene_local_equivalences=self.scene_local_equivalences, scene_excluded_links=sorted(self.entity_exclusions),
+            entity_links=[{k:v for k,v in link.items() if k not in ('capture_examples','witness_surfaces')} for link in self.entity_links.values()],
+            entity_aliases=self.entity_aliases,
             pending_anchors=self.pending_anchors, events=list(self.events),
             stats=dict(keyframes=len(self.keyframes), submaps=len(self.submaps), sessions=len(self.sessions),
+                       occluded_parent_shadow={src:t.summary() for src,t in self._occluded_shadows.items()},
                        store_bytes=self.store_bytes, capacity_reason=self.capacity_reason, graph=self.graph_status,
                        limits={name: self.config[name] for name in ('max_keyframes', 'max_submaps', 'max_store_bytes')},
                        evidence_capacity=dict(
@@ -1365,6 +1804,10 @@ class Backend:
                            blocked_sources=sum(s.get('status') == 'capacity_reached' for s in self.sessions.values()),
                            counters={name: sum(s.get('evidence', {}).get('counts', {}).get(name, 0) for s in self.sessions.values())
                                      for name in ('retained', 'redundant', 'interval_skipped', 'pose_rejected', 'capacity_reached')}),
+                       entity_budgets=dict(native_and_source_masks=self.config['max_entities'],
+                           extra_floor=16 if self.config['structural_floor'] else 0,
+                           extra_walls=128 if self.config['structural_walls'] else 0,
+                           extra_compact=256 if self.config['compact_part_links'] else 0),
                        verification_scheduler=self.verification_schedule.report(),
                        accepted_loops=sum(edge['kind']=='loop' and edge['active'] for edge in self.constraints.values()),
                 entity_links=sum(link.get('active', False) and link.get('alignment_valid', False) and link.get('compatible_current', False) for link in self.entity_links.values())),
@@ -1378,8 +1821,10 @@ class Backend:
     @staticmethod
     def _encode_frame(frame):
         metadata = {key: frame[key] for key in ('id', 'source_id', 'submap_id', 'robot_id', 'session_id',
-                    'seq', 'stamp_ns', 'rgb_stamp_ns', 'received_monotonic', 'calibration_id', 'feature_space_id', 'pose_quality') if key in frame}
+                    'seq', 'stamp_ns', 'rgb_stamp_ns', 'received_monotonic', 'calibration_id', 'feature_space_id', 'pose_quality',
+                    'part_mask_pairs','capture_dino_version',camera_archive.STATUS) if key in frame}
         arrays = {key: frame[key] for key in ('rgb', 'depth', 'K', 'T_local_camera', 'points_camera', 'colors')}
+        if camera_archive.FIELD in frame:arrays[camera_archive.FIELD]=np.frombuffer(frame[camera_archive.FIELD],np.uint8)
         if frame.get('T_camera_base') is not None:
             arrays['T_camera_base'] = frame['T_camera_base']
         for key in ('global_descriptor', 'geometry_descriptor'):
@@ -1387,8 +1832,12 @@ class Backend:
         metadata['surfaces'] = []
         for index, surface in enumerate(frame['surfaces']):
             metadata['surfaces'].append({key: surface[key] for key in ('local_id', 'entity_id', 'quality')})
+            if surface.get('observation_support')=='current_mask_depth':
+                metadata['surfaces'][-1]['observation_support']='current_mask_depth'
             for key in ('points_camera', 'dino', 'clip'):
                 arrays[f's{index}_{key}'] = np.asarray(surface[key] if surface[key] is not None else [], dtype=np.float32)
+            if surface.get('capture_dino') is not None:
+                arrays[f's{index}_capture_dino'] = surface['capture_dino'].astype(np.float16)
         arrays['metadata'] = np.asarray(json.dumps(plain(metadata), allow_nan=False))
         stream = io.BytesIO()
         np.savez_compressed(stream, **arrays)
@@ -1462,22 +1911,32 @@ class Backend:
                 frame_path = self.store_dir/f'frame-{key}.npz'
                 with np.load(frame_path, allow_pickle=False) as arrays:
                     frame = json.loads(str(arrays['metadata'].item()))
+                    camera_archive.load_archive(frame,arrays)
                     for name in ('rgb', 'depth', 'K', 'T_local_camera', 'points_camera', 'colors'):
                         frame[name] = arrays[name].copy()
                     if 'T_camera_base' in arrays:
                         frame['T_camera_base'] = valid_transform(arrays['T_camera_base'])
                     for name in ('global_descriptor', 'geometry_descriptor'):
                         frame[name] = arrays[name].copy() if arrays[name].size else None
+                    available=set(arrays.files) if frame.get('capture_dino_version')==CAPTURE_DINO_VERSION else set()
+                    capture_count=0
                     for index, surface in enumerate(frame['surfaces']):
                         for name in ('points_camera', 'dino', 'clip'):
                             data = arrays[f's{index}_{name}']
                             surface[name] = data.copy() if data.size else None
+                        name=f's{index}_capture_dino'
+                        if name in available and capture_count<MAX_CAPTURE_DINO_SURFACES:
+                            cap=capture_descriptor(arrays[name])
+                            if cap is not None:
+                                surface['capture_dino']=cap
+                                capture_count+=1
                 self.keyframes[key] = frame
                 # A reference session may have no accepted root yet. Even when
                 # the graph can't solve, replay must preserve local trajectories.
                 frame['T_submap_camera'] = (np.linalg.inv(self.submaps[frame['submap_id']]['T_local_submap'])
                                             @ frame['T_local_camera'])
                 self._cache_features(frame)
+                self._observe_occlusion_shadow(frame)
                 self.store_bytes += frame_path.stat().st_size
             if 'trail' not in source:
                 # Old recordings retained only keyframes. Missing sequence

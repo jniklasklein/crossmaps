@@ -160,11 +160,15 @@ def navigation_ready(path, robot, domain, pid):
         return False
 
 
-def final_score(recording, tag):
+def final_score(recording, tag, *, completed_only=False):
     try:
-        report = json.loads((recording/'evidence/evaluation.json').read_text())['benchmark']
+        evaluation = json.loads((recording/'evidence/evaluation.json').read_text())
+        if completed_only and (evaluation.get('run_id') != tag or evaluation.get('status') != 'ready'
+                               or evaluation.get('terminal_sample') is not True or evaluation.get('entity_sample_error')):
+            return False
+        report = evaluation['benchmark']
         return (report.get('run_id') == tag and
-                report.get('status') in ('completed', 'failed', 'cancelled'))
+                report.get('status') in (('completed',) if completed_only else ('completed', 'failed', 'cancelled')))
     except (OSError, ValueError, TypeError, KeyError):
         return False
 
@@ -187,7 +191,7 @@ def main():
                         help="Maze only: original rooms or detailed low furniture (default); route is selected separately.")
     from maze_world import ROUTE_VARIANTS
     parser.add_argument("--maze-route", choices=ROUTE_VARIANTS,
-                        help="Maze only: single stop, wide-baseline two-view (default), or side-by-side parallel-view control.")
+                        help="Maze only: single stop, two-view (default), parallel-view, or atrium-revisit with a controlled absence and return.")
     parser.add_argument("--local-pose", choices=("wheel", "scan"),
                         help="Source of local camera poses: wheel odometry or independent per-rover laser SLAM")
     parser.add_argument("--local-only", action="store_true",
@@ -200,8 +204,37 @@ def main():
                         help="Benchmark treatment: enable calibrated perspective proposals on at most one in three checked pairs")
     parser.add_argument("--witness-search", action=argparse.BooleanOptionalAction, default=False,
                         help="Benchmark treatment: spend an existing check on a predicted overlapping independent viewpoint")
+    parser.add_argument("--entity-view-diversity", action=argparse.BooleanOptionalAction, default=False,
+                        help="Benchmark treatment: retain viewpoint-diverse entity evidence for cross-rover linking")
+    parser.add_argument("--furnishing-identity", action=argparse.BooleanOptionalAction, default=None,
+                        help="Benchmark: enable/disable additional local RGB-D masks, tracks, and camera-pair verification (defaults to the Gazebo profile)")
+    parser.add_argument("--rendezvous-registration", action=argparse.BooleanOptionalAction, default=None,
+                        help="Benchmark: refine already connected camera poses with independently revalidated local RGB-D loops")
+    parser.add_argument("--local-surface-boundaries", action=argparse.BooleanOptionalAction, default=None,
+                        help="Benchmark: reject conflicting measured surface ownership before local fusion (maze default: on)")
+    parser.add_argument("--record-camera-ownership", action=argparse.BooleanOptionalAction, default=None,
+                        help="Archive capture-time local ownership for camera replay when space permits (maze default: on)")
+    parser.add_argument("--structural-floor", action=argparse.BooleanOptionalAction, default=None,
+                        help="Benchmark: track connected floor regions against the calibrated footprint (maze default: on)")
+    parser.add_argument("--structural-walls", action=argparse.BooleanOptionalAction, default=None,
+                        help="Benchmark: match observed wall faces across registered captures (maze default: on)")
+    parser.add_argument("--compact-part-links", action=argparse.BooleanOptionalAction, default=None,
+                        help="Benchmark: track and verify extra compact foreground regions (maze default: on)")
+    parser.add_argument("--scene-identity-repairs", action=argparse.BooleanOptionalAction, default=None,
+                        help="Resolve independently reobserved source IDs for scene graphs and confirmed shared overlays (maze default: on)")
+    parser.add_argument("--object-residual-guard", action=argparse.BooleanOptionalAction, default=None,
+                        help="Withhold RGB-D links when both views consistently disagree about measured surfaces (maze default: on)")
+    parser.add_argument("--compact-reacquisition", action=argparse.BooleanOptionalAction, default=None,
+                        help="Benchmark: reacquire measured observations of mature compact IDs (maze default: on; requires compact parts)")
+    parser.add_argument("--registered-held-view", action=argparse.BooleanOptionalAction, default=None,
+                        help="Benchmark: corroborate a single object capture through an accepted direct RGB-D loop and a moved peer (maze default: on)")
     parser.add_argument("--exit-after-route", action="store_true",
                         help="Stop the stack after the scored route ends (for repeated trials)")
+    parser.add_argument("--measured-part-replay", action="store_true",help="Optional post-route measured-part experiment; no live entity or camera changes")
+    parser.add_argument("--boundary-evaluation", action=argparse.BooleanOptionalAction,default=False,
+                        help="Compare original vs multiview boundaries after a completed collaborative maze (requires exact recorded camera masks)")
+    parser.add_argument("--scene-entity-replay", action=argparse.BooleanOptionalAction,default=False,
+                        help="Also score dense objects, physical walls and floor IDs after a completed maze (simulation-only)")
     parser.add_argument("--open-dashboard", action="store_true", help="Open the local dashboard when available (macOS)")
     parser.add_argument("--camera-width", type=int, choices=(640, 960, 1280), default=960,
                         help="16:9 camera render width; 640 is lighter, 1280 shows more detail")
@@ -209,11 +242,22 @@ def main():
     parser.add_argument("--rviz", choices=("none", "rover_a", "rover_b", "both"), default="none",
                         help="Open Nav2 click-to-drive windows (requires --nav2)")
     args = parser.parse_args()
+    if args.compact_reacquisition is not None and not args.benchmark:
+        parser.error('--[no-]compact-reacquisition requires --benchmark')
+    if args.registered_held_view is not None and not args.benchmark:
+        parser.error('--[no-]registered-held-view requires --benchmark')
     if not args.benchmark and (args.course or args.local_pose or args.local_only):
         parser.error('--course, --local-pose and --local-only require --benchmark')
-    if (args.perspective_checks or args.witness_search) and not args.benchmark:
-        parser.error('--perspective-checks and --witness-search require --benchmark')
+    if (args.perspective_checks or args.witness_search or args.entity_view_diversity or args.furnishing_identity is not None
+            or any(value is not None for value in (args.rendezvous_registration,args.local_surface_boundaries,
+                args.record_camera_ownership,args.structural_floor,args.structural_walls,args.compact_part_links,
+                args.scene_identity_repairs,args.object_residual_guard))) and not args.benchmark:
+        parser.error('The requested experimental treatment requires --benchmark')
     args.course = args.course or ("twin-rooms" if args.benchmark else "lab")
+    if args.measured_part_replay and (args.course!='maze' or not args.benchmark or args.sensors_only):
+        parser.error('--measured-part-replay requires a coordinated maze benchmark')
+    if args.boundary_evaluation and (args.course!='maze' or not args.benchmark):
+        parser.error('--boundary-evaluation requires a maze benchmark')
     if args.course != "maze" and (args.maze_furnishings or args.maze_route):
         parser.error("--maze-furnishings and --maze-route require --benchmark --course maze")
     if args.course == "maze" and args.appearance is not None:
@@ -308,6 +352,11 @@ def launch(args, python, logs, native, ros, gz, cmake):
     stopping = False
     route_ended = route_process = None
     route_code = None
+    entity_worker = None
+    scene_worker = None
+    boundary_worker = None
+    graph_worker = None
+    entity_attempted = False
 
     def stop(signum, frame):
         nonlocal stopping
@@ -327,6 +376,8 @@ def launch(args, python, logs, native, ros, gz, cmake):
         log_budget.tick()
         for name, process in children:
             code = process.poll()
+            if name in ('entity_evaluation','scene_entity_evaluation','boundary_evaluation','scene_graph_evaluation'):
+                continue  # Optional offline metric. A scorer failure cannot stop the live map.
             if name == 'route' and code is not None:
                 if route_ended is None:
                     route_ended, route_code = time.monotonic(), code
@@ -412,9 +463,33 @@ def launch(args, python, logs, native, ros, gz, cmake):
         open_dashboard = getattr(args, 'open_dashboard', False) and not args.sensors_only
         while not stopping and (args.duration is None or time.monotonic() - started < args.duration):
             check_children()
+            if (route_ended is not None and benchmark and course == 'maze' and not args.sensors_only
+                    and not route_code and not entity_attempted and (logs/'probe-keyframe-truth.json').is_file()
+                    and final_score(recording, logs.name, completed_only=True)):
+                entity_attempted = True
+                try:
+                    entity_worker = start('entity_evaluation', [python, str(HERE/'probes/score_entities.py'), '--physical-terminal', '--part-shadow', '--part-link-shadow',
+                        *(['--measured-part-replay'] if getattr(args,'measured_part_replay',False) else []),
+                        str(logs), '--output', str(recording/'evidence/entity-evaluation.json')], native)
+                    if getattr(args,'scene_entity_replay',False):
+                        scene_worker=start('scene_entity_evaluation',[python,str(HERE/'probes/replay_scene_entities.py'),
+                            str(logs),'--output',str(recording/'evidence/scene-entity-shadow.json')],native)
+                    if (getattr(args,'boundary_evaluation',False) and not getattr(args,'local_only',False)
+                            and getattr(args,'record_camera_ownership',None) is not False):
+                        boundary_worker=start('boundary_evaluation',[python,str(HERE/'probes/evaluate_projective_evidence.py'),
+                            str(logs),'--publish-dashboard'],dict(native,OPENBLAS_NUM_THREADS='1',VECLIB_MAXIMUM_THREADS='1'))
+                    if not getattr(args,'local_only',False) and (logs/'probe-estimator-cutoff.json').is_file():
+                        graph_worker=start('scene_graph_evaluation',[python,str(HERE/'probes/score_scene_graph.py'),
+                            str(logs),'--write-sidecar'],dict(native,OPENBLAS_NUM_THREADS='1',VECLIB_MAXIMUM_THREADS='1'))
+                except OSError as exc:
+                    print(f'Optional object evaluation unavailable: {exc}', file=sys.stderr, flush=True)
             if route_ended is not None and (route_code or args.exit_after_route):
                 if final_score(recording, logs.name) or time.monotonic()-route_ended >= 12:
-                    break
+                    if ((entity_worker is None or entity_worker.poll() is not None or time.monotonic()-route_ended>(360 if getattr(args,'measured_part_replay',False) else 120)) and
+                            (scene_worker is None or scene_worker.poll() is not None or time.monotonic()-route_ended>360) and
+                            (boundary_worker is None or boundary_worker.poll() is not None or time.monotonic()-route_ended>120) and
+                            (graph_worker is None or graph_worker.poll() is not None or time.monotonic()-route_ended>180)):
+                        break
             if open_dashboard:
                 try:
                     with socket.create_connection(('127.0.0.1', 8767), timeout=.2):

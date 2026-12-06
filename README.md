@@ -9,13 +9,20 @@ The original [twin rooms](simulation/gazebo/BENCHMARK.md) remain a separate stre
 The benchmark has Finder start/stop launchers and its own dashboard, separate
 from the physical-rover workflow below.
 
-This branch is **`crossmaps-v2`**. The current implementation lives in
+This is the **`experimental/crossmaps-collaborative`** branch.
+Start with the [illustrated fleet architecture](docs/collaborative-architecture.md)
+for the two-rover data flow, ID decisions and profile differences, or the
+[fleet launch guide](crossmaps_dino_experimental/COLLABORATIVE.md) to run it.
+The [tracking and identity experiment plan](docs/tracking-redesign-plan.md)
+describes proposed experiments, not features of the current mapper.
+
+The **standalone v2 workflow** below remains available. Its implementation lives in
 [`crossmaps_dino_experimental/`](crossmaps_dino_experimental/). The directory
 name is retained to preserve existing local paths; it contains the v2 code.
 The **browser dashboard is the primary interface**. RViz2 is optional and is
 not needed for the workflow below.
 
-## Run CrossMaps v2 and the dashboard
+## Run standalone CrossMaps v2 and its dashboard
 
 Run both commands from the repository root (`crossmaps-ws` in the existing
 local workspace), in **two separate terminals**. Start the robot's camera and

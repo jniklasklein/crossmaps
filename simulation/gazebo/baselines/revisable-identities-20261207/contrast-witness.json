@@ -1,0 +1,587 @@
+{
+  "schema": 1,
+  "policy": "Production geometry and shared verifier unchanged; stock vs fresh silhouette-pair acquisition and revisable local source witnesses. Unary disables only repeat peer and relative pose compatibility.",
+  "mac_cpu_palette": {
+    "raw_frames": 96,
+    "already_named_frames": 0,
+    "shape": [
+      540,
+      960
+    ],
+    "repetitions": 3,
+    "cpu_elapsed_ms": {
+      "sort": {
+        "mean": 11.4726361773339,
+        "p50": 9.732916485518217,
+        "p95": 20.559001702349626
+      },
+      "histogram": {
+        "mean": 4.12856467058494,
+        "p50": 3.7078119348734617,
+        "p95": 6.567886925768106
+      }
+    },
+    "scope": "Paired CPU microbenchmark of the signed-ID palette used to render optional\ninstance witnesses. Native archives contain stride-4 labels, expanded by\nnearest neighbor to exercise the real 960x540 allocation. No claims about\nend-to-end camera latency; refuse one diverging ID or output pixel.\n"
+  },
+  "clips": {
+    "calibration": {
+      "clip_sha256": "3bf92eb13d7d4b0645d1d376a37ac06bea214d63df5442d8a3a8804b33e07d93",
+      "config_sha256": "87c708db98c7ed8b2f048cf18a79f4654d88006ad49f7f9dfe7771de2d2fb275",
+      "arms": {
+        "stock": {
+          "clean_views": [
+            174,
+            398
+          ],
+          "iou50_views": 167,
+          "same_clean_consecutive": [
+            148,
+            375
+          ],
+          "clean_switches_in_both_clean": [
+            1,
+            149
+          ],
+          "returned_same_or_different": [
+            7,
+            5
+          ],
+          "stable_distinct_pairs": {
+            "visible_pot_pairs": 140,
+            "distinct_and_lifetime_pure": 0
+          },
+          "minority_pot_pixels": [
+            263,
+            18929
+          ],
+          "per_pot_clean_views": {
+            "tile_atrium/terracotta_0": [
+              0,
+              46
+            ],
+            "tile_atrium/terracotta_1": [
+              14,
+              48
+            ],
+            "tile_atrium/terracotta_2": [
+              0,
+              48
+            ]
+          },
+          "retained_count": 12,
+          "retained_bytes": 8319806,
+          "relative_pose": {
+            "nearest_B_for_each_retained_A": 6,
+            "translation_rmse_m": 0.0062968402268930275,
+            "rotation_rmse_deg": 0.07683895492590305
+          },
+          "confirmed_loops": 15,
+          "correct_shared_objects": [
+            "architecture/floor/parquet",
+            "architecture/wall/north",
+            "tile_atrium/potting_crate",
+            "tile_atrium/watering_can"
+          ],
+          "physical_states": {
+            "architecture/floor/parquet": "shared",
+            "architecture/wall/north": "shared",
+            "atrium_rubber_plant/potted_plant": "one_local",
+            "tile_atrium/bench": "one_local",
+            "tile_atrium/potting_crate": "shared",
+            "tile_atrium/terracotta_0": "one_local",
+            "tile_atrium/terracotta_1": "one_local",
+            "tile_atrium/terracotta_2": "one_local",
+            "tile_atrium/watering_can": "shared"
+          },
+          "adjudicated_groups": {
+            "both_agree": 4,
+            "insufficient_labels": 3
+          },
+          "groups_witnessed_on_multiple_pots": {},
+          "new_middle_pot_evidence": null,
+          "witness_generation": null
+        },
+        "joint": {
+          "clean_views": [
+            205,
+            398
+          ],
+          "iou50_views": 188,
+          "same_clean_consecutive": [
+            161,
+            375
+          ],
+          "clean_switches_in_both_clean": [
+            8,
+            169
+          ],
+          "returned_same_or_different": [
+            10,
+            10
+          ],
+          "stable_distinct_pairs": {
+            "visible_pot_pairs": 140,
+            "distinct_and_lifetime_pure": 11
+          },
+          "minority_pot_pixels": [
+            263,
+            18929
+          ],
+          "per_pot_clean_views": {
+            "tile_atrium/terracotta_0": [
+              5,
+              46
+            ],
+            "tile_atrium/terracotta_1": [
+              32,
+              48
+            ],
+            "tile_atrium/terracotta_2": [
+              8,
+              48
+            ]
+          },
+          "retained_count": 12,
+          "retained_bytes": 8464949,
+          "relative_pose": {
+            "nearest_B_for_each_retained_A": 6,
+            "translation_rmse_m": 0.0062968402268930275,
+            "rotation_rmse_deg": 0.07683895492590305
+          },
+          "confirmed_loops": 15,
+          "correct_shared_objects": [
+            "architecture/floor/parquet",
+            "architecture/wall/north",
+            "tile_atrium/potting_crate",
+            "tile_atrium/terracotta_1",
+            "tile_atrium/watering_can"
+          ],
+          "physical_states": {
+            "architecture/floor/parquet": "shared",
+            "architecture/wall/north": "shared",
+            "atrium_rubber_plant/potted_plant": "one_local",
+            "tile_atrium/bench": "one_local",
+            "tile_atrium/potting_crate": "shared",
+            "tile_atrium/terracotta_0": "one_local",
+            "tile_atrium/terracotta_1": "shared",
+            "tile_atrium/terracotta_2": "one_local",
+            "tile_atrium/watering_can": "shared"
+          },
+          "adjudicated_groups": {
+            "both_agree": 5,
+            "insufficient_labels": 3
+          },
+          "groups_witnessed_on_multiple_pots": {},
+          "new_middle_pot_evidence": {
+            "rover_b": [
+              {
+                "local_id": "mask:part:contrast:3",
+                "named_captures": 3,
+                "captures": 3
+              }
+            ],
+            "rover_a": [
+              {
+                "local_id": "mask:part:18",
+                "named_captures": 3,
+                "captures": 3
+              },
+              {
+                "local_id": "mask:27",
+                "named_captures": 3,
+                "captures": 3
+              }
+            ]
+          },
+          "witness_generation": {
+            "joint_history": true,
+            "counts": {
+              "regions": 475,
+              "separating_pairs": 658,
+              "confirmed": 220,
+              "tracks": 965,
+              "published_rows": 211
+            },
+            "ms": {
+              "mean": 33.716116318828426,
+              "p50": 25.894187507219613,
+              "p95": 71.5452505275607
+            },
+            "extra_full_paint_cpu_ms": {
+              "mean": 20.927834179019555,
+              "p50": 18.251499976031482,
+              "p95": 60.916449397336635
+            },
+            "captures": 48,
+            "manifest_sha256": "3bf92eb13d7d4b0645d1d376a37ac06bea214d63df5442d8a3a8804b33e07d93"
+          }
+        },
+        "unary": {
+          "clean_views": [
+            205,
+            398
+          ],
+          "iou50_views": 188,
+          "same_clean_consecutive": [
+            161,
+            375
+          ],
+          "clean_switches_in_both_clean": [
+            8,
+            169
+          ],
+          "returned_same_or_different": [
+            10,
+            10
+          ],
+          "stable_distinct_pairs": {
+            "visible_pot_pairs": 140,
+            "distinct_and_lifetime_pure": 11
+          },
+          "minority_pot_pixels": [
+            263,
+            18929
+          ],
+          "per_pot_clean_views": {
+            "tile_atrium/terracotta_0": [
+              5,
+              46
+            ],
+            "tile_atrium/terracotta_1": [
+              32,
+              48
+            ],
+            "tile_atrium/terracotta_2": [
+              8,
+              48
+            ]
+          },
+          "retained_count": 12,
+          "retained_bytes": 8471006,
+          "relative_pose": {
+            "nearest_B_for_each_retained_A": 6,
+            "translation_rmse_m": 0.0062968402268930275,
+            "rotation_rmse_deg": 0.07683895492590305
+          },
+          "confirmed_loops": 15,
+          "correct_shared_objects": [
+            "architecture/floor/parquet",
+            "architecture/wall/north",
+            "tile_atrium/potting_crate",
+            "tile_atrium/terracotta_1",
+            "tile_atrium/watering_can"
+          ],
+          "physical_states": {
+            "architecture/floor/parquet": "shared",
+            "architecture/wall/north": "shared",
+            "atrium_rubber_plant/potted_plant": "one_local",
+            "tile_atrium/bench": "one_local",
+            "tile_atrium/potting_crate": "shared",
+            "tile_atrium/terracotta_0": "one_local",
+            "tile_atrium/terracotta_1": "shared",
+            "tile_atrium/terracotta_2": "one_local",
+            "tile_atrium/watering_can": "shared"
+          },
+          "adjudicated_groups": {
+            "both_agree": 5,
+            "insufficient_labels": 3
+          },
+          "groups_witnessed_on_multiple_pots": {},
+          "new_middle_pot_evidence": {
+            "rover_b": [
+              {
+                "local_id": "mask:part:contrast:3",
+                "named_captures": 3,
+                "captures": 3
+              }
+            ],
+            "rover_a": [
+              {
+                "local_id": "mask:part:18",
+                "named_captures": 3,
+                "captures": 3
+              },
+              {
+                "local_id": "mask:27",
+                "named_captures": 3,
+                "captures": 3
+              }
+            ]
+          },
+          "witness_generation": {
+            "joint_history": false,
+            "counts": {
+              "regions": 475,
+              "separating_pairs": 658,
+              "confirmed": 232,
+              "tracks": 973,
+              "published_rows": 223
+            },
+            "ms": {
+              "mean": 29.152677147067152,
+              "p50": 23.292916361242533,
+              "p95": 69.07407875405625
+            },
+            "extra_full_paint_cpu_ms": null,
+            "captures": 48,
+            "manifest_sha256": "3bf92eb13d7d4b0645d1d376a37ac06bea214d63df5442d8a3a8804b33e07d93"
+          }
+        }
+      }
+    },
+    "holdout": {
+      "clip_sha256": "06b364a85155a487a1457d9452f08a9b7579903c287df58774265bf1d2febb9c",
+      "config_sha256": "87c708db98c7ed8b2f048cf18a79f4654d88006ad49f7f9dfe7771de2d2fb275",
+      "arms": {
+        "stock": {
+          "clean_views": [
+            165,
+            388
+          ],
+          "iou50_views": 168,
+          "same_clean_consecutive": [
+            140,
+            362
+          ],
+          "clean_switches_in_both_clean": [
+            2,
+            142
+          ],
+          "returned_same_or_different": [
+            5,
+            7
+          ],
+          "stable_distinct_pairs": {
+            "visible_pot_pairs": 127,
+            "distinct_and_lifetime_pure": 0
+          },
+          "minority_pot_pixels": [
+            97,
+            20134
+          ],
+          "per_pot_clean_views": {
+            "tile_atrium/terracotta_0": [
+              0,
+              45
+            ],
+            "tile_atrium/terracotta_1": [
+              0,
+              47
+            ],
+            "tile_atrium/terracotta_2": [
+              0,
+              42
+            ]
+          },
+          "retained_count": 18,
+          "retained_bytes": 12919225,
+          "relative_pose": {
+            "nearest_B_for_each_retained_A": 9,
+            "translation_rmse_m": 0.013470815933386953,
+            "rotation_rmse_deg": 0.10824818408666825
+          },
+          "confirmed_loops": 16,
+          "correct_shared_objects": [
+            "atrium_rubber_plant/potted_plant",
+            "tile_atrium/watering_can"
+          ],
+          "physical_states": {
+            "architecture/floor/parquet": "both_local",
+            "architecture/wall/north": "both_local",
+            "atrium_rubber_plant/potted_plant": "shared",
+            "tile_atrium/bench": "both_local",
+            "tile_atrium/potting_crate": "one_local",
+            "tile_atrium/terracotta_0": "both_local",
+            "tile_atrium/terracotta_1": "both_local",
+            "tile_atrium/watering_can": "shared"
+          },
+          "adjudicated_groups": {
+            "insufficient_labels": 7,
+            "both_agree": 2
+          },
+          "groups_witnessed_on_multiple_pots": {},
+          "new_middle_pot_evidence": null,
+          "witness_generation": null
+        },
+        "joint": {
+          "clean_views": [
+            209,
+            388
+          ],
+          "iou50_views": 202,
+          "same_clean_consecutive": [
+            163,
+            362
+          ],
+          "clean_switches_in_both_clean": [
+            11,
+            174
+          ],
+          "returned_same_or_different": [
+            12,
+            7
+          ],
+          "stable_distinct_pairs": {
+            "visible_pot_pairs": 127,
+            "distinct_and_lifetime_pure": 22
+          },
+          "minority_pot_pixels": [
+            97,
+            20134
+          ],
+          "per_pot_clean_views": {
+            "tile_atrium/terracotta_0": [
+              12,
+              45
+            ],
+            "tile_atrium/terracotta_1": [
+              26,
+              47
+            ],
+            "tile_atrium/terracotta_2": [
+              6,
+              42
+            ]
+          },
+          "retained_count": 18,
+          "retained_bytes": 13128243,
+          "relative_pose": {
+            "nearest_B_for_each_retained_A": 9,
+            "translation_rmse_m": 0.013470815933386953,
+            "rotation_rmse_deg": 0.10824818408666825
+          },
+          "confirmed_loops": 16,
+          "correct_shared_objects": [
+            "atrium_rubber_plant/potted_plant",
+            "tile_atrium/watering_can"
+          ],
+          "physical_states": {
+            "architecture/floor/parquet": "both_local",
+            "architecture/wall/north": "both_local",
+            "atrium_rubber_plant/potted_plant": "shared",
+            "tile_atrium/bench": "both_local",
+            "tile_atrium/potting_crate": "both_local",
+            "tile_atrium/terracotta_0": "both_local",
+            "tile_atrium/terracotta_1": "both_local",
+            "tile_atrium/watering_can": "shared"
+          },
+          "adjudicated_groups": {
+            "insufficient_labels": 6,
+            "both_agree": 2
+          },
+          "groups_witnessed_on_multiple_pots": {},
+          "new_middle_pot_evidence": null,
+          "witness_generation": {
+            "joint_history": true,
+            "counts": {
+              "regions": 481,
+              "separating_pairs": 664,
+              "confirmed": 219,
+              "tracks": 1059,
+              "published_rows": 191
+            },
+            "ms": {
+              "mean": 30.107293336186558,
+              "p50": 23.541145492345095,
+              "p95": 45.54412895813584
+            },
+            "extra_full_paint_cpu_ms": {
+              "mean": 17.921467864653096,
+              "p50": 17.68497913144529,
+              "p95": 36.40371250221506
+            },
+            "captures": 48,
+            "manifest_sha256": "06b364a85155a487a1457d9452f08a9b7579903c287df58774265bf1d2febb9c"
+          }
+        },
+        "unary": {
+          "clean_views": [
+            207,
+            388
+          ],
+          "iou50_views": 201,
+          "same_clean_consecutive": [
+            161,
+            362
+          ],
+          "clean_switches_in_both_clean": [
+            11,
+            172
+          ],
+          "returned_same_or_different": [
+            11,
+            8
+          ],
+          "stable_distinct_pairs": {
+            "visible_pot_pairs": 127,
+            "distinct_and_lifetime_pure": 19
+          },
+          "minority_pot_pixels": [
+            97,
+            20134
+          ],
+          "per_pot_clean_views": {
+            "tile_atrium/terracotta_0": [
+              12,
+              45
+            ],
+            "tile_atrium/terracotta_1": [
+              25,
+              47
+            ],
+            "tile_atrium/terracotta_2": [
+              5,
+              42
+            ]
+          },
+          "retained_count": 18,
+          "retained_bytes": 13141478,
+          "relative_pose": {
+            "nearest_B_for_each_retained_A": 9,
+            "translation_rmse_m": 0.013470815933386953,
+            "rotation_rmse_deg": 0.10824818408666825
+          },
+          "confirmed_loops": 16,
+          "correct_shared_objects": [
+            "atrium_rubber_plant/potted_plant",
+            "tile_atrium/watering_can"
+          ],
+          "physical_states": {
+            "architecture/floor/parquet": "both_local",
+            "architecture/wall/north": "both_local",
+            "atrium_rubber_plant/potted_plant": "shared",
+            "tile_atrium/bench": "both_local",
+            "tile_atrium/potting_crate": "both_local",
+            "tile_atrium/terracotta_0": "both_local",
+            "tile_atrium/terracotta_1": "both_local",
+            "tile_atrium/watering_can": "shared"
+          },
+          "adjudicated_groups": {
+            "insufficient_labels": 6,
+            "both_agree": 2
+          },
+          "groups_witnessed_on_multiple_pots": {},
+          "new_middle_pot_evidence": null,
+          "witness_generation": {
+            "joint_history": false,
+            "counts": {
+              "regions": 481,
+              "separating_pairs": 664,
+              "confirmed": 225,
+              "tracks": 1059,
+              "published_rows": 197
+            },
+            "ms": {
+              "mean": 30.36386035576773,
+              "p50": 23.30243750475347,
+              "p95": 44.76794016081839
+            },
+            "extra_full_paint_cpu_ms": null,
+            "captures": 48,
+            "manifest_sha256": "06b364a85155a487a1457d9452f08a9b7579903c287df58774265bf1d2febb9c"
+          }
+        }
+      }
+    }
+  }
+}

@@ -164,6 +164,29 @@ def projection_from_node(node, robot, session, rgb_stamp, receipt, bgr):
     return _freeze(robot,session,rgb_stamp,receipt,bgr,labels)
 
 
+def _footprint_palette(original):
+    """Same sorted signed-ID palette without sorting a full camera when IDs
+    occupy a short integer range. Bound the scratch histogram even for a
+    malformed or very old, sparsely numbered source session.
+    """
+    lo,hi=int(original.min()),int(original.max())
+    if hi-lo<=4095:
+        ix=original-lo
+        used=np.flatnonzero(np.bincount(ix.ravel(),minlength=hi-lo+1))
+        values=[int(i)+lo for i in used]
+    else:
+        v,ix=np.unique(original,return_inverse=True)
+        values=list(map(int,v))
+        used=None
+    names=[str(e) for e in sorted({x if x>0 else -x-1 for x in values if x>0 or x< -1})]
+    slots={name:i+1 for i,name in enumerate(names)}
+    mapped=np.array([slots[str(x)] if x>0 else -slots[str(-x-1)]-1 if x< -1 else x for x in values],np.int32)
+    if used is not None:
+        lut=np.zeros(hi-lo+1,np.int32);lut[used]=mapped
+        return names,lut[ix]
+    return names,mapped[ix].reshape(original.shape)
+
+
 def add_scoped_footprints(frame, footprints, native_shape):
     """Paint only an independently measured local region, not its coarse SID.
 
@@ -177,11 +200,7 @@ def add_scoped_footprints(frame, footprints, native_shape):
     if frame.local_ids:
         names=list(frame.local_ids);out=original.copy()
     else:
-        v,inv=np.unique(original,return_inverse=True)
-        names=[str(e) for e in sorted({int(x if x>0 else -x-1) for x in v if x>0 or x< -1})]
-        slots={name:i+1 for i,name in enumerate(names)}
-        lut=np.array([slots[str(x)] if x>0 else -slots[str(-x-1)]-1 if x< -1 else int(x) for x in v],np.int32)
-        out=lut[inv].reshape(original.shape)
+        names,out=_footprint_palette(original)
     available=(out==0)|(out==-1)
     slots={name:i+1 for i,name in enumerate(names)}
     if len(set(slots)|{eid for eid,_ in footprints})>256:

@@ -1,0 +1,507 @@
+{
+  "schema": 1,
+  "whole_frame_policy": {
+    "old": {
+      "native_grants": 16,
+      "retained": 16,
+      "encoded_evidence_bytes_estimate": 11395624,
+      "selector_ms": {
+        "mean": 5.860255147126736,
+        "p50": 4.503750009462237,
+        "p95": 11.604433169122782
+      },
+      "comparator_compression_ms": {
+        "mean": 277.3276250809431,
+        "p50": 277.3276250809431,
+        "p95": 277.3276250809431
+      },
+      "attempts": [
+        {
+          "source": "rover_a",
+          "current": 11,
+          "alternative": 10,
+          "extra_bytes": 24110
+        }
+      ],
+      "substituted": 0,
+      "native_shared": {
+        "both_local": 1,
+        "one_local": 3,
+        "shared": 4
+      }
+    },
+    "calibration": {
+      "native_grants": 12,
+      "retained": 12,
+      "encoded_evidence_bytes_estimate": 8319806,
+      "selector_ms": {
+        "mean": 5.970926213194616,
+        "p50": 4.9240830121561885,
+        "p95": 10.901783057488501
+      },
+      "comparator_compression_ms": {
+        "mean": 248.91298590227962,
+        "p50": 245.64195796847343,
+        "p95": 328.9157332619652
+      },
+      "attempts": [
+        {
+          "source": "rover_b",
+          "current": 7,
+          "alternative": 6,
+          "extra_bytes": 29585
+        },
+        {
+          "source": "rover_b",
+          "current": 11,
+          "alternative": 9,
+          "extra_bytes": 27343
+        },
+        {
+          "source": "rover_a",
+          "current": 20,
+          "alternative": 19,
+          "extra_bytes": 106647
+        }
+      ],
+      "substituted": 0,
+      "native_shared": {
+        "one_local": 5,
+        "shared": 4
+      }
+    },
+    "holdout": {
+      "native_grants": 18,
+      "retained": 18,
+      "encoded_evidence_bytes_estimate": 12919225,
+      "selector_ms": {
+        "mean": 6.518488681952779,
+        "p50": 5.726166418753564,
+        "p95": 13.911593693774192
+      },
+      "comparator_compression_ms": {
+        "mean": 203.11191584914923,
+        "p50": 203.11191584914923,
+        "p95": 203.11191584914923
+      },
+      "attempts": [
+        {
+          "source": "rover_b",
+          "current": 6,
+          "alternative": 5,
+          "extra_bytes": 34403
+        }
+      ],
+      "substituted": 0,
+      "native_shared": {
+        "both_local": 5,
+        "one_local": 1,
+        "shared": 2
+      }
+    }
+  },
+  "shadow_object_bank": {
+    "pump_transfer": {
+      "keyframes_only": {
+        "clip_sha256": "9ac658f58ad665702ff96b2a4eb0b0345ab8c2a9d6074df09828888ab2b0f7e8",
+        "native_keyframes": 8,
+        "native_bytes": 5624527,
+        "sidecar_payload_bytes": 408797,
+        "sidecar_array_bytes": 275092,
+        "sidecar_ms": {
+          "mean": 4.540520736814609,
+          "p50": 1.32883305195719,
+          "p95": 13.337239192333072
+        },
+        "stored_views": {
+          "rover_a": 120,
+          "rover_b": 80
+        },
+        "terminal_judgements": [
+          {
+            "members": [
+              "mask:6",
+              "mask:part:contrast:3"
+            ],
+            "score": 0.7913601577281952,
+            "bank_names": [
+              null,
+              null
+            ],
+            "all_input_names": [
+              null,
+              null
+            ],
+            "state": "unknown"
+          }
+        ],
+        "correct_distinct": [],
+        "state_counts": {
+          "unknown": 1
+        },
+        "added": 1,
+        "withdrawn": 0
+      },
+      "intervening_views": {
+        "clip_sha256": "9ac658f58ad665702ff96b2a4eb0b0345ab8c2a9d6074df09828888ab2b0f7e8",
+        "native_keyframes": 8,
+        "native_bytes": 5624527,
+        "sidecar_payload_bytes": 566174,
+        "sidecar_array_bytes": 381796,
+        "sidecar_ms": {
+          "mean": 25.981840702505515,
+          "p50": 37.49756293836981,
+          "p95": 46.865243755746626
+        },
+        "stored_views": {
+          "rover_a": 141,
+          "rover_b": 137
+        },
+        "terminal_judgements": [
+          {
+            "members": [
+              "mask:9",
+              "mask:part:contrast:4"
+            ],
+            "score": 0.941250529885292,
+            "bank_names": [
+              "pump_gallery/toolbox",
+              "pump_gallery/toolbox"
+            ],
+            "all_input_names": [
+              "pump_gallery/toolbox",
+              "pump_gallery/toolbox"
+            ],
+            "state": "correct"
+          },
+          {
+            "members": [
+              "mask:part:12",
+              "mask:part:8"
+            ],
+            "score": 0.8322482645511626,
+            "bank_names": [
+              "pump_gallery/reservoir_2",
+              "pump_gallery/reservoir_2"
+            ],
+            "all_input_names": [
+              "pump_gallery/reservoir_2",
+              "pump_gallery/reservoir_2"
+            ],
+            "state": "correct"
+          },
+          {
+            "members": [
+              "8",
+              "7"
+            ],
+            "score": 0.7809331715106964,
+            "bank_names": [
+              "pump_gallery/toolbox",
+              "pump_gallery/toolbox"
+            ],
+            "all_input_names": [
+              "pump_gallery/toolbox",
+              "pump_gallery/toolbox"
+            ],
+            "state": "correct"
+          }
+        ],
+        "correct_distinct": [
+          "pump_gallery/reservoir_2",
+          "pump_gallery/toolbox"
+        ],
+        "state_counts": {
+          "correct": 3
+        },
+        "added": 10,
+        "withdrawn": 7,
+        "terminal_pose_controls": {
+          "revoked": [],
+          "shift_B_world_x_20cm": [],
+          "shift_B_world_x_minus20cm": []
+        },
+        "diagnostic_requested_rgbd": {
+          "pairs": [
+            {
+              "members": [
+                "mask:9",
+                "mask:part:contrast:4"
+              ],
+              "passed_view_pairs": 6,
+              "independent": true
+            },
+            {
+              "members": [
+                "mask:part:12",
+                "mask:part:8"
+              ],
+              "passed_view_pairs": 7,
+              "independent": true
+            },
+            {
+              "members": [
+                "8",
+                "7"
+              ],
+              "passed_view_pairs": 6,
+              "independent": true
+            }
+          ],
+          "fetched_frames": 12,
+          "compressed_sensor_file_bytes": 5402416
+        }
+      }
+    },
+    "calibration": {
+      "keyframes_only": {
+        "clip_sha256": "3bf92eb13d7d4b0645d1d376a37ac06bea214d63df5442d8a3a8804b33e07d93",
+        "native_keyframes": 12,
+        "native_bytes": 8464949,
+        "sidecar_payload_bytes": 431439,
+        "sidecar_array_bytes": 284248,
+        "sidecar_ms": {
+          "mean": 7.67889842002963,
+          "p50": 7.925270474515855,
+          "p95": 17.678034736309197
+        },
+        "stored_views": {
+          "rover_a": 101,
+          "rover_b": 108
+        },
+        "terminal_judgements": [],
+        "correct_distinct": [],
+        "state_counts": {},
+        "added": 2,
+        "withdrawn": 2
+      },
+      "intervening_views": {
+        "clip_sha256": "3bf92eb13d7d4b0645d1d376a37ac06bea214d63df5442d8a3a8804b33e07d93",
+        "native_keyframes": 12,
+        "native_bytes": 8464949,
+        "sidecar_payload_bytes": 551018,
+        "sidecar_array_bytes": 362444,
+        "sidecar_ms": {
+          "mean": 28.570698816717293,
+          "p50": 27.075416408479214,
+          "p95": 73.76907924190161
+        },
+        "stored_views": {
+          "rover_a": 130,
+          "rover_b": 138
+        },
+        "terminal_judgements": [
+          {
+            "members": [
+              "mask:38",
+              "mask:part:16"
+            ],
+            "score": 0.7893487513065338,
+            "bank_names": [
+              null,
+              null
+            ],
+            "all_input_names": [
+              null,
+              null
+            ],
+            "state": "unknown"
+          },
+          {
+            "members": [
+              "mask:part:23",
+              "mask:part:9"
+            ],
+            "score": 0.7445982933044433,
+            "bank_names": [
+              null,
+              null
+            ],
+            "all_input_names": [
+              null,
+              null
+            ],
+            "state": "unknown"
+          }
+        ],
+        "correct_distinct": [],
+        "state_counts": {
+          "unknown": 2
+        },
+        "added": 6,
+        "withdrawn": 4,
+        "terminal_pose_controls": {
+          "revoked": [],
+          "shift_B_world_x_20cm": [],
+          "shift_B_world_x_minus20cm": []
+        },
+        "diagnostic_requested_rgbd": {
+          "pairs": [
+            {
+              "members": [
+                "mask:38",
+                "mask:part:16"
+              ],
+              "passed_view_pairs": 4,
+              "independent": true
+            },
+            {
+              "members": [
+                "mask:part:23",
+                "mask:part:9"
+              ],
+              "passed_view_pairs": 2,
+              "independent": false
+            }
+          ],
+          "fetched_frames": 6,
+          "compressed_sensor_file_bytes": 2842326
+        }
+      }
+    },
+    "holdout": {
+      "keyframes_only": {
+        "clip_sha256": "06b364a85155a487a1457d9452f08a9b7579903c287df58774265bf1d2febb9c",
+        "native_keyframes": 18,
+        "native_bytes": 13128243,
+        "sidecar_payload_bytes": 528969,
+        "sidecar_array_bytes": 347928,
+        "sidecar_ms": {
+          "mean": 14.225625825929455,
+          "p50": 11.11650001257658,
+          "p95": 34.073775028809905
+        },
+        "stored_views": {
+          "rover_a": 133,
+          "rover_b": 125
+        },
+        "terminal_judgements": [
+          {
+            "members": [
+              "mask:part:14",
+              "mask:part:contrast:2"
+            ],
+            "score": 0.9056757897138596,
+            "bank_names": [
+              null,
+              null
+            ],
+            "all_input_names": [
+              null,
+              null
+            ],
+            "state": "unknown"
+          },
+          {
+            "members": [
+              "mask:part:7",
+              "mask:part:19"
+            ],
+            "score": 0.7893311977386475,
+            "bank_names": [
+              null,
+              null
+            ],
+            "all_input_names": [
+              null,
+              null
+            ],
+            "state": "unknown"
+          }
+        ],
+        "correct_distinct": [],
+        "state_counts": {
+          "unknown": 2
+        },
+        "added": 3,
+        "withdrawn": 1
+      },
+      "intervening_views": {
+        "clip_sha256": "06b364a85155a487a1457d9452f08a9b7579903c287df58774265bf1d2febb9c",
+        "native_keyframes": 18,
+        "native_bytes": 13128243,
+        "sidecar_payload_bytes": 573067,
+        "sidecar_array_bytes": 376860,
+        "sidecar_ms": {
+          "mean": 28.84957990318071,
+          "p50": 36.01758345030248,
+          "p95": 44.87654361873865
+        },
+        "stored_views": {
+          "rover_a": 139,
+          "rover_b": 140
+        },
+        "terminal_judgements": [
+          {
+            "members": [
+              "mask:part:7",
+              "mask:part:19"
+            ],
+            "score": 0.7893311977386475,
+            "bank_names": [
+              null,
+              null
+            ],
+            "all_input_names": [
+              null,
+              null
+            ],
+            "state": "unknown"
+          },
+          {
+            "members": [
+              "mask:5",
+              "mask:23"
+            ],
+            "score": 0.873943418264389,
+            "bank_names": [
+              "tile_atrium/terracotta_1",
+              "tile_atrium/terracotta_1"
+            ],
+            "all_input_names": [
+              "tile_atrium/terracotta_1",
+              "tile_atrium/terracotta_1"
+            ],
+            "state": "correct"
+          }
+        ],
+        "correct_distinct": [
+          "tile_atrium/terracotta_1"
+        ],
+        "state_counts": {
+          "unknown": 1,
+          "correct": 1
+        },
+        "added": 9,
+        "withdrawn": 7,
+        "terminal_pose_controls": {
+          "revoked": [],
+          "shift_B_world_x_20cm": [],
+          "shift_B_world_x_minus20cm": []
+        },
+        "diagnostic_requested_rgbd": {
+          "pairs": [
+            {
+              "members": [
+                "mask:part:7",
+                "mask:part:19"
+              ],
+              "passed_view_pairs": 0,
+              "independent": false
+            },
+            {
+              "members": [
+                "mask:5",
+                "mask:23"
+              ],
+              "passed_view_pairs": 8,
+              "independent": true
+            }
+          ],
+          "fetched_frames": 11,
+          "compressed_sensor_file_bytes": 5338655
+        }
+      }
+    }
+  }
+}

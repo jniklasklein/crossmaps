@@ -225,6 +225,25 @@ class FleetTests(unittest.TestCase):
             self.fleet.reset_maps()
             self.assertFalse(self.fleet._floor_tracks or self.fleet._compact_tracks)
 
+    def test_contrast_witness_records_only_current_capture_and_resets_on_rejection(self):
+        self.fleet.config['perception']['contrast_witnesses']=True
+        name='mask:part:contrast:1';m=np.ones((8,12),bool)
+        row=dict(local_id='contrast-segment:1',entity_id=name,points_camera=np.zeros((3,3)))
+        with patch('collab_contrast_witness.ContrastWitnesses.observe',autospec=True,
+                   return_value=([row],[(name,m)])) as run:
+            f=self.fleet.process(frame());track=run.call_args.args[0]
+            self.assertEqual(run.call_args.kwargs['step'],2)
+            self.assertEqual(run.call_args.kwargs['masks'][0].shape,m.shape)
+            self.assertIn(name,[s['entity_id'] for s in f['surfaces']])
+            self.assertIn(name,self.fleet.shared_projection('A','test_session').local_ids)
+            track.tracks[100]=None
+            with patch.object(self.fleet._guards['A'],'check',return_value={
+                    'integration_allowed':False,'status':'visual_odometry_contradiction'}):
+                self.fleet.process(frame(seq=2))
+            self.assertFalse(track.tracks);self.assertEqual(run.call_count,1)
+            self.fleet.process(frame(session='restarted'))
+            self.assertIsNot(run.call_args.args[0],track)
+
     def test_no_masks_export_no_historical_or_display_support(self):
         self.fleet.process(frame())
         node = self.fleet.nodes[0]

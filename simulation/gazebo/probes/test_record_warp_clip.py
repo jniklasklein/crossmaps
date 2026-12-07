@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import numpy as np
-from simulation.gazebo.probes.record_warp_clip import STARTS, command, prepare
+from simulation.gazebo.probes.record_warp_clip import ROUTE_STARTS, STARTS, command, prepare
 from simulation.gazebo.probes.score_warp_geometry import metrics
 
 
@@ -47,6 +47,19 @@ class WarpClipTest(unittest.TestCase):
                                  [x,y,.002,0,0,yaw])
             orig.write_text('<sdf><world/></sdf>')
             with self.assertRaises(ValueError): prepare(orig,dest)
+
+    def test_revision_routes_are_distinct_bounded_and_stop(self):
+        times=np.linspace(0,8,160)
+        profiles=('redesign-approach','redesign-oblique')
+        for r in STARTS:
+            self.assertNotEqual(ROUTE_STARTS[profiles[0]][r],ROUTE_STARTS[profiles[1]][r])
+            series=[[command(r,t,p) for t in times] for p in profiles]
+            self.assertNotEqual(*series)
+            for trace in series:
+                self.assertEqual(trace[0],(0.,0.))
+                self.assertEqual(trace[-1],(0.,0.))
+                self.assertTrue(all(0 <= v <= .16 and abs(w)<=.4 for v,w in trace))
+        with self.assertRaises(ValueError): command('rover_a',0,'unknown')
 
 
 if __name__=='__main__': unittest.main()

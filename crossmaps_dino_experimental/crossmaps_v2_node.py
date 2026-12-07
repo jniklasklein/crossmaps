@@ -764,6 +764,7 @@ class CrossMapsNode(Node):
         self.declare_parameter("clip_pretrained", "openai")
         self.declare_parameter("clip_text_prompt_ensemble", True)
         self.declare_parameter("clip_mask_embedding_variants", "context")
+        self.declare_parameter("clip_exact_crop_acceleration", False)
         self.declare_parameter("clip_context_margin_frac", 0.12)
         self.declare_parameter("clip_context_bg_alpha", 0.35)
         self.declare_parameter("clip_mask_min_crop_px", 32)
@@ -3138,12 +3139,21 @@ class CrossMapsNode(Node):
         crops = []
         owners = []
         weights = []
+        exact_crops = bool(self.get_parameter("clip_exact_crop_acceleration").value) and rgb_cv.dtype == np.uint8
+        if exact_crops:
+            from clip_crop_acceleration import mask_bounds, render_crop
         for mask_idx, mask in enumerate(masks):
-            ys, xs = np.where(mask)
-            if xs.size == 0 or ys.size == 0:
-                continue
-            x0, x1 = int(xs.min()), int(xs.max()) + 1
-            y0, y1 = int(ys.min()), int(ys.max()) + 1
+            if exact_crops:
+                box = mask_bounds(mask)
+                if box is None:
+                    continue
+                x0,y0,x1,y1 = box
+            else:
+                ys, xs = np.where(mask)
+                if xs.size == 0 or ys.size == 0:
+                    continue
+                x0, x1 = int(xs.min()), int(xs.max()) + 1
+                y0, y1 = int(ys.min()), int(ys.max()) + 1
             bw = max(1, x1 - x0)
             bh = max(1, y1 - y0)
 
@@ -3167,15 +3177,19 @@ class CrossMapsNode(Node):
                 if cx1 <= cx0 or cy1 <= cy0:
                     continue
 
-                crop = rgb_cv[cy0:cy1, cx0:cx1, :].copy()
                 crop_mask = mask[cy0:cy1, cx0:cx1]
-                if variant in ("masked", "mask"):
+                crop_view = rgb_cv[cy0:cy1, cx0:cx1, :]
+                if exact_crops and variant in weights_by_variant:
+                    crop = render_crop(crop_view, crop_mask, variant, bg_alpha)
+                elif variant in ("masked", "mask"):
+                    crop = crop_view.copy()
                     if np.any(crop_mask):
                         bg = np.mean(crop[crop_mask], axis=0)
                     else:
                         bg = np.mean(crop.reshape((-1, 3)), axis=0)
                     crop[~crop_mask] = np.asarray(bg, dtype=np.uint8)
                 elif variant == "context":
+                    crop = crop_view.copy()
                     if np.any(crop_mask):
                         bg = np.mean(crop[crop_mask], axis=0)
                     else:
@@ -3188,7 +3202,7 @@ class CrossMapsNode(Node):
                         255,
                     ).astype(np.uint8)
                 elif variant in ("full", "crop"):
-                    pass
+                    crop = crop_view.copy()
                 else:
                     continue
 

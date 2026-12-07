@@ -40,25 +40,49 @@ from object_truth import ObjectTruth
 from run import environments, stop_owned
 
 STARTS = {'rover_a': (-.40, 4.93, 1.52), 'rover_b': (.40, 4.93, 1.62)}
+ROUTE_STARTS = {
+    'reference': STARTS,
+    # Same static maze, independently generated runs: both see the atrium from
+    # different distances/bearings. Never select poses or frames by label score.
+    'redesign-approach': {'rover_a': (-.54, 4.88, 1.48), 'rover_b': (.55, 4.84, 1.68)},
+    'redesign-oblique': {'rover_a': (-.86, 5.12, 1.21), 'rover_b': (.77, 4.73, 1.89)},
+    'redesign-pump': {'rover_a': (-.52, .60, 1.37), 'rover_b': (.52, .66, 1.77)},
+}
 STRIDE = 4
 MAX_DISK = 192 * 1024**2
 
 
-def command(robot, seconds):
+def command(robot, seconds, profile='reference'):
     """Bounded commands, in sim time; never sent to ROS or the shared partition."""
     if robot not in STARTS: raise ValueError('Unknown simulated rover')
     sign = 1 if robot == 'rover_a' else -1
+    if profile == 'redesign-approach':
+        if .6 <= seconds < 3.: return .14, sign*.08
+        if 3. <= seconds < 4.6: return 0., -sign*.30
+        if 4.6 <= seconds < 6.8: return .06, sign*.18
+        return 0., 0.
+    if profile == 'redesign-oblique':
+        if .5 <= seconds < 2.4: return .16, -sign*.09
+        if 2.4 <= seconds < 4.2: return 0., sign*.38
+        if 4.2 <= seconds < 7.: return .08, -sign*.23
+        return 0., 0.
+    if profile == 'redesign-pump':
+        if .3 <= seconds < 2.3: return .16, 0.
+        if 2.3 <= seconds < 3.6: return 0., sign*.32
+        if 3.6 <= seconds < 5.: return .05, -sign*.26
+        return 0., 0.
+    if profile != 'reference': raise ValueError('Unknown camera route')
     if 1 <= seconds < 4: return .16, 0.
     if 4 <= seconds < 6.4: return 0., sign * .22
     if 6.4 <= seconds < 8.8: return 0., -sign * .22
     return 0., 0.
 
 
-def prepare(world, out):
+def prepare(world, out, starts=None):
     root = ET.parse(world)
     if root.find('./world/model[@name="maze_architecture"]') is None:
         raise ValueError('Expected the rendezvous maze; refusing to run another world.')
-    for r, (x, y, yaw) in STARTS.items():
+    for r, (x, y, yaw) in (STARTS if starts is None else starts).items():
         pose = root.find('./world/model[@name="%s"]/pose' % r)
         if pose is None: raise ValueError('Missing rover: ' + r)
         pose.text = f'{x} {y} .002 0 0 {yaw}'
@@ -74,8 +98,9 @@ def prepare(world, out):
     root.write(out, encoding='utf-8', xml_declaration=True)
 
 
-def record(world, out, frames):
+def record(world, out, frames, profile='reference'):
     if not 12 <= frames <= 60: raise ValueError('Expected 12..60 frames per rover')
+    if profile not in ROUTE_STARTS: raise ValueError('Unknown camera route')
     source = world.resolve(strict=True)
     scene = json.loads((source.parent / 'scene.json').read_text())
     base_camera = {r: mount(scene['robots'][r]['camera_optical']) for r in ROBOTS}
@@ -85,7 +110,9 @@ def record(world, out, frames):
         (out/r).mkdir()
         (out/'evaluation'/r).mkdir()
     generated = out / 'capture_world.sdf'
-    prepare(source, generated)
+    prepare(source, generated, ROUTE_STARTS[profile])
+    if profile == 'redesign-pump' and ET.parse(source).find('./world/model[@name="pump_gallery"]') is None:
+        raise ValueError('This route requires the pump gallery in the unchanged rendezvous maze.')
     native, _ = environments(sys.executable, out)
     # Never use the main installation's default partition, bridge, lock or GUI.
     native['GZ_PARTITION'] = 'crossmaps_sim_clip_' + uuid.uuid4().hex
@@ -142,7 +169,7 @@ def record(world, out, frames):
                     now = timestamp(val['sim'])
                     if now-last_cmd>=70_000_000:
                         for r in ROBOTS:
-                            v,w = command(r, (now-start)/1e9) if start is not None else (0.,0.)
+                            v,w = command(r, (now-start)/1e9, profile) if start is not None else (0.,0.)
                             procs[r].stdin.write(f'{v} {w}\n'.encode())
                             procs[r].stdin.flush()
                         last_cmd=now
@@ -203,9 +230,10 @@ def record(world, out, frames):
             with np.load(out/row['path'], allow_pickle=False) as inp:
                 labels=truth.label(inp['depth'],inp['K'],T@base_camera[r],stride=STRIDE)
             np.savez_compressed(out/'evaluation'/row['path'],T_world_camera=T@base_camera[r],labels=labels.astype(np.int16))
+    room='pump' if profile=='redesign-pump' else 'atrium'
     payload=dict(schema=1,scene=source.as_posix(),world_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
-                 mode='isolated_gazebo_atrium_micro_route',seed=2026,origin_ns=start,
-                 starts=STARTS,robots=rows,T_base_camera={r:t.tolist() for r,t in base_camera.items()},
+                 mode=f'isolated_gazebo_{room}_micro_route',seed=2026,origin_ns=start,
+                 route_profile=profile,starts=ROUTE_STARTS[profile],robots=rows,T_base_camera={r:t.tolist() for r,t in base_camera.items()},
                  local_pose_source='interpolated native wheel odom @ calibrated base-from-optical; not Gazebo truth or scan SLAM',
                  evaluation=dict(stride=STRIDE,instances=truth.instances,pose_source='interpolated independent model pose'),
                  units=dict(depth='axial metres, invalid=0',stamp_ns='simulation nanoseconds'), color='BGR/JPEG Q90')
@@ -218,7 +246,8 @@ if __name__ == '__main__':
     p.add_argument('--world',required=True,type=Path)
     p.add_argument('--out',required=True,type=Path)
     p.add_argument('--frames',type=int,default=32)
+    p.add_argument('--profile',choices=tuple(ROUTE_STARTS),default='reference')
     args=p.parse_args()
     signal.signal(signal.SIGTERM,lambda *_:sys.exit(143))
-    data=record(args.world,args.out,args.frames)
+    data=record(args.world,args.out,args.frames,args.profile)
     print(args.out/'manifest.json', {r:len(v) for r,v in data['robots'].items()})

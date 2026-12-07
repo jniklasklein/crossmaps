@@ -226,6 +226,10 @@ def main():
                         help="Withhold RGB-D links when both views consistently disagree about measured surfaces (maze default: on)")
     parser.add_argument("--compact-reacquisition", action=argparse.BooleanOptionalAction, default=None,
                         help="Benchmark: reacquire measured observations of mature compact IDs (maze default: on; requires compact parts)")
+    parser.add_argument("--contrast-witnesses", action="store_true",
+                        help="Benchmark: add measured negative evidence between nearby separated surfaces (default: off)")
+    parser.add_argument("--compute-path", choices=("stock","crops"), default="stock",
+                        help="Benchmark: use equivalent fast MobileCLIP crop preparation. No change to model cadence.")
     parser.add_argument("--registered-held-view", action=argparse.BooleanOptionalAction, default=None,
                         help="Benchmark: corroborate a single object capture through an accepted direct RGB-D loop and a moved peer (maze default: on)")
     parser.add_argument("--exit-after-route", action="store_true",
@@ -242,6 +246,8 @@ def main():
     parser.add_argument("--rviz", choices=("none", "rover_a", "rover_b", "both"), default="none",
                         help="Open Nav2 click-to-drive windows (requires --nav2)")
     args = parser.parse_args()
+    if (args.contrast_witnesses or args.compute_path!="stock") and not args.benchmark:
+        parser.error('--contrast-witnesses / --compute-path require --benchmark')
     if args.compact_reacquisition is not None and not args.benchmark:
         parser.error('--[no-]compact-reacquisition requires --benchmark')
     if args.registered_held_view is not None and not args.benchmark:

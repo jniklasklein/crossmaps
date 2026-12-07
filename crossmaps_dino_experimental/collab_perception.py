@@ -899,6 +899,18 @@ class PerceptionFleet:
                     surfaces,part_mask_pairs,masks,uu,vv,node.last_observation_point_segments,dino[:,:dim],
                     clip,quality,possible,depth)
                 result['preassignment_warp']=dict(warp.counts)
+            if self.config.get('perception',{}).get('contrast_witnesses',False):
+                from collab_contrast_witness import ContrastWitnesses, lift_pixels
+                witness=getattr(node,'_contrast_witnesses',None)
+                if witness is None:
+                    witness=node._contrast_witnesses=ContrastWitnesses()
+                step=max(2,int(np.ceil(max(depth.shape[1]/240,depth.shape[0]/144))))
+                extra,grids=witness.observe(stamp=stamp,depth=depth,K=K,pose=T,
+                    masks=[m[::step,::step] if isinstance(m,np.ndarray) and m.shape==depth.shape else None
+                           for m in masks[:96]],dense=dense,step=step,calibration=observation['calibration_id'])
+                surfaces.extend(extra)
+                footprint_overlays.extend(lift_pixels(grids,depth,step))
+                result['contrast_witnesses']=dict(witness.diagnostics)
             surfaces=retained_surfaces(surfaces)
             retained_ids={row.get('entity_id') for row in surfaces}
             track_overlays=[overlay for overlay in track_overlays if overlay[0] in retained_ids]
@@ -923,6 +935,9 @@ class PerceptionFleet:
                 with self._snapshot_lock:
                     self._shared_projections[robot]=projection
         else:
+            if not preview_only and getattr(node,'_contrast_witnesses',None) is not None:
+                # Break continuity without recycling any previously emitted ID.
+                node._contrast_witnesses.tracks.clear()
             # These methods render camera-space diagnostics only. In particular
             # never call apply_semantic_result with an invented/frozen pose.
             if not preview_only and getattr(node,'_preassignment_warp',None) is not None:

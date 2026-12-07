@@ -20,7 +20,7 @@ DEFAULT_CONFIG = {
         "min_depth_m": 0.2, "max_depth_m": 8.0,
     },
     "perception": {"record_part_mask_pairs": False, "record_capture_dino": False, "record_camera_ownership": False, "rgbd_detail_regions": 0, "source_mask_tracks": False, "local_surface_boundaries": False, "compact_reacquisition": False,
-                   "preassignment_depth_warp": False, "parameters": {
+                   "preassignment_depth_warp": False, "contrast_witnesses": False, "parameters": {
         # Preserve the meaning of older partial configs. Only the packaged
         # fresh-run profile opts into the MobileCLIP2 trial.
         "esam_variant": "vitt", **CLIP_PRESETS["vit-l-14"], "dinov2_model_name": "dinov2_vits14",
@@ -107,7 +107,7 @@ def validate_config(config):
             raise ValueError(f'{section} must be an object')
         if section != 'backend' and set(config[section])-set(DEFAULT_CONFIG[section]):
             raise ValueError(f'unknown fields in {section}')
-    for name in ('record_part_mask_pairs', 'record_capture_dino','record_camera_ownership','source_mask_tracks','local_surface_boundaries','compact_reacquisition','preassignment_depth_warp'):
+    for name in ('record_part_mask_pairs', 'record_capture_dino','record_camera_ownership','source_mask_tracks','local_surface_boundaries','compact_reacquisition','preassignment_depth_warp','contrast_witnesses'):
         if type(config['perception'][name]) is not bool:
             raise ValueError(f'perception.{name} must be boolean')
     budget = config['perception']['rgbd_detail_regions']

@@ -16,10 +16,10 @@ from compare_warp_camera_ids import assess,decode
 from compare_dense_frame_warp import quantiles
 
 
-def local(clip, arm):
+def local(clip, arm, neighbor_prefix='tile_atrium/terracotta_'):
     m=json.loads((clip/'manifest.json').read_bytes())
     names={int(k):v for k,v in m['evaluation']['instances'].items()}
-    pots={k for k,v in names.items() if v.startswith('tile_atrium/terracotta_')}
+    pots={k for k,v in names.items() if v.startswith(neighbor_prefix)}
     ds=Counter(); mixing=Counter(); named=defaultdict(Counter); classes=defaultdict(Counter)
     owner_vis=defaultdict(Counter);frame_rows=[];lifetime=defaultdict(Counter)
     for r,rows in sorted(m['robots'].items()):
@@ -98,7 +98,8 @@ def local(clip, arm):
                       clean_joined_pairs=sum(bool(p and q and p==q) for p,q in pairs))
             frame_rows.append(dict(robot=r,ns=stamp,pots={names[i]:slots.get(e) for i,e in visible_pots.items()}))
             prior=now
-    names_focus={k:dict(v) for k,v in named.items() if k.startswith('tile_atrium/')}
+    room=neighbor_prefix.split('/')[0]+'/'
+    names_focus={k:dict(v) for k,v in named.items() if k.startswith(room)}
     # Repeatability is rover-local; E7 on A has no implied connection to E7 on B.
     robots=sorted(m['robots'])
     clean_repeat={name:{r:sorted(owner for owner,count in owner_vis[r,name].items() if count>=2)

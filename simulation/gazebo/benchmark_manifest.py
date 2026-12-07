@@ -51,6 +51,13 @@ def coordinator_config(args, base_config, *, scenario_id=None):
     held = getattr(args, 'registered_held_view', None)
     reacquire = getattr(args, 'compact_reacquisition', None)
     config['perception']['compact_reacquisition'] = maze if reacquire is None else reacquire
+    if getattr(args,'contrast_witnesses',False):
+        config['perception']['contrast_witnesses']=True
+    compute=getattr(args,'compute_path','stock')
+    if compute not in ('stock','crops'):
+        raise ValueError('Unknown experimental compute path')
+    if compute!='stock':
+        config['perception']['parameters']['clip_exact_crop_acceleration']=True
     config['backend']['registered_held_view'] = maze if held is None else held
     if maze:
         config['perception']['parameters']['grid_size_m'] = MAZE_GRID_SIZE_M
@@ -111,6 +118,8 @@ def experiment(args, scene_path, base_config, root, logs):
                     local_surface_boundaries=config['perception']['local_surface_boundaries'],
                     record_camera_ownership=config['perception']['record_camera_ownership'],
                     compact_reacquisition=config['perception']['compact_reacquisition'],
+                    contrast_witnesses=config['perception'].get('contrast_witnesses',False),
+                    clip_exact_crop_acceleration=config['perception']['parameters'].get('clip_exact_crop_acceleration',False),
                     structural_floor=config['backend']['structural_floor'],
                     structural_walls=config['backend']['structural_walls'],
                     compact_part_links=config['backend']['compact_part_links'],

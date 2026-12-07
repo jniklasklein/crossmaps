@@ -4,6 +4,11 @@
 
 ## What problem are we actually solving?
 
+**Implementation update:** the [first redesign trials](../simulation/gazebo/baselines/revisable-identities-20261207/RESULTS.md)
+separate measured neighbor discovery, source ownership, keyframe selection, a between-keyframe object bank, and performance.
+The branch exposes only the local witness and exact crop-preparation modes in the benchmark launcher; the alternative
+capture policy and collaborative bank are offline experiments, not published identities.
+
 A visitor points to a watering can. We want to know whether the two rovers saw **this can**, which measured surfaces belong to it, whether the pot next to it is separate, and whether that answer will survive a revisit. A useful answer can also be “I know both robots saw this patch; I cannot yet identify the whole object.” A smoother mask, a better text heatmap, or a more accurate robot pose is not the same result.
 
 | Conceptual problem | What to change |

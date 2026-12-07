@@ -1,0 +1,420 @@
+{
+  "routes": {
+    "redesign-approach": {
+      "archive": {
+        "bytes": 21126962,
+        "name": "redesign-approach-20261207.zip",
+        "sha256": "970ea1165ab40f1001fcfc879f631ab117738d9a418cf6e1961a03fd8ab4ee4d"
+      },
+      "available_separate_pot_mask_pairs": {
+        "esam": {
+          "visible_pairs": 140,
+          "with_two_clean_distinct_masks": 29
+        },
+        "native_including_rgbd": {
+          "visible_pairs": 140,
+          "with_two_clean_distinct_masks": 75
+        }
+      },
+      "backend_ingest_ms": {
+        "median": 28.33777095656842,
+        "p95": 1277.3072982905428,
+        "total_s": 12.600074336631224
+      },
+      "camera_mixing": {
+        "both_dominant_pot_pairs": 25,
+        "clean_distinct_pairs": 0,
+        "clean_joined_pairs": 0,
+        "clean_pair_opportunities": 140,
+        "known_pixels": 1519310,
+        "minority_pot_pixels_under_mixed_owner": 263,
+        "mixed_pot_owners": 19,
+        "same_dominant_pot_pairs": 6,
+        "true_pot_pixels": 18929,
+        "unassigned_known_pixels": 901584,
+        "visible_pot_pairs": 140
+      },
+      "captures": 48,
+      "config_sha256": "87c708db98c7ed8b2f048cf18a79f4654d88006ad49f7f9dfe7771de2d2fb275",
+      "confirmed_cross_constraints": 15,
+      "final_group_grades": {
+        "both_agree": 4,
+        "insufficient_labels": 3
+      },
+      "jointly_visible_distinct": 9,
+      "local_classes": {
+        "all": {
+          "adjacent_visible": 375,
+          "both_clean": 149,
+          "clean_owned": 174,
+          "clean_switches": 1,
+          "dominant": 207,
+          "iou50": 167,
+          "one_to_one_iou_sum": 156.8351889481045,
+          "reacquired_different_id": 5,
+          "reacquired_same_id": 7,
+          "reacquisitions_after_missing": 12,
+          "same_clean": 148,
+          "visible_frames": 398
+        },
+        "architecture": {
+          "adjacent_visible": 92,
+          "both_clean": 39,
+          "clean_owned": 46,
+          "clean_switches": 0,
+          "dominant": 46,
+          "iou50": 39,
+          "one_to_one_iou_sum": 40.7922235590346,
+          "reacquired_different_id": 2,
+          "reacquired_same_id": 1,
+          "reacquisitions_after_missing": 3,
+          "same_clean": 39,
+          "visible_frames": 96
+        },
+        "furnishings": {
+          "adjacent_visible": 283,
+          "both_clean": 110,
+          "clean_owned": 128,
+          "clean_switches": 1,
+          "dominant": 161,
+          "iou50": 128,
+          "one_to_one_iou_sum": 116.04296538906998,
+          "reacquired_different_id": 3,
+          "reacquired_same_id": 6,
+          "reacquisitions_after_missing": 9,
+          "same_clean": 109,
+          "visible_frames": 302
+        }
+      },
+      "local_pots": {
+        "tile_atrium/terracotta_0": {
+          "adjacent_visible": 43,
+          "both_clean": 0,
+          "clean_owned": 0,
+          "clean_switches": 0,
+          "dominant": 17,
+          "iou50": 0,
+          "one_to_one_iou_sum": 0.0,
+          "same_clean": 0,
+          "visible_frames": 46
+        },
+        "tile_atrium/terracotta_1": {
+          "adjacent_visible": 46,
+          "both_clean": 9,
+          "clean_owned": 14,
+          "clean_switches": 0,
+          "dominant": 18,
+          "iou50": 18,
+          "one_to_one_iou_sum": 12.265946286768676,
+          "reacquired_different_id": 0,
+          "reacquired_same_id": 4,
+          "reacquisitions_after_missing": 4,
+          "same_clean": 9,
+          "visible_frames": 48
+        },
+        "tile_atrium/terracotta_2": {
+          "adjacent_visible": 46,
+          "both_clean": 0,
+          "clean_owned": 0,
+          "clean_switches": 0,
+          "dominant": 10,
+          "iou50": 0,
+          "one_to_one_iou_sum": 0.10865384615384616,
+          "same_clean": 0,
+          "visible_frames": 48
+        }
+      },
+      "manifest_sha256": "3bf92eb13d7d4b0645d1d376a37ac06bea214d63df5442d8a3a8804b33e07d93",
+      "mapped_sensor_inputs": 48,
+      "native_stage_ms": {
+        "dino_ms": {
+          "mean": 89.9762708383302,
+          "n": 48,
+          "p50": 75.50789602100849,
+          "p95": 145.80757287330925
+        },
+        "fusion_ms": {
+          "mean": 1069.1629235370783,
+          "n": 48,
+          "p50": 1024.5046250056475,
+          "p95": 1378.4673641785048
+        },
+        "pool_clip_ms": {
+          "mean": 761.5006935763328,
+          "n": 48,
+          "p50": 712.1443335199729,
+          "p95": 1020.7677982165478
+        },
+        "rgbd_proposals_ms": {
+          "mean": 20.64707463432569,
+          "n": 48,
+          "p50": 14.792562113143504,
+          "p95": 50.7437766296789
+        },
+        "sam_ms": {
+          "mean": 1714.750103278978,
+          "n": 48,
+          "p50": 1732.857146533206,
+          "p95": 2490.878858068026
+        }
+      },
+      "ordered_sensor_digest": "9201532a931ccfe64daf2aec66a88ab4b57c71716b65bbc4d24f7a0d5b95dedd",
+      "owner_raster_digest": "0884650e761f3f64468aadc0fa8f18d1f8091870e3bb5e0a8fb8417e74f90794",
+      "pot_pair_purity": {
+        "distinct_and_lifetime_pure": 0,
+        "visible_pot_pairs": 140
+      },
+      "profile": "redesign-approach",
+      "relative_pose": {
+        "nearest_B_for_each_retained_A": 6,
+        "rotation_rmse_deg": 0.07683895492590305,
+        "translation_rmse_m": 0.0062968402268930275
+      },
+      "retained": {
+        "rover_a": 6,
+        "rover_b": 6
+      },
+      "scored_shared": {
+        "architecture/floor/parquet": "shared",
+        "architecture/wall/north": "shared",
+        "atrium_rubber_plant/potted_plant": "one_local",
+        "tile_atrium/bench": "one_local",
+        "tile_atrium/potting_crate": "shared",
+        "tile_atrium/terracotta_0": "one_local",
+        "tile_atrium/terracotta_1": "one_local",
+        "tile_atrium/terracotta_2": "one_local",
+        "tile_atrium/watering_can": "shared"
+      },
+      "shared_evidence_bytes_estimate": 8319806,
+      "shared_groups_with_repeated_multi_pot_evidence": {},
+      "starts": {
+        "rover_a": [
+          -0.54,
+          4.88,
+          1.48
+        ],
+        "rover_b": [
+          0.55,
+          4.84,
+          1.68
+        ]
+      },
+      "startup_ms": 5351.515917107463,
+      "synchronized_local_service_ms": {
+        "mean": 3888.369295062148,
+        "n": 48,
+        "p50": 3877.142042038031,
+        "p95": 4983.968182909302
+      },
+      "world_sha256": "53c10ac7adc3809d2124b32d77411afe7ce21b48512c93858c5e2afad97c0f8e"
+    },
+    "redesign-oblique": {
+      "archive": {
+        "bytes": 22206775,
+        "name": "redesign-oblique-20261207.zip",
+        "sha256": "97e371f9ec45597567860d504f17a37423a875e70a7735c964a723782fee6836"
+      },
+      "available_separate_pot_mask_pairs": {
+        "esam": {
+          "visible_pairs": 127,
+          "with_two_clean_distinct_masks": 45
+        },
+        "native_including_rgbd": {
+          "visible_pairs": 127,
+          "with_two_clean_distinct_masks": 67
+        }
+      },
+      "backend_ingest_ms": {
+        "median": 44.74672954529524,
+        "p95": 1341.54651890276,
+        "total_s": 19.660100418375805
+      },
+      "camera_mixing": {
+        "both_dominant_pot_pairs": 2,
+        "clean_distinct_pairs": 0,
+        "clean_joined_pairs": 0,
+        "clean_pair_opportunities": 127,
+        "known_pixels": 1517185,
+        "minority_pot_pixels_under_mixed_owner": 97,
+        "mixed_pot_owners": 10,
+        "same_dominant_pot_pairs": 2,
+        "true_pot_pixels": 20134,
+        "unassigned_known_pixels": 611206,
+        "visible_pot_pairs": 127
+      },
+      "captures": 48,
+      "config_sha256": "87c708db98c7ed8b2f048cf18a79f4654d88006ad49f7f9dfe7771de2d2fb275",
+      "confirmed_cross_constraints": 16,
+      "final_group_grades": {
+        "both_agree": 2,
+        "insufficient_labels": 7
+      },
+      "jointly_visible_distinct": 8,
+      "local_classes": {
+        "all": {
+          "adjacent_visible": 362,
+          "both_clean": 142,
+          "clean_owned": 165,
+          "clean_switches": 2,
+          "dominant": 198,
+          "iou50": 168,
+          "one_to_one_iou_sum": 155.5743282551972,
+          "reacquired_different_id": 7,
+          "reacquired_same_id": 5,
+          "reacquisitions_after_missing": 12,
+          "same_clean": 140,
+          "visible_frames": 388
+        },
+        "architecture": {
+          "adjacent_visible": 92,
+          "both_clean": 65,
+          "clean_owned": 74,
+          "clean_switches": 1,
+          "dominant": 74,
+          "iou50": 71,
+          "one_to_one_iou_sum": 66.99990414385915,
+          "reacquired_different_id": 4,
+          "reacquired_same_id": 1,
+          "reacquisitions_after_missing": 5,
+          "same_clean": 64,
+          "visible_frames": 96
+        },
+        "furnishings": {
+          "adjacent_visible": 270,
+          "both_clean": 77,
+          "clean_owned": 91,
+          "clean_switches": 1,
+          "dominant": 124,
+          "iou50": 97,
+          "one_to_one_iou_sum": 88.57442411133795,
+          "reacquired_different_id": 3,
+          "reacquired_same_id": 4,
+          "reacquisitions_after_missing": 7,
+          "same_clean": 76,
+          "visible_frames": 292
+        }
+      },
+      "local_pots": {
+        "tile_atrium/terracotta_0": {
+          "adjacent_visible": 42,
+          "both_clean": 0,
+          "clean_owned": 0,
+          "clean_switches": 0,
+          "dominant": 13,
+          "iou50": 0,
+          "one_to_one_iou_sum": 0.16270053475935828,
+          "same_clean": 0,
+          "visible_frames": 45
+        },
+        "tile_atrium/terracotta_1": {
+          "adjacent_visible": 44,
+          "both_clean": 0,
+          "clean_owned": 0,
+          "clean_switches": 0,
+          "dominant": 0,
+          "iou50": 0,
+          "one_to_one_iou_sum": 0.0,
+          "same_clean": 0,
+          "visible_frames": 47
+        },
+        "tile_atrium/terracotta_2": {
+          "adjacent_visible": 38,
+          "both_clean": 0,
+          "clean_owned": 0,
+          "clean_switches": 0,
+          "dominant": 8,
+          "iou50": 0,
+          "one_to_one_iou_sum": 0.0,
+          "same_clean": 0,
+          "visible_frames": 42
+        }
+      },
+      "manifest_sha256": "06b364a85155a487a1457d9452f08a9b7579903c287df58774265bf1d2febb9c",
+      "mapped_sensor_inputs": 48,
+      "native_stage_ms": {
+        "dino_ms": {
+          "mean": 82.97460584920675,
+          "n": 48,
+          "p50": 74.00843745563179,
+          "p95": 115.5872773611918
+        },
+        "fusion_ms": {
+          "mean": 1196.5285346329135,
+          "n": 48,
+          "p50": 1100.3929788712412,
+          "p95": 1817.4449312617069
+        },
+        "pool_clip_ms": {
+          "mean": 882.9147439440325,
+          "n": 48,
+          "p50": 739.1466255066916,
+          "p95": 1759.2429704149251
+        },
+        "rgbd_proposals_ms": {
+          "mean": 22.209999233988736,
+          "n": 48,
+          "p50": 14.377229497767985,
+          "p95": 51.64770899573341
+        },
+        "sam_ms": {
+          "mean": 4801.689350681651,
+          "n": 48,
+          "p50": 2105.8552289614454,
+          "p95": 22382.839376723856
+        }
+      },
+      "ordered_sensor_digest": "794cda5a5dae797bf32eb9a18bc79febb8added9aa75641711e4bf3d530badc5",
+      "owner_raster_digest": "bac7a34cf82ca7292fd94891d76b15876632d7a45643b0b31699feaf193aab2b",
+      "pot_pair_purity": {
+        "distinct_and_lifetime_pure": 0,
+        "visible_pot_pairs": 127
+      },
+      "profile": "redesign-oblique",
+      "relative_pose": {
+        "nearest_B_for_each_retained_A": 9,
+        "rotation_rmse_deg": 0.10824818408666825,
+        "translation_rmse_m": 0.013470815933386953
+      },
+      "retained": {
+        "rover_a": 9,
+        "rover_b": 9
+      },
+      "scored_shared": {
+        "architecture/floor/parquet": "both_local",
+        "architecture/wall/north": "both_local",
+        "atrium_rubber_plant/potted_plant": "shared",
+        "tile_atrium/bench": "both_local",
+        "tile_atrium/potting_crate": "one_local",
+        "tile_atrium/terracotta_0": "both_local",
+        "tile_atrium/terracotta_1": "both_local",
+        "tile_atrium/watering_can": "shared"
+      },
+      "shared_evidence_bytes_estimate": 12919225,
+      "shared_groups_with_repeated_multi_pot_evidence": {},
+      "starts": {
+        "rover_a": [
+          -0.86,
+          5.12,
+          1.21
+        ],
+        "rover_b": [
+          0.77,
+          4.73,
+          1.89
+        ]
+      },
+      "startup_ms": 4972.934415796772,
+      "synchronized_local_service_ms": {
+        "mean": 7277.565960030188,
+        "n": 48,
+        "p50": 4407.965624937788,
+        "p95": 25158.96355847362
+      },
+      "world_sha256": "53c10ac7adc3809d2124b32d77411afe7ce21b48512c93858c5e2afad97c0f8e"
+    }
+  },
+  "schema": 1,
+  "scope": "Different two-rover trajectories in one static maze atrium; not independent worlds. Truth used only in evaluation. CPU load may differ during sequential measurements.",
+  "timing_scope": "All captures including the first; synchronized full native local processing, excludes startup, capture, saving, scoring and backend. Stage timers are native wall-clock instrumentation, not separately GPU-synchronized. Not live throughput.",
+  "units": "milliseconds; relative translation metres and rotation degrees"
+}

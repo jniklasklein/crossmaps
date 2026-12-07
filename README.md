@@ -11,8 +11,9 @@ from the physical-rover workflow below.
 
 This is the **`experimental/revisable-scene-identities`** research branch. The
 tested collaborative mapper remains on `experimental/crossmaps-collaborative`
-at `4050bb7`. Start with the [revision plan and experiment gates](docs/scene-identity-revision.md)
-for what this branch will test; the redesign is not enabled in the live mapper.
+at `4050bb7`. The [redesign experiments and launch options](simulation/gazebo/baselines/revisable-identities-20261207/RESULTS.md)
+compare measured neighboring-object witnesses and a less expensive MobileCLIP input path on new simulator captures.
+Both are opt-in. The [revision plan and experiment gates](docs/scene-identity-revision.md) explain the longer-term architecture.
 Start with the [illustrated fleet architecture](docs/collaborative-architecture.md)
 for the two-rover data flow, ID decisions and profile differences, or the
 [fleet launch guide](crossmaps_dino_experimental/COLLABORATIVE.md) to run it.

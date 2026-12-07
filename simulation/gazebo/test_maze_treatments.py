@@ -12,6 +12,17 @@ from run import CONFIG, ROOT
 
 
 class TreatmentTests(unittest.TestCase):
+    def test_identity_and_compute_can_be_isolated_without_changing_map_budget(self):
+        def cfg(**kw):
+            return coordinator_config(SimpleNamespace(course='maze',retrieval_mode='multicue',**kw),CONFIG)
+        stock=cfg(); treatment=cfg(contrast_witnesses=True,compute_path='crops')
+        self.assertFalse(stock['perception'].get('contrast_witnesses',False))
+        self.assertTrue(treatment['perception']['contrast_witnesses'])
+        self.assertEqual(stock['backend'],treatment['backend'])
+        p=cfg(compute_path='crops')['perception']['parameters']
+        self.assertTrue(p['clip_exact_crop_acceleration'])
+        with self.assertRaises(ValueError):cfg(compute_path='silent-model-skip')
+
     def test_parallel_control_stamps_protocol_but_does_not_change_estimator_inputs(self):
         from generate_world import build
         configs, manifests = [], []

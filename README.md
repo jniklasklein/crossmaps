@@ -9,7 +9,10 @@ The original [twin rooms](simulation/gazebo/BENCHMARK.md) remain a separate stre
 The benchmark has Finder start/stop launchers and its own dashboard, separate
 from the physical-rover workflow below.
 
-This is the **`experimental/crossmaps-collaborative`** branch.
+This is the **`experimental/revisable-scene-identities`** research branch. The
+tested collaborative mapper remains on `experimental/crossmaps-collaborative`
+at `4050bb7`. Start with the [revision plan and experiment gates](docs/scene-identity-revision.md)
+for what this branch will test; the redesign is not enabled in the live mapper.
 Start with the [illustrated fleet architecture](docs/collaborative-architecture.md)
 for the two-rover data flow, ID decisions and profile differences, or the
 [fleet launch guide](crossmaps_dino_experimental/COLLABORATIVE.md) to run it.

@@ -2,6 +2,10 @@
 
 **Decision memo · 2026-12-06 · proposed experiments, not enabled features.** See the [current architecture](collaborative-architecture.md) for what actually runs. Start on the laptop, where the fleet already does its neural inference. Do not put an additional model on each Jetson or change the mapper's acceptance gates to run the first comparison.
 
+**First experiment completed:** the [paired frame-to-frame depth-warp replay](../simulation/gazebo/baselines/frame-warp-20261206/RESULTS.md) improved on holding old masks still but did not beat fresh observations for local ID continuity or recover another correctly shared object. The live mapper is unchanged.
+
+**Before local ownership:** the [pre-assignment replay on the same atrium footage](../simulation/gazebo/baselines/preassignment-warp-20261206/RESULTS.md) changed no assignments or shared IDs. Finer semantic cells gave adjacent pots separate clean owners on 43/156 opportunities versus zero, but did not improve the normal retained shared score. Next isolate object-scale geometry and bilateral evidence selection with a fixed storage budget.
+
 ## What improvement would justify the cost?
 
 The target is not a smoother overlay. It is fewer local ID breaks after turns, better object boundaries, and more **distinct, correctly shared physical instances** at the same false-neighbor rate. A tracker that faithfully carries a combined crate-and-pot mask for twenty frames has made a mistake more persistent. Likewise, an ID that survives while the object is invisible is not twenty new observations.

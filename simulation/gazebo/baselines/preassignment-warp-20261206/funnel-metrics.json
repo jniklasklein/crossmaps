@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "scope": "Post-prediction diagnostics on the same 64 frozen captures. Mask supply is an optimistic upper bound, not achieved entity ownership. Map segment and camera owners are judged separately.",
+  "numeric_base_segments": {
+    "tile_atrium/terracotta_0": {
+      "adjacent_visible": 48,
+      "all_unowned_below_8_vox": 28,
+      "any_numeric_measured_site": 51,
+      "has_pure_owned_segment": 3,
+      "has_pure_segment": 31,
+      "only_pure_unowned": 28,
+      "prior_and_current_share_pure_sid": 27,
+      "visible": 51
+    },
+    "tile_atrium/terracotta_1": {
+      "adjacent_visible": 51,
+      "all_unowned_below_8_vox": 54,
+      "any_numeric_measured_site": 54,
+      "has_pure_owned_segment": 0,
+      "has_pure_segment": 54,
+      "only_pure_unowned": 54,
+      "prior_and_current_share_pure_sid": 51,
+      "visible": 54
+    },
+    "tile_atrium/terracotta_2": {
+      "adjacent_visible": 51,
+      "all_unowned_below_8_vox": 3,
+      "any_numeric_measured_site": 32,
+      "has_pure_owned_segment": 0,
+      "has_pure_segment": 3,
+      "only_pure_unowned": 3,
+      "prior_and_current_share_pure_sid": 0,
+      "visible": 54
+    }
+  },
+  "current_mask_supply": {
+    "esam": {
+      "visible_pairs": 156,
+      "with_two_clean_distinct_masks": 62
+    },
+    "native_including_rgbd": {
+      "visible_pairs": 156,
+      "with_two_clean_distinct_masks": 95
+    }
+  },
+  "broader_mask_bank": {
+    "broader_rgbd_only": {
+      "visible_pairs": 156,
+      "with_two_clean_distinct_masks": 152
+    }
+  },
+  "bounded_repeatable_supply": {
+    "esam": {
+      "visible_pairs": 156,
+      "with_two_clean_distinct_masks": 62
+    },
+    "native_including_rgbd": {
+      "visible_pairs": 156,
+      "with_two_clean_distinct_masks": 107
+    }
+  },
+  "measured_spill": [
+    {
+      "arm": "replay_control",
+      "stats": {
+        "camera_mix_no_second_measured_pot_at_3_sites": 1,
+        "camera_mix_no_second_measured_pot_at_3_sites_minority_pixels": 9
+      }
+    },
+    {
+      "arm": "warp_birth",
+      "stats": {
+        "camera_mix_no_second_measured_pot_at_3_sites": 1,
+        "camera_mix_no_second_measured_pot_at_3_sites_minority_pixels": 9,
+        "measured_minority_pot_sites_at_3": 1102,
+        "measured_minority_pot_sites_at_6": 1097,
+        "measured_mixed_owner_frames_at_3_sites_each": 31,
+        "measured_mixed_owner_frames_at_6_sites_each": 30,
+        "mixed_within_a_measured_segment": 22,
+        "mixed_within_a_measured_segment_minority_pixels": 3193,
+        "one_entity_multiple_measured_segments": 8,
+        "one_entity_multiple_measured_segments_minority_pixels": 882
+      }
+    },
+    {
+      "arm": "warp_footprint",
+      "stats": {
+        "camera_mix_no_second_measured_pot_at_3_sites": 1,
+        "camera_mix_no_second_measured_pot_at_3_sites_minority_pixels": 9
+      }
+    }
+  ],
+  "spill_definitions": "Material camera mix >=6 pixels on each of 2 GT pots. Source EID evaluates native numeric measured sites (ambiguous overlapping samples removed), plus true current mask:warp footprint points when present. SID breakdown includes shared samples. Later safety threshold 3 sites is reported separately from 6. Near-zero observed sites are not proof that the rest of the entity is correct."
+}

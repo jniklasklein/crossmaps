@@ -1,0 +1,677 @@
+{
+  "schema": 1,
+  "frames": 64,
+  "frames_by_rover": {
+    "rover_a": 32,
+    "rover_b": 32
+  },
+  "clip": "paired atrium micro-route",
+  "manifest_sha256": "1c0c673062d34ec1fb485b27aa44ba02ffbe3ca400acb533f46472bc57032e5c",
+  "sensor_sha256": "aa3132c5b3c463cd58be76ad3544435de8c211eff4df3eeaf98736ebdcb483b8",
+  "base_config_sha256": "87c708db98c7ed8b2f048cf18a79f4654d88006ad49f7f9dfe7771de2d2fb275",
+  "record_vs_cold_cached_projection_identical": true,
+  "scope": "3 Hz, static objects. Independent fresh per-rover maps, fixed clock and masks; no ground truth used to propose or associate. Primary camera owners only; synthetic numeric IDs never compared between rovers.",
+  "definitions": {
+    "clean": "Positive dominant native owner with >=6 scored sites, >=20% of target and >=60% of claimed target pixels, and >=80% of all known pixels of that owner on this GT object. GT generic background included, void ignored.",
+    "distinct_lifetime": "Visible pair of pots with two distinct clean owners, each appearing cleanly on that target in >=2 captures and >=80% lifetime known pixel purity for that physical pot on this rover. Missing counts in denominator.",
+    "minority_pot_pixels": "Minority pot pixels under a projected ID with >=6 grid pixels on each of at least two visible pots. Not a count of confirmed shared edges.",
+    "time": "p50/p95 milliseconds. Native full service includes MPS synchronization; cached service replays fixed sensor neural outputs and recomputes map-dependent pooling. Full with treatment is estimated by adding each cached-arm delta to its paired native service. Not live or an end-to-end shared-backend time.",
+    "direct_stage": "Only time in the named methods; nested calls counted once. Footprint method includes compact witness tests and measured-row construction. Excludes call-site preparation and dense overlay composition, which are included in local service. All timings exclude recording export, shared matcher, transport and queues.",
+    "voxel_counts": "Actual end-of-clip counts, not RSS. Label cells are summed across the two rover-local maps."
+  },
+  "timing_native_full_ms": {
+    "p50": 3629.4937084894627,
+    "p95": 4580.608529364689
+  },
+  "arms": {
+    "replay_control": {
+      "total_clean_frames": 234,
+      "total_visible_frames": 476,
+      "adjacent_same_clean": 210,
+      "adjacent_visible": 454,
+      "adjacent_switches": 0,
+      "both_clean": 210,
+      "pots": {
+        "terracotta_0": {
+          "visible_frames": 51,
+          "clean_owned": 6,
+          "same_clean": 4,
+          "clean_switches": 0
+        },
+        "terracotta_1": {
+          "visible_frames": 54,
+          "clean_owned": 0,
+          "same_clean": 0,
+          "clean_switches": 0
+        },
+        "terracotta_2": {
+          "visible_frames": 54,
+          "clean_owned": 0,
+          "same_clean": 0,
+          "clean_switches": 0
+        }
+      },
+      "lifetime_pure_pot_pairs": {
+        "visible_pot_pairs": 156,
+        "distinct_and_lifetime_pure": 0
+      },
+      "lifetime_pure_bilateral_pots": [],
+      "per_frame_clean_separate_pot_pairs": 0,
+      "simultaneously_dominant_pot_pairs": 1,
+      "same_dominant_pot_pairs": 0,
+      "minority_pot_pixels": 9,
+      "total_known_pot_pixels": 24838,
+      "cached_service_ms": {
+        "p50": 1041.9596874853596,
+        "p95": 1224.6464893920345
+      },
+      "paired_delta_vs_15cm_ms": {
+        "p50": 0,
+        "p95": 0
+      },
+      "estimated_full_service_ms": {
+        "p50": 3629.4937084894627,
+        "p95": 4580.608529364689
+      },
+      "direct_methods_observed": [],
+      "direct_methods_sum_ms": {
+        "p50": 0,
+        "p95": 0
+      }
+    },
+    "warp": {
+      "total_clean_frames": 234,
+      "total_visible_frames": 476,
+      "adjacent_same_clean": 210,
+      "adjacent_visible": 454,
+      "adjacent_switches": 0,
+      "both_clean": 210,
+      "pots": {
+        "terracotta_0": {
+          "visible_frames": 51,
+          "clean_owned": 6,
+          "same_clean": 4,
+          "clean_switches": 0
+        },
+        "terracotta_1": {
+          "visible_frames": 54,
+          "clean_owned": 0,
+          "same_clean": 0,
+          "clean_switches": 0
+        },
+        "terracotta_2": {
+          "visible_frames": 54,
+          "clean_owned": 0,
+          "same_clean": 0,
+          "clean_switches": 0
+        }
+      },
+      "lifetime_pure_pot_pairs": {
+        "visible_pot_pairs": 156,
+        "distinct_and_lifetime_pure": 0
+      },
+      "lifetime_pure_bilateral_pots": [],
+      "per_frame_clean_separate_pot_pairs": 0,
+      "simultaneously_dominant_pot_pairs": 1,
+      "same_dominant_pot_pairs": 0,
+      "minority_pot_pixels": 9,
+      "total_known_pot_pixels": 24838,
+      "cached_service_ms": {
+        "p50": 1042.7661039866507,
+        "p95": 1219.5694187306794
+      },
+      "paired_delta_vs_15cm_ms": {
+        "p50": 4.453666508197784,
+        "p95": 295.3106562374146
+      },
+      "estimated_full_service_ms": {
+        "p50": 3628.700708388351,
+        "p95": 4759.945810679345
+      },
+      "direct_methods_observed": [
+        "begin",
+        "commit",
+        "proposals"
+      ],
+      "direct_methods_sum_ms": {
+        "p50": 2.9340418986976147,
+        "p95": 4.063910653349012
+      }
+    },
+    "birth_only": {
+      "total_clean_frames": 262,
+      "total_visible_frames": 476,
+      "adjacent_same_clean": 228,
+      "adjacent_visible": 454,
+      "adjacent_switches": 2,
+      "both_clean": 230,
+      "pots": {
+        "terracotta_0": {
+          "visible_frames": 51,
+          "clean_owned": 11,
+          "same_clean": 6,
+          "clean_switches": 0
+        },
+        "terracotta_1": {
+          "visible_frames": 54,
+          "clean_owned": 21,
+          "same_clean": 16,
+          "clean_switches": 1
+        },
+        "terracotta_2": {
+          "visible_frames": 54,
+          "clean_owned": 0,
+          "same_clean": 0,
+          "clean_switches": 0
+        }
+      },
+      "lifetime_pure_pot_pairs": {
+        "visible_pot_pairs": 156,
+        "distinct_and_lifetime_pure": 6
+      },
+      "lifetime_pure_bilateral_pots": [
+        "tile_atrium/terracotta_1"
+      ],
+      "per_frame_clean_separate_pot_pairs": 9,
+      "simultaneously_dominant_pot_pairs": 76,
+      "same_dominant_pot_pairs": 27,
+      "minority_pot_pixels": 4084,
+      "total_known_pot_pixels": 24838,
+      "cached_service_ms": {
+        "p50": 1023.5607295762748,
+        "p95": 1100.9703231276944
+      },
+      "paired_delta_vs_15cm_ms": {
+        "p50": -13.413165928795934,
+        "p95": 62.53649984719232
+      },
+      "estimated_full_service_ms": {
+        "p50": 3577.2165420930833,
+        "p95": 4520.8561838720925
+      },
+      "direct_methods_observed": [
+        "begin",
+        "commit"
+      ],
+      "direct_methods_sum_ms": {
+        "p50": 2.355709089897573,
+        "p95": 3.6550732096657153
+      }
+    },
+    "warp_birth": {
+      "total_clean_frames": 262,
+      "total_visible_frames": 476,
+      "adjacent_same_clean": 228,
+      "adjacent_visible": 454,
+      "adjacent_switches": 2,
+      "both_clean": 230,
+      "pots": {
+        "terracotta_0": {
+          "visible_frames": 51,
+          "clean_owned": 11,
+          "same_clean": 6,
+          "clean_switches": 0
+        },
+        "terracotta_1": {
+          "visible_frames": 54,
+          "clean_owned": 21,
+          "same_clean": 16,
+          "clean_switches": 1
+        },
+        "terracotta_2": {
+          "visible_frames": 54,
+          "clean_owned": 0,
+          "same_clean": 0,
+          "clean_switches": 0
+        }
+      },
+      "lifetime_pure_pot_pairs": {
+        "visible_pot_pairs": 156,
+        "distinct_and_lifetime_pure": 6
+      },
+      "lifetime_pure_bilateral_pots": [
+        "tile_atrium/terracotta_1"
+      ],
+      "per_frame_clean_separate_pot_pairs": 9,
+      "simultaneously_dominant_pot_pairs": 76,
+      "same_dominant_pot_pairs": 27,
+      "minority_pot_pixels": 4084,
+      "total_known_pot_pixels": 24838,
+      "cached_service_ms": {
+        "p50": 1012.5591668765992,
+        "p95": 1242.1495626098474
+      },
+      "paired_delta_vs_15cm_ms": {
+        "p50": -13.295291690155864,
+        "p95": 167.55851053167078
+      },
+      "estimated_full_service_ms": {
+        "p50": 3609.993209131062,
+        "p95": 4559.412110608537
+      },
+      "direct_methods_observed": [
+        "begin",
+        "commit",
+        "proposals"
+      ],
+      "direct_methods_sum_ms": {
+        "p50": 2.9319574823603034,
+        "p95": 4.152407823130488
+      }
+    },
+    "warp_birth_veto": {
+      "total_clean_frames": 262,
+      "total_visible_frames": 476,
+      "adjacent_same_clean": 228,
+      "adjacent_visible": 454,
+      "adjacent_switches": 2,
+      "both_clean": 230,
+      "pots": {
+        "terracotta_0": {
+          "visible_frames": 51,
+          "clean_owned": 11,
+          "same_clean": 6,
+          "clean_switches": 0
+        },
+        "terracotta_1": {
+          "visible_frames": 54,
+          "clean_owned": 21,
+          "same_clean": 16,
+          "clean_switches": 1
+        },
+        "terracotta_2": {
+          "visible_frames": 54,
+          "clean_owned": 0,
+          "same_clean": 0,
+          "clean_switches": 0
+        }
+      },
+      "lifetime_pure_pot_pairs": {
+        "visible_pot_pairs": 156,
+        "distinct_and_lifetime_pure": 6
+      },
+      "lifetime_pure_bilateral_pots": [
+        "tile_atrium/terracotta_1"
+      ],
+      "per_frame_clean_separate_pot_pairs": 9,
+      "simultaneously_dominant_pot_pairs": 76,
+      "same_dominant_pot_pairs": 27,
+      "minority_pot_pixels": 4084,
+      "total_known_pot_pixels": 24838,
+      "cached_service_ms": {
+        "p50": 1022.5425624521449,
+        "p95": 1117.1840579016134
+      },
+      "paired_delta_vs_15cm_ms": {
+        "p50": -18.501854967325926,
+        "p95": 97.22539280774059
+      },
+      "estimated_full_service_ms": {
+        "p50": 3551.4207505621016,
+        "p95": 4550.518108741379
+      },
+      "direct_methods_observed": [
+        "begin",
+        "commit",
+        "compact_witnesses",
+        "proposals"
+      ],
+      "direct_methods_sum_ms": {
+        "p50": 5.5833132937550545,
+        "p95": 7.447212387342005
+      }
+    },
+    "warp_footprint": {
+      "total_clean_frames": 251,
+      "total_visible_frames": 476,
+      "adjacent_same_clean": 222,
+      "adjacent_visible": 454,
+      "adjacent_switches": 0,
+      "both_clean": 222,
+      "pots": {
+        "terracotta_0": {
+          "visible_frames": 51,
+          "clean_owned": 10,
+          "same_clean": 6,
+          "clean_switches": 0
+        },
+        "terracotta_1": {
+          "visible_frames": 54,
+          "clean_owned": 13,
+          "same_clean": 10,
+          "clean_switches": 0
+        },
+        "terracotta_2": {
+          "visible_frames": 54,
+          "clean_owned": 0,
+          "same_clean": 0,
+          "clean_switches": 0
+        }
+      },
+      "lifetime_pure_pot_pairs": {
+        "visible_pot_pairs": 156,
+        "distinct_and_lifetime_pure": 6
+      },
+      "lifetime_pure_bilateral_pots": [
+        "tile_atrium/terracotta_0",
+        "tile_atrium/terracotta_1"
+      ],
+      "per_frame_clean_separate_pot_pairs": 6,
+      "simultaneously_dominant_pot_pairs": 12,
+      "same_dominant_pot_pairs": 0,
+      "minority_pot_pixels": 9,
+      "total_known_pot_pixels": 24838,
+      "cached_service_ms": {
+        "p50": 1017.2492294805124,
+        "p95": 1099.3275536457077
+      },
+      "paired_delta_vs_15cm_ms": {
+        "p50": -25.13749909121543,
+        "p95": 46.74155373359097
+      },
+      "estimated_full_service_ms": {
+        "p50": 3567.8314169635996,
+        "p95": 4570.25746423751
+      },
+      "direct_methods_observed": [
+        "begin",
+        "commit",
+        "footprints",
+        "proposals"
+      ],
+      "direct_methods_sum_ms": {
+        "p50": 6.356021505780518,
+        "p95": 8.595154341310263
+      }
+    },
+    "coarse_control": {
+      "total_clean_frames": 234,
+      "total_visible_frames": 476,
+      "adjacent_same_clean": 210,
+      "adjacent_visible": 454,
+      "adjacent_switches": 0,
+      "both_clean": 210,
+      "pots": {
+        "terracotta_0": {
+          "visible_frames": 51,
+          "clean_owned": 6,
+          "same_clean": 4,
+          "clean_switches": 0
+        },
+        "terracotta_1": {
+          "visible_frames": 54,
+          "clean_owned": 0,
+          "same_clean": 0,
+          "clean_switches": 0
+        },
+        "terracotta_2": {
+          "visible_frames": 54,
+          "clean_owned": 0,
+          "same_clean": 0,
+          "clean_switches": 0
+        }
+      },
+      "lifetime_pure_pot_pairs": {
+        "visible_pot_pairs": 156,
+        "distinct_and_lifetime_pure": 0
+      },
+      "lifetime_pure_bilateral_pots": [],
+      "per_frame_clean_separate_pot_pairs": 0,
+      "simultaneously_dominant_pot_pairs": 1,
+      "same_dominant_pot_pairs": 0,
+      "minority_pot_pixels": 9,
+      "total_known_pot_pixels": 24838,
+      "cached_service_ms": {
+        "p50": 988.8952084584162,
+        "p95": 1071.4585898909718
+      },
+      "paired_delta_vs_15cm_ms": {
+        "p50": 0,
+        "p95": 0
+      },
+      "estimated_full_service_ms": {
+        "p50": 3629.4937084894627,
+        "p95": 4580.608529364689
+      },
+      "direct_methods_observed": [],
+      "direct_methods_sum_ms": {
+        "p50": 0,
+        "p95": 0
+      },
+      "final_voxel_memory": {
+        "rover_a": {
+          "side_m": 0.15,
+          "label_cells": 760,
+          "short_term_cells": 743,
+          "long_term_cells": 0,
+          "segments": 43,
+          "entities": 10
+        },
+        "rover_b": {
+          "side_m": 0.15,
+          "label_cells": 694,
+          "short_term_cells": 776,
+          "long_term_cells": 0,
+          "segments": 46,
+          "entities": 15
+        }
+      }
+    },
+    "fine_control": {
+      "total_clean_frames": 336,
+      "total_visible_frames": 476,
+      "adjacent_same_clean": 304,
+      "adjacent_visible": 454,
+      "adjacent_switches": 3,
+      "both_clean": 307,
+      "pots": {
+        "terracotta_0": {
+          "visible_frames": 51,
+          "clean_owned": 16,
+          "same_clean": 13,
+          "clean_switches": 0
+        },
+        "terracotta_1": {
+          "visible_frames": 54,
+          "clean_owned": 48,
+          "same_clean": 43,
+          "clean_switches": 0
+        },
+        "terracotta_2": {
+          "visible_frames": 54,
+          "clean_owned": 18,
+          "same_clean": 17,
+          "clean_switches": 0
+        }
+      },
+      "lifetime_pure_pot_pairs": {
+        "visible_pot_pairs": 156,
+        "distinct_and_lifetime_pure": 43
+      },
+      "lifetime_pure_bilateral_pots": [
+        "tile_atrium/terracotta_0",
+        "tile_atrium/terracotta_1"
+      ],
+      "per_frame_clean_separate_pot_pairs": 43,
+      "simultaneously_dominant_pot_pairs": 58,
+      "same_dominant_pot_pairs": 5,
+      "minority_pot_pixels": 104,
+      "total_known_pot_pixels": 24838,
+      "cached_service_ms": {
+        "p50": 999.5767296059057,
+        "p95": 1095.1923608081415
+      },
+      "paired_delta_vs_15cm_ms": {
+        "p50": 18.118958570994437,
+        "p95": 82.69102501217269
+      },
+      "estimated_full_service_ms": {
+        "p50": 3659.1803955379874,
+        "p95": 4659.104567079338
+      },
+      "direct_methods_observed": [],
+      "direct_methods_sum_ms": {
+        "p50": 0,
+        "p95": 0
+      },
+      "final_voxel_memory": {
+        "rover_a": {
+          "side_m": 0.075,
+          "label_cells": 2777,
+          "short_term_cells": 2726,
+          "long_term_cells": 0,
+          "segments": 54,
+          "entities": 39
+        },
+        "rover_b": {
+          "side_m": 0.075,
+          "label_cells": 2738,
+          "short_term_cells": 2781,
+          "long_term_cells": 0,
+          "segments": 58,
+          "entities": 42
+        }
+      }
+    },
+    "fine_warp": {
+      "total_clean_frames": 336,
+      "total_visible_frames": 476,
+      "adjacent_same_clean": 304,
+      "adjacent_visible": 454,
+      "adjacent_switches": 3,
+      "both_clean": 307,
+      "pots": {
+        "terracotta_0": {
+          "visible_frames": 51,
+          "clean_owned": 16,
+          "same_clean": 13,
+          "clean_switches": 0
+        },
+        "terracotta_1": {
+          "visible_frames": 54,
+          "clean_owned": 48,
+          "same_clean": 43,
+          "clean_switches": 0
+        },
+        "terracotta_2": {
+          "visible_frames": 54,
+          "clean_owned": 18,
+          "same_clean": 17,
+          "clean_switches": 0
+        }
+      },
+      "lifetime_pure_pot_pairs": {
+        "visible_pot_pairs": 156,
+        "distinct_and_lifetime_pure": 43
+      },
+      "lifetime_pure_bilateral_pots": [
+        "tile_atrium/terracotta_0",
+        "tile_atrium/terracotta_1"
+      ],
+      "per_frame_clean_separate_pot_pairs": 43,
+      "simultaneously_dominant_pot_pairs": 58,
+      "same_dominant_pot_pairs": 5,
+      "minority_pot_pixels": 104,
+      "total_known_pot_pixels": 24838,
+      "cached_service_ms": {
+        "p50": 1002.7378334198147,
+        "p95": 1083.0536062945612
+      },
+      "paired_delta_vs_15cm_ms": {
+        "p50": 22.15881273150444,
+        "p95": 70.9276526933536
+      },
+      "estimated_full_service_ms": {
+        "p50": 3648.9130625268444,
+        "p95": 4652.947615261654
+      },
+      "direct_methods_observed": [
+        "begin",
+        "commit",
+        "proposals"
+      ],
+      "direct_methods_sum_ms": {
+        "p50": 2.739980584010482,
+        "p95": 3.5005275974981487
+      },
+      "final_voxel_memory": {
+        "rover_a": {
+          "side_m": 0.075,
+          "label_cells": 2777,
+          "short_term_cells": 2726,
+          "long_term_cells": 0,
+          "segments": 54,
+          "entities": 39
+        },
+        "rover_b": {
+          "side_m": 0.075,
+          "label_cells": 2738,
+          "short_term_cells": 2781,
+          "long_term_cells": 0,
+          "segments": 58,
+          "entities": 42
+        }
+      }
+    },
+    "warp_repeatable_birth": {
+      "total_clean_frames": 273,
+      "total_visible_frames": 476,
+      "adjacent_same_clean": 236,
+      "adjacent_visible": 454,
+      "adjacent_switches": 2,
+      "both_clean": 238,
+      "pots": {
+        "terracotta_0": {
+          "visible_frames": 51,
+          "clean_owned": 11,
+          "same_clean": 6,
+          "clean_switches": 0
+        },
+        "terracotta_1": {
+          "visible_frames": 54,
+          "clean_owned": 21,
+          "same_clean": 16,
+          "clean_switches": 1
+        },
+        "terracotta_2": {
+          "visible_frames": 54,
+          "clean_owned": 0,
+          "same_clean": 0,
+          "clean_switches": 0
+        }
+      },
+      "lifetime_pure_pot_pairs": {
+        "visible_pot_pairs": 156,
+        "distinct_and_lifetime_pure": 6
+      },
+      "lifetime_pure_bilateral_pots": [
+        "tile_atrium/terracotta_1"
+      ],
+      "per_frame_clean_separate_pot_pairs": 9,
+      "simultaneously_dominant_pot_pairs": 78,
+      "same_dominant_pot_pairs": 26,
+      "minority_pot_pixels": 4062,
+      "total_known_pot_pixels": 24838,
+      "cached_service_ms": {
+        "p50": 1195.582895888947,
+        "p95": 1706.497408868745
+      },
+      "paired_delta_vs_15cm_ms": {
+        "p50": 156.4885413972661,
+        "p95": 648.4133375110098
+      },
+      "estimated_full_service_ms": {
+        "p50": 3810.1904165232554,
+        "p95": 4859.66158293886
+      },
+      "repeatable_proposal_added_stages_ms": {
+        "p50": 114.3371450016275,
+        "p95": 276.24767059460277
+      },
+      "repeatable_proposal_stages_observed": [
+        "clip_extra",
+        "selection_and_expand"
+      ]
+    }
+  }
+}

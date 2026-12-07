@@ -164,6 +164,37 @@ def projection_from_node(node, robot, session, rgb_stamp, receipt, bgr):
     return _freeze(robot,session,rgb_stamp,receipt,bgr,labels)
 
 
+def add_scoped_footprints(frame, footprints, native_shape):
+    """Paint only an independently measured local region, not its coarse SID.
+
+    Signed tentative IDs and existing confident owners retain their original
+    names; disagreement by two new silhouettes is unknown. A named palette
+    avoids manufacturing an integer that might collide with native entity IDs.
+    """
+    if not footprints:return frame
+    step=projection_step(native_shape)
+    original=frame.owners
+    if frame.local_ids:
+        names=list(frame.local_ids);out=original.copy()
+    else:
+        v,inv=np.unique(original,return_inverse=True)
+        names=[str(e) for e in sorted({int(x if x>0 else -x-1) for x in v if x>0 or x< -1})]
+        slots={name:i+1 for i,name in enumerate(names)}
+        lut=np.array([slots[str(x)] if x>0 else -slots[str(-x-1)]-1 if x< -1 else int(x) for x in v],np.int32)
+        out=lut[inv].reshape(original.shape)
+    available=(out==0)|(out==-1)
+    slots={name:i+1 for i,name in enumerate(names)}
+    if len(set(slots)|{eid for eid,_ in footprints})>256:
+        # Preserve native camera/recording semantics under dictionary pressure.
+        return frame
+    for eid,pixels in footprints:
+        if eid not in slots:names.append(eid);slots[eid]=len(names)
+        area=pixels[::step,::step]&available
+        out[area]=np.where((out[area]==0)|(out[area]==-1),slots[eid],-2**30)
+    out[out==-2**30]=-1
+    return replace(frame,owners=np.frombuffer(out.tobytes(),np.int32).reshape(out.shape),local_ids=tuple(names))
+
+
 def projection_from_keyframe(frame, received_monotonic):
     """Prefer exact archived local ownership, else only measured samples and calibrated planes."""
     from collab_camera_archive import decode

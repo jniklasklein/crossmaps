@@ -1,0 +1,1047 @@
+{
+  "experiment": "2026-12-06 frame-to-frame depth warp pilot",
+  "reference_commit": "4050bb7",
+  "fixture_zip_sha256": "00303527b2512fc5f172261dcd858f4d8a77c77cf439fa71477b5402dcfc9312",
+  "retained_routes": [
+    {
+      "run": "20261130-132824-53854",
+      "captures": 110,
+      "frame_id_sha256": "af57e39017770d46f0138584d39a6a947fb1d9d9dbe625eb1d5c205b23a1bb8c",
+      "estimator_cutoff_sha256": "e8af67e64b32f8adfcb6bb2f473669dc8b910b2e985de58decd229f3f26ba381",
+      "scope": "Independent cold terminal identity solves on the identical frozen estimated poses and measurements; not historical or online timings.",
+      "scoring": "Named surfaces from the independent Gazebo judge; sparse surface/endpoint majority, not camera IoU.",
+      "warp": {
+        "frames": 110,
+        "pairs": 97,
+        "eligible_unowned": 885,
+        "gap_resets": 11,
+        "recovered": 1,
+        "warp_pipeline_ms_p50": 1.80606241337955,
+        "warp_pipeline_ms_p95": 3.2191935228183866
+      },
+      "capture_edits": [
+        {
+          "frame": "6697acca740f9eb732bb",
+          "robot": "rover_a",
+          "stamp_ns": 223334000000,
+          "local_segment": "122",
+          "warped_owner": "36",
+          "native_delayed_owner": null,
+          "new_derived_binding": true,
+          "scored_surface_kind": "object",
+          "scored_surface_truth": "pump_gallery/control_panel",
+          "control_evidence": {
+            "endpoint_in_evidence": true,
+            "retained_witness_frame": true,
+            "retained_witness_surface": false,
+            "shared_id": "ca148cb98550144b29d6",
+            "n_current_proposals": 0
+          },
+          "warp_evidence": {
+            "endpoint_in_evidence": true,
+            "retained_witness_frame": true,
+            "retained_witness_surface": true,
+            "shared_id": "ca148cb98550144b29d6",
+            "n_current_proposals": 0
+          }
+        }
+      ],
+      "shared_camera_roster": {
+        "control_unique_ids": 35,
+        "warp_unique_ids": 35,
+        "changed_source_members": 0,
+        "scope": "Effective eligible local-owner to canonical-ID mappings, not rendered pixel accuracy."
+      },
+      "native_effective_link_changes": {
+        "added": [],
+        "lost": [],
+        "changed_outcome": []
+      },
+      "local_measured_ownership": {
+        "control": {
+          "all": {
+            "visible_object_views": 1049,
+            "owned_object_views": 667,
+            "multi_id_views": 325,
+            "adjacent_visible_opportunities": 717,
+            "owned_at_both": 444,
+            "common_id": 425,
+            "no_common_id": 19,
+            "missing_one_or_both": 273
+          },
+          "furnishings": {
+            "visible_object_views": 707,
+            "owned_object_views": 400,
+            "multi_id_views": 185,
+            "adjacent_visible_opportunities": 468,
+            "owned_at_both": 259,
+            "common_id": 254,
+            "no_common_id": 5,
+            "missing_one_or_both": 209
+          },
+          "structure": {
+            "visible_object_views": 342,
+            "owned_object_views": 267,
+            "multi_id_views": 140,
+            "adjacent_visible_opportunities": 249,
+            "owned_at_both": 185,
+            "common_id": 171,
+            "no_common_id": 14,
+            "missing_one_or_both": 64
+          }
+        },
+        "with_warp": {
+          "all": {
+            "visible_object_views": 1049,
+            "owned_object_views": 667,
+            "multi_id_views": 325,
+            "adjacent_visible_opportunities": 717,
+            "owned_at_both": 444,
+            "common_id": 425,
+            "no_common_id": 19,
+            "missing_one_or_both": 273
+          },
+          "furnishings": {
+            "visible_object_views": 707,
+            "owned_object_views": 400,
+            "multi_id_views": 185,
+            "adjacent_visible_opportunities": 468,
+            "owned_at_both": 259,
+            "common_id": 254,
+            "no_common_id": 5,
+            "missing_one_or_both": 209
+          },
+          "structure": {
+            "visible_object_views": 342,
+            "owned_object_views": 267,
+            "multi_id_views": 140,
+            "adjacent_visible_opportunities": 249,
+            "owned_at_both": 185,
+            "common_id": 171,
+            "no_common_id": 14,
+            "missing_one_or_both": 64
+          }
+        }
+      },
+      "majority_control": {
+        "effective_links": 35,
+        "correct_links": 31,
+        "wrong_links": 0,
+        "unscored_links": 1,
+        "structure_only_links": 3,
+        "recovered_shared_visible_objects": 28,
+        "shared_visible_objects": 65,
+        "both_rovers_entity_support": 52,
+        "by_role": {
+          "architecture": {
+            "recovered": 7,
+            "jointly_visible": 18
+          },
+          "furnishings": {
+            "recovered": 21,
+            "jointly_visible": 47
+          }
+        },
+        "wrong_pairs": []
+      },
+      "majority_warp": {
+        "effective_links": 35,
+        "correct_links": 31,
+        "wrong_links": 0,
+        "unscored_links": 1,
+        "structure_only_links": 3,
+        "recovered_shared_visible_objects": 28,
+        "shared_visible_objects": 65,
+        "both_rovers_entity_support": 52,
+        "by_role": {
+          "architecture": {
+            "recovered": 7,
+            "jointly_visible": 18
+          },
+          "furnishings": {
+            "recovered": 21,
+            "jointly_visible": 47
+          }
+        },
+        "wrong_pairs": []
+      },
+      "strict": {
+        "scope": "Cutoff only: repeated at >=2 capture votes with >=80% agreement incl. unknowns for each local owner on both rovers; same shared ID with no conflicting repeatedly named object.",
+        "recorded_published": {
+          "jointly_visible": 65,
+          "states": {
+            "both_local": 17,
+            "neither_local": 6,
+            "one_local": 19,
+            "shared": 23
+          },
+          "repeatedly_owned_on_both": 40,
+          "clean_common_id": 23
+        },
+        "control_terminal_roster": {
+          "jointly_visible": 65,
+          "states": {
+            "both_local": 17,
+            "neither_local": 6,
+            "one_local": 19,
+            "shared": 23
+          },
+          "repeatedly_owned_on_both": 40,
+          "clean_common_id": 23
+        },
+        "warp_terminal_original_direct_votes": {
+          "jointly_visible": 65,
+          "states": {
+            "both_local": 17,
+            "neither_local": 6,
+            "one_local": 19,
+            "shared": 23
+          },
+          "repeatedly_owned_on_both": 40,
+          "clean_common_id": 23
+        },
+        "warp_terminal_including_derived_assignments": {
+          "jointly_visible": 65,
+          "states": {
+            "both_local": 17,
+            "neither_local": 6,
+            "one_local": 19,
+            "shared": 23
+          },
+          "repeatedly_owned_on_both": 40,
+          "clean_common_id": 23
+        }
+      },
+      "strict_shared_names": [
+        "architecture/wall/east_loading_door",
+        "architecture/wall/loading_bay_return",
+        "architecture/wall/nook_back",
+        "architecture/wall/north",
+        "architecture/wall/pump_back",
+        "pump_gallery/control_panel",
+        "pump_gallery/electric_motor",
+        "pump_gallery/reservoir_2",
+        "pump_gallery/toolbox",
+        "reading_nook/book_0_10",
+        "reading_nook/book_0_4",
+        "reading_nook/book_0_9",
+        "reading_nook/book_1_10",
+        "reading_nook/book_1_2",
+        "reading_nook/book_1_4",
+        "reading_nook/book_1_5",
+        "reading_nook/book_1_6",
+        "reading_nook/book_1_7",
+        "reading_nook/book_1_8",
+        "reading_nook/book_1_9",
+        "reading_nook/lamp",
+        "tile_atrium/potting_crate",
+        "tile_atrium/watering_can"
+      ]
+    },
+    {
+      "run": "20261130-133838-55392",
+      "captures": 97,
+      "frame_id_sha256": "fae027157b5e7a6cb8dc2763785b19a522e111d36b45504bfe250fe146953619",
+      "estimator_cutoff_sha256": "078c40ec39a9b3a00bdbb33c276477db554ee4d402be731d9fe706a63302fce1",
+      "scope": "Independent cold terminal identity solves on the identical frozen estimated poses and measurements; not historical or online timings.",
+      "scoring": "Named surfaces from the independent Gazebo judge; sparse surface/endpoint majority, not camera IoU.",
+      "warp": {
+        "frames": 97,
+        "pairs": 82,
+        "eligible_unowned": 827,
+        "gap_resets": 13,
+        "recovered": 2,
+        "warp_pipeline_ms_p50": 2.0261250901967287,
+        "warp_pipeline_ms_p95": 3.113916609436273
+      },
+      "capture_edits": [
+        {
+          "frame": "29a2632fde3812efb57f",
+          "robot": "rover_a",
+          "stamp_ns": 373668000000,
+          "local_segment": "184",
+          "warped_owner": "43",
+          "native_delayed_owner": null,
+          "new_derived_binding": true,
+          "scored_surface_kind": "structure",
+          "scored_surface_truth": "<structure>",
+          "control_evidence": {
+            "endpoint_in_evidence": true,
+            "retained_witness_frame": false,
+            "retained_witness_surface": false,
+            "shared_id": null,
+            "n_current_proposals": 0
+          },
+          "warp_evidence": {
+            "endpoint_in_evidence": true,
+            "retained_witness_frame": false,
+            "retained_witness_surface": false,
+            "shared_id": null,
+            "n_current_proposals": 0
+          }
+        },
+        {
+          "frame": "84b68ae8b947f8f925b5",
+          "robot": "rover_a",
+          "stamp_ns": 384668000000,
+          "local_segment": "184",
+          "warped_owner": "43",
+          "native_delayed_owner": null,
+          "new_derived_binding": true,
+          "scored_surface_kind": "structure",
+          "scored_surface_truth": "<structure>",
+          "control_evidence": {
+            "endpoint_in_evidence": true,
+            "retained_witness_frame": true,
+            "retained_witness_surface": false,
+            "shared_id": null,
+            "n_current_proposals": 0
+          },
+          "warp_evidence": {
+            "endpoint_in_evidence": true,
+            "retained_witness_frame": true,
+            "retained_witness_surface": true,
+            "shared_id": null,
+            "n_current_proposals": 0
+          }
+        }
+      ],
+      "shared_camera_roster": {
+        "control_unique_ids": 30,
+        "warp_unique_ids": 30,
+        "changed_source_members": 0,
+        "scope": "Effective eligible local-owner to canonical-ID mappings, not rendered pixel accuracy."
+      },
+      "native_effective_link_changes": {
+        "added": [],
+        "lost": [],
+        "changed_outcome": []
+      },
+      "local_measured_ownership": {
+        "control": {
+          "all": {
+            "visible_object_views": 955,
+            "owned_object_views": 600,
+            "multi_id_views": 299,
+            "adjacent_visible_opportunities": 668,
+            "owned_at_both": 409,
+            "common_id": 385,
+            "no_common_id": 24,
+            "missing_one_or_both": 259
+          },
+          "furnishings": {
+            "visible_object_views": 654,
+            "owned_object_views": 378,
+            "multi_id_views": 196,
+            "adjacent_visible_opportunities": 454,
+            "owned_at_both": 263,
+            "common_id": 257,
+            "no_common_id": 6,
+            "missing_one_or_both": 191
+          },
+          "structure": {
+            "visible_object_views": 301,
+            "owned_object_views": 222,
+            "multi_id_views": 103,
+            "adjacent_visible_opportunities": 214,
+            "owned_at_both": 146,
+            "common_id": 128,
+            "no_common_id": 18,
+            "missing_one_or_both": 68
+          }
+        },
+        "with_warp": {
+          "all": {
+            "visible_object_views": 955,
+            "owned_object_views": 600,
+            "multi_id_views": 299,
+            "adjacent_visible_opportunities": 668,
+            "owned_at_both": 409,
+            "common_id": 385,
+            "no_common_id": 24,
+            "missing_one_or_both": 259
+          },
+          "furnishings": {
+            "visible_object_views": 654,
+            "owned_object_views": 378,
+            "multi_id_views": 196,
+            "adjacent_visible_opportunities": 454,
+            "owned_at_both": 263,
+            "common_id": 257,
+            "no_common_id": 6,
+            "missing_one_or_both": 191
+          },
+          "structure": {
+            "visible_object_views": 301,
+            "owned_object_views": 222,
+            "multi_id_views": 103,
+            "adjacent_visible_opportunities": 214,
+            "owned_at_both": 146,
+            "common_id": 128,
+            "no_common_id": 18,
+            "missing_one_or_both": 68
+          }
+        }
+      },
+      "majority_control": {
+        "effective_links": 30,
+        "correct_links": 28,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 2,
+        "recovered_shared_visible_objects": 23,
+        "shared_visible_objects": 66,
+        "both_rovers_entity_support": 53,
+        "by_role": {
+          "architecture": {
+            "recovered": 4,
+            "jointly_visible": 18
+          },
+          "furnishings": {
+            "recovered": 19,
+            "jointly_visible": 48
+          }
+        },
+        "wrong_pairs": []
+      },
+      "majority_warp": {
+        "effective_links": 30,
+        "correct_links": 28,
+        "wrong_links": 0,
+        "unscored_links": 0,
+        "structure_only_links": 2,
+        "recovered_shared_visible_objects": 23,
+        "shared_visible_objects": 66,
+        "both_rovers_entity_support": 53,
+        "by_role": {
+          "architecture": {
+            "recovered": 4,
+            "jointly_visible": 18
+          },
+          "furnishings": {
+            "recovered": 19,
+            "jointly_visible": 48
+          }
+        },
+        "wrong_pairs": []
+      },
+      "strict": {
+        "scope": "Cutoff only: repeated at >=2 capture votes with >=80% agreement incl. unknowns for each local owner on both rovers; same shared ID with no conflicting repeatedly named object.",
+        "recorded_published": {
+          "jointly_visible": 66,
+          "states": {
+            "both_local": 24,
+            "neither_local": 9,
+            "one_local": 15,
+            "shared": 18
+          },
+          "repeatedly_owned_on_both": 42,
+          "clean_common_id": 18
+        },
+        "control_terminal_roster": {
+          "jointly_visible": 66,
+          "states": {
+            "both_local": 24,
+            "neither_local": 9,
+            "one_local": 15,
+            "shared": 18
+          },
+          "repeatedly_owned_on_both": 42,
+          "clean_common_id": 18
+        },
+        "warp_terminal_original_direct_votes": {
+          "jointly_visible": 66,
+          "states": {
+            "both_local": 24,
+            "neither_local": 9,
+            "one_local": 15,
+            "shared": 18
+          },
+          "repeatedly_owned_on_both": 42,
+          "clean_common_id": 18
+        },
+        "warp_terminal_including_derived_assignments": {
+          "jointly_visible": 66,
+          "states": {
+            "both_local": 24,
+            "neither_local": 9,
+            "one_local": 15,
+            "shared": 18
+          },
+          "repeatedly_owned_on_both": 42,
+          "clean_common_id": 18
+        }
+      },
+      "strict_shared_names": [
+        "architecture/wall/east_loading_door",
+        "architecture/wall/nook_back",
+        "architecture/wall/pump_back",
+        "pump_gallery/electric_motor",
+        "pump_gallery/reservoir_2",
+        "reading_nook/book_0_10",
+        "reading_nook/book_0_4",
+        "reading_nook/book_0_9",
+        "reading_nook/book_1_1",
+        "reading_nook/book_1_2",
+        "reading_nook/book_1_4",
+        "reading_nook/book_1_5",
+        "reading_nook/book_1_6",
+        "reading_nook/book_1_8",
+        "reading_nook/book_1_9",
+        "reading_nook/lamp",
+        "tile_atrium/terracotta_1",
+        "tile_atrium/watering_can"
+      ]
+    }
+  ],
+  "dense_measured": {
+    "by_role": {
+      "all": [
+        {
+          "visible_object_frames": 476,
+          "with_dominant_owner": 251,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 230,
+          "truth_pixels": 1334307,
+          "measured_pixels": 144332,
+          "unknown_measured": 24869
+        },
+        {
+          "visible_object_frames": 476,
+          "with_dominant_owner": 251,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 230,
+          "truth_pixels": 1334307,
+          "measured_pixels": 144332,
+          "unknown_measured": 24869
+        }
+      ],
+      "furnishings": [
+        {
+          "visible_object_frames": 348,
+          "with_dominant_owner": 164,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 148,
+          "truth_pixels": 313133,
+          "measured_pixels": 71006,
+          "unknown_measured": 19674
+        },
+        {
+          "visible_object_frames": 348,
+          "with_dominant_owner": 164,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 148,
+          "truth_pixels": 313133,
+          "measured_pixels": 71006,
+          "unknown_measured": 19674
+        }
+      ],
+      "architecture": [
+        {
+          "visible_object_frames": 128,
+          "with_dominant_owner": 87,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 82,
+          "truth_pixels": 1021174,
+          "measured_pixels": 73326,
+          "unknown_measured": 5195
+        },
+        {
+          "visible_object_frames": 128,
+          "with_dominant_owner": 87,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 82,
+          "truth_pixels": 1021174,
+          "measured_pixels": 73326,
+          "unknown_measured": 5195
+        }
+      ]
+    },
+    "objects": {
+      "tile_atrium/potting_crate": [
+        {
+          "visible_object_frames": 58,
+          "with_dominant_owner": 52,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 49,
+          "truth_pixels": 114712,
+          "measured_pixels": 25167,
+          "unknown_measured": 1526
+        },
+        {
+          "visible_object_frames": 58,
+          "with_dominant_owner": 52,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 49,
+          "truth_pixels": 114712,
+          "measured_pixels": 25167,
+          "unknown_measured": 1526
+        }
+      ],
+      "tile_atrium/terracotta_0": [
+        {
+          "visible_object_frames": 51,
+          "with_dominant_owner": 10,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 7,
+          "truth_pixels": 8191,
+          "measured_pixels": 1777,
+          "unknown_measured": 1409
+        },
+        {
+          "visible_object_frames": 51,
+          "with_dominant_owner": 10,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 7,
+          "truth_pixels": 8191,
+          "measured_pixels": 1777,
+          "unknown_measured": 1409
+        }
+      ],
+      "tile_atrium/terracotta_1": [
+        {
+          "visible_object_frames": 54,
+          "with_dominant_owner": 0,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 0,
+          "truth_pixels": 13329,
+          "measured_pixels": 3021,
+          "unknown_measured": 3021
+        },
+        {
+          "visible_object_frames": 54,
+          "with_dominant_owner": 0,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 0,
+          "truth_pixels": 13329,
+          "measured_pixels": 3021,
+          "unknown_measured": 3021
+        }
+      ],
+      "tile_atrium/terracotta_2": [
+        {
+          "visible_object_frames": 54,
+          "with_dominant_owner": 18,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 13,
+          "truth_pixels": 3318,
+          "measured_pixels": 419,
+          "unknown_measured": 116
+        },
+        {
+          "visible_object_frames": 54,
+          "with_dominant_owner": 18,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 13,
+          "truth_pixels": 3318,
+          "measured_pixels": 419,
+          "unknown_measured": 116
+        }
+      ],
+      "tile_atrium/watering_can": [
+        {
+          "visible_object_frames": 58,
+          "with_dominant_owner": 51,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 48,
+          "truth_pixels": 73342,
+          "measured_pixels": 17126,
+          "unknown_measured": 2816
+        },
+        {
+          "visible_object_frames": 58,
+          "with_dominant_owner": 51,
+          "identity_switches": 0,
+          "consecutive_identified_pairs": 48,
+          "truth_pixels": 73342,
+          "measured_pixels": 17126,
+          "unknown_measured": 2816
+        }
+      ]
+    },
+    "pot_pair_confusion": [
+      {},
+      {}
+    ],
+    "newly_owned_measured_pixels_vs_previous_native_owner": {},
+    "schema": 1,
+    "clip": "crossmaps-warp-atrium-20261206-02",
+    "manifest_sha256": "1c0c673062d34ec1fb485b27aa44ba02ffbe3ca400acb533f46472bc57032e5c",
+    "model": {
+      "device": "mps",
+      "shared_neural_models": true,
+      "model_load_ms": 4574.1596249863505,
+      "config_sha256": "87c708db98c7ed8b2f048cf18a79f4654d88006ad49f7f9dfe7771de2d2fb275"
+    },
+    "step": 4,
+    "max_gap_s": 1,
+    "frames": 64,
+    "accepted": 64,
+    "arms": [
+      "native",
+      "same_native_inference_plus_warp"
+    ],
+    "scoring": "Only current numeric measured surface points. At least 12 visible GT grid pixels per object-frame. Dominant ID needs >=6 measured sites and >=60% of measured sites including unowned. Not full mask IoU or a shared graph solve.",
+    "timing": "Same native inference used for both arms; MPS barrier. Sequential offline service (all images), NOT live camera age, drops or queue latency; model loading separate.",
+    "timing_ms": {
+      "native_ms": {
+        "p50": 2625.2542501315475,
+        "p95": 3486.5702722920105
+      },
+      "warp_ms": {
+        "p50": 5.914750508964062,
+        "p95": 9.193276742007578
+      },
+      "paired_ms": {
+        "p50": 2631.256062653847,
+        "p95": 3493.342348909937
+      }
+    },
+    "edits": 18,
+    "paired_transitions": 62,
+    "eligible_rows": 1339,
+    "esam_masks_per_capture": [
+      19,
+      35
+    ],
+    "edit_audit": {
+      "rows": {
+        "generic_background_only": 18
+      },
+      "row_sites": {
+        "named": 0,
+        "background": 771,
+        "unknown": 0
+      }
+    }
+  },
+  "camera": {
+    "schema": 2,
+    "manifest_sha256": "1c0c673062d34ec1fb485b27aa44ba02ffbe3ca400acb533f46472bc57032e5c",
+    "data_sha256": {
+      "evaluation": "0301280062a132a3dbd2d23fa0a6739fc80ce2a701474bb179e36611a1c8ab2d",
+      "inputs": "7b7f0c142691ce99d4deb3aa9143a56d24b1bd9383dc8043d840f2d2307c4a93",
+      "native": "47b1d4271cf6aad702b7f78f76b0728b51c5c7ef17b84b23092139669992e5ec"
+    },
+    "counts": {
+      "native_anchors": 32,
+      "odd_frames": 32
+    },
+    "policy": {
+      "confidence": "Positive native owners only; negative/tentative or unassigned abstain. Same numeric ID on different rovers never compared.",
+      "dominance": ">=6 pixels, >=20% of target area, >=60% of its claimed pixels. Void ignored. Generic fixed structure is not a target, but claiming it penalizes IoU.",
+      "iou": "Maximum summed one-to-one assignment per raster, unmatched target IoU=0. GT instance-frame mean, not micro pixel IoU.",
+      "limitations": "Native camera owner raster only, not supplementary per-mask bitplanes nor shared IDs. Even anchor native mapper had seen intervening frames. Pure display holdout, not half-rate mapper throughput or evidence.",
+      "native_plus_untouched": "Exploratory one-step display-only fill on raw zero pixels. Preserve raw -1, tentative and current measured IDs; never seed the next warp with fill.",
+      "visibility_min_pixels": 12
+    },
+    "arms": {
+      "depth_warp": {
+        "odd_diagnostics": {
+          "both_dominant_pot_pairs": 1,
+          "known_pixels": 1010045,
+          "minority_pot_pixels_under_mixed_owner": 0,
+          "mixed_pot_owners": 0,
+          "same_dominant_pot_pairs": 0,
+          "true_pot_pixels": 12419,
+          "unassigned_known_pixels": 544369,
+          "visible_pot_pairs": 79
+        },
+        "spatial_furnishings": {
+          "IoU50_recall": 0.3563218390804598,
+          "assigned_pixels": 93907,
+          "dominant_coverage": 0.46551724137931033,
+          "gt_pixels": 157383,
+          "matched_IoU50": 62,
+          "mean_one_to_one_IoU": 0.31519064690310505,
+          "pixel_coverage": 0.5966781672734667,
+          "sum_IoU": 54.84317256114028,
+          "visible_frames": 174,
+          "with_dominant": 81
+        },
+        "furnishing_continuity": {
+          "both": 66,
+          "conditional_switch_rate": 0.015151515151515152,
+          "missing_from": 83,
+          "missing_to": 74,
+          "opportunities": 157,
+          "same": 65,
+          "stability_including_missing": 0.4140127388535032,
+          "switches": 1
+        },
+        "spatial_instances": {
+          "tile_atrium/bench": {
+            "n": 20,
+            "dominant": 6,
+            "IoU": 0.11433377538251292
+          },
+          "tile_atrium/potting_crate": {
+            "n": 29,
+            "dominant": 25,
+            "IoU": 0.7960549179819254
+          },
+          "tile_atrium/terracotta_0": {
+            "n": 26,
+            "dominant": 5,
+            "IoU": 0.061477954874172416
+          },
+          "tile_atrium/terracotta_1": {
+            "n": 27,
+            "dominant": 0,
+            "IoU": 0
+          },
+          "tile_atrium/terracotta_2": {
+            "n": 27,
+            "dominant": 10,
+            "IoU": 0.016236343121845725
+          },
+          "tile_atrium/watering_can": {
+            "n": 29,
+            "dominant": 25,
+            "IoU": 0.6569572208817
+          }
+        }
+      },
+      "hold": {
+        "odd_diagnostics": {
+          "both_dominant_pot_pairs": 2,
+          "known_pixels": 1010045,
+          "minority_pot_pixels_under_mixed_owner": 218,
+          "mixed_pot_owners": 10,
+          "same_dominant_pot_pairs": 1,
+          "true_pot_pixels": 12419,
+          "unassigned_known_pixels": 484788,
+          "visible_pot_pairs": 79
+        },
+        "spatial_furnishings": {
+          "IoU50_recall": 0.28735632183908044,
+          "assigned_pixels": 92813,
+          "dominant_coverage": 0.4885057471264368,
+          "gt_pixels": 157383,
+          "matched_IoU50": 50,
+          "mean_one_to_one_IoU": 0.2702356514622556,
+          "pixel_coverage": 0.5897269717822128,
+          "sum_IoU": 47.02100335443247,
+          "visible_frames": 174,
+          "with_dominant": 85
+        },
+        "furnishing_continuity": {
+          "both": 64,
+          "conditional_switch_rate": 0.0625,
+          "missing_from": 80,
+          "missing_to": 74,
+          "opportunities": 157,
+          "same": 60,
+          "stability_including_missing": 0.3821656050955414,
+          "switches": 4
+        },
+        "spatial_instances": {
+          "tile_atrium/bench": {
+            "n": 20,
+            "dominant": 4,
+            "IoU": 0.11247158898426071
+          },
+          "tile_atrium/potting_crate": {
+            "n": 29,
+            "dominant": 26,
+            "IoU": 0.699135499399185
+          },
+          "tile_atrium/terracotta_0": {
+            "n": 26,
+            "dominant": 9,
+            "IoU": 0.04873216199782419
+          },
+          "tile_atrium/terracotta_1": {
+            "n": 27,
+            "dominant": 1,
+            "IoU": 0.0013892165342979214
+          },
+          "tile_atrium/terracotta_2": {
+            "n": 27,
+            "dominant": 8,
+            "IoU": 0.003681015288872728
+          },
+          "tile_atrium/watering_can": {
+            "n": 29,
+            "dominant": 26,
+            "IoU": 0.5538745990601982
+          }
+        }
+      },
+      "native": {
+        "odd_diagnostics": {
+          "both_dominant_pot_pairs": 0,
+          "known_pixels": 1010045,
+          "minority_pot_pixels_under_mixed_owner": 9,
+          "mixed_pot_owners": 1,
+          "same_dominant_pot_pairs": 0,
+          "true_pot_pixels": 12419,
+          "unassigned_known_pixels": 460743,
+          "visible_pot_pairs": 79
+        },
+        "spatial_furnishings": {
+          "IoU50_recall": 0.40229885057471265,
+          "assigned_pixels": 103777,
+          "dominant_coverage": 0.4942528735632184,
+          "gt_pixels": 157383,
+          "matched_IoU50": 70,
+          "mean_one_to_one_IoU": 0.3740603610739072,
+          "pixel_coverage": 0.6593914209285628,
+          "sum_IoU": 65.08650282685986,
+          "visible_frames": 174,
+          "with_dominant": 86
+        },
+        "furnishing_continuity": {
+          "both": 70,
+          "conditional_switch_rate": 0.014285714285714285,
+          "missing_from": 79,
+          "missing_to": 74,
+          "opportunities": 157,
+          "same": 69,
+          "stability_including_missing": 0.4394904458598726,
+          "switches": 1
+        },
+        "spatial_instances": {
+          "tile_atrium/bench": {
+            "n": 20,
+            "dominant": 7,
+            "IoU": 0.17479501208406859
+          },
+          "tile_atrium/potting_crate": {
+            "n": 29,
+            "dominant": 27,
+            "IoU": 0.8908584190046526
+          },
+          "tile_atrium/terracotta_0": {
+            "n": 26,
+            "dominant": 5,
+            "IoU": 0.11062471188174028
+          },
+          "tile_atrium/terracotta_1": {
+            "n": 27,
+            "dominant": 0,
+            "IoU": 0
+          },
+          "tile_atrium/terracotta_2": {
+            "n": 27,
+            "dominant": 9,
+            "IoU": 0.013204900553606761
+          },
+          "tile_atrium/watering_can": {
+            "n": 29,
+            "dominant": 26,
+            "IoU": 0.7312434878673922
+          }
+        }
+      },
+      "native_plus_untouched": {
+        "odd_diagnostics": {
+          "both_dominant_pot_pairs": 0,
+          "known_pixels": 1010045,
+          "minority_pot_pixels_under_mixed_owner": 11,
+          "mixed_pot_owners": 1,
+          "same_dominant_pot_pairs": 0,
+          "true_pot_pixels": 12419,
+          "unassigned_known_pixels": 454089,
+          "visible_pot_pairs": 79
+        },
+        "spatial_furnishings": {
+          "IoU50_recall": 0.40229885057471265,
+          "assigned_pixels": 104628,
+          "dominant_coverage": 0.4942528735632184,
+          "gt_pixels": 157383,
+          "matched_IoU50": 70,
+          "mean_one_to_one_IoU": 0.3755467456553474,
+          "pixel_coverage": 0.6647986123024723,
+          "sum_IoU": 65.34513374403045,
+          "visible_frames": 174,
+          "with_dominant": 86
+        },
+        "furnishing_continuity": {
+          "both": 70,
+          "conditional_switch_rate": 0.014285714285714285,
+          "missing_from": 79,
+          "missing_to": 74,
+          "opportunities": 157,
+          "same": 69,
+          "stability_including_missing": 0.4394904458598726,
+          "switches": 1
+        },
+        "spatial_instances": {
+          "tile_atrium/bench": {
+            "n": 20,
+            "dominant": 7,
+            "IoU": 0.17545831116439153
+          },
+          "tile_atrium/potting_crate": {
+            "n": 29,
+            "dominant": 27,
+            "IoU": 0.8933351556407059
+          },
+          "tile_atrium/terracotta_0": {
+            "n": 26,
+            "dominant": 5,
+            "IoU": 0.11110456291069895
+          },
+          "tile_atrium/terracotta_1": {
+            "n": 27,
+            "dominant": 0,
+            "IoU": 0
+          },
+          "tile_atrium/terracotta_2": {
+            "n": 27,
+            "dominant": 9,
+            "IoU": 0.010732088722444466
+          },
+          "tile_atrium/watering_can": {
+            "n": 29,
+            "dominant": 26,
+            "IoU": 0.7387109743124796
+          }
+        }
+      }
+    }
+  },
+  "oracle_previous_labels": {
+    "schema": 1,
+    "kind": "oracle_seeded_one_step_transport_not_detector_or_tracking_result",
+    "grid_stride": 4,
+    "note": "Both arms reset to the previous GT raster on every pair; current GT unknown excluded, abstentions count against recall. Prop IDs include fixtures but exclude architecture. Per-instance rows include any ID above 0.5% of a target raster once plus the named atrium test items.",
+    "motion": "Independent scoring-only truth change >=1 cm translation OR >=1 degree rotation.",
+    "moving": {
+      "arms": {
+        "depth_warp": {
+          "prominent_prop_macro_IoU": 0.8905239345316097,
+          "prominent_prop_count": 6,
+          "coverage": 0.8512790370348448,
+          "pot_to_wrong_pot_pixels": 0,
+          "true_pot_pixels": 17627,
+          "instances": {
+            "tile_atrium/bench": 0.883065802062294,
+            "tile_atrium/potting_crate": 0.9057142857142857,
+            "tile_atrium/terracotta_0": 0.8985148514851485,
+            "tile_atrium/terracotta_1": 0.874619730551934,
+            "tile_atrium/terracotta_2": 0.8248327759197325,
+            "tile_atrium/watering_can": 0.897911788415032
+          }
+        },
+        "hold": {
+          "prominent_prop_macro_IoU": 0.5593586706495789,
+          "prominent_prop_count": 6,
+          "coverage": 0.9883332220638448,
+          "pot_to_wrong_pot_pixels": 2560,
+          "true_pot_pixels": 17627,
+          "instances": {
+            "tile_atrium/bench": 0.7393591226172268,
+            "tile_atrium/potting_crate": 0.7081703082877913,
+            "tile_atrium/terracotta_0": 0.3960894508839714,
+            "tile_atrium/terracotta_1": 0.35340788877134655,
+            "tile_atrium/terracotta_2": 0.21212121212121213,
+            "tile_atrium/watering_can": 0.5467076885953006
+          }
+        }
+      },
+      "frame_pairs": 46
+    }
+  }
+}

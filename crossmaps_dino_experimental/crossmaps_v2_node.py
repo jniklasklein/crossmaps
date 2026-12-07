@@ -4591,6 +4591,7 @@ class CrossMapsNode(Node):
         projected_ctx,
         header_msg: Header,
         boundary_guard=None,
+        preassignment_warp=None,
     ) -> dict:
         h, w = image_shape
         masks = [np.asarray(m, dtype=bool) if m is not None and np.shape(m) == (h, w) else None
@@ -4791,6 +4792,19 @@ class CrossMapsNode(Node):
         )
         fallback_sids = set(int(sid) for sid in fallback_matches.values())
 
+        warp_matches = {}
+        if preassignment_warp is not None:
+            def compatible(sid, idx):
+                if not self._valid_projected_segment_owner(sid) or idx >= len(dino_mask_quality) or dino_mask_quality[idx] < .35:
+                    return False
+                cosine = self._segment_dino_cos(sid,dino_mask_emb[idx])
+                return cosine is not None and cosine >= .8
+            warp_matches = preassignment_warp.proposals(mask_items,uu_i,vv_i,measured_point_sids,
+                                                        projected_reserved,compatible)
+            # Do not let a temporal reattachment steal another fresh mask's
+            # globally assigned track. Fresh exact ownership always wins below.
+            warp_matches = {i:s for i,s in warp_matches.items() if s not in fallback_sids or fallback_matches.get(i)==s}
+
         for mask_points, mask_idx, point_idxs in mask_items:
             stats["attempted"] += 1
             mixed_mask = decisions_by_mask.get(mask_idx, {}).get('reason') == 'multiple_supported_owners'
@@ -4939,6 +4953,18 @@ class CrossMapsNode(Node):
                     leftover = np.concatenate([same_owner, extension]).astype(np.int64)
                     if int(leftover.size) <= 0:
                         continue
+            elif int(mask_idx) in warp_matches:
+                sid = warp_matches[int(mask_idx)]
+                if fallback_matches.get(int(mask_idx)) != sid:
+                    # Restrict a changed allocation to correctly projected,
+                    # measured samples or newly exposed unclaimed support.
+                    prior = preassignment_warp.point_prior[leftover]
+                    leftover = leftover[(prior==0)|(prior==sid)]
+                    if not len(leftover):
+                        continue
+                    preassignment_warp.counts['changed_allocations'] += 1
+                else:
+                    preassignment_warp.counts['already_associated'] += 1
             elif int(mask_idx) in fallback_matches:
                 sid = int(fallback_matches[int(mask_idx)])
             else:
@@ -7139,6 +7165,7 @@ class CrossMapsNode(Node):
                     segment_projected_ctx,
                     rgb_header,
                     boundary_guard=result.get('local_boundary_guard'),
+                    preassignment_warp=result.get('preassignment_warp'),
                 )
                 self._profile_add_elapsed(f"{profile_prefix}.segment_frame_assignment", t_assign)
                 segment_obs_attempted = int(assignment_stats.get("attempted", 0))
@@ -7348,7 +7375,17 @@ class CrossMapsNode(Node):
         self.last_applied_observation_seq = obs_seq
         self.last_accepted_depth_stamp_ns = max(self.last_accepted_depth_stamp_ns, source_stamp_ns)
         if use_segments:
-            self._update_identity_graph(obs_seq, now_s, cam_int)
+            compact=result.get('compact_warp_birth')
+            if compact is None:
+                self._update_identity_graph(obs_seq, now_s, cam_int)
+            else:
+                limit=int(self.get_parameter("entity_reassoc_min_voxels").value)
+                possible={s for s,v in self.seg_support_voxels.items() if s not in self.entity_memory.segment_entity
+                          and 2<=len(v)<limit and self.seg_last_obs_seq.get(s)==obs_seq}
+                certificate=compact.compact_witnesses(masks,uu_i,vv_i,self.last_observation_point_segments,
+                                                     dino_mask_emb,dino_mask_quality,possible)
+                self._update_identity_graph(obs_seq, now_s, cam_int, compact_witnesses=certificate)
+                compact.counts['compact_births']+=sum(s in self.entity_memory.segment_entity for s in certificate)
 
         # publish semantic cloud (publish frame)
         if bool(self.get_parameter("publish_semantic_cloud").value):
@@ -9091,7 +9128,7 @@ class CrossMapsNode(Node):
         except (ValueError, TypeError) as error:
             self.get_logger().warn(f"Entity correction rejected: {error}")
 
-    def _update_identity_graph(self, obs_seq, now_s, cam_int):
+    def _update_identity_graph(self, obs_seq, now_s, cam_int, compact_witnesses=None):
         """Called once after fusion/maintenance, never by the publishing timer."""
         started = time.perf_counter()
         self.entity_memory.config = IdentityConfig(
@@ -9119,6 +9156,8 @@ class CrossMapsNode(Node):
             segments[sid] = {"support": support, "dino": () if dino is None else tuple(float(v) for v in dino)}
             if self.seg_last_obs_seq.get(sid, -1) == obs_seq:
                 observed.add(sid)
+                if compact_witnesses and sid in compact_witnesses:
+                    segments[sid]['compact_birth_witnesses']=compact_witnesses[sid]
                 interior = interior_descriptor(dino, getattr(self, 'dino_base_dim', 0))
                 clip = self.segment_embedding_and_coherence(sid)[0]
                 points = np.array([self.voxel_center_xyz(k) for k in sorted(support)], dtype=np.float32)

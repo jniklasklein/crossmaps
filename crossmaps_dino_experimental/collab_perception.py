@@ -810,7 +810,7 @@ class PerceptionFleet:
             else:
                 dino, quality, clip = np.zeros((0, 0), np.float32), np.zeros(0, np.float32), np.zeros((0, 0), np.float32)
             phases["pool_clip_ms"] = (time.perf_counter() - mark) * 1000
-        surfaces, part_mask_pairs, track_overlays = [], [], []
+        surfaces, part_mask_pairs, track_overlays, footprint_overlays = [], [], [], []
         if pose["integration_allowed"]:
             point_local = (points @ T[:3, :3].T + T[:3, 3]).astype(np.float32)
             semantic = dict(seq=seq, obs_time_s=node.now_sec(), rgb_cv=rgb, rgb_header=rgb_header, depth_header=header,
@@ -821,6 +821,21 @@ class PerceptionFleet:
             mark = time.perf_counter()
             stage("local_fusion_and_identity")
             previous_projection = getattr(node, 'last_segment_projection_context', None)
+            warp=None
+            warp_params=self.config.get('perception',{})
+            use_footprint=warp_params.get('compact_warp_footprint',False)
+            if use_footprint and warp_params.get('compact_warp_birth',False):
+                raise ValueError('Scoped footprint cannot be combined with whole-segment compact births')
+            if warp_params.get('preassignment_depth_warp',False) or warp_params.get('compact_warp_birth',False) or use_footprint:
+                from collab_preassignment_warp import PreassignmentWarp
+                warp=getattr(node,'_preassignment_warp',None)
+                if warp is None:
+                    warp=PreassignmentWarp(max_gap_s=warp_params.get('preassignment_warp_gap_s',1.25),
+                                           disjoint_birth_veto=warp_params.get('compact_birth_disjoint_veto',True))
+                    node._preassignment_warp=warp  # node is unique to this rover and session
+                warp.begin(depth,K,T,stamp,observation['calibration_id'])
+                if warp_params.get('preassignment_depth_warp',False):semantic['preassignment_warp']=warp
+                if warp_params.get('compact_warp_birth',False):semantic['compact_warp_birth']=warp
             boundary_guard=None
             if self.config.get('perception',{}).get('local_surface_boundaries',False):
                 from collab_surface_boundaries import CaptureBoundaryGuard
@@ -828,6 +843,9 @@ class PerceptionFleet:
                 semantic['local_boundary_guard']=boundary_guard
             if not node.apply_semantic_result(semantic, "collaborative"):
                 raise ValueError("Local perception rejected this observation")
+            if warp is not None:
+                warp.commit(uu,vv,getattr(node,'last_observation_point_segments',()))
+                result['preassignment_warp']=dict(warp.counts)
             phases["fusion_ms"] = (time.perf_counter() - mark) * 1000
             self._last_integrated[robot] = stamp
             surfaces, part_mask_pairs = self._surface_evidence(node, points, dino, quality, masks, uu, vv,
@@ -870,6 +888,17 @@ class PerceptionFleet:
                     chain.get('base_frame',self.robots[robot].get('base_frame')))
                 surfaces.extend(walls)
                 track_overlays.extend(wall_overlays)
+            if use_footprint:
+                # Run after native mask/wall/part observation extraction, so
+                # the experimental region cannot suppress independent tracking.
+                possible={s for s,v in node.seg_support_voxels.items() if s not in node.entity_memory.segment_entity
+                          and s not in node.entity_memory.split_exclusions and s not in node.entity_memory.assembly_exclusions
+                          and 2<=len(v)<int(value('entity_reassoc_min_voxels')) and node.seg_last_obs_seq.get(s)==seq}
+                dim=int(getattr(node,'dino_base_dim',0)) or None
+                surfaces,part_mask_pairs,footprint_overlays=warp.footprints(
+                    surfaces,part_mask_pairs,masks,uu,vv,node.last_observation_point_segments,dino[:,:dim],
+                    clip,quality,possible,depth)
+                result['preassignment_warp']=dict(warp.counts)
             surfaces=retained_surfaces(surfaces)
             retained_ids={row.get('entity_id') for row in surfaces}
             track_overlays=[overlay for overlay in track_overlays if overlay[0] in retained_ids]
@@ -883,6 +912,10 @@ class PerceptionFleet:
                     from collab_surface_boundaries import suppress_boundary_projection
                     projection=suppress_boundary_projection(projection,boundary_guard.projection_veto(node))
                 projection=add_mask_tracks(projection,track_overlays,depth.shape)
+                if footprint_overlays:
+                    from collab_shared_projection import add_scoped_footprints
+                    projection=add_scoped_footprints(projection,[
+                        (eid,pix) for eid,pix in footprint_overlays if eid in retained_ids],depth.shape)
                 if self.config.get('perception',{}).get('record_camera_ownership',False):
                     # In-process immutable reference, NOT a rover/ROS packet.
                     # The backend encodes this only after keyframe admission.
@@ -892,6 +925,10 @@ class PerceptionFleet:
         else:
             # These methods render camera-space diagnostics only. In particular
             # never call apply_semantic_result with an invented/frozen pose.
+            if not preview_only and getattr(node,'_preassignment_warp',None) is not None:
+                # A guard rejection breaks temporal continuity, even if the
+                # next valid timestamp is still within the transport budget.
+                node._preassignment_warp=None
             stage("camera_diagnostics_fusion_paused")
             node.publish_esam_mask_overlay(rgb, masks, rgb_header)
             node.publish_feature_diagnostics(rgb, masks, clip, dino, quality, dense, rgb_header)

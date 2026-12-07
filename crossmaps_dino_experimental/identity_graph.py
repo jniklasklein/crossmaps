@@ -288,6 +288,17 @@ class PersistentEntities:
                 continue
             node = segments[sid]
             if len(node.get("support", ())) < self.config.min_overlap_voxels:
+                # Opt-in multi-view compact-object *birth only*. The native
+                # reassociation threshold still applies to every membership.
+                # A few cells overlapping an existing (even dormant) entity
+                # are ambiguous, not permission to spawn its duplicate.
+                if (node.get("compact_birth_witnesses",0) >= max(3,self.config.birth_observations)
+                        and len(node.get("support",()))>=2 and sid not in self.split_exclusions
+                        and sid not in self.assembly_exclusions and not self.pending.get(sid,{}).get('candidate')
+                        and not any(self.support_index.get(v) for v in node["support"])):
+                    self.pending[sid]={"observations":1,"first_seen":now,"views":[list(view)] if view else [],
+                                       "reason":"compact_multiview_birth"}
+                    decisions.append((sid,None))
                 continue
             pending = self.pending.setdefault(sid, {"observations": 0, "hits": 0, "first_seen": now, "views": [],
                                                    "candidate": None, "reason": "new_surface"})
@@ -330,7 +341,8 @@ class PersistentEntities:
                 record.observations = pending["observations"] - 1
                 record.views = {tuple(v) for v in pending.get("views", [])}
                 eid = record.id
-                reason = "independent_surface_hypothesis"
+                reason = ("compact_multiview_birth" if pending.get("reason")=="compact_multiview_birth"
+                          else "independent_surface_hypothesis")
             else:
                 self.counters["support_reassociations"] += 1
                 reason = self.pending[sid]['reason']

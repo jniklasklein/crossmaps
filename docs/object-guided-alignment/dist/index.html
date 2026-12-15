@@ -302,20 +302,14 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 .spread h3{margin:10px 0 14px}
 .spread p{font-size:1rem;line-height:1.48}
 #walk-out{color:#1a449f;font-weight:590}
-.record,.register{margin:28px 0 42px;border-bottom:1px solid #d5deed}
-.record article,.register a{display:grid;align-items:baseline;gap:3%;padding:22px 0;border-top:1px solid #d5deed;font-size:1rem}
+.record{margin:28px 0 42px;border-bottom:1px solid #d5deed}
+.record article{display:grid;align-items:baseline;gap:3%;padding:22px 0;border-top:1px solid #d5deed;font-size:1rem}
 .record article{grid-template-columns:20% 38% 36%}
-.record b,.register b{font:620 .93rem/1.5 ui-monospace,Menlo,monospace;color:#2954bd}
+.record b{font:620 .93rem/1.5 ui-monospace,Menlo,monospace;color:#2954bd}
 .record div:first-child strong{display:block;color:#73471f;margin-top:8px;font-size:.95rem}
 .record h4{font-size:1.13rem;line-height:1.34;margin:0 0 6px;letter-spacing:-.02em}
-.record p,.register span{font-size:1rem;line-height:1.52;color:var(--p)}
+.record p{font-size:1rem;line-height:1.52;color:var(--p)}
 .record a{display:inline-block;margin-top:6px}
-.register a{grid-template-columns:4% 29% 15% 43%;text-decoration:none}
-.register a:hover{background:#e8efff}
-.register a:hover div strong{text-decoration:underline;text-underline-offset:4px}
-.register a>strong{font-size:1.17rem;line-height:1.32;color:#23479e;letter-spacing:-.025em}
-.register div{line-height:1.35}
-.register small{margin-top:5px}
 .lab{margin-top:54px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,40px)}
 .lab h3{margin:13px 0;font-size:clamp(1.6rem,2.4vw,2.2rem)}
 .lab p{max-width:90ch}
@@ -348,7 +342,6 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
   .steps{grid-template-columns:repeat(4,1fr)}
   .selectors{grid-template-columns:repeat(2,1fr)}
   .spread{grid-template-columns:44% 52%}
-  .register a{grid-template-columns:4% 29% 18% 40%}
 }
 @media(max-width:820px){
   .spread,.chartrow,.reading,.record article{grid-template-columns:100%;gap:16px}
@@ -361,8 +354,6 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
   .handoff{margin-top:16px;grid-template-columns:1fr 1fr}
   .lane{display:grid;grid-template-columns:1fr 1fr}
   .record div:first-child strong{display:inline;margin-left:12px}
-  .register a{grid-template-columns:auto 1fr;gap:8px 18px}
-  .register a>strong,.register span{grid-column:2}
   .steps{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:540px){
@@ -412,6 +403,50 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
   #motion-bars .bar-label{display:block}
   #motion-bars .bar-label>span{justify-content:space-between}
 }
+
+/* Experiments: question index, expandable study summaries and paired decisions */
+.topic,#active,#e8-notes{scroll-margin-top:calc(var(--head) + 22px)}
+.topics{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:24px;font-size:1rem;font-weight:560}
+.topic{margin-top:48px}
+.topic b,.study>summary>b{font:620 .94rem/1.5 ui-monospace,Menlo,monospace;color:#2954bd}
+.topic h3{margin:5px 0 16px}
+.study>summary{display:grid;grid-template-columns:4% 29% 16% 1fr 22px;gap:2%;padding:22px 0;align-items:baseline}
+.study>summary>span{margin:0;line-height:1.5;font-size:1rem;color:var(--p)}
+.study>summary>span:first-of-type strong{display:block;color:var(--ink);font-size:1.12rem;line-height:1.3;letter-spacing:-.02em}
+.study>summary small{display:block;margin-top:6px;color:var(--muted);font-size:.9rem}
+.study>summary>strong{color:#23479e;font-weight:620;font-variant-numeric:tabular-nums}
+.study>summary:hover strong:first-child{text-decoration:underline;text-underline-offset:4px}
+.study[open]>summary{border-bottom:1px solid var(--line)}
+.study>.lab{margin:20px auto 30px}
+.back-index{display:inline-block;margin:12px 0 28px;font-size:1rem}
+.active-intro{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:4%;margin:26px 0}
+.active-intro svg{display:block;width:100%;margin:0 auto 10px;max-width:400px}
+.active-intro h4{margin:0 0 6px}
+.active-intro p{font-size:1rem}
+.readouts{margin:20px 0 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.readouts span,.a-head{color:var(--muted);font-size:.92rem;font-weight:560}
+.readouts strong{display:block;letter-spacing:-.035em;font-size:clamp(1.25rem,2.1vw,1.9rem);color:#244eb7}
+.a-table{font-size:1rem;font-variant-numeric:tabular-nums}
+.a-row,.a-head{display:grid;grid-template-columns:1fr repeat(4,14%);gap:1%;align-items:center;border-bottom:1px solid var(--line);padding:11px 0}
+.a-row>span,.a-head>span{text-align:right}
+.a-row b{font-weight:550;position:relative;padding-bottom:7px;line-height:1.3}
+.a-row b:after{content:"";position:absolute;bottom:0;left:0;height:3px;border-radius:4px;background:var(--blue);width:var(--rate)}
+.a-row:last-child,.a-row:last-child b{color:#244eb7;font-weight:650}
+@media(max-width:850px){
+  .study>summary{grid-template-columns:32px 1fr 20px;gap:10px}
+  .study>summary>span,.study>summary>strong{grid-column:2;grid-row:auto}
+  .study>summary:after{grid-column:3;grid-row:1}
+  .active-intro{grid-template-columns:1fr;gap:12px}
+}
+@media(max-width:640px){
+  .a-row,.a-head{grid-template-columns:repeat(4,1fr);font-size:.9rem;gap:8px 2px}
+  .a-row b{grid-column:1/-1}
+  .a-head b{display:none}
+  .a-head>span,.a-row>span{text-align:center}
+  .readouts{display:flex;flex-direction:column;gap:0}
+  .readouts>div{display:flex;justify-content:space-between;align-items:center}
+  .readouts strong{font-size:1.1rem}
+}
 </style>
 </head>
 <body>
@@ -427,14 +462,14 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow"><i></i> Research plan <span class="revision">v1.7</span></div>
+<div class="eyebrow"><i></i> Research plan <span class="revision">v1.8</span></div>
 <h1>Object-guided<br><em>map alignment</em></h1>
 <p>Can a team of robots use the objects around a match to recognize the wrong place before merging maps, without exchanging entire maps?</p>
 <div class="actions">
 <a href="#ledger" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Explore results</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#uncertainty">Latest results</a> · <a href="#field-guide">Field guide</a> · <a href="#architecture">Architecture</a> · <a href="#match-flow">Match flow</a> · <a href="#tracker">Contributions</a> · <a href="#ledger">All results</a>
+<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#active">Latest results</a> · <a href="#field-guide">Field guide</a> · <a href="#architecture">Architecture</a> · <a href="#match-flow">Match flow</a> · <a href="#tracker">Contributions</a> · <a href="#ledger">All results</a>
 </small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
@@ -481,7 +516,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <div class="lane peer"><b>Rover B</b><span>Colour, depth &amp; pose</span><span>3D parts &amp; features</span><span>Tracks &amp; keyframes</span></div>
 <svg viewBox="0 0 840 38" preserveAspectRatio="none" aria-hidden="true"><path d="M819 0V10Q819 17 811 17H104Q96 17 96 24V38" stroke="#7186ad" stroke-width="2" fill="none"/></svg>
 <div class="handoff"><span>Request candidates</span><span>Fit RGB-D pose</span><span class="probe">Check context</span><span>Corroborate</span></div>
-<div class="branches"><div><b>Live coordinator</b><strong>Confirmed constraints</strong>Optimize map poses. Check shared identity separately.</div><div><b>Offline replay · E5–E7</b><strong>Competing constraints</strong>Check competing views and loop errors under drift.</div></div>
+<div class="branches"><div><b>Live coordinator</b><strong>Confirmed constraints</strong>Optimize map poses. Check shared identity separately.</div><div><b>Offline replay · E5–E8</b><strong>Competing constraints</strong>Check the surroundings and rival places. Try a loop or <a href="#active">a direct challenge</a> using another archived view.</div></div>
 </div>
 <p><strong>The dashed stage is experimental.</strong> The live system skips it. A central coordinator currently processes both streams. The radio experiments simulate how work could be divided between peers.</p>
 </figure>
@@ -535,7 +570,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <dt>Local geometry</dt><dd>For a pixel (u, v) at depth z, the camera point is ((u − cₓ)z/fₓ, (v − cᵧ)z/fᵧ, z). The capture pose places it in the local map. The Gazebo profile samples every eighth pixel per axis at 0.2–8 m and stores evidence in 15 cm cells called voxels. Reprojecting existing cells into later images lets us compare ownership even when the mask moves.</dd>
 <dt>Local identity</dt><dd>In the ordinary path, a new entity needs at least eight owned voxels and three measured observations without a rival. Reassociation normally needs eight common voxels, 65% support, a 0.20 lead over the runner-up and DINO similarity of at least 0.25 if available. The same candidate must win twice in succession. A separate neighbor tie-break takes three updates. These are local decisions, not a cross-rover merge.</dd>
 <dt>Saving a view</dt><dd>Local mapping comes first. The live coordinator keeps the first view, then checks for 15 cm of motion, 8° of turn, calibration or feature changes, or better evidence such as sharper tiles, five percentage points more valid depth or 5% newly measured thumbnail area. A timed fallback also checks for limited early coverage or broader change. A submap bundles nearby keyframes so the optimizer can reposition their measurements together.</dd>
-<dt>Research replay</dt><dd>E5–E7 use a fixed survey instead of that live selection policy. The context test uses the parts the cameras actually observed. It does not need a complete object graph, a shared ID, or a label saying “crate.”</dd>
+<dt>Research replay</dt><dd>E5–E8 use a fixed survey instead of that live selection policy. The context test uses the parts the cameras actually observed. It does not need a complete object graph, a shared ID, or a label saying “crate.”</dd>
 </dl></div></details>
 </div>
 <div id="match-flow" class="walk">
@@ -603,6 +638,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <dt>Provisional preview</dt><dd>A separate display path for three agreeing strong pairs with separate captures on each rover. Each needs ≥ 24 inliers, ≤ 6 cm RMSE, ≥ 35% overlap and at least four cells on each image. No graph or identity authority.</dd>
 <dt>First automatic constraint</dt><dd>With shadow mode off, require two compatible verified pairs from the same sessions. In a common direction their implied map transforms must agree within <strong>18 cm and 7°</strong>. On at least one rover require <strong>≥ 12 cm translation or ≥ 6° rotation</strong>, plus ≥ 0.12 mean absolute change in the brightness-normalized thumbnail. Rejected evidence and conflicts with existing alignment still matter.</dd>
 <dt>E7 · Loop check</dt><dd>Offline only. Evaluate disagreement at each camera, not just at rover origins. Compare the same 50 cm cap with and without motion uncertainty. This does not relax the earlier RGB-D or two-view tests. <a href="#e7">Full rule and controls</a>.</dd>
+<dt>E8 · Direct link</dt><dd>Offline only. A link without a loop needs disjoint fits from four captures and a distinctive neighborhood on both sides. One extra request is allowed. <a href="#e8-notes">Rival test and request rule</a>.</dd>
 <dt>Shared identity</dt><dd>Separate downstream test. The generic proposal path requires confirmed geometry, DINO cosine ≥ 0.80, CLIP ≥ 0.50 when available, and at least 25% of points on each side within 12 cm of the other. Further part, witness and corroboration checks apply; specialized evidence paths also exist. These experiments do not score shared IDs.</dd>
 <dt>Scoring only</dt><dd>For an Annex hit, a verified pair must come from the same room and be within <strong>10 cm and 5°</strong> of Gazebo camera truth. The verifier never sees that answer. Its internal residuals measure how well two observations fit, not whether the rooms are the same.</dd>
 </dl>
@@ -645,13 +681,14 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 </div></section>
 <section id="contribution" data-chapter="Hypotheses"><div class="wrap">
 <div class="eyebrow"><i></i> Contributions &amp; hypotheses</div>
-<h2 id="tracker">What is the graph good for?</h2>
-<p class="lead">Our strongest result is <strong>challenging a proposed pose with its surroundings</strong>. Evidence that persistent object names help us <em>find</em> a pose is much weaker. In <a href="#uncertainty">E7</a>, holding back an entire disputed encounter helped. Propagating uncertainty did no better than a simple fixed distance limit with the same DINO shortlist and encounter check.</p>
+<h2 id="tracker">What distinguishes CrossMaps?</h2>
+<p class="lead">We use local object evidence to <em>challenge</em> a proposed alignment before either rover has to agree on object names. A good fit to a repeated counter is only the start. Could the same fit explain the luggage around it, and does it explain this visit better than another?</p>
 <div class="claims">
-<article><b>01 · Method</b><h3>Predict before merging</h3><p>Turn incomplete, local parts into a test of what another camera should see. No prior shared identity is required. Test whether a contradiction should challenge other candidates from the same visit.</p></article>
-<article><b>02 · Evaluation</b><h3>Expose confident mistakes</h3><p>Separate retrieval, pose fit, two-view agreement and team support. Test repeated rooms, missing meetings and a team that never overlaps. Keep wrong choices and abstentions visible.</p></article>
-<article><b>03 · Systems</b><h3>Spend requests on uncertainty</h3><p>Recheck downloaded views locally and search at the archive owner. Choosing the next view to distinguish rival poses remains a proposal, not an implemented policy.</p></article>
+<article><b>Before alignment</b><h3>Predict the surroundings</h3><p>Project observed parts into the other camera. Several separated contradictions in depth or appearance can stop a match, even if the foreground fits. A hidden object counts as unknown.</p><a href="#e2">Scene evidence · E2</a></article>
+<article><b>Without a loop</b><h3>Compare rival places</h3><p>Test the whole encounter against competing places in both local archives. A strong alternative on <em>either</em> rover is a reason to wait. Require two independent camera pairs before accepting a new direct link.</p><a href="#active">Direct links · E8</a></article>
+<article><b>Under a request limit</b><h3>Reuse, then ask</h3><p>Check existing matches first. If they fall short, choose an archived view that can expose more of the scene. We measure the value of one extra request separately from the value of better use of existing evidence.</p><a href="#e3">Communication · E3</a></article>
 </div>
+<p class="position"><strong>Research claim under test.</strong> Object-to-keyframe indices, geometric verification and selective exchange all have <a href="#prior">precedents</a>. Our proposed contribution is how those decisions interact: use the arrangement of conflicting parts to withhold an entire encounter, compare rival visits before admitting a link without a loop, and spend a request only on unresolved evidence. The terminal results support the combined decision rule. They do not establish priority, superiority to other systems, or that persistent IDs alone improve alignment.</p>
 <h3>Hypothesis tracker</h3>
 <p>Development evidence as of 15 December 2026. A status describes this test set, not a novelty or state-of-the-art claim.</p>
 <div class="record">
@@ -659,10 +696,11 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <article><div><b>H2 · Ambiguity</b><strong>Partial support</strong></div><div><h4>A wrong pose can contradict several independent parts.</h4><p>The contradiction test protected the Annex. Repeated counters in the terminal still fooled it. The scene test costs correct combinations under drift.</p></div><div><p><strong>Next test.</strong> Hold geometry fixed. Shuffle part ownership and remove colour separately to see what the graph adds.</p><a href="#e2">E2</a> · <a href="#e6">E6</a></div></article>
 <article><div><b>H3 · Communication</b><strong>Promising in replay</strong></div><div><h4>Local rechecks can save image requests.</h4><p>Reusing a download helped both peers confirm. Four-rover evidence traffic still missed the deadline on slow links.</p></div><div><p><strong>Next test.</strong> Measure latency and losses on independent workers, including the cost of rejected requests.</p><a href="#e3">E3</a> · <a href="#e5">E5</a></div></article>
 <article><div><b>H4 · Team geometry</b><strong>No added gain yet</strong></div><div><h4>Can propagated uncertainty distinguish drift from a wrong match?</h4><p>Under DINO ranking and the encounter rule, the covariance test tied a fixed cap on every sparse pair outcome. Ordinary motion error and repeated counters can look alike.</p></div><div><p><strong>Next test.</strong> Use measured localization uncertainty and a new drive. Compare to a fixed radius at equal error.</p><a href="#e6">E6</a> · <a href="#e7">E7</a></div></article>
-<article><div><b>H5 · Next view</b><strong>Proposed</strong></div><div><h4>A discriminating view beats another high-similarity view.</h4><p>We have not yet compared active requests against the best passive baseline.</p></div><div><p><strong>Next test.</strong> Freeze a byte and time budget. Count first correct links, false commitments and deferrals before the deadline.</p><a href="#boundaries">Gates</a> · <a href="#metrics">Scoring</a></div></article>
+<article><div><b>H5 · Next view</b><strong>Mixed</strong></div><div><h4>A discriminating view beats another high-similarity view.</h4><p>Active ranking lost with a fixed anchor. With a flexible anchor it narrowly beat similarity search on a limited cache. The full schedule showed no advantage.</p></div><div><p><strong>Next test.</strong> Match a byte and time budget, vary overlap, and compare on new routes.</p><a href="#active">E8</a></div></article>
 <article><div><b>H6 · Encounter memory</b><strong>Exploratory</strong></div><div><h4>Should one contradiction challenge every match from the same visit?</h4><p>The 50 cm DINO result held on fresh noise, but not with depth-shape ranking. The shortlist determines which conflicts are visible.</p></div><div><p><strong>Next test.</strong> Freeze the veto. Compare independent visits and moved objects before allowing it to withdraw a real link.</p><a href="#uncertainty">E7 comparison</a></div></article>
+<article><div><b>H7 · Direct links</b><strong>Promising in replay</strong></div><div><h4>Rival places can help verify a link without an independent loop.</h4><p>On extra 1× noise draws, the two archives alone recovered 960 of 1,200 bridges before a request. The simple colour summary added 284 correct picks overall.</p></div><div><p><strong>Next test.</strong> Move beyond one terminal. Change lighting and remove plausible rivals from the archive.</p><a href="#e8-notes">E8 controls</a></div></article>
 </div>
-<details><summary>How to test a rival explanation <span>Design proposal</span></summary>
+<details><summary>Beyond E8: test two competing poses directly <span>Design proposal</span></summary>
 <div class="detail-body">
 <p>Retain the two best <em>distinct</em> transform hypotheses and an explicit “no overlap” option. For each archived pair, predict which surfaces should be visible under each transform. Prefer a pair with a good chance of yielding usable depth, high disagreement between predictions, independent support and a low incremental transmission cost. A useful check can disprove a bad alignment even when it does not immediately yield a new one.</p>
 <p>Use depth-tested, visible contradictions, not a missing mask or a moved pot. With no discriminating observation, defer. If both rooms are genuinely indistinguishable, no ranking rule can recover the correct answer from those images. Compare a different part of the route. Keep the local measurements and recheck links affected by a pose revision.</p>
@@ -670,19 +708,77 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 </div></details>
 </div></section>
 <section id="protocol" data-chapter="Experiments" class="tint"><div class="wrap">
-<div class="eyebrow"><i></i> Experiment register</div>
-<h2 id="ledger">Eight tests, eight different questions</h2>
-<p class="lead">Finding a usable image is not the same as accepting the right map alignment. Each row names what we counted. Open the experiment for its controls, misses and limitations.</p>
-<div class="register">
-<a href="#e0"><b>E0</b><div><strong>Where is the bottleneck?</strong><small>Two maze cutoffs</small></div><strong>189 / 221</strong><span>Accurate fits among RGB-D passes in 5,376 pairs. Only 64 of 207 queries had an earlier usable peer view.</span></a>
-<a href="#e1"><b>E1</b><div><strong>Which views should we request?</strong><small>H1 · two checks per query</small></div><strong>61 to 62 / 64</strong><span>Eligible queries hit by the live-style vs hybrid scheduler. No earlier confirmation and no clear benefit from persistent IDs.</span></a>
-<a href="#e2"><b>E2</b><div><strong>Can surroundings expose a bad pose?</strong><small>H2 · maze and Annex</small></div><strong>48 to 0 wrong</strong><span>Wrong two-fit combinations in five maze drives. All 5,938 correct combinations survived. The Annex tests a different endpoint.</span></a>
-<a href="#e3"><b>E3</b><div><strong>Can a downloaded frame do more?</strong><small>H3 · simulated link</small></div><strong>2 to 9 / 15</strong><span>Both peers confirmed correctly with local rechecks. Same 120 bulk deliveries, 24 more checks. Three drives at five rates.</span></a>
-<a href="#e4"><b>E4</b><div><strong>Does archive size change the ranking?</strong><small>H1 · 72 Annex views</small></div><strong>11 to 12 / 12</strong><span>Top-two query hits after reranking. Two hits lost in the smaller 24-view bank. Not consistent across scales.</span></a>
-<a href="#e5"><b>E5</b><div><strong>Can a fourth rover help?</strong><small>H2–H4 · terminal survey</small></div><strong>413 to 0 wrong</strong><span>Requiring both third-rover witnesses, adding scene checks kept 137 correct certificates. A stricter joint geometry control also removed all errors.</span></a>
-<a href="#e6"><b>E6</b><div><strong>What if meetings disappear?</strong><small>H2, H4 · sparse replay</small></div><strong>36 / 2,760</strong><span>Real contacts recovered with the combined guard and separate loop witnesses under drift. All successes came from just one of ten draws.</span></a>
-<a href="#e7"><b>E7</b><div><strong>Does modeling drift help?</strong><small>H2, H4, H6 · paired replay</small></div><strong>36 to 116</strong><span>Correct picks with no errors in 2,760 real contacts plus 1,680 absent pairs. A fixed cap tied the uncertainty model once conflicting encounters were excluded.</span></a>
+<div class="eyebrow"><i></i> Experiments</div>
+<h2 id="ledger">Evidence by research question</h2>
+<p class="lead">Start with the latest bridge test or choose a question. Open a row for its method, controls and failures. The counts measure different outcomes across experiments.</p>
+<div class="topics"><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a><a href="#metrics">Scoring rules</a></div>
+<div class="tests">
+<div class="topic" id="overlap"><b>Sparse overlap</b><h3>Can we recover missing links?</h3></div>
+<details class="study" id="e8"><summary><b>E8</b><span><strong>Can we align without an independent loop?</strong><small>H5, H7 · four-rover replay</small></span><strong>1,020 / 1,200</strong><span>True bridge contacts recovered with no wrong picks in the original 1× DINO test. Existing evidence accounted for all of this gain.</span></summary>
+<div id="active" class="lab">
+<div class="eyebrow"><i></i> E8 · Transfer Hall · Four rovers</div>
+<h3>Can two rovers align without a third witness?</h3>
+<p>Imagine A only met B on its way out of the terminal. Removing A–B disconnects the team. That link is a <strong>bridge</strong>: no route through another rover can independently verify it. Can two different views of the same place provide enough evidence?</p>
+<div class="active-intro">
+<figure>
+<svg viewBox="0 0 360 184" role="img" aria-label="A and B share the only link connecting A to the triangle of B, C and D. The A–B link is a bridge.">
+<path d="M173 94L291 31V155Z" fill="#eaf0ff" stroke="#7993d1" stroke-width="3"/>
+<path d="M42 94H173" stroke="#285be1" stroke-width="5"/>
+<g fill="#18325d"><circle cx="42" cy="94" r="20"/><circle cx="173" cy="94" r="20"/><circle cx="291" cy="31" r="20"/><circle cx="291" cy="155" r="20"/></g>
+<g text-anchor="middle" fill="white" font-weight="600" font-size="17"><text x="42" y="100">A</text><text x="173" y="100">B</text><text x="291" y="37">C</text><text x="291" y="161">D</text></g>
+<g text-anchor="middle" font-size="17" font-weight="600"><text x="108" y="78" fill="#244ec4">Bridge</text><text x="250" y="100" fill="#29497f">Loop</text></g>
+</svg>
+<figcaption>Example layout. We identify true bridges only when scoring, never when deciding to match.</figcaption>
+</figure>
+<div><h4>What changed?</h4>
+<p>The E7 replay required an independent loop. The new one also admits two compatible RGB-D fits from four different captures when both archives favor this encounter over rival locations and no competing match contradicts it.</p>
+<p>If only one useful fit remains, the system can request <strong>one more archived pairing</strong>. It predicts overlap and rewards a different vantage point. It does not drive a rover.</p></div>
 </div>
+<div class="selectors">
+<label>Evidence at start<select id="a-cache"><option value="full">Original search</option><option value="cold">One peer image</option></select></label>
+<label>Local drift<select id="a-series"><option value="1">1× · Original draws</option><option value="audit">1× · Extra draws</option><option value="0">0× · No added drift</option><option value="2">2× · Stress test</option></select></label>
+<label>Meetings<select id="a-group"><option value="sparse">Sparse layouts</option><option value="full">All six</option><option value="empty">None</option></select></label>
+<label>First shortlist<select id="a-rank"><option value="image">Image · DINO</option><option value="range">Depth shape</option></select></label>
+</div>
+<p id="a-setting" class="note"></p>
+<div aria-live="polite">
+<div class="readouts" id="a-summary"></div>
+<div class="a-table" role="table" aria-label="Pair decisions by verification method">
+<div class="a-head" role="row"><b role="columnheader">Decision rule</b><span role="columnheader">Correct</span><span role="columnheader">Bridges¹</span><span role="columnheader">Wrong</span><span role="columnheader">Deferred</span></div>
+<div id="a-rows" role="rowgroup"></div>
+</div>
+<p class="note">The first four rules work with the original checks. The final two each start from the fourth rule and allow one more check per unresolved pair, using any compatible anchor from the same visit. ¹ Correct bridge picks are a subset of correct picks. A dash means no bridge was present. Bars show correct decisions as a fraction of true contacts, not precision. Each real or absent pair counts once per layout and draw.</p>
+<div class="reading"><p id="a-effect"></p><p id="a-cost"></p></div>
+</div>
+<p><strong>Try switching to “One peer image”.</strong> The receiver starts with one RGB-D image per remote neighborhood. Both owners still process their local histories. Now a second request has to fetch a different image.</p>
+<p class="note">One survey, many overlapping replays. A correct pick requires both camera fits within 10 cm and 5° of truth. No live map was changed. <a href="#e8-notes">Methods and negative results</a> · <a href="#ledger">All experiments</a></p>
+</div><div class="detail-body" id="e8-notes">
+<h3>Most of the gain came before the request</h3>
+<p>On the original sparse DINO replay, the old loop rule recovered 116 of 2,760 real contacts. Dropping the loop and checking four separate captures recovered 1,881 but picked 839 wrong. Comparing each encounter with rival places using DINO reached 1,950 correct with zero wrong. Adding colour reached <strong>2,346 correct, including 1,020 of 1,200 bridges</strong>, with zero wrong. There were 1,680 absent pairs as well. No extra RGB-D check improved this result.</p>
+<p>With ten further noise draws, reuse alone recovered 2,208 contacts. One more check added 36, all on the same noise draw. Both request policies reached 2,244, including 974 bridges, with zero wrong. Those same policies also tied under double drift at 1,530 correct, 0 wrong. Depth-shape shortlisting inherited 144 wrong loop picks on the original nominal replay. The fallback never revises an existing decision.</p>
+<h3>When is a new image worth requesting?</h3>
+<p>Every true meeting in the original sparse DINO schedule already used all four peer views. Another check could only pair them differently. In a separate limited-cache test we allowed just the first fetched target per requester and remote neighborhood. Both policies then had to fetch a new view. We matched opportunities, not total bytes.</p>
+<figure class="comparison" tabindex="0" aria-label="Compare request policies under the one-image cache limit">
+<table><thead><tr><th>One-image start · DINO</th><th>Original · similarity / active</th><th>Extra · similarity / active</th></tr></thead>
+<tbody><tr><td>Preselected anchor</td><td>736 / 710</td><td>788 / 752</td></tr>
+<tr><td>Any compatible anchor</td><td>772 / 792</td><td>870 / 880</td></tr>
+<tr><td>Check every local view</td><td>684 / 684</td><td>746 / 746</td></tr>
+<tr><td>Preselected + strict pixel check</td><td>40 / 50</td><td>210 / 220</td></tr></tbody></table>
+<figcaption>Correct picks out of 2,760 contacts per cohort, zero wrong here. Equal requests per policy: 2,100 original and 2,049 extra. Rechecking every local view costs more checks and can reveal a contradiction that blocks an entire encounter.</figcaption></figure>
+<p><strong>No consistent selection advantage.</strong> The strict first version lost to similarity search. After this result we allowed the returned pair to corroborate any independent anchor from the same visit. Its small gain came entirely from B–D across ten cuts each on seeds 2, 9 and 13. The extra pixel check demanded distributed bidirectional colour and depth agreement. It rejected too many correct pairs.</p>
+<h3>How the replay decides</h3>
+<dl>
+<dt>Freeze the control</dt><dd>E7’s 50 cm camera loop with the encounter veto keeps its picks. An unresolved link can qualify without a loop if both fits connect the same two measured neighborhoods, use four distinct captures, and survive the same veto. The veto withholds all candidates for that encounter if another scheduled two-fit proposal with the same trigger neighborhoods contradicts depth or scene evidence.</dd>
+<dt>Rule out rivals</dt><dd>Compare each view with its best counterpart and average the scores in both directions. Use DINO cosine alone or the mean of DINO and a hue–saturation histogram affinity. Colour adds 72 half-precision values (144 bytes) per descriptor. With no chromatic evidence, use DINO alone. The proposed distance (1 − score) must be at most half the nearest rival distance from either archive. An exact tie at zero, no rival, or no support cannot pass.</dd>
+<dt>Choose the request</dt><dd>Only one distinctive unresolved neighborhood pair may remain. Start from an already verified fit. Try an unchecked local and earlier peer image, each at least 12 cm from its anchor. Passive maximizes DINO. Active projects local depth under the predicted pose into an 8 × 6 grid. Multiply the covered fraction by (1 + smaller baseline in metres, capped at 1 m) and (1 + positive DINO lead over other places / 0.05). Ranking never reads the requested image’s pixels.</dd>
+<dt>Check and score</dt><dd>Reinsert the new check in the original query order. It must help form a surviving two-fit proposal. Choose the earliest completing survivor per pair. Only then use simulator labels to test both fits and identify bridges. A bridge is a property of the true meeting layout, never an input to the policy.</dd>
+<dt>Scope</dt><dd>120 captures, 74 sparse layouts plus three controls, 31 noise settings, two shortlists, two cache regimes and 12 policies. The 4 m neighborhoods are well separated in this survey. The same images and layouts recur. The extra draws were previously studied in E7. These are exploratory end-of-survey decisions, not independent drives, optimized global poses, or a live network test.</dd>
+</dl>
+<p><strong>Next decision.</strong> Freeze the direct rule and test it where lighting changes, people move, and a duplicate location has no close alternative in either archive. Compare policies under a real byte budget on new routes.</p>
+<small>Source: <code>simulation/gazebo/baselines/object-guided-active-20261215/replay.json</code>. <a href="#active">Return to comparison</a> · <a href="#ledger">All experiments</a></small>
+</div>
+<a class="back-index" href="#ledger">All experiments</a></details>
+<details class="study" id="e7"><summary><b>E7</b><span><strong>Does modeling drift help?</strong><small>H2, H4, H6 · paired replay</small></span><strong>36 to 116</strong><span>Correct picks with no errors in 2,760 real contacts plus 1,680 absent pairs. A fixed cap tied the uncertainty model once conflicting encounters were excluded.</span></summary>
 <div id="uncertainty" class="lab">
 <div class="eyebrow"><i></i> E7 · Four-rover terminal · Offline</div>
 <h3>How much drift can a match survive?</h3>
@@ -723,28 +819,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 </div>
 <p class="note">All rows use the same scene and depth checks on individual candidates. The last three also check the whole encounter. Each row counts one decision per rover pair and layout per draw. The cap bounds the loop discrepancy. We still require <strong>both RGB-D fits</strong> to be within 10 cm and 5° of truth to score a correct choice. <a href="#e7">Protocol and failures</a> · <a href="#sparse-lab">Original E6 explorer</a></p>
 </div>
-<div id="sparse-lab" class="lab">
-<div class="eyebrow"><i></i> E6 · Four-rover replay</div>
-<h3>When should a team say “I don’t know”?</h3>
-<p>Choose a set of meetings and a localization error. “Geometry” checks pose agreement after RGB-D fitting. “Scene” and “depth” add separate tests for contradictions. Each rover pair can select one pose candidate or give no answer. The plot counts all six possible pairs each time, including those that never met.</p>
-<div class="selectors">
-<label>Meetings<select id="lab-shape"><option value="sparse">All sparse layouts</option><option value="full">6 · Complete</option><option value="diamond">5 · One missing</option><option value="ring">4 · Ring</option><option value="tail">4 · Triangle with tail</option><option value="chain">3 · Chain</option><option value="star">3 · Star</option><option value="negative">0 · No overlap</option></select></label>
-<label>Local drift<select id="lab-noise"><option value="1">1× · Maze-calibrated</option><option value="0">0× · Original poses</option><option value="2">2× · Stress test</option></select></label>
-<label>Geometric support<select id="lab-witness"><option value="cycle">Any closed loop</option><option value="two">Two fits only</option><option value="triangle">Triangle only</option><option value="apart">Spatially separate loop</option><option value="joint">All loops jointly</option></select></label>
-<label>Nominate by<select id="lab-search"><option value="image">Image · DINO</option><option value="range">Depth shape</option></select></label>
-</div>
-<div class="chartrow">
-<figure><svg id="contacts" viewBox="0 0 240 206" role="img"></svg><figcaption id="topo-caption"></figcaption></figure>
-<div class="plot" aria-live="polite">
-<strong id="lab-cohort"></strong>
-<div class="legend"><span>Correct</span><span>Wrong</span><span>No choice</span></div>
-<div id="lab-bars"></div>
-</div></div>
-<div class="reading"><p id="lab-read"></p><p id="lab-gate"></p></div>
-<p class="note">One certificate means two agreeing camera matches. After the survey we select the earliest completing certificate that survives each rule per pair. This diagnostic is not an online decision or a joint map. <a href="#e6">Read how the replay works</a>.</p>
-</div>
-<div class="tests">
-<details id="e7"><summary><b>E7</b> Can uncertainty recover correct alignments? <span>Terminal · controlled replay</span></summary>
+
 <div class="detail-body">
 <h3>Giving drift more room also admits lookalikes</h3>
 <p>Keep the original DINO shortlist and per-candidate conflict checks. Under 1× drift, checking closure at the cameras instead of the local origins changes 36 correct and 0 wrong picks to <strong>88 correct and 52 wrong</strong>. Letting motion uncertainty widen the test up to 50 cm gives <strong>390 correct and 524 wrong</strong>. That fails our safety criterion.</p>
@@ -770,8 +845,30 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 </dl>
 <p><strong>Decision.</strong> Retain the simple fixed-radius control. Keep the 50 cm encounter check experimental. Do not adopt the 2 m rule. Next, ask for a different view at a disputed encounter and test on another route, including links with no alternate path.</p>
 <small>Source: <code>simulation/gazebo/baselines/object-guided-uncertainty-20261215/</code> · replay.json and audit0/1.json · 31 draws × 77 layouts × 96 configurations. <a href="#uncertainty">Return to comparison</a></small>
-</div></details>
-<details id="e6"><summary><b>E6</b> What survives missing meetings and drift? <span>Terminal · paired replay</span></summary>
+</div>
+<a class="back-index" href="#ledger">All experiments</a></details>
+<details class="study" id="e6"><summary><b>E6</b><span><strong>What if meetings disappear?</strong><small>H2, H4 · sparse replay</small></span><strong>36 / 2,760</strong><span>Real contacts recovered with the combined guard and separate loop witnesses under drift. All successes came from just one of ten draws.</span></summary>
+<div id="sparse-lab" class="lab">
+<div class="eyebrow"><i></i> E6 · Four-rover replay</div>
+<h3>When should a team say “I don’t know”?</h3>
+<p>Choose a set of meetings and a localization error. “Geometry” checks pose agreement after RGB-D fitting. “Scene” and “depth” add separate tests for contradictions. Each rover pair can select one pose candidate or give no answer. The plot counts all six possible pairs each time, including those that never met.</p>
+<div class="selectors">
+<label>Meetings<select id="lab-shape"><option value="sparse">All sparse layouts</option><option value="full">6 · Complete</option><option value="diamond">5 · One missing</option><option value="ring">4 · Ring</option><option value="tail">4 · Triangle with tail</option><option value="chain">3 · Chain</option><option value="star">3 · Star</option><option value="negative">0 · No overlap</option></select></label>
+<label>Local drift<select id="lab-noise"><option value="1">1× · Maze-calibrated</option><option value="0">0× · Original poses</option><option value="2">2× · Stress test</option></select></label>
+<label>Geometric support<select id="lab-witness"><option value="cycle">Any closed loop</option><option value="two">Two fits only</option><option value="triangle">Triangle only</option><option value="apart">Spatially separate loop</option><option value="joint">All loops jointly</option></select></label>
+<label>Nominate by<select id="lab-search"><option value="image">Image · DINO</option><option value="range">Depth shape</option></select></label>
+</div>
+<div class="chartrow">
+<figure><svg id="contacts" viewBox="0 0 240 206" role="img"></svg><figcaption id="topo-caption"></figcaption></figure>
+<div class="plot" aria-live="polite">
+<strong id="lab-cohort"></strong>
+<div class="legend"><span>Correct</span><span>Wrong</span><span>No choice</span></div>
+<div id="lab-bars"></div>
+</div></div>
+<div class="reading"><p id="lab-read"></p><p id="lab-gate"></p></div>
+<p class="note">One certificate means two agreeing camera matches. After the survey we select the earliest completing certificate that survives each rule per pair. This diagnostic is not an online decision or a joint map. <a href="#e6">Read how the replay works</a>.</p>
+</div>
+
 <div class="detail-body">
 <h3>Fewer bad candidates, still too many false links</h3>
 <p>Keep the DINO shortlist and require two agreeing fits. Under calibrated drift, adding the scene check alone removed <strong>80.9% of wrong combinations</strong> (158,276 to 30,272) while losing <strong>5.8% of correct combinations</strong> (45,570 to 42,908). The depth-only veto left 137,062 wrong ones. These are overlapping pairs of measurements, not merged maps.</p>
@@ -810,8 +907,38 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 </dl>
 <p><strong>Follow-up in <a href="#e7">E7</a>.</strong> Check contradictions near the observed surfaces instead of comparing every transform only at distant origins. Predict the uncertainty of each path, keep competing poses reversible and request an independent view. Freeze thresholds on separate data, then test on a new continuous drive with true negatives. A wider tolerance alone might admit more lookalikes.</p>
 <small>Source: <code>simulation/gazebo/baselines/object-guided-sparse-20261215/replay.json</code>. Audit: 21 drift settings × 77 cuts × 2 rankings × 4 veto combinations × 5 support rules.</small>
-</div></details>
-<details id="e5"><summary><b>E5</b> Can four rovers tell lookalike places apart? <span>Terminal · measured</span></summary>
+</div>
+<a class="back-index" href="#ledger">All experiments</a></details>
+<div class="topic" id="challenges"><b>Place verification</b><h3>Can a convincing match be wrong?</h3></div>
+<details class="study" id="e2"><summary><b>E2</b><span><strong>Can surroundings expose a bad pose?</strong><small>H2 · maze and Annex</small></span><strong>48 to 0 wrong</strong><span>Wrong two-fit combinations in five maze drives. All 5,938 correct combinations survived. The Annex tests a different endpoint.</span></summary>
+
+<div class="detail-body">
+<p><strong>Keep the candidate, challenge the explanation.</strong> Freeze the search order and RGB-D fits. If the robots really saw the same place, the suggested pose should explain other things in view. A toolbox may move. Three widely separated parts that disagree are harder to explain away. <a href="#boundaries">See the exact tests.</a></p>
+<figure class="comparison"><table>
+<caption>Wrong first confirmations still possible · same candidates and native corroboration rules</caption>
+<thead><tr><th scope="col">Replay</th><th scope="col">Original</th><th scope="col">Scene</th><th scope="col">Depth</th><th scope="col">Both</th><th scope="col">Correct kept, both</th></tr></thead>
+<tbody>
+<tr><th scope="row">Annex · original</th><td>28</td><td>0</td><td>28</td><td>0</td><td>32 / 32</td></tr>
+<tr><th scope="row">Annex · moved toolbox</th><td>20</td><td>0</td><td>20</td><td>0</td><td>16 / 16</td></tr>
+<tr><th scope="row">Maze · three development drives</th><td>24</td><td>3</td><td>2</td><td>0</td><td>3,027 / 3,027</td></tr>
+<tr><th scope="row">Maze · two further drives</th><td>24</td><td>0</td><td>0</td><td>0</td><td>2,911 / 2,911</td></tr>
+</tbody></table><figcaption>Annex counts first activations per isolated room, library and search method. Maze counts compatible two-fit combinations from the same requester, each tested from an empty map. They share images and are not independent runs, observed live errors or additive across protocols.</figcaption></figure>
+<p><strong>What mattered?</strong> On the original 84 views, the pair graph stopped 40/40 wrong fits. Frozen before the new 38-view survey with a 55 cm toolbox move, it stopped 38/38 wrong fits and kept 36/36 correct. Counting three conflicting parts without checking spacing or owners lost all 36 correct fits there. The multi-view depth control caught only 2/78 wrong fits across the surveys. Adding history to the scene check changed no Annex decisions.</p>
+<p><strong>Sparse views need another test.</strong> On three maze drives, the immediate graph caught only 5/41 bad fits. Looking back increased that to 31/41. Three possible wrong confirmations came from the same 9.7 m mistake. The depth control caught 35/41, including that cluster. Together they caught 41/41 without losing any of 270 correct fits. The depth rule was designed after seeing these failures.</p>
+<p><strong>Two further drives, unchanged rules.</strong> The combined check stopped 25/25 wrong fits and retained 225/225 correct. The scene check missed five; depth missed one. Only the second drive contained wrong combinations that could actually confirm. These are additional recordings of the same maze, not new buildings. We have not measured real-time confirmation delay or extra radio traffic.</p>
+<p><strong>Why not wait whenever the view is sparse?</strong> We tried withholding a fit with fewer than three testable parts unless two corresponding landmarks were visible together. The edge required DINO cosine ≥ 0.80, centre error ≤ 20 cm per endpoint, separation ≥ 50 cm and length difference ≤ 18 cm. This looked perfect at confirmation level on the development drives. On the last drive it lost one valid query and 46 good combinations. Prefer observed contradictions over absence of evidence.</p>
+<h3>Earlier controls and open questions</h3>
+<p><strong>Annex · remove the shared room.</strong> Search only eight other rooms with the same shelving and different contents. Whole images, reranking, full graph and split search produced <strong>17, 18, 16 and 19 wrong fits out of 24 checks</strong> each. With eight differently furnished rooms at the same library size, all four produced zero. A wrong fit passed the geometric tests despite being in a different room.</p>
+<p>Before the scene check, each method could activate two wrong alignments in the shelving-only test. Across all positive and negative checks the earlier colour veto blocked <strong>0/40 wrong and 0/86 correct fits</strong>. A small change of viewpoint can still show the same repeating shelf.</p>
+<p><strong>A second view can repeat the same mistake.</strong> In two maze drives, we isolated every pair of successful fits checked by the same requester and tested them from a cold start. Of 122 pairs where both poses were wrong, 21 would have confirmed, including nine reusing one remote image. No mixed pair confirmed (0/1,469). These are possible failures, not their frequency during exchange. In a separate synthetic test, shifting only the reference room by 18 m leaves identical camera inputs. All policies confirmed incorrectly. A benchmark without negative rooms would miss this failure.</p>
+<p><strong>Measured.</strong> The discriminating second check used 344 checks instead of 406 for the hybrid and covered 61 instead of 62 eligible queries. No wrong confirmed loops in either arm. In the clean twin hold the only explanation was wrong, so there were no two rivals to distinguish. The colour veto removed false provisional displays (2/7 updates to 0/7) and rejected 2/32 wrong and 0/189 correct maze measurements. It is not a general alias detector. Recovery from an injected error remains untested.</p>
+<p>Compare highest score, a spatially diverse candidate, and the view most likely to distinguish rival transforms. Hold the candidate pool, verifier, number of hypotheses and confirmation rules fixed. Then test reversible confirmation as its own change. Otherwise we cannot tell whether the gain came from selection or from being more cautious.</p>
+<p>Include repeated furniture, true twin-room negatives, changed paint and signs, moved objects, opposite approaches and routes that never overlap. Separately inject the same wrong initial constraint into each recovery arm and measure time to withdrawal and time to a correct replacement. Keep those interventions out of discovery scores.</p>
+<p><strong>Decision.</strong> Seek fewer runs with a wrong confirmed alignment before or after a meeting, without simply refusing all alignments. Report correct coverage by deadline and time spent wrong. If disagreement cannot be observed, abstention is a valid outcome on negative runs.</p>
+</div>
+<a class="back-index" href="#ledger">All experiments</a></details>
+<details class="study" id="e5"><summary><b>E5</b><span><strong>Can a fourth rover help?</strong><small>H2–H4 · terminal survey</small></span><strong>413 to 0 wrong</strong><span>Requiring both third-rover witnesses, adding scene checks kept 137 correct certificates. A stricter joint geometry control also removed all errors.</span></summary>
+
 <div class="detail-body">
 <p class="lead">A ticket counter can line up perfectly with a copy across the hall. Which evidence would let us reject that match, and how much of it needs to travel?</p>
 <figure class="pipeline">
@@ -901,15 +1028,20 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <p><strong>What if we exchange competing poses too?</strong> Add the four camera positions to each certificate and send a copy to each teammate (248 bytes per copy including framing). With reciprocal requests, all four had enough information for a joint, spatially separated solution by <strong>54.0 s at 5 Mb/s</strong> using 32.90 MB over the whole run. The same schedule needed <strong>257.9 s at 1 Mb/s</strong>. It retained 67 correct and zero wrong certificates, versus 134 and zero without the reciprocal cap. No schedule reached this point by 120 s at 1 Mb/s or below.</p>
 <p><strong>Limits.</strong> These are overlapping hypotheses on one deliberately dense meeting graph. We tested whether the evidence is available, not online agreement, final map error or a scalable consensus protocol. A missing pair breaks a complete six-link test. Next: test smaller independent cycles, missing links, ordinary motion errors and a new layout with these rules frozen.</p>
 <small>Evidence · 15 Dec 2026 · <code>object-guided-terminal-20261215/</code> · original and extended map reports. All link results above use the extended map unless noted.</small>
-</div></details>
-<details id="e0"><summary><b>E0</b> Where do valid pairs get lost? <span>Measured · replay</span></summary>
+</div>
+<a class="back-index" href="#ledger">All experiments</a></details>
+<div class="topic" id="discovery"><b>View retrieval</b><h3>Which views are worth checking?</h3></div>
+<details class="study" id="e0"><summary><b>E0</b><span><strong>Where is the bottleneck?</strong><small>Two maze cutoffs</small></span><strong>189 / 221</strong><span>Accurate fits among RGB-D passes in 5,376 pairs. Only 64 of 207 queries had an earlier usable peer view.</span></summary>
+
 <div class="detail-body">
 <p><strong>Measured.</strong> 207 retained queries: 2 had no peer yet; 120 had low measured overlap and no hit; 21 had at least 25% depth support in both directions but no correct verification; 64 had an earlier correct match. Of 5,376 pairs, 221 passed and 189 met both pose tolerances. Complete camera truth on both drives. The visibility proxy is not proof of no overlap.</p>
 <p><strong>On small, frozen routes</strong>, run one fixed RGB-D verification mode on every eligible cross-rover pair, using only earlier peer captures for each query. Do not let check order change the feature method. Grade the estimated transform against independent Gazebo camera poses at their respective capture times. A correct pair must pass verification and be within <strong>10 cm and 5°</strong>.</p>
 <p>Use depth and ground-truth visibility offline to distinguish no usable overlap, overlap with no correct verifiable pair, a correct pair ranked too low, a pair skipped by scheduling, and a correct check blocked by confirmation or lost after optimization. Report missing truth separately. Audit wrong acceptances as well as misses.</p>
 <p><strong>Decision.</strong> Compare actual scheduling against an offline upper bound that chooses only available, verifiably correct pairs within the same check budget. Pursue H1 if there is actionable headroom. Otherwise prioritize the stage that failed. The upper bound never feeds live decisions.</p>
-</div></details>
-<details id="e1"><summary><b>E1</b> Which representation finds usable pairs? <span>H1 · pilot</span></summary>
+</div>
+<a class="back-index" href="#ledger">All experiments</a></details>
+<details class="study" id="e1"><summary><b>E1</b><span><strong>Which views should we request?</strong><small>H1 · two checks per query</small></span><strong>61 to 62 / 64</strong><span>Eligible queries hit by the live-style vs hybrid scheduler. No earlier confirmation and no clear benefit from persistent IDs.</span></summary>
+
 <div class="detail-body">
 <p><strong>Measured top-two hits / 64.</strong> Pooled DINO 59; segment votes 59; object memory 59; graph 61; current content 60; hybrid 62. The current scheduler checked correct pairs on 61 queries. Even choosing only correct pairs offline did not beat 11.72 and 15.57 seconds to first correct confirmation from the first verifiable opportunity. This is recorded receipt time, not inference speed.</p>
 <p>With the existing rendezvous refinement, final relative camera errors were about 1.3 and 0.4 cm for both scheduler and hybrid. These are endpoint errors at each camera’s own capture time, not trajectory RMSE. The hybrid exceeded tolerance at 7/75 and 30/81 aligned updates. Native local features may already encode history. Resetting retrieval IDs held graph hits at 61; merging neighbours gave 60; removing about one third of patches gave 56–60. A stronger image baseline and new layouts are still needed.</p>
@@ -922,57 +1054,10 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <dt>Object graph</dt><dd>Use the same object inputs and add co-visibility and relative distances. Test a whole-image fallback separately.</dd>
 </dl>
 <p><strong>Decision.</strong> Require higher held-out verifiable Recall@2 or faster correct confirmation at matched cost without more false confirmations. Only retain graph context if it improves on object memory alone. Stress split tracks, merged neighbors and missing detections. If segment votes suffice, prefer the simpler method.</p>
-</div></details>
-<details id="e2"><summary><b>E2</b> Can the surroundings expose a false match? <span>H2 · replay</span></summary>
-<div class="detail-body">
-<p><strong>Keep the candidate, challenge the explanation.</strong> Freeze the search order and RGB-D fits. If the robots really saw the same place, the suggested pose should explain other things in view. A toolbox may move. Three widely separated parts that disagree are harder to explain away. <a href="#boundaries">See the exact tests.</a></p>
-<figure class="comparison"><table>
-<caption>Wrong first confirmations still possible · same candidates and native corroboration rules</caption>
-<thead><tr><th scope="col">Replay</th><th scope="col">Original</th><th scope="col">Scene</th><th scope="col">Depth</th><th scope="col">Both</th><th scope="col">Correct kept, both</th></tr></thead>
-<tbody>
-<tr><th scope="row">Annex · original</th><td>28</td><td>0</td><td>28</td><td>0</td><td>32 / 32</td></tr>
-<tr><th scope="row">Annex · moved toolbox</th><td>20</td><td>0</td><td>20</td><td>0</td><td>16 / 16</td></tr>
-<tr><th scope="row">Maze · three development drives</th><td>24</td><td>3</td><td>2</td><td>0</td><td>3,027 / 3,027</td></tr>
-<tr><th scope="row">Maze · two further drives</th><td>24</td><td>0</td><td>0</td><td>0</td><td>2,911 / 2,911</td></tr>
-</tbody></table><figcaption>Annex counts first activations per isolated room, library and search method. Maze counts compatible two-fit combinations from the same requester, each tested from an empty map. They share images and are not independent runs, observed live errors or additive across protocols.</figcaption></figure>
-<p><strong>What mattered?</strong> On the original 84 views, the pair graph stopped 40/40 wrong fits. Frozen before the new 38-view survey with a 55 cm toolbox move, it stopped 38/38 wrong fits and kept 36/36 correct. Counting three conflicting parts without checking spacing or owners lost all 36 correct fits there. The multi-view depth control caught only 2/78 wrong fits across the surveys. Adding history to the scene check changed no Annex decisions.</p>
-<p><strong>Sparse views need another test.</strong> On three maze drives, the immediate graph caught only 5/41 bad fits. Looking back increased that to 31/41. Three possible wrong confirmations came from the same 9.7 m mistake. The depth control caught 35/41, including that cluster. Together they caught 41/41 without losing any of 270 correct fits. The depth rule was designed after seeing these failures.</p>
-<p><strong>Two further drives, unchanged rules.</strong> The combined check stopped 25/25 wrong fits and retained 225/225 correct. The scene check missed five; depth missed one. Only the second drive contained wrong combinations that could actually confirm. These are additional recordings of the same maze, not new buildings. We have not measured real-time confirmation delay or extra radio traffic.</p>
-<p><strong>Why not wait whenever the view is sparse?</strong> We tried withholding a fit with fewer than three testable parts unless two corresponding landmarks were visible together. The edge required DINO cosine ≥ 0.80, centre error ≤ 20 cm per endpoint, separation ≥ 50 cm and length difference ≤ 18 cm. This looked perfect at confirmation level on the development drives. On the last drive it lost one valid query and 46 good combinations. Prefer observed contradictions over absence of evidence.</p>
-<h3>Earlier controls and open questions</h3>
-<p><strong>Annex · remove the shared room.</strong> Search only eight other rooms with the same shelving and different contents. Whole images, reranking, full graph and split search produced <strong>17, 18, 16 and 19 wrong fits out of 24 checks</strong> each. With eight differently furnished rooms at the same library size, all four produced zero. A wrong fit passed the geometric tests despite being in a different room.</p>
-<p>Before the scene check, each method could activate two wrong alignments in the shelving-only test. Across all positive and negative checks the earlier colour veto blocked <strong>0/40 wrong and 0/86 correct fits</strong>. A small change of viewpoint can still show the same repeating shelf.</p>
-<p><strong>A second view can repeat the same mistake.</strong> In two maze drives, we isolated every pair of successful fits checked by the same requester and tested them from a cold start. Of 122 pairs where both poses were wrong, 21 would have confirmed, including nine reusing one remote image. No mixed pair confirmed (0/1,469). These are possible failures, not their frequency during exchange. In a separate synthetic test, shifting only the reference room by 18 m leaves identical camera inputs. All policies confirmed incorrectly. A benchmark without negative rooms would miss this failure.</p>
-<p><strong>Measured.</strong> The discriminating second check used 344 checks instead of 406 for the hybrid and covered 61 instead of 62 eligible queries. No wrong confirmed loops in either arm. In the clean twin hold the only explanation was wrong, so there were no two rivals to distinguish. The colour veto removed false provisional displays (2/7 updates to 0/7) and rejected 2/32 wrong and 0/189 correct maze measurements. It is not a general alias detector. Recovery from an injected error remains untested.</p>
-<p>Compare highest score, a spatially diverse candidate, and the view most likely to distinguish rival transforms. Hold the candidate pool, verifier, number of hypotheses and confirmation rules fixed. Then test reversible confirmation as its own change. Otherwise we cannot tell whether the gain came from selection or from being more cautious.</p>
-<p>Include repeated furniture, true twin-room negatives, changed paint and signs, moved objects, opposite approaches and routes that never overlap. Separately inject the same wrong initial constraint into each recovery arm and measure time to withdrawal and time to a correct replacement. Keep those interventions out of discovery scores.</p>
-<p><strong>Decision.</strong> Seek fewer runs with a wrong confirmed alignment before or after a meeting, without simply refusing all alignments. Report correct coverage by deadline and time spent wrong. If disagreement cannot be observed, abstention is a valid outcome on negative runs.</p>
-</div></details>
-<details id="e3"><summary><b>E3</b> Do fewer requests actually save bytes? <span>H3 · simulated link</span></summary>
-<div class="detail-body">
-<p><strong>Annex follow-up · move the search to the archive.</strong> Instead of sending every summary from B to A, send the smaller stream of queries to B. B searches locally. A still checks the original RGB-D. The choice of where to search is independent of the scoring method.</p>
-<div class="exchange"><b>Rover A</b><div><span>Query descriptor for one new view</span><span>Two candidate IDs from B’s local index</span><span>Request only missing images</span><span>Return RGB-D for verification on A</span></div><b>Rover B</b></div>
-<figure class="comparison"><table>
-<caption>72 peer views · 500 kb/s · first correct pair and total wire bytes</caption>
-<thead><tr><th scope="col">Search method</th><th scope="col">Copy index</th><th scope="col">Search on B</th><th scope="col">MB, copy → on B</th></tr></thead>
-<tbody>
-<tr><th scope="row">Image</th><td>12.6 s</td><td>11.6 s</td><td>7.78 → 7.73</td></tr>
-<tr><th scope="row">Rerank 16</th><td>39.5 s</td><td>12.0 s</td><td>7.96 → 6.51</td></tr>
-<tr><th scope="row">Full graph</th><td>38.0 s</td><td>11.5 s</td><td>6.52 → 5.13</td></tr>
-<tr><th scope="row">Split 8 + 8</th><td>39.0 s</td><td>11.5 s</td><td>7.96 → 6.51</td></tr>
-</tbody></table>
-<figcaption>One-way revisit, 12 queries at two-second intervals. Total includes the entire queue, not just traffic to first success. Times measure delivery for a correct check, not compute, two-way consensus or time to a confirmed map.</figcaption></figure>
-<p>Top-two choices stayed identical in 8 libraries × 4 methods × 3 rates. At 100 kb/s the reranker on B reached 8/12 queries by 300 s, versus 5/12 copying the index and 10/12 when A already had it. Where to search depends on reuse. This follow-up was designed after observing the cost of copying. It uses full descriptors and a lossless simulated link, separately from the earlier maze protocol below.</p>
-<p><strong>Try a second local view before buying another image.</strong> After a successful fit, try the same remote image against up to two nearby, visually changed local views. Spend only unused checks from their original quota. Estimate each transform afresh. Count the first confirmation per requesting rover only if every contributing measurement is within 10 cm and 5° of truth.</p>
-<p>Three maze recordings × 80, 90, 100, 110 and 120 kb/s, 5 MB per replay. With compact summaries, at least one peer confirmed correctly in <strong>11 → 15 of 15</strong> cases; both did in <strong>2 → 9</strong>. No incorrect first confirmations here. The cost was 644 → 668 completed checks and 2,205 extra bytes in total, with 120 image deliveries in both arms. With whole-image summaries, one or more peers improved from 6 to 10 cases. The benefit is not specific to objects.</p>
-<p>Predicting depth overlap used 724 checks for the same 24 correct peer confirmations out of 30 as nearby views. Asking for an extra frame sometimes displaced other useful transfers (22/30). It did help in a synthetic studio with moved racks: 8 → 10 of 10 peers. The studio uses colour and gradient patches, not learned features. These correlated replays measure timely local decisions, not consensus or final map accuracy.</p>
-<p><strong>Measured.</strong> At 100 kb/s and two checks, immediate bulk requests found zero correct queries before the deadline. The compact graph uses eight observations and short projected descriptors. Under selective fetching and a 5 MB cap it covered 11/33 and 6/31, versus 9/33 and 0/31 for whole-image retrieval. One peer corroborated correctly on each drive, not both. The result is sensitive to link timing.</p>
-<p>Each run ended ten seconds after its final recorded receipt. Bytes include retransmission and partial packets, but exclude physical radio overhead. This is a fixed-verifier simulation, not real-time deployment. The following comparisons and transfer tests are the full protocol, not all completed.</p>
-<p>Replay two independent peers over the same transport traces. Compare exchanged whole-image descriptors plus requested evidence, the object protocol, and, where feasible, a label-and-distance graph baseline inspired by SGM-SLAM. Name approximations explicitly. The existing central backend is a quality reference, not a free communication baseline.</p>
-<p>Start with unrestricted, 1 Mb/s and 100 kb/s links plus outages and reconnection. Sweep one, two and five geometric checks per new keyframe. Charge backfill, retries and corroboration. Give every arm the same byte ceiling, deadline, drop trace and CPU class. Include cold start, dictionary updates, calibration, headers, requests, responses, constraints and retransmissions in both directions. Report storage and latency separately.</p>
-<p><strong>Decision.</strong> Compare success at equal bytes and bytes at matched success and error. Count failed runs at the same deadline. A smaller descriptor alone is not a win. Test three or more peers and physical radios before claiming scalability or deployment.</p>
-</div></details>
-<details id="e4"><summary><b>E4</b> Does a larger map help? <span>Gazebo Annex · measured</span></summary>
+</div>
+<a class="back-index" href="#ledger">All experiments</a></details>
+<details class="study" id="e4"><summary><b>E4</b><span><strong>Does archive size change the ranking?</strong><small>H1 · 72 Annex views</small></span><strong>11 to 12 / 12</strong><span>Top-two query hits after reranking. Two hits lost in the smaller 24-view bank. Not consistent across scales.</span></summary>
+
 <div class="detail-body">
 <p><strong>Repetition mattered more than size.</strong> In an 85 m corridor, B surveyed one reference room, eight rooms with similar shelving and eight with varied furniture. A revisited only the reference room from a different path. The 84 captures used the real local perception pipeline. These are controlled camera stops with ideal within-room motion, not navigation or SLAM trials.</p>
 <figure class="comparison"><table>
@@ -995,8 +1080,35 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <p>This synthetic studio uses colour and gradient patches, not tracked objects or learned embeddings. The Annex tested learned descriptors with fewer views. We still need more independent overlap sites, changing clutter and matched byte budgets.</p>
 <p>Develop on existing full-maze recordings, including asynchronous revisits. The historical twin rooms are known failures and therefore development data. Lock the protocol, then collect fresh drives in unseen layouts with changed clutter and overlap. Include ordinary layouts and negative controls. Finally repeat on physical rovers with an independently measured reference where available.</p>
 <p>Choose the number of independent drives from development variance and a minimum useful effect before collecting test results. Report paired per-drive differences, per-layout results and uncertainty intervals clustered by layout when there are enough independent layouts. More frames from one drive do not create more environments. Mark underpowered comparisons inconclusive.</p>
-</div></details>
 </div>
+<a class="back-index" href="#ledger">All experiments</a></details>
+<div class="topic" id="radio"><b>Communication</b><h3>What does another check cost?</h3></div>
+<details class="study" id="e3"><summary><b>E3</b><span><strong>Can a downloaded frame do more?</strong><small>H3 · simulated link</small></span><strong>2 to 9 / 15</strong><span>Both peers confirmed correctly with local rechecks. Same 120 bulk deliveries, 24 more checks. Three drives at five rates.</span></summary>
+
+<div class="detail-body">
+<p><strong>Annex follow-up · move the search to the archive.</strong> Instead of sending every summary from B to A, send the smaller stream of queries to B. B searches locally. A still checks the original RGB-D. The choice of where to search is independent of the scoring method.</p>
+<div class="exchange"><b>Rover A</b><div><span>Query descriptor for one new view</span><span>Two candidate IDs from B’s local index</span><span>Request only missing images</span><span>Return RGB-D for verification on A</span></div><b>Rover B</b></div>
+<figure class="comparison"><table>
+<caption>72 peer views · 500 kb/s · first correct pair and total wire bytes</caption>
+<thead><tr><th scope="col">Search method</th><th scope="col">Copy index</th><th scope="col">Search on B</th><th scope="col">MB, copy → on B</th></tr></thead>
+<tbody>
+<tr><th scope="row">Image</th><td>12.6 s</td><td>11.6 s</td><td>7.78 → 7.73</td></tr>
+<tr><th scope="row">Rerank 16</th><td>39.5 s</td><td>12.0 s</td><td>7.96 → 6.51</td></tr>
+<tr><th scope="row">Full graph</th><td>38.0 s</td><td>11.5 s</td><td>6.52 → 5.13</td></tr>
+<tr><th scope="row">Split 8 + 8</th><td>39.0 s</td><td>11.5 s</td><td>7.96 → 6.51</td></tr>
+</tbody></table>
+<figcaption>One-way revisit, 12 queries at two-second intervals. Total includes the entire queue, not just traffic to first success. Times measure delivery for a correct check, not compute, two-way consensus or time to a confirmed map.</figcaption></figure>
+<p>Top-two choices stayed identical in 8 libraries × 4 methods × 3 rates. At 100 kb/s the reranker on B reached 8/12 queries by 300 s, versus 5/12 copying the index and 10/12 when A already had it. Where to search depends on reuse. This follow-up was designed after observing the cost of copying. It uses full descriptors and a lossless simulated link, separately from the earlier maze protocol below.</p>
+<p><strong>Try a second local view before buying another image.</strong> After a successful fit, try the same remote image against up to two nearby, visually changed local views. Spend only unused checks from their original quota. Estimate each transform afresh. Count the first confirmation per requesting rover only if every contributing measurement is within 10 cm and 5° of truth.</p>
+<p>Three maze recordings × 80, 90, 100, 110 and 120 kb/s, 5 MB per replay. With compact summaries, at least one peer confirmed correctly in <strong>11 → 15 of 15</strong> cases; both did in <strong>2 → 9</strong>. No incorrect first confirmations here. The cost was 644 → 668 completed checks and 2,205 extra bytes in total, with 120 image deliveries in both arms. With whole-image summaries, one or more peers improved from 6 to 10 cases. The benefit is not specific to objects.</p>
+<p>Predicting depth overlap used 724 checks for the same 24 correct peer confirmations out of 30 as nearby views. Asking for an extra frame sometimes displaced other useful transfers (22/30). It did help in a synthetic studio with moved racks: 8 → 10 of 10 peers. The studio uses colour and gradient patches, not learned features. These correlated replays measure timely local decisions, not consensus or final map accuracy.</p>
+<p><strong>Measured.</strong> At 100 kb/s and two checks, immediate bulk requests found zero correct queries before the deadline. The compact graph uses eight observations and short projected descriptors. Under selective fetching and a 5 MB cap it covered 11/33 and 6/31, versus 9/33 and 0/31 for whole-image retrieval. One peer corroborated correctly on each drive, not both. The result is sensitive to link timing.</p>
+<p>Each run ended ten seconds after its final recorded receipt. Bytes include retransmission and partial packets, but exclude physical radio overhead. This is a fixed-verifier simulation, not real-time deployment. The following comparisons and transfer tests are the full protocol, not all completed.</p>
+<p>Replay two independent peers over the same transport traces. Compare exchanged whole-image descriptors plus requested evidence, the object protocol, and, where feasible, a label-and-distance graph baseline inspired by SGM-SLAM. Name approximations explicitly. The existing central backend is a quality reference, not a free communication baseline.</p>
+<p>Start with unrestricted, 1 Mb/s and 100 kb/s links plus outages and reconnection. Sweep one, two and five geometric checks per new keyframe. Charge backfill, retries and corroboration. Give every arm the same byte ceiling, deadline, drop trace and CPU class. Include cold start, dictionary updates, calibration, headers, requests, responses, constraints and retransmissions in both directions. Report storage and latency separately.</p>
+<p><strong>Decision.</strong> Compare success at equal bytes and bytes at matched success and error. Count failed runs at the same deadline. A smaller descriptor alone is not a win. Test three or more peers and physical radios before claiming scalability or deployment.</p>
+</div>
+<a class="back-index" href="#ledger">All experiments</a></details>
 <details id="metrics"><summary>Scorecard and replay rules <span>Study protocol</span></summary>
 <div class="detail-body">
 <p><strong>Freeze before testing.</strong> Record branch and commit, local diff, input digests, calibration, model versions, retained-frame list, seeds, clock and link traces, wall-time deadline, common byte cap, minimum meaningful gains and tolerated safety margins. Those last parameters are open, not fitted to held-out results.</p>
@@ -1029,11 +1141,15 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <h2>What would change our minds?</h2>
 <div class="split">
 <div>
-<p class="lead">Next decision: can the team reject a bad pose without rejecting the route?</p>
-<p>A loop cannot verify a bridge between two groups of rovers. Request another view that would distinguish the leading poses. Compare it with the fixed 50 cm encounter rule on a new continuous drive. Count lost correct meetings, false links, time and bytes.</p>
-<a class="btn primary" href="#uncertainty">Explore the new evidence</a>
+<p class="lead">Next decision: does the direct rule transfer to a different environment?</p>
+<p>Keep the E8 thresholds fixed. On new continuous drives, vary illumination, repeated objects and missing alternatives. Compare reuse with active and similarity-based requests under the same byte and time limits. Count false links before and after each new observation.</p>
+<a class="btn primary" href="#active">Explore the new evidence</a>
 </div>
 <div class="timeline">
+<article><small>15 Dec 2026 · <strong>v1.8</strong> · E8 / H5, H7 · Archived views</small>
+<h3>Compare rival places before spending another request</h3>
+<p>With the same DINO schedule and original nominal drift, the direct rule recovered 2,346 of 2,760 real contacts, 1,020 without a loop, and selected no wrong links. No further check helped. On extra draws it recovered 2,208, rising to 2,244 with either request policy.</p>
+<p>The active policy lost to similarity search with a fixed anchor. With a flexible anchor it won narrowly only in the limited-cache nominal test, concentrated on one pair. Keep the direct rule for transfer testing, not live use. <a href="#active">Read E8</a></p></article>
 <article><small>15 Dec 2026 · <strong>v1.7</strong> · E7 / H2, H4, H6 · Motion uncertainty</small>
 <h3>Keep the encounter check. Withhold the wider gate.</h3>
 <p>Same terminal. All comparable E6 checks reproduced. Combining a 50 cm camera loop with a veto across competing matches raised correct picks from 36 to 116 of 2,760 with zero errors on the original nominal draws. Fresh draws: 214 correct, zero wrong. A fixed cap tied propagated uncertainty on both for DINO.</p>
@@ -1256,7 +1372,8 @@ drawStudio(document.getElementById('studio'));
     $('prev').disabled = index===0;
     $('next').textContent = index===chapters.length-1?'Finish':'Next';
     $('counter').textContent = (index+1)+' / '+chapters.length+' · '+chapters[index].dataset.chapter;
-    if(target?.tagName==='DETAILS')target.open=true;
+    const panel=target?.closest('details');
+    if(panel)panel.open=true;
     (target||chapters[index]).scrollIntoView({block:'start'});
     track();
   }
@@ -1285,13 +1402,15 @@ drawStudio(document.getElementById('studio'));
     a.addEventListener('click',e=>{
       if(!deck.hidden || a.hash===location.hash){
         e.preventDefault();go(a.hash);
-      }else if($(a.hash.slice(1))?.tagName==='DETAILS')$(a.hash.slice(1)).open=true;
+      }else {
+        const panel=$(a.hash.slice(1))?.closest('details');
+        if(panel)panel.open=true;
+      }
     });
   }
   addEventListener('scroll',track,{passive:true});
   addEventListener('resize',track);
   addEventListener('hashchange',()=>go(location.hash));
-  if(location.hash)go(location.hash);else track();
   // Recorded aggregates only. MB and end time account for the full queue.
   const linkRows = {"2-100":[["Replicate all",37347413,124,0,0,1,0,2987.793],["No context",24097160,124,0,1,0,2,1928.273],["Dense pull",27082367,124,0,0,1,0,2167.089],["Split · RGB",26304366,124,0,0,1,0,2104.849],["Split · gray",9859163,124,0,0,1,0,789.233],["Gray · two total",9859163,124,0,0,1,0,789.233],["Gray · reciprocal",8909901,70,0,0,1,0,713.292]],
     "2-500":[["Replicate all",37347413,124,0,0,1,0,597.559],["No context",24097160,124,0,2,0,2,386.055],["Dense pull",27082367,124,0,0,1,0,433.818],["Split · RGB",26304294,124,0,0,1,0,421.369],["Split · gray",9859127,124,1,0,1,0,158.246],["Gray · two total",9859127,124,1,0,1,0,158.246],["Gray · reciprocal",8909901,70,1,0,1,0,143.058]],
@@ -1504,6 +1623,42 @@ drawStudio(document.getElementById('studio'));
   }
   motionInputs.forEach(el=>el.onchange=compareMotion);
   compareMotion();
+  const activeData = {"0/empty/image/cold":{"active":[0,0,0,0,5,5,2620168,5,0,0],"active_any":[0,0,0,0,5,5,2620168,5,0,0],"active_bundle":[0,0,0,0,5,5,2620168,20,0,0],"active_rgbd":[0,0,0,0,5,5,2620168,5,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":12,"passive":[0,0,0,0,5,5,2706021,5,0,0],"passive_any":[0,0,0,0,5,5,2706021,5,0,0],"passive_bundle":[0,0,0,0,5,5,2706021,20,0,0],"passive_rgbd":[0,0,0,0,5,5,2706021,5,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"0/empty/image/full":{"active":[0,0,0,0,1,0,0,1,0,0],"active_any":[0,0,0,0,1,0,0,1,0,0],"active_bundle":[0,0,0,0,1,0,0,2,0,0],"active_rgbd":[0,0,0,0,1,0,0,1,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,2,0,2,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":12,"passive":[0,0,0,0,1,0,0,1,0,0],"passive_any":[0,0,0,0,1,0,0,1,0,0],"passive_bundle":[0,0,0,0,1,0,0,2,0,0],"passive_rgbd":[0,0,0,0,1,0,0,1,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"0/empty/range/cold":{"active":[0,0,0,0,4,4,2030690,4,0,0],"active_any":[0,0,0,0,4,4,2030690,4,0,0],"active_bundle":[0,0,0,0,4,4,2030690,16,0,0],"active_rgbd":[0,0,0,0,4,4,2030690,4,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":12,"passive":[0,0,0,0,4,4,2127168,4,0,0],"passive_any":[0,0,0,0,4,4,2127168,4,0,0],"passive_bundle":[0,0,0,0,4,4,2127168,16,0,0],"passive_rgbd":[0,0,0,0,4,4,2127168,4,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"0/empty/range/full":{"active":[0,0,0,0,3,0,0,3,0,0],"active_any":[0,0,0,0,3,0,0,3,0,0],"active_bundle":[0,0,0,0,3,0,0,8,0,0],"active_rgbd":[0,0,0,0,3,0,0,3,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,5,0,5,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":12,"passive":[0,0,0,0,3,0,0,3,0,0],"passive_any":[0,0,0,0,3,0,0,3,0,0],"passive_bundle":[0,0,0,0,3,0,0,8,0,0],"passive_rgbd":[0,0,0,0,3,0,0,3,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"0/full/image/cold":{"active":[4,0,0,0,1,1,525578,1,0,0],"active_any":[4,0,0,0,1,1,525578,1,0,0],"active_bundle":[3,0,0,0,1,1,525578,4,0,0],"active_rgbd":[3,0,0,0,1,1,525578,1,0,0],"bridge":0,"dino":[3,0,0,0,0,0,0,0,0,0],"direct":[3,0,0,0,0,0,0,0,0,0],"k":6,"loop":[3,0,0,0,0,0,0,0,0,0],"n":6,"passive":[4,0,0,0,1,1,525578,1,0,0],"passive_any":[4,0,0,0,1,1,525578,1,0,0],"passive_bundle":[3,0,0,0,1,1,525578,4,0,0],"passive_rgbd":[3,0,0,0,1,1,525578,1,0,0],"reuse":[3,0,0,0,0,0,0,0,0,0]},"0/full/image/full":{"active":[6,0,0,0,0,0,0,0,0,0],"active_any":[6,0,0,0,0,0,0,0,0,0],"active_bundle":[6,0,0,0,0,0,0,0,0,0],"active_rgbd":[6,0,0,0,0,0,0,0,0,0],"bridge":0,"dino":[6,0,0,0,0,0,0,0,0,0],"direct":[6,0,0,0,0,0,0,0,0,0],"k":6,"loop":[6,0,0,0,0,0,0,0,0,0],"n":6,"passive":[6,0,0,0,0,0,0,0,0,0],"passive_any":[6,0,0,0,0,0,0,0,0,0],"passive_bundle":[6,0,0,0,0,0,0,0,0,0],"passive_rgbd":[6,0,0,0,0,0,0,0,0,0],"reuse":[6,0,0,0,0,0,0,0,0,0]},"0/full/range/cold":{"active":[1,0,0,0,1,1,515473,1,0,0],"active_any":[1,0,0,0,1,1,515473,1,0,0],"active_bundle":[1,0,0,0,1,1,515473,4,0,0],"active_rgbd":[0,0,0,0,1,1,515473,1,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":6,"loop":[0,0,0,0,0,0,0,0,0,0],"n":6,"passive":[1,0,0,0,1,1,515473,1,0,0],"passive_any":[1,0,0,0,1,1,515473,1,0,0],"passive_bundle":[1,0,0,0,1,1,515473,4,0,0],"passive_rgbd":[0,0,0,0,1,1,515473,1,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"0/full/range/full":{"active":[4,2,0,0,0,0,0,0,0,0],"active_any":[4,2,0,0,0,0,0,0,0,0],"active_bundle":[4,2,0,0,0,0,0,0,0,0],"active_rgbd":[4,2,0,0,0,0,0,0,0,0],"bridge":0,"dino":[4,2,0,0,0,0,0,0,0,0],"direct":[4,2,0,0,0,0,0,0,0,0],"k":6,"loop":[4,2,0,0,0,0,0,0,0,0],"n":6,"passive":[4,2,0,0,0,0,0,0,0,0],"passive_any":[4,2,0,0,0,0,0,0,0,0],"passive_bundle":[4,2,0,0,0,0,0,0,0,0],"passive_rgbd":[4,2,0,0,0,0,0,0,0,0],"reuse":[4,2,0,0,0,0,0,0,0,0]},"0/sparse/image/cold":{"active":[163,0,66,0,198,198,105372424,198,10,0],"active_any":[163,0,66,0,198,198,105372424,198,10,0],"active_bundle":[120,0,46,0,198,198,105372424,792,0,0],"active_rgbd":[86,0,26,0,198,198,105372424,198,10,0],"bridge":120,"dino":[45,0,0,0,0,0,0,0,0,0],"direct":[45,0,0,0,0,0,0,0,0,0],"k":276,"loop":[45,0,0,0,0,0,0,0,0,0],"n":444,"passive":[153,0,60,0,198,198,106689316,198,0,0],"passive_any":[153,0,60,0,198,198,106689316,198,0,0],"passive_bundle":[120,0,46,0,198,198,106689316,792,0,0],"passive_rgbd":[76,0,20,0,198,198,106689316,198,0,0],"reuse":[45,0,0,0,0,0,0,0,0,0]},"0/sparse/image/full":{"active":[276,0,120,0,4,0,0,4,0,0],"active_any":[276,0,120,0,4,0,0,4,0,0],"active_bundle":[276,0,120,0,4,0,0,8,0,0],"active_rgbd":[276,0,120,0,4,0,0,4,0,0],"bridge":120,"dino":[256,0,100,0,0,0,0,0,0,0],"direct":[256,48,100,28,0,0,0,0,0,0],"k":276,"loop":[156,0,0,0,0,0,0,0,0,0],"n":444,"passive":[276,0,120,0,4,0,0,4,0,0],"passive_any":[276,0,120,0,4,0,0,4,0,0],"passive_bundle":[276,0,120,0,4,0,0,8,0,0],"passive_rgbd":[276,0,120,0,4,0,0,4,0,0],"reuse":[276,0,120,0,0,0,0,0,0,0]},"0/sparse/range/cold":{"active":[66,0,32,0,132,132,67614608,132,10,0],"active_any":[66,0,32,0,132,132,67614608,132,10,0],"active_bundle":[66,0,32,0,132,132,67614608,528,0,0],"active_rgbd":[30,0,18,0,132,132,67614608,132,20,0],"bridge":120,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":276,"loop":[0,0,0,0,0,0,0,0,0,0],"n":444,"passive":[56,0,26,0,132,132,69705871,132,0,0],"passive_any":[56,0,26,0,132,132,69705871,132,0,0],"passive_bundle":[66,0,32,0,132,132,69705871,528,0,0],"passive_rgbd":[10,0,6,0,132,132,69705871,132,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"0/sparse/range/full":{"active":[208,120,100,52,28,0,0,28,0,0],"active_any":[208,120,100,52,28,0,0,28,0,0],"active_bundle":[208,120,100,52,28,0,0,84,0,0],"active_rgbd":[208,120,100,52,28,0,0,28,0,0],"bridge":120,"dino":[208,120,100,52,0,0,0,0,0,0],"direct":[188,158,80,70,0,0,0,0,0,0],"k":276,"loop":[144,120,36,52,0,0,0,0,0,0],"n":444,"passive":[208,120,100,52,28,0,0,28,0,0],"passive_any":[208,120,100,52,28,0,0,28,0,0],"passive_bundle":[208,120,100,52,28,0,0,84,0,0],"passive_rgbd":[208,120,100,52,28,0,0,28,0,0],"reuse":[208,120,100,52,0,0,0,0,0,0]},"1/empty/image/cold":{"active":[0,0,0,0,50,50,24880875,50,0,0],"active_any":[0,0,0,0,50,50,24880875,50,0,0],"active_bundle":[0,0,0,0,50,50,24880875,200,0,0],"active_rgbd":[0,0,0,0,50,50,24880875,50,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":120,"passive":[0,0,0,0,50,50,25700040,50,0,0],"passive_any":[0,0,0,0,50,50,25700040,50,0,0],"passive_bundle":[0,0,0,0,50,50,25700040,200,0,0],"passive_rgbd":[0,0,0,0,50,50,25700040,50,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"1/empty/image/full":{"active":[0,0,0,0,14,0,0,14,0,0],"active_any":[0,0,0,0,14,0,0,14,0,0],"active_bundle":[0,0,0,0,14,0,0,33,0,0],"active_rgbd":[0,0,0,0,14,0,0,14,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,22,0,22,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":120,"passive":[0,0,0,0,14,0,0,14,0,0],"passive_any":[0,0,0,0,14,0,0,14,0,0],"passive_bundle":[0,0,0,0,14,0,0,33,0,0],"passive_rgbd":[0,0,0,0,14,0,0,14,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"1/empty/range/cold":{"active":[0,0,0,0,41,41,20843839,41,0,0],"active_any":[0,0,0,0,41,41,20843839,41,0,0],"active_bundle":[0,0,0,0,41,41,20843839,164,0,0],"active_rgbd":[0,0,0,0,41,41,20843839,41,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":120,"passive":[0,0,0,0,41,41,21759712,41,0,0],"passive_any":[0,0,0,0,41,41,21759712,41,0,0],"passive_bundle":[0,0,0,0,41,41,21759712,164,0,0],"passive_rgbd":[0,0,0,0,41,41,21759712,41,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"1/empty/range/full":{"active":[0,0,0,0,31,9,4795146,31,0,0],"active_any":[0,0,0,0,31,9,4795146,31,0,0],"active_bundle":[0,0,0,0,31,9,4795146,92,0,0],"active_rgbd":[0,0,0,0,31,9,4795146,31,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,44,0,44,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":120,"passive":[0,0,0,0,31,9,4795146,31,0,0],"passive_any":[0,0,0,0,31,9,4795146,31,0,0],"passive_bundle":[0,0,0,0,31,9,4795146,92,0,0],"passive_rgbd":[0,0,0,0,31,9,4795146,31,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"1/full/image/cold":{"active":[15,0,0,0,29,29,15356922,29,0,1],"active_any":[17,0,0,0,29,29,15356922,29,0,0],"active_bundle":[14,0,0,0,29,29,15356922,116,0,0],"active_rgbd":[0,0,0,0,29,29,15356922,29,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":60,"loop":[0,0,0,0,0,0,0,0,0,0],"n":60,"passive":[16,0,0,0,29,29,15356922,29,0,0],"passive_any":[17,0,0,0,29,29,15356922,29,0,0],"passive_bundle":[14,0,0,0,29,29,15356922,116,0,0],"passive_rgbd":[0,0,0,0,29,29,15356922,29,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"1/full/image/full":{"active":[51,0,0,0,0,0,0,0,0,0],"active_any":[51,0,0,0,0,0,0,0,0,0],"active_bundle":[51,0,0,0,0,0,0,0,0,0],"active_rgbd":[51,0,0,0,0,0,0,0,0,0],"bridge":0,"dino":[44,0,0,0,0,0,0,0,0,0],"direct":[43,9,0,0,0,0,0,0,0,0],"k":60,"loop":[12,0,0,0,0,0,0,0,0,0],"n":60,"passive":[51,0,0,0,0,0,0,0,0,0],"passive_any":[51,0,0,0,0,0,0,0,0,0],"passive_bundle":[51,0,0,0,0,0,0,0,0,0],"passive_rgbd":[51,0,0,0,0,0,0,0,0,0],"reuse":[51,0,0,0,0,0,0,0,0,0]},"1/full/range/cold":{"active":[6,0,0,0,20,20,10035050,20,0,0],"active_any":[6,0,0,0,20,20,10035050,20,0,0],"active_bundle":[7,0,0,0,20,20,10035050,80,0,0],"active_rgbd":[0,0,0,0,20,20,10035050,20,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":60,"loop":[0,0,0,0,0,0,0,0,0,0],"n":60,"passive":[6,0,0,0,20,20,10035050,20,0,0],"passive_any":[6,0,0,0,20,20,10035050,20,0,0],"passive_bundle":[7,0,0,0,20,20,10035050,80,0,0],"passive_rgbd":[0,0,0,0,20,20,10035050,20,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"1/full/range/full":{"active":[48,4,0,0,3,0,0,3,0,0],"active_any":[48,4,0,0,3,0,0,3,0,0],"active_bundle":[49,4,0,0,3,0,0,8,1,0],"active_rgbd":[48,4,0,0,3,0,0,3,0,0],"bridge":0,"dino":[42,4,0,0,0,0,0,0,0,0],"direct":[38,16,0,0,0,0,0,0,0,0],"k":60,"loop":[15,4,0,0,0,0,0,0,0,0],"n":60,"passive":[48,4,0,0,3,0,0,3,0,0],"passive_any":[48,4,0,0,3,0,0,3,0,0],"passive_bundle":[48,4,0,0,3,0,0,9,0,0],"passive_rgbd":[48,4,0,0,3,0,0,3,0,0],"reuse":[48,4,0,0,0,0,0,0,0,0]},"1/sparse/image/cold":{"active":[710,0,312,0,2100,2100,1110379838,2100,20,46],"active_any":[792,0,346,0,2100,2100,1110379838,2100,20,0],"active_bundle":[684,0,304,0,2100,2100,1110379838,8400,10,10],"active_rgbd":[50,0,30,0,2100,2100,1110379838,2100,10,0],"bridge":1200,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":2760,"loop":[0,0,0,0,0,0,0,0,0,0],"n":4440,"passive":[736,0,320,0,2100,2100,1122603998,2100,0,0],"passive_any":[772,0,334,0,2100,2100,1122603998,2100,0,0],"passive_bundle":[684,0,304,0,2100,2100,1122603998,8400,0,0],"passive_rgbd":[40,0,24,0,2100,2100,1122603998,2100,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"1/sparse/image/full":{"active":[2346,0,1020,0,66,0,0,66,0,0],"active_any":[2346,0,1020,0,66,0,0,66,0,0],"active_bundle":[2346,0,1020,0,66,0,0,152,0,0],"active_rgbd":[2346,0,1020,0,66,0,0,66,0,0],"bridge":1200,"dino":[1950,0,840,0,0,0,0,0,0,0],"direct":[1881,839,812,328,0,0,0,0,0,0],"k":2760,"loop":[116,0,0,0,0,0,0,0,0,0],"n":4440,"passive":[2346,0,1020,0,66,0,0,66,0,0],"passive_any":[2346,0,1020,0,66,0,0,66,0,0],"passive_bundle":[2346,0,1020,0,66,0,0,152,0,0],"passive_rgbd":[2346,0,1020,0,66,0,0,66,0,0],"reuse":[2346,0,1020,0,0,0,0,0,0,0]},"1/sparse/range/cold":{"active":[396,0,192,0,1794,1794,908838378,1794,40,10],"active_any":[396,0,192,0,1794,1794,908838378,1794,40,10],"active_bundle":[442,0,212,0,1794,1794,908838378,7176,40,40],"active_rgbd":[113,0,67,0,1794,1794,908838378,1794,73,0],"bridge":1200,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":2760,"loop":[0,0,0,0,0,0,0,0,0,0],"n":4440,"passive":[366,0,174,0,1794,1794,931789178,1794,0,0],"passive_any":[366,0,174,0,1794,1794,931789178,1794,0,0],"passive_bundle":[442,0,212,0,1794,1794,931789178,7176,0,0],"passive_rgbd":[40,0,24,0,1794,1794,931789178,1794,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"1/sparse/range/full":{"active":[2312,144,1016,64,398,36,19180584,398,0,0],"active_any":[2312,144,1016,64,398,36,19180584,398,0,0],"active_bundle":[2358,144,1036,64,398,36,19180584,1128,46,0],"active_rgbd":[2312,144,1016,64,398,36,19180584,398,0,0],"bridge":1200,"dino":[1962,144,856,64,0,0,0,0,0,0],"direct":[1569,1571,670,666,0,0,0,0,0,0],"k":2760,"loop":[214,144,36,64,0,0,0,0,0,0],"n":4440,"passive":[2312,144,1016,64,398,36,19180584,398,0,0],"passive_any":[2312,144,1016,64,398,36,19180584,398,0,0],"passive_bundle":[2312,144,1016,64,398,36,19180584,1174,0,0],"passive_rgbd":[2312,144,1016,64,398,36,19180584,398,0,0],"reuse":[2312,144,1016,64,0,0,0,0,0,0]},"2/empty/image/cold":{"active":[0,0,0,0,46,46,23223294,46,0,0],"active_any":[0,0,0,0,46,46,23223294,46,0,0],"active_bundle":[0,0,0,0,46,46,23223294,184,0,0],"active_rgbd":[0,0,0,0,46,46,23223294,46,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":120,"passive":[0,0,0,0,46,46,23924364,46,0,0],"passive_any":[0,0,0,0,46,46,23924364,46,0,0],"passive_bundle":[0,0,0,0,46,46,23924364,184,0,0],"passive_rgbd":[0,0,0,0,46,46,23924364,46,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"2/empty/image/full":{"active":[0,0,0,0,19,0,0,19,0,0],"active_any":[0,0,0,0,19,0,0,19,0,0],"active_bundle":[0,0,0,0,19,0,0,48,0,0],"active_rgbd":[0,0,0,0,19,0,0,19,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,29,0,29,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":120,"passive":[0,0,0,0,19,0,0,19,0,0],"passive_any":[0,0,0,0,19,0,0,19,0,0],"passive_bundle":[0,0,0,0,19,0,0,48,0,0],"passive_rgbd":[0,0,0,0,19,0,0,19,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"2/empty/range/cold":{"active":[0,0,0,0,41,41,20990560,41,0,0],"active_any":[0,0,0,0,41,41,20990560,41,0,0],"active_bundle":[0,0,0,0,41,41,20990560,164,0,0],"active_rgbd":[0,0,0,0,41,41,20990560,41,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":120,"passive":[0,0,0,0,41,41,21759712,41,0,0],"passive_any":[0,0,0,0,41,41,21759712,41,0,0],"passive_bundle":[0,0,0,0,41,41,21759712,164,0,0],"passive_rgbd":[0,0,0,0,41,41,21759712,41,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"2/empty/range/full":{"active":[0,0,0,0,32,8,4262352,32,0,0],"active_any":[0,0,0,0,32,8,4262352,32,0,0],"active_bundle":[0,0,0,0,32,8,4262352,95,0,0],"active_rgbd":[0,0,0,0,32,8,4262352,32,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,35,0,35,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":120,"passive":[0,0,0,0,32,8,4262352,32,0,0],"passive_any":[0,0,0,0,32,8,4262352,32,0,0],"passive_bundle":[0,0,0,0,32,8,4262352,95,0,0],"passive_rgbd":[0,0,0,0,32,8,4262352,32,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"2/full/image/cold":{"active":[4,0,0,0,23,23,12186118,23,0,0],"active_any":[6,0,0,0,23,23,12186118,23,0,0],"active_bundle":[5,0,0,0,23,23,12186118,92,0,0],"active_rgbd":[0,0,0,0,23,23,12186118,23,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":60,"loop":[0,0,0,0,0,0,0,0,0,0],"n":60,"passive":[4,0,0,0,23,23,12186118,23,0,0],"passive_any":[6,0,0,0,23,23,12186118,23,0,0],"passive_bundle":[5,0,0,0,23,23,12186118,92,0,0],"passive_rgbd":[0,0,0,0,23,23,12186118,23,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"2/full/image/full":{"active":[34,0,0,0,4,0,0,4,1,0],"active_any":[34,0,0,0,4,0,0,4,0,0],"active_bundle":[33,0,0,0,4,0,0,11,0,0],"active_rgbd":[33,0,0,0,4,0,0,4,0,0],"bridge":0,"dino":[28,0,0,0,0,0,0,0,0,0],"direct":[22,18,0,0,0,0,0,0,0,0],"k":60,"loop":[3,0,0,0,0,0,0,0,0,0],"n":60,"passive":[33,0,0,0,4,0,0,4,0,0],"passive_any":[34,0,0,0,4,0,0,4,0,0],"passive_bundle":[33,0,0,0,4,0,0,12,0,0],"passive_rgbd":[33,0,0,0,4,0,0,4,0,0],"reuse":[32,0,0,0,0,0,0,0,0,0]},"2/full/range/cold":{"active":[1,0,0,0,20,20,9920119,20,0,0],"active_any":[1,0,0,0,20,20,9920119,20,0,0],"active_bundle":[2,0,0,0,20,20,9920119,80,0,0],"active_rgbd":[0,0,0,0,20,20,9920119,20,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":60,"loop":[0,0,0,0,0,0,0,0,0,0],"n":60,"passive":[1,0,0,0,20,20,10035050,20,0,0],"passive_any":[1,0,0,0,20,20,10035050,20,0,0],"passive_bundle":[2,0,0,0,20,20,10035050,80,0,0],"passive_rgbd":[0,0,0,0,20,20,10035050,20,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"2/full/range/full":{"active":[31,0,0,0,9,0,0,9,1,0],"active_any":[32,0,0,0,9,0,0,9,1,1],"active_bundle":[34,0,0,0,9,0,0,29,1,0],"active_rgbd":[31,0,0,0,9,0,0,9,1,0],"bridge":0,"dino":[25,0,0,0,0,0,0,0,0,0],"direct":[19,19,0,0,0,0,0,0,0,0],"k":60,"loop":[0,0,0,0,0,0,0,0,0,0],"n":60,"passive":[30,0,0,0,9,0,0,9,0,0],"passive_any":[32,0,0,0,9,0,0,9,0,0],"passive_bundle":[33,0,0,0,9,0,0,29,0,0],"passive_rgbd":[30,0,0,0,9,0,0,9,0,0],"reuse":[30,0,0,0,0,0,0,0,0,0]},"2/sparse/image/cold":{"active":[244,0,116,0,1872,1872,985920324,1872,0,0],"active_any":[316,0,144,0,1872,1872,985920324,1872,0,0],"active_bundle":[260,0,118,0,1872,1872,985920324,7488,0,0],"active_rgbd":[10,0,6,0,1872,1872,985920324,1872,0,0],"bridge":1200,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":2760,"loop":[0,0,0,0,0,0,0,0,0,0],"n":4440,"passive":[244,0,116,0,1872,1872,995537164,1872,0,0],"passive_any":[316,0,144,0,1872,1872,995537164,1872,0,0],"passive_bundle":[260,0,118,0,1872,1872,995537164,7488,0,0],"passive_rgbd":[10,0,6,0,1872,1872,995537164,1872,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"2/sparse/image/full":{"active":[1530,0,660,0,364,0,0,364,46,0],"active_any":[1530,0,660,0,364,0,0,364,0,0],"active_bundle":[1518,0,660,0,364,0,0,970,0,0],"active_rgbd":[1484,0,640,0,364,0,0,364,0,0],"bridge":1200,"dino":[1254,0,540,0,0,0,0,0,0,0],"direct":[1008,1234,438,476,0,0,0,0,0,0],"k":2760,"loop":[36,0,0,0,0,0,0,0,0,0],"n":4440,"passive":[1484,0,640,0,364,0,0,364,0,0],"passive_any":[1530,0,660,0,364,0,0,364,0,0],"passive_bundle":[1518,0,660,0,364,0,0,1016,0,0],"passive_rgbd":[1484,0,640,0,364,0,0,364,0,0],"reuse":[1438,0,620,0,0,0,0,0,0,0]},"2/sparse/range/cold":{"active":[86,0,44,0,1794,1794,907695818,1794,20,10],"active_any":[86,0,44,0,1794,1794,907695818,1794,20,10],"active_bundle":[122,0,58,0,1794,1794,907695818,7176,20,30],"active_rgbd":[30,0,18,0,1794,1794,907695818,1794,20,0],"bridge":1200,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":2760,"loop":[0,0,0,0,0,0,0,0,0,0],"n":4440,"passive":[76,0,38,0,1794,1794,931789178,1794,0,0],"passive_any":[76,0,38,0,1794,1794,931789178,1794,0,0],"passive_bundle":[132,0,64,0,1794,1794,931789178,7176,0,0],"passive_rgbd":[10,0,6,0,1794,1794,931789178,1794,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"2/sparse/range/full":{"active":[1446,0,632,0,742,42,22377348,742,46,0],"active_any":[1482,0,646,0,742,42,22377348,742,46,46],"active_bundle":[1574,0,686,0,742,42,22377348,2264,46,0],"active_rgbd":[1446,0,632,0,742,42,22377348,742,46,0],"bridge":1200,"dino":[1170,0,512,0,0,0,0,0,0,0],"direct":[894,1364,392,530,0,0,0,0,0,0],"k":2760,"loop":[0,0,0,0,0,0,0,0,0,0],"n":4440,"passive":[1400,0,612,0,742,42,22377348,742,0,0],"passive_any":[1482,0,646,0,742,42,22377348,742,0,0],"passive_bundle":[1528,0,666,0,742,42,22377348,2284,0,0],"passive_rgbd":[1400,0,612,0,742,42,22377348,742,0,0],"reuse":[1400,0,612,0,0,0,0,0,0,0]},"audit/empty/image/cold":{"active":[0,0,0,0,48,48,23955143,48,0,0],"active_any":[0,0,0,0,48,48,23955143,48,0,0],"active_bundle":[0,0,0,0,48,48,23955143,192,0,0],"active_rgbd":[0,0,0,0,48,48,23955143,48,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":120,"passive":[0,0,0,0,48,48,24812202,48,0,0],"passive_any":[0,0,0,0,48,48,24812202,48,0,0],"passive_bundle":[0,0,0,0,48,48,24812202,192,0,0],"passive_rgbd":[0,0,0,0,48,48,24812202,48,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"audit/empty/image/full":{"active":[0,0,0,0,18,0,0,18,0,0],"active_any":[0,0,0,0,18,0,0,18,0,0],"active_bundle":[0,0,0,0,18,0,0,43,0,0],"active_rgbd":[0,0,0,0,18,0,0,18,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,23,0,23,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":120,"passive":[0,0,0,0,18,0,0,18,0,0],"passive_any":[0,0,0,0,18,0,0,18,0,0],"passive_bundle":[0,0,0,0,18,0,0,43,0,0],"passive_rgbd":[0,0,0,0,18,0,0,18,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"audit/empty/range/cold":{"active":[0,0,0,0,40,40,20502528,40,0,0],"active_any":[0,0,0,0,40,40,20502528,40,0,0],"active_bundle":[0,0,0,0,40,40,20502528,160,0,0],"active_rgbd":[0,0,0,0,40,40,20502528,40,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":120,"passive":[0,0,0,0,40,40,21271680,40,0,0],"passive_any":[0,0,0,0,40,40,21271680,40,0,0],"passive_bundle":[0,0,0,0,40,40,21271680,160,0,0],"passive_rgbd":[0,0,0,0,40,40,21271680,40,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"audit/empty/range/full":{"active":[0,0,0,0,33,10,5327940,33,0,0],"active_any":[0,0,0,0,33,10,5327940,33,0,0],"active_bundle":[0,0,0,0,33,10,5327940,100,0,0],"active_rgbd":[0,0,0,0,33,10,5327940,33,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,42,0,42,0,0,0,0,0,0],"k":0,"loop":[0,0,0,0,0,0,0,0,0,0],"n":120,"passive":[0,0,0,0,33,10,5327940,33,0,0],"passive_any":[0,0,0,0,33,10,5327940,33,0,0],"passive_bundle":[0,0,0,0,33,10,5327940,100,0,0],"passive_rgbd":[0,0,0,0,33,10,5327940,33,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"audit/full/image/cold":{"active":[17,0,0,0,29,29,15329481,29,0,1],"active_any":[20,0,0,0,29,29,15329481,29,0,0],"active_bundle":[16,0,0,0,29,29,15329481,116,0,0],"active_rgbd":[5,0,0,0,29,29,15329481,29,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":60,"loop":[0,0,0,0,0,0,0,0,0,0],"n":60,"passive":[18,0,0,0,29,29,15329481,29,0,0],"passive_any":[20,0,0,0,29,29,15329481,29,0,0],"passive_bundle":[16,0,0,0,29,29,15329481,116,0,0],"passive_rgbd":[5,0,0,0,29,29,15329481,29,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"audit/full/image/full":{"active":[48,0,0,0,1,0,0,1,0,0],"active_any":[49,0,0,0,1,0,0,1,0,0],"active_bundle":[49,0,0,0,1,0,0,3,0,0],"active_rgbd":[48,0,0,0,1,0,0,1,0,0],"bridge":0,"dino":[43,0,0,0,0,0,0,0,0,0],"direct":[40,9,0,0,0,0,0,0,0,0],"k":60,"loop":[16,0,0,0,0,0,0,0,0,0],"n":60,"passive":[48,0,0,0,1,0,0,1,0,0],"passive_any":[49,0,0,0,1,0,0,1,0,0],"passive_bundle":[49,0,0,0,1,0,0,3,0,0],"passive_rgbd":[48,0,0,0,1,0,0,1,0,0],"reuse":[48,0,0,0,0,0,0,0,0,0]},"audit/full/range/cold":{"active":[7,0,0,0,20,20,10035050,20,0,0],"active_any":[7,0,0,0,20,20,10035050,20,0,0],"active_bundle":[7,0,0,0,20,20,10035050,80,0,0],"active_rgbd":[0,0,0,0,20,20,10035050,20,0,0],"bridge":0,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":60,"loop":[0,0,0,0,0,0,0,0,0,0],"n":60,"passive":[7,0,0,0,20,20,10035050,20,0,0],"passive_any":[7,0,0,0,20,20,10035050,20,0,0],"passive_bundle":[7,0,0,0,20,20,10035050,80,0,0],"passive_rgbd":[0,0,0,0,20,20,10035050,20,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"audit/full/range/full":{"active":[43,6,0,0,3,0,0,3,0,0],"active_any":[44,6,0,0,3,0,0,3,0,0],"active_bundle":[44,6,0,0,3,0,0,10,0,0],"active_rgbd":[43,6,0,0,3,0,0,3,0,0],"bridge":0,"dino":[38,6,0,0,0,0,0,0,0,0],"direct":[31,21,0,0,0,0,0,0,0,0],"k":60,"loop":[10,6,0,0,0,0,0,0,0,0],"n":60,"passive":[43,6,0,0,3,0,0,3,0,0],"passive_any":[44,6,0,0,3,0,0,3,0,0],"passive_bundle":[44,6,0,0,3,0,0,10,0,0],"passive_rgbd":[43,6,0,0,3,0,0,3,0,0],"reuse":[43,6,0,0,0,0,0,0,0,0]},"audit/sparse/image/cold":{"active":[752,0,322,0,2049,2049,1080536086,2049,10,46],"active_any":[880,0,376,0,2049,2049,1080536086,2049,10,0],"active_bundle":[746,0,326,0,2049,2049,1080536086,8196,0,0],"active_rgbd":[220,0,94,0,2049,2049,1080536086,2049,10,0],"bridge":1200,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":2760,"loop":[0,0,0,0,0,0,0,0,0,0],"n":4440,"passive":[788,0,336,0,2049,2049,1093669702,2049,0,0],"passive_any":[870,0,370,0,2049,2049,1093669702,2049,0,0],"passive_bundle":[746,0,326,0,2049,2049,1093669702,8196,0,0],"passive_rgbd":[210,0,88,0,2049,2049,1093669702,2049,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"audit/sparse/image/full":{"active":[2208,0,960,0,148,0,0,148,0,0],"active_any":[2244,0,974,0,148,0,0,148,0,0],"active_bundle":[2244,0,974,0,148,0,0,370,0,0],"active_rgbd":[2208,0,960,0,148,0,0,148,0,0],"bridge":1200,"dino":[1924,0,820,0,0,0,0,0,0,0],"direct":[1746,840,746,332,0,0,0,0,0,0],"k":2760,"loop":[214,0,0,0,0,0,0,0,0,0],"n":4440,"passive":[2208,0,960,0,148,0,0,148,0,0],"passive_any":[2244,0,974,0,148,0,0,148,0,0],"passive_bundle":[2244,0,974,0,148,0,0,370,0,0],"passive_rgbd":[2208,0,960,0,148,0,0,148,0,0],"reuse":[2208,0,960,0,0,0,0,0,0,0]},"audit/sparse/range/cold":{"active":[429,0,204,0,1780,1780,905358148,1780,57,20],"active_any":[429,0,204,0,1780,1780,905358148,1780,57,20],"active_bundle":[459,0,222,0,1780,1780,905358148,7120,47,0],"active_rgbd":[120,0,71,0,1780,1780,905358148,1780,90,0],"bridge":1200,"dino":[0,0,0,0,0,0,0,0,0,0],"direct":[0,0,0,0,0,0,0,0,0,0],"k":2760,"loop":[0,0,0,0,0,0,0,0,0,0],"n":4440,"passive":[392,0,182,0,1780,1780,924956730,1780,0,0],"passive_any":[392,0,182,0,1780,1780,924956730,1780,0,0],"passive_bundle":[412,0,194,0,1780,1780,924956730,7120,0,0],"passive_rgbd":[30,0,18,0,1780,1780,924956730,1780,0,0],"reuse":[0,0,0,0,0,0,0,0,0,0]},"audit/sparse/range/full":{"active":[2098,276,932,120,402,40,21311760,402,0,0],"active_any":[2134,276,946,120,402,40,21311760,402,0,0],"active_bundle":[2134,276,946,120,402,40,21311760,1244,0,0],"active_rgbd":[2098,276,932,120,402,40,21311760,402,0,0],"bridge":1200,"dino":[1868,276,832,120,0,0,0,0,0,0],"direct":[1398,1622,604,638,0,0,0,0,0,0],"k":2760,"loop":[218,276,60,120,0,0,0,0,0,0],"n":4440,"passive":[2098,276,932,120,402,40,21311760,402,0,0],"passive_any":[2134,276,946,120,402,40,21311760,402,0,0],"passive_bundle":[2134,276,946,120,402,40,21311760,1244,0,0],"passive_rgbd":[2098,276,932,120,402,40,21311760,402,0,0],"reuse":[2098,276,932,120,0,0,0,0,0,0]}};
+  const activeInputs = ['a-series','a-group','a-rank','a-cache'].map($);
+  function compareRequests(){
+    const fmt = n=>n.toLocaleString('en-US');
+    const data = activeData[activeInputs.map(el=>el.value).join('/')];
+    const {n,k,bridge,loop,reuse,passive_any:passive,active_any:active} = data;
+    const [right,wrong,bridged,absent,requests,downloads,bytes,checks,gained,lost] = active;
+    const arms = [
+      ['E7 · Loop required',loop],
+      ['Four captures · no rival test',data.direct],
+      ['Compare rivals · DINO',data.dino],
+      ['Compare rivals + colour',reuse],
+      ['Extra check · similarity',passive],
+      ['Extra check · active',active],
+    ];
+    const rate = (v,base)=>base ? (100*v/base).toFixed(1)+'%' : '—';
+    $('a-setting').textContent = fmt(n)+' pair decisions · '+fmt(k)+' true contacts including '+fmt(bridge)+' bridges · '+fmt(n-k)+' absent pairs';
+    $('a-summary').innerHTML = [
+      ['Active · correct / true', rate(right,k)],['Bridges recovered',bridge?fmt(bridged)+' / '+fmt(bridge):'—'],
+      ['Wrong picks',fmt(wrong)]
+    ].map(([label,value])=>'<div><span>'+label+'</span><strong>'+value+'</strong></div>').join('');
+    $('a-rows').innerHTML = arms.map(([label,[ok,bad,br]])=>
+      '<div class="a-row" role="row"><b role="rowheader" style="--rate:'+(k?rate(ok,k):'0%')+'">'+label+'</b>'+
+      [fmt(ok),bridge?fmt(br):'—',fmt(bad),fmt(n-ok-bad)].map(v=>'<span role="cell">'+v+'</span>').join('')+'</div>'
+    ).join('');
+    $('a-effect').textContent = (k?
+      'Active added '+fmt(right-reuse[0])+' correct picks over reuse alone. Against similarity: '+fmt(gained)+' gained, '+fmt(lost)+' lost. ':
+      'No true contacts. Any confirmation here would be false. ')+
+      (wrong?'Of '+fmt(wrong)+' errors, '+fmt(loop[1])+' were inherited from E7. '+fmt(absent)+' involved absent pairs.':'No wrong picks observed.');
+    const cost = v=>fmt(v[5])+' downloads ('+(v[6]/1e6).toFixed(1)+' MB)';
+    $('a-cost').textContent = 'Active: '+fmt(requests)+' requests, '+fmt(checks)+' extra checks, '+cost(active)+
+      '. Similarity: '+cost(passive)+'. Estimated extra image bytes across '+fmt(n/6)+' replays. Excludes summaries and transport overhead.';
+  }
+  activeInputs.forEach(el=>el.onchange=compareRequests);
+  compareRequests();
+  if(location.hash)go(location.hash);else track();
 })();
 </script>
 </body>

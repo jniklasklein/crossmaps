@@ -2,7 +2,7 @@
 
 [Private research plan](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site) · [Self-contained handout](dist/index.html)
 
-The offline and private hosted editions are v1.13 (15 Dec 2026).
+The offline and private hosted editions are v1.14 (15 Dec 2026).
 Send **only** `dist/index.html` to peers who
 do not have access. Double-click the file in a modern browser. It needs no
 server, fonts, telemetry, external assets or packages. Following a reference
@@ -10,8 +10,8 @@ requires connectivity. **Present** uses seven chapters; navigate with Previous,
 Next or the left/right keys, and Esc to exit. Open a protocol directly with
 `#e0`, `#e1`, `#e2`, `#e3`, `#e4`, [`#e5`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e5), [`#e6`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e6), [`#e7`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e7), [`#e8`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e8), [`#e9`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e9), [`#e10`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e10), [`#e11`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e11), [`#e12`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e12) or [`#e13`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e13); see `#metrics` for definitions. Use `#architecture` for the
 system, `#match-flow` for the illustrated walkthrough, `#boundaries` for numerical gates,
-`#field-guide` for illustrated definitions, `#tracker` for contributions, `#ledger` for E0–E13 by question,
-`#sparse-lab` for the original replay, `#uncertainty` for E7, `#active` for E8’s bridge and request comparisons, `#playground` for E9’s outdoor stereo replay and `#transfer` for E10’s Aria and Kimera-Multi tests. Jump to `#fallback` for E11’s single-place triangle evidence or `#duo` for E12’s two-agent caches, Kimera-Multi and literature comparison. Use `#submaps` for E13’s multi-view gallery, street alignment and repeated-place controls.
+`#field-guide` for illustrated definitions, `#tracker` for contributions, `#ledger` for E0–E14 by question,
+`#sparse-lab` for the original replay, `#uncertainty` for E7, `#active` for E8’s bridge and request comparisons, `#playground` for E9’s outdoor stereo replay and `#transfer` for E10’s Aria and Kimera-Multi tests. Jump to `#fallback` for E11’s single-place triangle evidence or `#duo` for E12’s two-agent caches, Kimera-Multi and literature comparison. Use `#submaps` for E13’s multi-view gallery, street alignment and repeated-place controls. Open `#dense` for E14’s surface refinement, moving twins and mount sensitivity.
 Offline snapshots never update
 themselves.
 
@@ -29,7 +29,8 @@ This branch starts at `c574c0b`. The first [paired development replays](../../si
 [AriaMultiagent and the ROMAN subset](../../simulation/gazebo/baselines/object-guided-transfer-20261215/README.md)
 [single-place confirmations and negative controls](../../simulation/gazebo/baselines/object-guided-fallback-20261215/README.md)
 [two-agent verification and cache controls](../../simulation/gazebo/baselines/object-guided-duo-20261215/README.md)
-and [multi-view object submaps](../../simulation/gazebo/baselines/object-guided-submaps-20261215/README.md)
+[multi-view object submaps](../../simulation/gazebo/baselines/object-guided-submaps-20261215/README.md)
+and [dense refinement](../../simulation/gazebo/baselines/object-guided-dense-20261215/README.md)
 use the 15 Dec 2026 working tree, including local changes. Keep the actual baseline,
 inputs, configuration and scorer frozen per experiment. Historical numbers are traceable to reports
 named under Motivation; the interactive object IDs and scores are invented.
@@ -49,7 +50,7 @@ No simulator truth may determine an online ranking.
    > What this supports / does not support · decision and next falsifying test
 
 3. For E6, E7 and E8 data, follow the corresponding baseline READMEs to verify or regenerate the
-   aggregate in `app.js`. E9 tables are in `page.html`; use the recorded `compare.json`, `summary.json` and score files in its baseline. E10 uses the `adapter.json`, `replay.json` and `score.json` per scene. For E11 run `python simulation/gazebo/probes/summarize_challenge.py simulation/gazebo/baselines/object-guided-fallback-20261215` and check its summary against the E11 tables. For E12 run `python simulation/gazebo/probes/summarize_duo.py simulation/gazebo/baselines/object-guided-duo-20261215` and check `tracking.json` and `roman.json` alongside it. For E13 run `python simulation/gazebo/probes/summarize_mv.py simulation/gazebo/baselines/object-guided-submaps-20261215` and compare `auto`, `terminal-adaptive` and `roman-dense` against the page. Keep camera fits separate from confirmed links. From the repository root run `node docs/object-guided-alignment/build.mjs`.
+   aggregate in `app.js`. E9 tables are in `page.html`; use the recorded `compare.json`, `summary.json` and score files in its baseline. E10 uses the `adapter.json`, `replay.json` and `score.json` per scene. For E11 run `python simulation/gazebo/probes/summarize_challenge.py simulation/gazebo/baselines/object-guided-fallback-20261215` and check its summary against the E11 tables. For E12 run `python simulation/gazebo/probes/summarize_duo.py simulation/gazebo/baselines/object-guided-duo-20261215` and check `tracking.json` and `roman.json` alongside it. For E13 run `python simulation/gazebo/probes/summarize_mv.py simulation/gazebo/baselines/object-guided-submaps-20261215` and compare `auto`, `terminal-adaptive` and `roman-dense` against the page. For E14 run `python simulation/gazebo/probes/summarize_dense.py simulation/gazebo/baselines/object-guided-dense-20261215`. Compare the E14 tables with the summary and `planes.json`, keeping the inferred-mount sensitivity separate. Keep camera fits separate from confirmed links. From the repository root run `node docs/object-guided-alignment/build.mjs`.
    Inspect the updated handout, chapter links, demo cases and the experiment
    disclosures. Check that the generated file matches a second build. Commit
    both source and output. No build dependencies other than Node are required.

@@ -20,14 +20,14 @@
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow"><i></i> Research plan <span class="revision">v1.4</span></div>
+<div class="eyebrow"><i></i> Research plan <span class="revision">v1.5</span></div>
 <h1>Object-guided<br><em>map alignment</em></h1>
-<p>Can two robots use the objects they remember to find a shared place faster, with less data and fewer false matches?</p>
+<p>Can a team of robots use the objects around a match to recognize the wrong place before merging maps, without exchanging entire maps?</p>
 <div class="actions">
 <a href="#question" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Read the plan</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#architecture">Architecture</a> · <a href="#boundaries">Decision rules</a> · <a href="#e2">Room tests</a> · <a href="#e4">Scale tests</a></small>
+<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#e5">Four-rover terminal</a> · <a href="#architecture">Architecture</a> · <a href="#boundaries">Decision rules</a> · <a href="#e2">Room tests</a></small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
 <figcaption>Concept illustration · Two viewpoints, three shared landmarks</figcaption></figure>
@@ -96,7 +96,7 @@
 <div class="station"><b>History</b><strong>Check the surroundings</strong>Use earlier nearby views. Separately test whether two viewpoints saw a surface where the other rover saw through it.</div>
 <div class="station end"><b>Decision</b><strong>Withhold or continue</strong>A conflict can stop this fit. Otherwise the usual second-view test still applies.</div>
 </div>
-<p>This is a small graph constructed from observed parts, not the final shared graph. Requiring shared IDs here would assume the alignment we are testing. See <a href="#e2">the comparisons</a>.</p>
+<p>This is a small graph constructed from observed parts, not the final shared graph. Requiring shared IDs here would assume the alignment we are testing. <strong>No contradiction is not evidence of identity.</strong> The test needs observable differences and a local map that actually contains the observations. See <a href="#e2">the room comparisons</a> and <a href="#e5">the terminal transfer</a>.</p>
 </figure>
 <h3>Retrieval decides order, not identity</h3>
 <dl>
@@ -165,8 +165,8 @@
 <p class="lead">If two alignments explain the same shelf, another close-up of the shelf may settle nothing. A view through the doorway might show a different arrangement of objects under each explanation.</p>
 <div class="claims">
 <article><b>H1 · Discovery</b><h3>Memory vs a single image</h3><p>Keeping several views per local track should recover useful pairs across viewpoint changes, even with imperfect IDs.</p><a href="#e1">Test against segment votes</a></article>
-<article><b>H2 · Ambiguity</b><h3>Test the surroundings</h3><p>Does a plausible shelf match survive its neighbours? Check what the alignment predicts about nearby objects and free space before accepting it.</p><a href="#e2">See the room tests</a></article>
-<article><b>H3 · Communication</b><h3>Request less evidence</h3><p>Sending small updates first may save bytes. Frequent track changes or large descriptors could erase the savings.</p><a href="#e3">Test on restricted links</a></article>
+<article><b>H2 · Ambiguity</b><h3>Challenge the match</h3><p>Our central proposal: test the objects and free space a pose predicts before sharing IDs. Count prevented mistakes and lost correct matches separately, including places where nothing distinguishes two alternatives.</p><a href="#e2">See the room tests</a></article>
+<article><b>H3 · Communication</b><h3>Keep the dense map local</h3><p>Can each rover test the other’s sparse predictions against its own dense observations? Count bytes, missed deadlines and wrong first links as the team grows.</p><a href="#e5">Compare two to four rovers</a></article>
 </div>
 <details><summary>How to test a rival explanation <span>Design proposal</span></summary>
 <div class="detail-body">
@@ -177,8 +177,9 @@
 </div></section>
 <section id="protocol" data-chapter="Experiments" class="tint"><div class="wrap">
 <div class="eyebrow"><i></i> Experiment plan</div>
-<h2>First, locate the bottleneck</h2>
-<p class="lead">Two views of the same shelf design can agree on the wrong room. In two Gazebo surveys, checking the arrangement and appearance of surrounding parts stopped every such false confirmation in replay. In sparse corridors, earlier depth views supplied evidence that objects alone missed.</p>
+<h2>What can the surroundings prove?</h2>
+<p class="lead">The same scene check that stopped all wrong confirmations in the Annex missed lookalike ticket counters in a much larger terminal. There, testing the surroundings and comparing estimates through other rovers worked better together than either alone.</p>
+<p><a href="#e5">Explore the four-rover transfer and radio costs</a> · One survey, offline decisions. The live coordinator has not changed.</p>
 <p>Read the <a href="#e4">paired search results</a>, <a href="#e2">room tests</a> and <a href="#e3">archive-side search experiment</a>. These are offline experiments, not live performance guarantees.</p>
 <div class="claims">
 <article><b>H1 · Correct queries</b><h3>61 → 62 of 64</h3><p>Existing scheduler vs hybrid, two checks per capture. No earlier confirmation. Resetting track IDs every frame left graph top-two recall unchanged.</p></article>
@@ -186,6 +187,97 @@
 <article><b>H3 · Limited link</b><h3>2 → 9 of 15</h3><p>Both peers independently confirmed correctly with compact summaries: selective requests alone vs local rechecks. Three recordings at five rates each. No additional image deliveries in total.</p></article>
 </div>
 <div class="tests">
+<details id="e5"><summary><b>E5</b> Can four rovers tell lookalike places apart? <span>Terminal · measured</span></summary>
+<div class="detail-body">
+<p class="lead">A ticket counter can line up perfectly with a copy across the hall. Which evidence would let us reject that match, and how much of it needs to travel?</p>
+<figure class="pipeline">
+<figcaption><strong>Transfer Hall · 132 × 60 m</strong>Gazebo · 24 sites · 120 RGB-D captures</figcaption>
+<div class="hall" role="group" aria-label="Survey sites, north at top. Letters indicate visiting rovers.">
+<div class="twinsite" data-visitors="A"><b>A *</b><span>Ticket</span></div>
+<div class="solo" data-visitors="B"><b>B</b><span>Ticket</span></div>
+<div class="solo" data-visitors="A"><b>A</b><span>Ticket</span></div>
+<div class="twinsite" data-visitors="C"><b>C *</b><span>Ticket</span></div>
+<div class="solo" data-visitors="B"><b>B</b><span>Ticket</span></div>
+<div class="solo" data-visitors="D"><b>D</b><span>Ticket</span></div>
+<div class="solo" data-visitors="C"><b>C</b><span>Carousel</span></div>
+<div class="solo" data-visitors="B"><b>B</b><span>Lounge</span></div>
+<div class="meeting" data-visitors="AD"><b>AD</b><span>Lounge</span></div>
+<div class="solo" data-visitors="C"><b>C</b><span>Carousel</span></div>
+<div class="solo" data-visitors="B"><b>B</b><span>Lounge</span></div>
+<div class="meeting" data-visitors="CD"><b>CD</b><span>Café</span></div>
+<div class="solo" data-visitors="A"><b>A</b><span>Parcel</span></div>
+<div class="meeting" data-visitors="AC"><b>AC</b><span>Carousel</span></div>
+<div class="solo" data-visitors="A"><b>A</b><span>Kiosk</span></div>
+<div class="solo" data-visitors="C"><b>C</b><span>Parcel</span></div>
+<div class="meeting" data-visitors="BD"><b>BD</b><span>Parcel</span></div>
+<div class="solo" data-visitors="D"><b>D</b><span>Kiosk</span></div>
+<div class="meeting" data-visitors="AB"><b>AB</b><span>Ticket</span></div>
+<div class="solo" data-visitors="D"><b>D</b><span>Café</span></div>
+<div class="solo" data-visitors="A"><b>A</b><span>Café</span></div>
+<div class="meeting" data-visitors="BC"><b>BC</b><span>Kiosk</span></div>
+<div class="solo" data-visitors="B"><b>B</b><span>Café</span></div>
+<div class="solo" data-visitors="D"><b>D</b><span>Café</span></div>
+</div>
+<p><strong>Blue pairs</strong> visited the same site at different times. <strong>Amber stars</strong> mark identical ticket islands 66 m apart. Letters show the visitors, not alignment outcomes. Each rover started at a different ticket island. No numbers or labels were rendered for the matcher.</p>
+</figure>
+<p>Each pair shared one site. Four poses per visit made 32, 32, 28 and 28 frames. We replayed nested teams with the same observations. These were surveyed camera stops with ideal local motion, not independent drives. We ranked earlier images by whole-view DINO and checked the best two per peer. The <a href="#boundaries">RGB-D, scene, depth and two-view rules</a> stayed fixed. Only the scorer used Gazebo camera truth (≤10 cm and ≤5°).</p>
+<h3>A missing map is not an empty room</h3>
+<p>The default 20 m square map contained only the first 16 camera positions. Masks kept arriving, but the next 104 views exported no eligible parts. Expanding only the local grid to 320 m restored graph nodes in <strong>120/120 views</strong>, up from 16. The same images, descriptors, shortlists and geometric fits let us isolate the effect of this coverage change. It was a corrective replay on the same survey, not a second building.</p>
+<figure class="comparison" tabindex="0" aria-label="Scroll to compare alignment evidence">
+<table><caption>Four rovers · correct / wrong counts</caption>
+<thead><tr><th scope="col">Treatment</th><th scope="col">Fits</th><th scope="col">Two-fit combinations</th><th scope="col">First decisions</th><th scope="col">No decision</th></tr></thead>
+<tbody>
+<tr><th scope="row">Geometry only</th><td>73 / 409</td><td>407 / 788</td><td>0 / 12</td><td>0</td></tr>
+<tr><th scope="row">Scene + depth · 20 m</th><td>73 / 313</td><td>407 / 600</td><td>2 / 10</td><td>0</td></tr>
+<tr><th scope="row">Depth only · 320 m</th><td>73 / 360</td><td>407 / 684</td><td>0 / 12</td><td>0</td></tr>
+<tr><th scope="row">Scene only · 320 m</th><td>73 / 111</td><td>407 / 114</td><td>2 / 6</td><td>4</td></tr>
+<tr><th scope="row">Scene + depth · 320 m</th><td>73 / 104</td><td>407 / 109</td><td>2 / 6</td><td>4</td></tr>
+</tbody></table><figcaption>Fits: all 5,392 cross-rover checks. Combinations: two successful fits tried in isolation, heavily overlapping. First decisions: 696 shortlisted checks, in receipt order, one outcome per direction. Six directions had an earlier visit at the same site. These are different denominators.</figcaption>
+</figure>
+<p><strong>The failure moved.</strong> The shortlist covered all six meetings. But every remaining wrong first link involved ticket islands. A local fit and its surroundings can agree on the wrong island. Earlier object views added no veto beyond the pair test here; depth added five more rejections of wrong combinations.</p>
+<h3>Can other rovers challenge the first answer?</h3>
+<p>Keep competing alignments instead of locking in the first. A <strong>certificate</strong> here is one pair of corroborating geometric fits, with the implied transform and the IDs of its four source observations. Many certificates may describe the same meeting. Check a direct transform against the path through a third rover (18 cm, 7° at all three origins).</p>
+<figure class="pipeline">
+<figcaption><strong>One set of six links</strong>Exploratory · end-of-survey check</figcaption>
+<div class="joint">
+<svg viewBox="0 0 300 185" role="img" aria-label="Four rover nodes A, B, C and D linked in all six pairs. The triangles ABC and ABD must use the exact same AB estimate.">
+<path d="M66 42H234L66 143Z" fill="#dbe7fd"/><path d="M66 42H234V143Z" fill="#faaf56" opacity=".38"/>
+<path d="M66 42V143H234V42L66 143M66 42L234 143" stroke="#647794" stroke-width="3" fill="none"/>
+<path d="M66 42H234" stroke="#2950c8" stroke-width="7"/>
+<g fill="#183362"><circle cx="66" cy="42" r="20"/><circle cx="234" cy="42" r="20"/><circle cx="66" cy="143" r="20"/><circle cx="234" cy="143" r="20"/></g>
+<g fill="white" text-anchor="middle" font-weight="650" font-size="16"><text x="66" y="48">A</text><text x="234" y="48">B</text><text x="66" y="149">C</text><text x="234" y="149">D</text></g>
+</svg>
+<p>Suppose A and B have two plausible alignments. C supports one; D supports the other. Counting two votes would hide the disagreement. Require the <strong>same A–B estimate</strong> in both triangles, and repeat that test for every edge. Also require a rover’s views for different partners to be at least 4 m apart.</p>
+</div></figure>
+<p>With the larger grid and two nominations per peer, the three-rover subset went from <strong>69 correct / 26 wrong</strong> certificates to <strong>69 / 0</strong> with triangle support. Four rovers started at 137 / 45. Support through <em>either</em> other rover gave 137 / 38; requiring <em>both</em> gave <strong>137 / 0</strong>. One joint solution across all six links kept 134 / 0. All six links retained support, not 134 different places.</p>
+<p>The distinction mattered most in the original limited map: support through both others still left 239 wrong certificates. Joint agreement left 142, disjoint frames left 43 and requiring spatially separate meetings left zero. Separation alone left all 332 wrong ones. These extra rules were explored after seeing the failure. A team meeting in just one shared room may fail the separation test entirely.</p>
+<p><strong>Does the scene graph actually help?</strong> Keep the same DINO shortlist and require a supporting triangle through each of the other two rovers. All treatments kept 137 correct certificates. Without a local veto, 413 wrong certificates still passed; with depth only, 321; with the part graph alone or combined with depth, <strong>zero</strong>. In contrast, the stricter joint check with separate meetings reached 134 / 0 even without the graph. The evidence supports testing local contradictions where a complete, spatially diverse team is unavailable. It does not show that semantic labels are necessary.</p>
+<h3>How much crosses the link?</h3>
+<figure class="pipeline">
+<figcaption><strong>Where the computation runs</strong>Simulated peer exchange · no central scene database</figcaption>
+<div class="flow gates">
+<div class="station"><b>Requester</b><strong>Send one descriptor</strong>Ask each peer to search its own earlier camera views.</div>
+<div class="station"><b>Peer</b><strong>Return two choices</strong>Send the requested images only once per receiver. Geometry can use grayscale and depth.</div>
+<div class="station"><b>Both owners</b><strong>Check predictions</strong>After a fit, exchange sparse coloured parts, depth samples and poses. Check against dense images locally.</div>
+<div class="station end"><b>Requester</b><strong>Decide locally</strong>Veto contradictions. Otherwise wait for the usual second view. A reply is not team consensus.</div>
+</div>
+<p>The link replay charges unicast requests, replies, cache misses and reports on one shared queue. Captures arrive every 2 s per rover, staggered by 0.5 s. This models serialization, not packet loss, propagation or compute time.</p>
+</figure>
+<div class="wire-controls">
+<label for="fleet">Rovers <select id="fleet"><option value="2">A + B</option><option value="3">A + B + C</option><option value="4" selected>A + B + C + D</option></select></label>
+<label for="airtime">Shared rate <select id="airtime"><option value="100">100 kb/s</option><option value="500">500 kb/s</option><option value="1000">1 Mb/s</option><option value="5000" selected>5 Mb/s</option></select></label>
+</div>
+<figure class="comparison wire-results" tabindex="0" aria-label="Scroll to compare simulated network policies">
+<table><caption id="wire-title" aria-live="polite">First local confirmations by delivery time</caption>
+<thead><tr><th scope="col">Exchange</th><th scope="col">MB sent</th><th scope="col">Checks</th><th scope="col">At 120 s</th><th scope="col">After delivery</th><th scope="col">End (s)</th></tr></thead>
+<tbody id="wire-body"></tbody></table>
+<figcaption>Confirmation columns show <strong>correct / wrong</strong> first decisions per direction, not a fraction. Missing decisions count toward neither. End = last byte delivered, including reports. Counts exclude the separate six-link experiment. Changing delivery order can change which fit wins first.</figcaption>
+</figure>
+<p><strong>What saved bytes?</strong> With the large map, full-colour split verification actually cost slightly more than dense pull. Sending grayscale and depth for geometry instead of full RGB-D cut the split total by 62% at 5 Mb/s. All 696 geometry checks and 482 compact context decisions reproduced. Restricting requests to reciprocal top-two choices kept all 24 queries with a correct fit, but only 32 of 45 correct fits. The two-total limit applies across all peers; reciprocal requests also require a reverse top-two match.</p>
+<p><strong>What if we exchange competing poses too?</strong> Add the four camera positions to each certificate and send a copy to each teammate (248 bytes per copy including framing). With reciprocal requests, all four had enough information for a joint, spatially separated solution by <strong>54.0 s at 5 Mb/s</strong> using 32.90 MB over the whole run. The same schedule needed <strong>257.9 s at 1 Mb/s</strong>. It retained 67 correct and zero wrong certificates, versus 134 and zero without the reciprocal cap. No schedule reached this point by 120 s at 1 Mb/s or below.</p>
+<p><strong>Limits.</strong> These are overlapping hypotheses on one deliberately dense meeting graph. We tested whether the evidence is available, not online agreement, final map error or a scalable consensus protocol. A missing pair breaks a complete six-link test. Next: test smaller independent cycles, missing links, ordinary motion errors and a new layout with these rules frozen.</p>
+<small>Evidence · 15 Dec 2026 · <code>object-guided-terminal-20261215/</code> · original and extended map reports. All link results above use the extended map unless noted.</small>
+</div></details>
 <details id="e0"><summary><b>E0</b> Where do valid pairs get lost? <span>Measured · replay</span></summary>
 <div class="detail-body">
 <p><strong>Measured.</strong> 207 retained queries: 2 had no peer yet; 120 had low measured overlap and no hit; 21 had at least 25% depth support in both directions but no correct verification; 64 had an earlier correct match. Of 5,376 pairs, 221 passed and 189 met both pose tolerances. Complete camera truth on both drives. The visibility proxy is not proof of no overlap.</p>
@@ -313,11 +405,15 @@
 <h2>What would change our minds?</h2>
 <div class="split">
 <div>
-<p class="lead">Next decision: how much context must cross the radio?</p>
-<p>Keep the live scheduler unchanged. First test on a new building and log which good alignments would be delayed. Compare checking one pair, fetching nearby views on demand and exchanging compact depth summaries. Charge every byte and count missed deadlines.</p>
+<p class="lead">Next decision: when can a team trust a partial set of links?</p>
+<p>Freeze the terminal rules. Remove one meeting at a time, add local drift and compare against a geometry-only verifier on the same shortlist. Keep alternatives reversible and log when a team would actually commit or defer. Count computation and lost packets before considering deployment.</p>
 <a class="btn primary" href="#e2">Review the room tests</a>
 </div>
 <div class="timeline">
+<article><small>15 Dec 2026 · <strong>v1.5</strong> · E5 / H2–H3 · Four-rover transfer</small>
+<h3>Challenge local matches with evidence from other rovers</h3>
+<p>One new terminal survey, 120 views. The local map ran out of coverage; the larger-grid replay held the sensors, nominations and verifier fixed. Joint scene and depth checks kept all 407 correct two-fit combinations, yet six of the first decisions were wrong. Subsequent cross-rover checks were exploratory. Strict joint agreement also worked without a scene test when meetings were spatially separate.</p>
+<p>Grayscale geometry saved traffic; sparse context alone did not. No common six-link solution by 120 s at ≤1 Mb/s. <a href="#e5">Measurements and controls</a> · <code>simulation/gazebo/baselines/object-guided-terminal-20261215/</code>.</p></article>
 <article><small>15 Dec 2026 · <strong>v1.4</strong> · E2 / H2 · Scene consistency</small>
 <h3>Challenge the fit before confirming the room</h3>
 <p>After RGB-D, check separated parts for contradictions and earlier views for free space. In two Annex surveys, the scene test alone stopped 48 possible false confirmations. In five maze recordings the combination stopped 48 wrong two-fit combinations and kept all 5,938 correct ones. Three drives informed the rules. A sparse-view waiting policy lost a correct match on further testing.</p>

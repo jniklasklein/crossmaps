@@ -1,0 +1,5294 @@
+{
+  "scope": "Bound full-image requests per rover, not per peer. Frozen guards.\n\nA 10-second bucket of local queries closes at its time boundary, after\nall shortlist replies for its own queries arrive. Only local pictures and\nearlier peer nominations enter bids. Context always respects original\nreceipt, not the later delivery time. No world poses or geometric outcomes\nare used in bidding. Shared-wire FIFO, not a radio measurement.\n",
+  "hashes": {
+    "terminal_budget.py": "1ed61a8038bfaaa1e04ab5eeff6ef9caa88843e0ba27202611c7f49065b2149d",
+    "terminal_wire.py": "55f51f57c1f3f416b117b00ad6ee3374333a0e960f1c83b062c410d5b2fa5fc3",
+    "terminal_data.py": "5ca308d0de514b151553a23a93886e28b8355d83d9a2ddc5b22014bf5fc61c27",
+    "terminal_eval.py": "4d4ffbf66071ff3e0ac53346cafad8cc9dfab74177f521c861adec6398abd711",
+    "terminal-grid.jsonl": "e58b4547303fc30fdc677496cbc7a6df8a29f51c7b052f4275b1f30aa0526db1",
+    "truth.json": "e17645d43bf17bad9f0f3a81d21d5e8b1fcaa97913323782f2669cabdaad97de"
+  },
+  "window_s": 10,
+  "results": [
+    {
+      "total_bytes": 9837597,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 1204,
+        "image": 7777980,
+        "sparse_request": 1332559,
+        "report": 8177,
+        "sparse_reply": 648300
+      },
+      "by_sender": {
+        "rover_b": 4898741,
+        "rover_a": 4938856
+      },
+      "messages": 239,
+      "drain_s": 796.221,
+      "scheduled": 37,
+      "ready_120": 1,
+      "images": 14,
+      "n": 2,
+      "bps": 100000,
+      "mode": "best",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 0,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 4,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 744.179,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 744.179
+    },
+    {
+      "total_bytes": 9386373,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 1118,
+        "image": 7255553,
+        "sparse_request": 1430145,
+        "report": 9724,
+        "sparse_reply": 620456
+      },
+      "by_sender": {
+        "rover_b": 5069782,
+        "rover_a": 4316591
+      },
+      "messages": 246,
+      "drain_s": 760.123,
+      "scheduled": 44,
+      "ready_120": 1,
+      "images": 13,
+      "n": 2,
+      "bps": 100000,
+      "mode": "reuse",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 0,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 4,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 710.364,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 710.364
+    },
+    {
+      "total_bytes": 17234087,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 2322,
+        "image": 15121539,
+        "report": 16354,
+        "sparse_request": 1564466,
+        "sparse_reply": 460029
+      },
+      "by_sender": {
+        "rover_b": 8272294,
+        "rover_a": 8961793
+      },
+      "messages": 340,
+      "drain_s": 1387.94,
+      "scheduled": 74,
+      "ready_120": 2,
+      "images": 27,
+      "n": 2,
+      "bps": 100000,
+      "mode": "best",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 0,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 6,
+        "wrong_fits": 2,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 1350.911,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 1350.911
+    },
+    {
+      "total_bytes": 14024966,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 1806,
+        "image": 11777117,
+        "report": 15912,
+        "sparse_request": 1570337,
+        "sparse_reply": 590417
+      },
+      "by_sender": {
+        "rover_b": 7350330,
+        "rover_a": 6674636
+      },
+      "messages": 316,
+      "drain_s": 1131.21,
+      "scheduled": 72,
+      "ready_120": 2,
+      "images": 21,
+      "n": 2,
+      "bps": 100000,
+      "mode": "reuse",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 0,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 6,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 1083.839,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 1083.839
+    },
+    {
+      "total_bytes": 9837597,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 1204,
+        "image": 7777980,
+        "sparse_request": 1332559,
+        "report": 8177,
+        "sparse_reply": 648300
+      },
+      "by_sender": {
+        "rover_b": 4898741,
+        "rover_a": 4938856
+      },
+      "messages": 239,
+      "drain_s": 167.244,
+      "scheduled": 37,
+      "ready_120": 26,
+      "images": 14,
+      "n": 2,
+      "bps": 500000,
+      "mode": "best",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 4,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 4,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 74.83,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 74.83
+    },
+    {
+      "total_bytes": 9386373,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 1118,
+        "image": 7255553,
+        "sparse_request": 1430145,
+        "report": 9724,
+        "sparse_reply": 620456
+      },
+      "by_sender": {
+        "rover_b": 5069782,
+        "rover_a": 4316591
+      },
+      "messages": 246,
+      "drain_s": 160.025,
+      "scheduled": 44,
+      "ready_120": 31,
+      "images": 13,
+      "n": 2,
+      "bps": 500000,
+      "mode": "reuse",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 4,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 4,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 74.72,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 74.72
+    },
+    {
+      "total_bytes": 17234051,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 2322,
+        "image": 15121539,
+        "report": 16354,
+        "sparse_request": 1564430,
+        "sparse_reply": 460029
+      },
+      "by_sender": {
+        "rover_b": 8272294,
+        "rover_a": 8961757
+      },
+      "messages": 340,
+      "drain_s": 285.587,
+      "scheduled": 74,
+      "ready_120": 26,
+      "images": 27,
+      "n": 2,
+      "bps": 500000,
+      "mode": "best",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 0,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 6,
+        "wrong_fits": 2,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 207.336,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 207.336
+    },
+    {
+      "total_bytes": 14024966,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 1806,
+        "image": 11777117,
+        "report": 15912,
+        "sparse_request": 1570337,
+        "sparse_reply": 590417
+      },
+      "by_sender": {
+        "rover_b": 7350330,
+        "rover_a": 6674636
+      },
+      "messages": 316,
+      "drain_s": 234.242,
+      "scheduled": 72,
+      "ready_120": 33,
+      "images": 21,
+      "n": 2,
+      "bps": 500000,
+      "mode": "reuse",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 0,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 6,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 160.065,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 160.065
+    },
+    {
+      "total_bytes": 9837597,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 1204,
+        "image": 7777980,
+        "sparse_request": 1332559,
+        "report": 8177,
+        "sparse_reply": 648300
+      },
+      "by_sender": {
+        "rover_b": 4898741,
+        "rover_a": 4938856
+      },
+      "messages": 239,
+      "drain_s": 88.622,
+      "scheduled": 37,
+      "ready_120": 37,
+      "images": 14,
+      "n": 2,
+      "bps": 1000000,
+      "mode": "best",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 4,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 4,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 32.187,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 32.187
+    },
+    {
+      "total_bytes": 9386373,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 1118,
+        "image": 7255553,
+        "sparse_request": 1430145,
+        "report": 9724,
+        "sparse_reply": 620456
+      },
+      "by_sender": {
+        "rover_b": 5069782,
+        "rover_a": 4316591
+      },
+      "messages": 246,
+      "drain_s": 86.455,
+      "scheduled": 44,
+      "ready_120": 44,
+      "images": 13,
+      "n": 2,
+      "bps": 1000000,
+      "mode": "reuse",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 4,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 4,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 32.428,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 32.428
+    },
+    {
+      "total_bytes": 17234051,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 2322,
+        "image": 15121539,
+        "report": 16354,
+        "sparse_request": 1564430,
+        "sparse_reply": 460029
+      },
+      "by_sender": {
+        "rover_b": 8272258,
+        "rover_a": 8961793
+      },
+      "messages": 340,
+      "drain_s": 147.794,
+      "scheduled": 74,
+      "ready_120": 52,
+      "images": 27,
+      "n": 2,
+      "bps": 1000000,
+      "mode": "best",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 6,
+        "wrong_fits": 2,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 6,
+        "wrong_fits": 2,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 70.104,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 70.104
+    },
+    {
+      "total_bytes": 14024966,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 1806,
+        "image": 11777117,
+        "report": 15912,
+        "sparse_request": 1570337,
+        "sparse_reply": 590417
+      },
+      "by_sender": {
+        "rover_b": 7350330,
+        "rover_a": 6674636
+      },
+      "messages": 316,
+      "drain_s": 122.121,
+      "scheduled": 72,
+      "ready_120": 68,
+      "images": 21,
+      "n": 2,
+      "bps": 1000000,
+      "mode": "reuse",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 6,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 6,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 64.862,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 64.862
+    },
+    {
+      "total_bytes": 9837597,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 1204,
+        "image": 7777980,
+        "sparse_request": 1332559,
+        "report": 8177,
+        "sparse_reply": 648300
+      },
+      "by_sender": {
+        "rover_b": 4898741,
+        "rover_a": 4938856
+      },
+      "messages": 239,
+      "drain_s": 72.722,
+      "scheduled": 37,
+      "ready_120": 37,
+      "images": 14,
+      "n": 2,
+      "bps": 5000000,
+      "mode": "best",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 4,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 4,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 22.144,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 22.144
+    },
+    {
+      "total_bytes": 9386373,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 1118,
+        "image": 7255553,
+        "sparse_request": 1430145,
+        "report": 9724,
+        "sparse_reply": 620456
+      },
+      "by_sender": {
+        "rover_b": 5069782,
+        "rover_a": 4316591
+      },
+      "messages": 246,
+      "drain_s": 72.252,
+      "scheduled": 44,
+      "ready_120": 44,
+      "images": 13,
+      "n": 2,
+      "bps": 5000000,
+      "mode": "reuse",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 4,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 4,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 22.13,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 22.13
+    },
+    {
+      "total_bytes": 17234015,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 2322,
+        "image": 15121539,
+        "report": 16354,
+        "sparse_request": 1564394,
+        "sparse_reply": 460029
+      },
+      "by_sender": {
+        "rover_b": 8272258,
+        "rover_a": 8961757
+      },
+      "messages": 340,
+      "drain_s": 73.11,
+      "scheduled": 74,
+      "ready_120": 74,
+      "images": 27,
+      "n": 2,
+      "bps": 5000000,
+      "mode": "best",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 6,
+        "wrong_fits": 2,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 6,
+        "wrong_fits": 2,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 23.977,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 23.977
+    },
+    {
+      "total_bytes": 14024966,
+      "by_kind": {
+        "query": 58590,
+        "choices": 10787,
+        "get_image": 1806,
+        "image": 11777117,
+        "report": 15912,
+        "sparse_request": 1570337,
+        "sparse_reply": 590417
+      },
+      "by_sender": {
+        "rover_b": 7350330,
+        "rover_a": 6674636
+      },
+      "messages": 316,
+      "drain_s": 74.15,
+      "scheduled": 72,
+      "ready_120": 72,
+      "images": 21,
+      "n": 2,
+      "bps": 5000000,
+      "mode": "reuse",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 6,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 6,
+        "wrong_fits": 1,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 22.959,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 22.959
+    },
+    {
+      "total_bytes": 14914607,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 1720,
+        "image": 11120023,
+        "sparse_request": 2168347,
+        "report": 12155,
+        "sparse_reply": 1413032
+      },
+      "by_sender": {
+        "rover_b": 4703786,
+        "rover_a": 7007392,
+        "rover_c": 3203429
+      },
+      "messages": 527,
+      "drain_s": 1200.807,
+      "scheduled": 55,
+      "ready_120": 0,
+      "images": 20,
+      "n": 3,
+      "bps": 100000,
+      "mode": "best",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 0,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 9,
+        "wrong_fits": 5,
+        "correct_queries": 9,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 224.508,
+          "correct": false,
+          "active": [
+            [
+              6,
+              4
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 1115.254,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 1140.744,
+          "correct": true,
+          "active": [
+            [
+              72,
+              30
+            ],
+            [
+              76,
+              30
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 1163.599,
+          "correct": true,
+          "active": [
+            [
+              82,
+              57
+            ],
+            [
+              86,
+              57
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 1140.744
+    },
+    {
+      "total_bytes": 15092314,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 1720,
+        "image": 11241062,
+        "sparse_request": 2338458,
+        "report": 14807,
+        "sparse_reply": 1296937
+      },
+      "by_sender": {
+        "rover_b": 4841039,
+        "rover_a": 5538922,
+        "rover_c": 4712353
+      },
+      "messages": 545,
+      "drain_s": 1215.024,
+      "scheduled": 67,
+      "ready_120": 1,
+      "images": 20,
+      "n": 3,
+      "bps": 100000,
+      "mode": "reuse",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 0,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 7,
+        "wrong_fits": 7,
+        "correct_queries": 7,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 197.577,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 1116.567,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 1170.727,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 1188.023,
+          "correct": true,
+          "active": [
+            [
+              94,
+              49
+            ],
+            [
+              82,
+              61
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 1170.727
+    },
+    {
+      "total_bytes": 27347832,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 3440,
+        "image": 22193843,
+        "report": 24310,
+        "sparse_request": 3266138,
+        "sparse_reply": 1660771
+      },
+      "by_sender": {
+        "rover_b": 8373448,
+        "rover_a": 11517285,
+        "rover_c": 7457099
+      },
+      "messages": 684,
+      "drain_s": 2195.465,
+      "scheduled": 110,
+      "ready_120": 2,
+      "images": 40,
+      "n": 3,
+      "bps": 100000,
+      "mode": "best",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 0,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 15,
+        "wrong_fits": 6,
+        "correct_queries": 12,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 367.711,
+          "correct": false,
+          "active": [
+            [
+              6,
+              4
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 2086.978,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 2112.68,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 2146.45,
+          "correct": true,
+          "active": [
+            [
+              94,
+              49
+            ],
+            [
+              82,
+              57
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 2112.68
+    },
+    {
+      "total_bytes": 26745860,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 3354,
+        "image": 21653959,
+        "report": 28067,
+        "sparse_request": 3137470,
+        "sparse_reply": 1723680
+      },
+      "by_sender": {
+        "rover_b": 9615092,
+        "rover_a": 8401782,
+        "rover_c": 8728986
+      },
+      "messages": 703,
+      "drain_s": 2147.308,
+      "scheduled": 127,
+      "ready_120": 2,
+      "images": 39,
+      "n": 3,
+      "bps": 100000,
+      "mode": "reuse",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 0,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 17,
+        "wrong_fits": 11,
+        "correct_queries": 10,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 361.154,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 2031.57,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 2054.711,
+          "correct": true,
+          "active": [
+            [
+              94,
+              49
+            ],
+            [
+              90,
+              53
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 2068.498,
+          "correct": true,
+          "active": [
+            [
+              64,
+              18
+            ],
+            [
+              68,
+              18
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 2054.711
+    },
+    {
+      "total_bytes": 14914607,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 1720,
+        "image": 11120023,
+        "sparse_request": 2168347,
+        "report": 12155,
+        "sparse_reply": 1413032
+      },
+      "by_sender": {
+        "rover_b": 4703786,
+        "rover_a": 7007392,
+        "rover_c": 3203429
+      },
+      "messages": 527,
+      "drain_s": 248.161,
+      "scheduled": 55,
+      "ready_120": 20,
+      "images": 20,
+      "n": 3,
+      "bps": 500000,
+      "mode": "best",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 3,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 9,
+        "wrong_fits": 5,
+        "correct_queries": 9,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 52.029,
+          "correct": false,
+          "active": [
+            [
+              6,
+              4
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 149.878,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 180.803,
+          "correct": true,
+          "active": [
+            [
+              72,
+              30
+            ],
+            [
+              76,
+              30
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 231.913,
+          "correct": true,
+          "active": [
+            [
+              82,
+              57
+            ],
+            [
+              86,
+              57
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 180.803
+    },
+    {
+      "total_bytes": 15092314,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 1720,
+        "image": 11241062,
+        "sparse_request": 2338458,
+        "report": 14807,
+        "sparse_reply": 1296937
+      },
+      "by_sender": {
+        "rover_b": 4841039,
+        "rover_a": 5538922,
+        "rover_c": 4712353
+      },
+      "messages": 545,
+      "drain_s": 251.005,
+      "scheduled": 67,
+      "ready_120": 23,
+      "images": 20,
+      "n": 3,
+      "bps": 500000,
+      "mode": "reuse",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 2,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 7,
+        "wrong_fits": 7,
+        "correct_queries": 7,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 46.613,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 145.497,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 158.836,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 245.675,
+          "correct": true,
+          "active": [
+            [
+              94,
+              49
+            ],
+            [
+              82,
+              61
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 158.836
+    },
+    {
+      "total_bytes": 27347832,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 3440,
+        "image": 22193843,
+        "report": 24310,
+        "sparse_request": 3266138,
+        "sparse_reply": 1660771
+      },
+      "by_sender": {
+        "rover_b": 8373448,
+        "rover_a": 11517285,
+        "rover_c": 7457099
+      },
+      "messages": 684,
+      "drain_s": 447.093,
+      "scheduled": 110,
+      "ready_120": 28,
+      "images": 40,
+      "n": 3,
+      "bps": 500000,
+      "mode": "best",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 4,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 15,
+        "wrong_fits": 6,
+        "correct_queries": 12,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 81.509,
+          "correct": false,
+          "active": [
+            [
+              6,
+              4
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 425.396,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 430.536,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 437.29,
+          "correct": true,
+          "active": [
+            [
+              94,
+              49
+            ],
+            [
+              82,
+              57
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 430.536
+    },
+    {
+      "total_bytes": 26745860,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 3354,
+        "image": 21653959,
+        "report": 28067,
+        "sparse_request": 3137470,
+        "sparse_reply": 1723680
+      },
+      "by_sender": {
+        "rover_b": 9615092,
+        "rover_a": 8401782,
+        "rover_c": 8728986
+      },
+      "messages": 703,
+      "drain_s": 437.462,
+      "scheduled": 127,
+      "ready_120": 28,
+      "images": 39,
+      "n": 3,
+      "bps": 500000,
+      "mode": "reuse",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 4,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 17,
+        "wrong_fits": 11,
+        "correct_queries": 10,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 80.198,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 414.314,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 418.942,
+          "correct": true,
+          "active": [
+            [
+              94,
+              49
+            ],
+            [
+              90,
+              53
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 421.7,
+          "correct": true,
+          "active": [
+            [
+              64,
+              18
+            ],
+            [
+              68,
+              18
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 418.942
+    },
+    {
+      "total_bytes": 14914607,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 1720,
+        "image": 11120023,
+        "sparse_request": 2168347,
+        "report": 12155,
+        "sparse_reply": 1413032
+      },
+      "by_sender": {
+        "rover_b": 4703786,
+        "rover_a": 7007392,
+        "rover_c": 3203429
+      },
+      "messages": 527,
+      "drain_s": 129.081,
+      "scheduled": 55,
+      "ready_120": 43,
+      "images": 20,
+      "n": 3,
+      "bps": 1000000,
+      "mode": "best",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 6,
+        "wrong_fits": 5,
+        "correct_queries": 6,
+        "correct_first": 2,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 9,
+        "wrong_fits": 5,
+        "correct_queries": 9,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 30.555,
+          "correct": false,
+          "active": [
+            [
+              6,
+              4
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 52.482,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 95.426,
+          "correct": true,
+          "active": [
+            [
+              72,
+              30
+            ],
+            [
+              76,
+              30
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 125.383,
+          "correct": true,
+          "active": [
+            [
+              82,
+              57
+            ],
+            [
+              86,
+              57
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 95.426
+    },
+    {
+      "total_bytes": 15092314,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 1720,
+        "image": 11241062,
+        "sparse_request": 2338458,
+        "report": 14807,
+        "sparse_reply": 1296937
+      },
+      "by_sender": {
+        "rover_b": 4841039,
+        "rover_a": 5538922,
+        "rover_c": 4712353
+      },
+      "messages": 545,
+      "drain_s": 130.502,
+      "scheduled": 67,
+      "ready_120": 58,
+      "images": 20,
+      "n": 3,
+      "bps": 1000000,
+      "mode": "reuse",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 5,
+        "wrong_fits": 7,
+        "correct_queries": 5,
+        "correct_first": 2,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 7,
+        "wrong_fits": 7,
+        "correct_queries": 7,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 27.862,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 45.097,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 86.742,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 127.838,
+          "correct": true,
+          "active": [
+            [
+              94,
+              49
+            ],
+            [
+              82,
+              61
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 86.742
+    },
+    {
+      "total_bytes": 27347832,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 3440,
+        "image": 22193843,
+        "report": 24310,
+        "sparse_request": 3266138,
+        "sparse_reply": 1660771
+      },
+      "by_sender": {
+        "rover_b": 8373448,
+        "rover_a": 11517285,
+        "rover_c": 7457099
+      },
+      "messages": 684,
+      "drain_s": 228.547,
+      "scheduled": 110,
+      "ready_120": 42,
+      "images": 40,
+      "n": 3,
+      "bps": 1000000,
+      "mode": "best",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 4,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 15,
+        "wrong_fits": 6,
+        "correct_queries": 12,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 45.256,
+          "correct": false,
+          "active": [
+            [
+              6,
+              4
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 140.189,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 142.785,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 223.696,
+          "correct": true,
+          "active": [
+            [
+              94,
+              49
+            ],
+            [
+              82,
+              57
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 142.785
+    },
+    {
+      "total_bytes": 26745860,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 3354,
+        "image": 21653959,
+        "report": 28067,
+        "sparse_request": 3137470,
+        "sparse_reply": 1723680
+      },
+      "by_sender": {
+        "rover_b": 9615092,
+        "rover_a": 8401782,
+        "rover_c": 8728986
+      },
+      "messages": 703,
+      "drain_s": 223.731,
+      "scheduled": 127,
+      "ready_120": 49,
+      "images": 39,
+      "n": 3,
+      "bps": 1000000,
+      "mode": "reuse",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 4,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 17,
+        "wrong_fits": 11,
+        "correct_queries": 10,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 44.585,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 132.692,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 136.405,
+          "correct": true,
+          "active": [
+            [
+              64,
+              18
+            ],
+            [
+              68,
+              18
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 166.075,
+          "correct": true,
+          "active": [
+            [
+              90,
+              53
+            ],
+            [
+              94,
+              49
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 136.405
+    },
+    {
+      "total_bytes": 14914607,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 1720,
+        "image": 11120023,
+        "sparse_request": 2168347,
+        "report": 12155,
+        "sparse_reply": 1413032
+      },
+      "by_sender": {
+        "rover_b": 4703786,
+        "rover_a": 7007392,
+        "rover_c": 3203429
+      },
+      "messages": 527,
+      "drain_s": 72.742,
+      "scheduled": 55,
+      "ready_120": 55,
+      "images": 20,
+      "n": 3,
+      "bps": 5000000,
+      "mode": "best",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 9,
+        "wrong_fits": 5,
+        "correct_queries": 9,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 9,
+        "wrong_fits": 5,
+        "correct_queries": 9,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 14.039,
+          "correct": false,
+          "active": [
+            [
+              6,
+              4
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 23.33,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 43.745,
+          "correct": true,
+          "active": [
+            [
+              72,
+              30
+            ],
+            [
+              76,
+              30
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 53.444,
+          "correct": true,
+          "active": [
+            [
+              82,
+              57
+            ],
+            [
+              86,
+              57
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 43.745
+    },
+    {
+      "total_bytes": 15092314,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 1720,
+        "image": 11241062,
+        "sparse_request": 2338458,
+        "report": 14807,
+        "sparse_reply": 1296937
+      },
+      "by_sender": {
+        "rover_b": 4841039,
+        "rover_a": 5538922,
+        "rover_c": 4712353
+      },
+      "messages": 545,
+      "drain_s": 72.252,
+      "scheduled": 67,
+      "ready_120": 67,
+      "images": 20,
+      "n": 3,
+      "bps": 5000000,
+      "mode": "reuse",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 7,
+        "wrong_fits": 7,
+        "correct_queries": 7,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 7,
+        "wrong_fits": 7,
+        "correct_queries": 7,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 13.5,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 23.385,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 44.299,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 53.305,
+          "correct": true,
+          "active": [
+            [
+              94,
+              49
+            ],
+            [
+              82,
+              61
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 44.299
+    },
+    {
+      "total_bytes": 27347832,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 3440,
+        "image": 22193843,
+        "report": 24310,
+        "sparse_request": 3266138,
+        "sparse_reply": 1660771
+      },
+      "by_sender": {
+        "rover_b": 8373448,
+        "rover_a": 11517285,
+        "rover_c": 7457099
+      },
+      "messages": 684,
+      "drain_s": 74.766,
+      "scheduled": 110,
+      "ready_120": 110,
+      "images": 40,
+      "n": 3,
+      "bps": 5000000,
+      "mode": "best",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 15,
+        "wrong_fits": 6,
+        "correct_queries": 12,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 15,
+        "wrong_fits": 6,
+        "correct_queries": 12,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 16.917,
+          "correct": false,
+          "active": [
+            [
+              6,
+              4
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 26.169,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 46.906,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 56.191,
+          "correct": true,
+          "active": [
+            [
+              94,
+              49
+            ],
+            [
+              82,
+              57
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 46.906
+    },
+    {
+      "total_bytes": 26745860,
+      "by_kind": {
+        "query": 168330,
+        "choices": 31000,
+        "get_image": 3354,
+        "image": 21653959,
+        "report": 28067,
+        "sparse_request": 3137470,
+        "sparse_reply": 1723680
+      },
+      "by_sender": {
+        "rover_b": 9615092,
+        "rover_a": 8401782,
+        "rover_c": 8728986
+      },
+      "messages": 703,
+      "drain_s": 74.542,
+      "scheduled": 127,
+      "ready_120": 127,
+      "images": 39,
+      "n": 3,
+      "bps": 5000000,
+      "mode": "reuse",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 17,
+        "wrong_fits": 11,
+        "correct_queries": 10,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 17,
+        "wrong_fits": 11,
+        "correct_queries": 10,
+        "correct_first": 3,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 16.786,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 26.296,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 46.123,
+          "correct": true,
+          "active": [
+            [
+              64,
+              18
+            ],
+            [
+              68,
+              18
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 55.542,
+          "correct": true,
+          "active": [
+            [
+              90,
+              53
+            ],
+            [
+              94,
+              49
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 46.123
+    },
+    {
+      "total_bytes": 19918592,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 2236,
+        "image": 14421353,
+        "sparse_request": 3013753,
+        "report": 17680,
+        "sparse_reply": 2073715
+      },
+      "by_sender": {
+        "rover_b": 3303892,
+        "rover_a": 6018606,
+        "rover_c": 3029597,
+        "rover_d": 7566497
+      },
+      "messages": 944,
+      "drain_s": 1598.765,
+      "scheduled": 80,
+      "ready_120": 0,
+      "images": 26,
+      "n": 4,
+      "bps": 100000,
+      "mode": "best",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 0,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 14,
+        "wrong_fits": 9,
+        "correct_queries": 14,
+        "correct_first": 4,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 1464.751,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 1527.801,
+          "correct": true,
+          "active": [
+            [
+              72,
+              30
+            ],
+            [
+              76,
+              30
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_d"
+          ],
+          "time_s": 1551.43,
+          "correct": true,
+          "active": [
+            [
+              96,
+              31
+            ],
+            [
+              100,
+              31
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 1574.214,
+          "correct": true,
+          "active": [
+            [
+              82,
+              57
+            ],
+            [
+              86,
+              57
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 1551.43
+    },
+    {
+      "total_bytes": 21371015,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 2236,
+        "image": 14660054,
+        "sparse_request": 3447170,
+        "report": 20332,
+        "sparse_reply": 2851368
+      },
+      "by_sender": {
+        "rover_b": 4579068,
+        "rover_a": 7048231,
+        "rover_c": 4170306,
+        "rover_d": 5573410
+      },
+      "messages": 970,
+      "drain_s": 1714.959,
+      "scheduled": 92,
+      "ready_120": 1,
+      "images": 26,
+      "n": 4,
+      "bps": 100000,
+      "mode": "reuse",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 0,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 10,
+        "wrong_fits": 11,
+        "correct_queries": 10,
+        "correct_first": 5,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 289.239,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 1525.132,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 1594.228,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_b",
+            "rover_d"
+          ],
+          "time_s": 1647.676,
+          "correct": true,
+          "active": [
+            [
+              89,
+              63
+            ],
+            [
+              93,
+              63
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 1658.962,
+          "correct": true,
+          "active": [
+            [
+              82,
+              61
+            ],
+            [
+              86,
+              61
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_d",
+            "rover_c"
+          ],
+          "time_s": 1668.16,
+          "correct": true,
+          "active": [
+            [
+              83,
+              62
+            ],
+            [
+              87,
+              62
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 1647.676
+    },
+    {
+      "total_bytes": 36753782,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 4472,
+        "image": 28906023,
+        "sparse_request": 4580334,
+        "report": 35802,
+        "sparse_reply": 2837296
+      },
+      "by_sender": {
+        "rover_b": 5568136,
+        "rover_a": 10170674,
+        "rover_c": 7123726,
+        "rover_d": 13891246
+      },
+      "messages": 1172,
+      "drain_s": 2945.58,
+      "scheduled": 162,
+      "ready_120": 1,
+      "images": 52,
+      "n": 4,
+      "bps": 100000,
+      "mode": "best",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 0,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 25,
+        "wrong_fits": 13,
+        "correct_queries": 21,
+        "correct_first": 5,
+        "wrong_first": 2
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 514.028,
+          "correct": false,
+          "active": [
+            [
+              6,
+              4
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_d"
+          ],
+          "time_s": 1299.222,
+          "correct": false,
+          "active": [
+            [
+              60,
+              3
+            ],
+            [
+              60,
+              7
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 2771.148,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 2848.28,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_b",
+            "rover_d"
+          ],
+          "time_s": 2885.945,
+          "correct": true,
+          "active": [
+            [
+              81,
+              51
+            ],
+            [
+              89,
+              63
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 2897.25,
+          "correct": true,
+          "active": [
+            [
+              82,
+              57
+            ],
+            [
+              86,
+              57
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_d",
+            "rover_c"
+          ],
+          "time_s": 2897.328,
+          "correct": true,
+          "active": [
+            [
+              83,
+              50
+            ],
+            [
+              91,
+              50
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 2885.945
+    },
+    {
+      "total_bytes": 37790248,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 4472,
+        "image": 29076190,
+        "sparse_request": 4994549,
+        "report": 39559,
+        "sparse_reply": 3285623
+      },
+      "by_sender": {
+        "rover_b": 7841366,
+        "rover_a": 9488937,
+        "rover_c": 9160282,
+        "rover_d": 11299663
+      },
+      "messages": 1201,
+      "drain_s": 3028.497,
+      "scheduled": 179,
+      "ready_120": 0,
+      "images": 52,
+      "n": 4,
+      "bps": 100000,
+      "mode": "reuse",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 0,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 21,
+        "wrong_fits": 19,
+        "correct_queries": 14,
+        "correct_first": 4,
+        "wrong_first": 3
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 507.609,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 2799.43,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_b",
+            "rover_d"
+          ],
+          "time_s": 2799.524,
+          "correct": false,
+          "active": [
+            [
+              17,
+              3
+            ],
+            [
+              25,
+              11
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_d"
+          ],
+          "time_s": 2823.958,
+          "correct": false,
+          "active": [
+            [
+              60,
+              3
+            ],
+            [
+              52,
+              15
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 2886.78,
+          "correct": true,
+          "active": [
+            [
+              64,
+              18
+            ],
+            [
+              68,
+              18
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 2951.667,
+          "correct": true,
+          "active": [
+            [
+              82,
+              61
+            ],
+            [
+              86,
+              61
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_d",
+            "rover_c"
+          ],
+          "time_s": 2960.922,
+          "correct": true,
+          "active": [
+            [
+              83,
+              62
+            ],
+            [
+              87,
+              62
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 2960.922
+    },
+    {
+      "total_bytes": 19918592,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 2236,
+        "image": 14421353,
+        "sparse_request": 3013753,
+        "report": 17680,
+        "sparse_reply": 2073715
+      },
+      "by_sender": {
+        "rover_b": 3303892,
+        "rover_a": 6018606,
+        "rover_c": 3029597,
+        "rover_d": 7566497
+      },
+      "messages": 944,
+      "drain_s": 327.753,
+      "scheduled": 80,
+      "ready_120": 32,
+      "images": 26,
+      "n": 4,
+      "bps": 500000,
+      "mode": "best",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 6,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 14,
+        "wrong_fits": 9,
+        "correct_queries": 14,
+        "correct_first": 4,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 272.88,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 306.171,
+          "correct": true,
+          "active": [
+            [
+              72,
+              30
+            ],
+            [
+              76,
+              30
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_d"
+          ],
+          "time_s": 316.275,
+          "correct": true,
+          "active": [
+            [
+              96,
+              31
+            ],
+            [
+              100,
+              31
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 320.86,
+          "correct": true,
+          "active": [
+            [
+              82,
+              57
+            ],
+            [
+              86,
+              57
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 316.275
+    },
+    {
+      "total_bytes": 21371015,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 2236,
+        "image": 14660054,
+        "sparse_request": 3447170,
+        "report": 20332,
+        "sparse_reply": 2851368
+      },
+      "by_sender": {
+        "rover_b": 4579068,
+        "rover_a": 7048231,
+        "rover_c": 4170306,
+        "rover_d": 5573410
+      },
+      "messages": 970,
+      "drain_s": 350.992,
+      "scheduled": 92,
+      "ready_120": 29,
+      "images": 26,
+      "n": 4,
+      "bps": 500000,
+      "mode": "reuse",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 6,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 10,
+        "wrong_fits": 11,
+        "correct_queries": 10,
+        "correct_first": 5,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 65.089,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 279.038,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 315.877,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_b",
+            "rover_d"
+          ],
+          "time_s": 333.651,
+          "correct": true,
+          "active": [
+            [
+              89,
+              63
+            ],
+            [
+              93,
+              63
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 335.908,
+          "correct": true,
+          "active": [
+            [
+              82,
+              61
+            ],
+            [
+              86,
+              61
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_d",
+            "rover_c"
+          ],
+          "time_s": 337.748,
+          "correct": true,
+          "active": [
+            [
+              83,
+              62
+            ],
+            [
+              87,
+              62
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 333.651
+    },
+    {
+      "total_bytes": 36753782,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 4472,
+        "image": 28906023,
+        "sparse_request": 4580334,
+        "report": 35802,
+        "sparse_reply": 2837296
+      },
+      "by_sender": {
+        "rover_b": 5568136,
+        "rover_a": 10170674,
+        "rover_c": 7123726,
+        "rover_d": 13891246
+      },
+      "messages": 1172,
+      "drain_s": 597.116,
+      "scheduled": 162,
+      "ready_120": 36,
+      "images": 52,
+      "n": 4,
+      "bps": 500000,
+      "mode": "best",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 6,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 25,
+        "wrong_fits": 13,
+        "correct_queries": 21,
+        "correct_first": 5,
+        "wrong_first": 2
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 110.756,
+          "correct": false,
+          "active": [
+            [
+              6,
+              4
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_d"
+          ],
+          "time_s": 267.844,
+          "correct": false,
+          "active": [
+            [
+              60,
+              3
+            ],
+            [
+              60,
+              7
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 562.23,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 577.656,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_b",
+            "rover_d"
+          ],
+          "time_s": 585.189,
+          "correct": true,
+          "active": [
+            [
+              81,
+              51
+            ],
+            [
+              89,
+              63
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 587.45,
+          "correct": true,
+          "active": [
+            [
+              82,
+              57
+            ],
+            [
+              86,
+              57
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_d",
+            "rover_c"
+          ],
+          "time_s": 587.466,
+          "correct": true,
+          "active": [
+            [
+              83,
+              50
+            ],
+            [
+              91,
+              50
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 585.189
+    },
+    {
+      "total_bytes": 37790248,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 4472,
+        "image": 29076190,
+        "sparse_request": 4994549,
+        "report": 39559,
+        "sparse_reply": 3285623
+      },
+      "by_sender": {
+        "rover_b": 7841366,
+        "rover_a": 9488937,
+        "rover_c": 9160282,
+        "rover_d": 11299663
+      },
+      "messages": 1201,
+      "drain_s": 613.699,
+      "scheduled": 179,
+      "ready_120": 33,
+      "images": 52,
+      "n": 4,
+      "bps": 500000,
+      "mode": "reuse",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 9,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 21,
+        "wrong_fits": 19,
+        "correct_queries": 14,
+        "correct_first": 4,
+        "wrong_first": 3
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 109.472,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 567.886,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_b",
+            "rover_d"
+          ],
+          "time_s": 567.905,
+          "correct": false,
+          "active": [
+            [
+              17,
+              3
+            ],
+            [
+              25,
+              11
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_d"
+          ],
+          "time_s": 572.792,
+          "correct": false,
+          "active": [
+            [
+              60,
+              3
+            ],
+            [
+              52,
+              15
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 585.356,
+          "correct": true,
+          "active": [
+            [
+              64,
+              18
+            ],
+            [
+              68,
+              18
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 598.333,
+          "correct": true,
+          "active": [
+            [
+              82,
+              61
+            ],
+            [
+              86,
+              61
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_d",
+            "rover_c"
+          ],
+          "time_s": 600.184,
+          "correct": true,
+          "active": [
+            [
+              83,
+              62
+            ],
+            [
+              87,
+              62
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 600.184
+    },
+    {
+      "total_bytes": 19918592,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 2236,
+        "image": 14421353,
+        "sparse_request": 3013753,
+        "report": 17680,
+        "sparse_reply": 2073715
+      },
+      "by_sender": {
+        "rover_b": 3303892,
+        "rover_a": 6018606,
+        "rover_c": 3029597,
+        "rover_d": 7566497
+      },
+      "messages": 944,
+      "drain_s": 168.876,
+      "scheduled": 80,
+      "ready_120": 54,
+      "images": 26,
+      "n": 4,
+      "bps": 1000000,
+      "mode": "best",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 4,
+        "wrong_fits": 9,
+        "correct_queries": 4,
+        "correct_first": 1,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 14,
+        "wrong_fits": 9,
+        "correct_queries": 14,
+        "correct_first": 4,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 80.227,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 160.801,
+          "correct": true,
+          "active": [
+            [
+              72,
+              30
+            ],
+            [
+              76,
+              30
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_d"
+          ],
+          "time_s": 164.169,
+          "correct": true,
+          "active": [
+            [
+              96,
+              31
+            ],
+            [
+              100,
+              31
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 166.448,
+          "correct": true,
+          "active": [
+            [
+              82,
+              57
+            ],
+            [
+              86,
+              57
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 164.169
+    },
+    {
+      "total_bytes": 21371015,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 2236,
+        "image": 14660054,
+        "sparse_request": 3447170,
+        "report": 20332,
+        "sparse_reply": 2851368
+      },
+      "by_sender": {
+        "rover_b": 4579068,
+        "rover_a": 7048231,
+        "rover_c": 4170306,
+        "rover_d": 5573410
+      },
+      "messages": 970,
+      "drain_s": 180.496,
+      "scheduled": 92,
+      "ready_120": 57,
+      "images": 26,
+      "n": 4,
+      "bps": 1000000,
+      "mode": "reuse",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 2,
+        "wrong_fits": 9,
+        "correct_queries": 2,
+        "correct_first": 1,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 10,
+        "wrong_fits": 11,
+        "correct_queries": 10,
+        "correct_first": 5,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 36.402,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 81.07,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 160.281,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_b",
+            "rover_d"
+          ],
+          "time_s": 173.805,
+          "correct": true,
+          "active": [
+            [
+              89,
+              63
+            ],
+            [
+              93,
+              63
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 174.933,
+          "correct": true,
+          "active": [
+            [
+              82,
+              61
+            ],
+            [
+              86,
+              61
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_d",
+            "rover_c"
+          ],
+          "time_s": 175.853,
+          "correct": true,
+          "active": [
+            [
+              83,
+              62
+            ],
+            [
+              87,
+              62
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 173.805
+    },
+    {
+      "total_bytes": 36753782,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 4472,
+        "image": 28906023,
+        "sparse_request": 4580334,
+        "report": 35802,
+        "sparse_reply": 2837296
+      },
+      "by_sender": {
+        "rover_b": 5568136,
+        "rover_a": 10170674,
+        "rover_c": 7123726,
+        "rover_d": 13891246
+      },
+      "messages": 1172,
+      "drain_s": 303.558,
+      "scheduled": 162,
+      "ready_120": 58,
+      "images": 52,
+      "n": 4,
+      "bps": 1000000,
+      "mode": "best",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 9,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 25,
+        "wrong_fits": 13,
+        "correct_queries": 21,
+        "correct_first": 5,
+        "wrong_first": 2
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 59.848,
+          "correct": false,
+          "active": [
+            [
+              6,
+              4
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_d"
+          ],
+          "time_s": 138.906,
+          "correct": false,
+          "active": [
+            [
+              60,
+              3
+            ],
+            [
+              60,
+              7
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 242.866,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 270.109,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_b",
+            "rover_d"
+          ],
+          "time_s": 285.467,
+          "correct": true,
+          "active": [
+            [
+              81,
+              51
+            ],
+            [
+              89,
+              63
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 295.602,
+          "correct": true,
+          "active": [
+            [
+              82,
+              57
+            ],
+            [
+              86,
+              57
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_d",
+            "rover_c"
+          ],
+          "time_s": 295.61,
+          "correct": true,
+          "active": [
+            [
+              83,
+              50
+            ],
+            [
+              91,
+              50
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 285.467
+    },
+    {
+      "total_bytes": 37790248,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 4472,
+        "image": 29076190,
+        "sparse_request": 4994549,
+        "report": 39559,
+        "sparse_reply": 3285623
+      },
+      "by_sender": {
+        "rover_b": 7841366,
+        "rover_a": 9488937,
+        "rover_c": 9160282,
+        "rover_d": 11299663
+      },
+      "messages": 1201,
+      "drain_s": 311.85,
+      "scheduled": 179,
+      "ready_120": 57,
+      "images": 52,
+      "n": 4,
+      "bps": 1000000,
+      "mode": "reuse",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 0,
+        "wrong_fits": 11,
+        "correct_queries": 0,
+        "correct_first": 0,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 21,
+        "wrong_fits": 19,
+        "correct_queries": 14,
+        "correct_first": 4,
+        "wrong_first": 3
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 59.277,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 253.306,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_b",
+            "rover_d"
+          ],
+          "time_s": 253.316,
+          "correct": false,
+          "active": [
+            [
+              17,
+              3
+            ],
+            [
+              25,
+              11
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_d"
+          ],
+          "time_s": 266.777,
+          "correct": false,
+          "active": [
+            [
+              60,
+              3
+            ],
+            [
+              52,
+              15
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 273.059,
+          "correct": true,
+          "active": [
+            [
+              64,
+              18
+            ],
+            [
+              68,
+              18
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 282.467,
+          "correct": true,
+          "active": [
+            [
+              82,
+              61
+            ],
+            [
+              86,
+              61
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_d",
+            "rover_c"
+          ],
+          "time_s": 292.972,
+          "correct": true,
+          "active": [
+            [
+              83,
+              62
+            ],
+            [
+              87,
+              62
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 292.972
+    },
+    {
+      "total_bytes": 19918592,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 2236,
+        "image": 14421353,
+        "sparse_request": 3013753,
+        "report": 17680,
+        "sparse_reply": 2073715
+      },
+      "by_sender": {
+        "rover_b": 3303892,
+        "rover_a": 6018606,
+        "rover_c": 3029597,
+        "rover_d": 7566497
+      },
+      "messages": 944,
+      "drain_s": 72.233,
+      "scheduled": 80,
+      "ready_120": 80,
+      "images": 26,
+      "n": 4,
+      "bps": 5000000,
+      "mode": "best",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 14,
+        "wrong_fits": 9,
+        "correct_queries": 14,
+        "correct_first": 4,
+        "wrong_first": 0
+      },
+      "final": {
+        "correct_fits": 14,
+        "wrong_fits": 9,
+        "correct_queries": 14,
+        "correct_first": 4,
+        "wrong_first": 0
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 24.242,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 45.114,
+          "correct": true,
+          "active": [
+            [
+              72,
+              30
+            ],
+            [
+              76,
+              30
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 54.812,
+          "correct": true,
+          "active": [
+            [
+              82,
+              57
+            ],
+            [
+              86,
+              57
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_d"
+          ],
+          "time_s": 60.338,
+          "correct": true,
+          "active": [
+            [
+              96,
+              31
+            ],
+            [
+              100,
+              31
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 60.338
+    },
+    {
+      "total_bytes": 21371015,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 2236,
+        "image": 14660054,
+        "sparse_request": 3447170,
+        "report": 20332,
+        "sparse_reply": 2851368
+      },
+      "by_sender": {
+        "rover_b": 4579068,
+        "rover_a": 7048231,
+        "rover_c": 4170306,
+        "rover_d": 5573410
+      },
+      "messages": 970,
+      "drain_s": 72.655,
+      "scheduled": 92,
+      "ready_120": 92,
+      "images": 26,
+      "n": 4,
+      "bps": 5000000,
+      "mode": "reuse",
+      "budget": 1,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 10,
+        "wrong_fits": 11,
+        "correct_queries": 10,
+        "correct_first": 5,
+        "wrong_first": 1
+      },
+      "final": {
+        "correct_fits": 10,
+        "wrong_fits": 11,
+        "correct_queries": 10,
+        "correct_first": 5,
+        "wrong_first": 1
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 15.101,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 24.118,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 45.298,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_b",
+            "rover_d"
+          ],
+          "time_s": 54.76,
+          "correct": true,
+          "active": [
+            [
+              89,
+              63
+            ],
+            [
+              93,
+              63
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 54.992,
+          "correct": true,
+          "active": [
+            [
+              82,
+              61
+            ],
+            [
+              86,
+              61
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_d",
+            "rover_c"
+          ],
+          "time_s": 55.177,
+          "correct": true,
+          "active": [
+            [
+              83,
+              62
+            ],
+            [
+              87,
+              62
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 54.76
+    },
+    {
+      "total_bytes": 36753782,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 4472,
+        "image": 28906023,
+        "sparse_request": 4580334,
+        "report": 35802,
+        "sparse_reply": 2837296
+      },
+      "by_sender": {
+        "rover_b": 5568136,
+        "rover_a": 10170674,
+        "rover_c": 7123726,
+        "rover_d": 13891246
+      },
+      "messages": 1172,
+      "drain_s": 74.639,
+      "scheduled": 162,
+      "ready_120": 162,
+      "images": 52,
+      "n": 4,
+      "bps": 5000000,
+      "mode": "best",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 25,
+        "wrong_fits": 13,
+        "correct_queries": 21,
+        "correct_first": 5,
+        "wrong_first": 2
+      },
+      "final": {
+        "correct_fits": 25,
+        "wrong_fits": 13,
+        "correct_queries": 21,
+        "correct_first": 5,
+        "wrong_first": 2
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 19.635,
+          "correct": false,
+          "active": [
+            [
+              6,
+              4
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 27.944,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_d"
+          ],
+          "time_s": 40.524,
+          "correct": false,
+          "active": [
+            [
+              60,
+              3
+            ],
+            [
+              60,
+              7
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 48.762,
+          "correct": true,
+          "active": [
+            [
+              64,
+              22
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_b",
+            "rover_d"
+          ],
+          "time_s": 58.969,
+          "correct": true,
+          "active": [
+            [
+              81,
+              51
+            ],
+            [
+              89,
+              63
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 59.197,
+          "correct": true,
+          "active": [
+            [
+              82,
+              57
+            ],
+            [
+              86,
+              57
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_d",
+            "rover_c"
+          ],
+          "time_s": 59.206,
+          "correct": true,
+          "active": [
+            [
+              83,
+              50
+            ],
+            [
+              91,
+              50
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 58.969
+    },
+    {
+      "total_bytes": 37790248,
+      "by_kind": {
+        "query": 329220,
+        "choices": 60635,
+        "get_image": 4472,
+        "image": 29076190,
+        "sparse_request": 4994549,
+        "report": 39559,
+        "sparse_reply": 3285623
+      },
+      "by_sender": {
+        "rover_b": 7841366,
+        "rover_a": 9488937,
+        "rover_c": 9160282,
+        "rover_d": 11299663
+      },
+      "messages": 1201,
+      "drain_s": 74.785,
+      "scheduled": 179,
+      "ready_120": 179,
+      "images": 52,
+      "n": 4,
+      "bps": 5000000,
+      "mode": "reuse",
+      "budget": 2,
+      "guard": "union",
+      "by_120": {
+        "correct_fits": 21,
+        "wrong_fits": 19,
+        "correct_queries": 14,
+        "correct_first": 4,
+        "wrong_first": 3
+      },
+      "final": {
+        "correct_fits": 21,
+        "wrong_fits": 19,
+        "correct_queries": 14,
+        "correct_first": 4,
+        "wrong_first": 3
+      },
+      "first": [
+        {
+          "lane": [
+            "rover_c",
+            "rover_a"
+          ],
+          "time_s": 19.512,
+          "correct": false,
+          "active": [
+            [
+              2,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_b"
+          ],
+          "time_s": 27.955,
+          "correct": true,
+          "active": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_b",
+            "rover_d"
+          ],
+          "time_s": 27.958,
+          "correct": false,
+          "active": [
+            [
+              17,
+              3
+            ],
+            [
+              25,
+              11
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_d"
+          ],
+          "time_s": 40.614,
+          "correct": false,
+          "active": [
+            [
+              52,
+              15
+            ],
+            [
+              60,
+              3
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_a",
+            "rover_c"
+          ],
+          "time_s": 48.977,
+          "correct": true,
+          "active": [
+            [
+              64,
+              18
+            ],
+            [
+              68,
+              18
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_c",
+            "rover_b"
+          ],
+          "time_s": 59.301,
+          "correct": true,
+          "active": [
+            [
+              82,
+              61
+            ],
+            [
+              86,
+              61
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "rover_d",
+            "rover_c"
+          ],
+          "time_s": 59.493,
+          "correct": true,
+          "active": [
+            [
+              83,
+              62
+            ],
+            [
+              87,
+              62
+            ]
+          ]
+        }
+      ],
+      "correct_undirected_connected_s": 59.493
+    }
+  ]
+}

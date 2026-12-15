@@ -162,6 +162,28 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 .comparison thead{background:#e8efff;color:#244491}
 .comparison caption{text-align:left;font-weight:630;padding:0 0 10px}
 .comparison figcaption{margin-top:9px}
+.hall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:20px 0}
+.hall>div{background:#edf1f8;padding:12px 0;text-align:center;border-radius:6px;color:#425477}
+.hall .meeting{color:white;background:#2c51c6}
+.hall .twinsite{background:#ffdfaa;color:#6b3914}
+.joint{display:grid;grid-template-columns:minmax(190px,29%) 1fr;gap:12px;align-items:center}
+.joint svg{width:100%;max-width:320px;justify-self:center}
+.hall b,.hall span{display:block;color:inherit}
+.hall b{letter-spacing:.06em;font:650 1.1rem/1.5 ui-monospace,Menlo,monospace}
+.hall span{font-size:.84rem}
+.wire-controls{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:18px}
+.wire-controls label{font-size:.95rem;font-weight:600}
+.wire-controls select{margin-left:5px;font:inherit;color:#204393;border:1px solid #9db1df;background:white;padding:7px;border-radius:6px}
+.wire-results{max-width:none}
+.wire-results th,.wire-results td{white-space:nowrap}
+.wire-results tr.chosen{background:#edf2ff;color:#203d8c}
+.wire-results td:nth-child(2){background:linear-gradient(to right,#cddcfd var(--load),transparent var(--load))}
+@media(max-width:620px){
+  .joint{display:block}
+  .hall{gap:3px}
+  .hall span{font-size:clamp(.54rem,1.96vw,.8rem)}
+  .hall b{font-size:.85rem;letter-spacing:0}
+}
 @media(max-width:600px){
   .comparison table{font-size:.8rem}
   .comparison th,.comparison td{padding:7px 4px}

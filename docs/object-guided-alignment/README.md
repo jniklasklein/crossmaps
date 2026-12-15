@@ -2,13 +2,13 @@
 
 [Private research plan](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site) · [Self-contained handout](dist/index.html)
 
-The offline edition is v1.4; the private hosted copy has not been refreshed.
+The offline and private hosted editions are v1.5 (15 Dec 2026).
 Send **only** `dist/index.html` to peers who
 do not have access. Double-click the file in a modern browser. It needs no
 server, fonts, telemetry, external assets or packages. Following a reference
 requires connectivity. **Present** uses seven chapters; navigate with Previous,
 Next or the left/right keys, and Esc to exit. Open a protocol directly with
-`#e0`, `#e1`, `#e2`, `#e3`, `#e4` or `#metrics`. Use `#architecture` for the
+`#e0`, `#e1`, `#e2`, `#e3`, `#e4`, [`#e5`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e5) or `#metrics`. Use `#architecture` for the
 retrieval flow and `#boundaries` for the coordinator and numeric gates.
 Offline snapshots never update
 themselves.
@@ -18,7 +18,8 @@ themselves.
 This branch starts at `c574c0b`. The first [paired development replays](../../simulation/gazebo/baselines/object-guided-alignment-20261215/README.md),
 [second-view and search-size tests](../../simulation/gazebo/baselines/object-guided-witness-20261215/README.md)
 [17-room Annex tests](../../simulation/gazebo/baselines/object-guided-annex-20261215/README.md)
-and [room-context checks](../../simulation/gazebo/baselines/object-guided-context-20261215/README.md)
+[room-context checks](../../simulation/gazebo/baselines/object-guided-context-20261215/README.md)
+and [four-rover terminal transfer](../../simulation/gazebo/baselines/object-guided-terminal-20261215/README.md)
 use the 15 Dec 2026 working tree, including local changes. Keep the actual baseline,
 inputs, configuration and scorer frozen per experiment. Historical numbers are traceable to reports
 named under Motivation; the interactive object IDs and scores are invented.

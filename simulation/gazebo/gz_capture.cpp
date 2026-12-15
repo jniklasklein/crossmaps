@@ -45,8 +45,11 @@ template<class Message> void receive(const std::string &kind, const Message &msg
 }
 
 int main(int argc, char **argv) {
-  if (argc < 2 || (std::string(argv[1]) != "rover_a" && std::string(argv[1]) != "rover_b" && std::string(argv[1]) != "evaluation")) {
-    std::cerr << "Usage: gz_capture rover_a|rover_b|evaluation [clock_topic]\n"; return 2;
+  const std::string role = argc > 1 ? argv[1] : "";
+  const bool survey = role == "terminal_evaluation";
+  if (role != "rover_a" && role != "rover_b" && role != "rover_c" && role != "rover_d"
+      && role != "evaluation" && !survey) {
+    std::cerr << "Usage: gz_capture rover_a|rover_b|rover_c|rover_d|evaluation|terminal_evaluation [clock_topic]\n"; return 2;
   }
   // Never attach to the default/global simulator transport partition.
   const char *partition = std::getenv("GZ_PARTITION");
@@ -55,11 +58,12 @@ int main(int argc, char **argv) {
   }
   std::signal(SIGINT, stop); std::signal(SIGTERM, stop); std::signal(SIGPIPE, SIG_IGN);
   gz::transport::Node node;
-  if (std::string(argv[1]) == "evaluation") {
+  if (role == "evaluation" || survey) {
     // Read-only scoring channel. No sensor, odometry, TF or command publisher
     // exists in this mode, and ground truth never enters the ROS bridges.
     bool ok = true;
-    for (const std::string robot : {"rover_a", "rover_b"}) {
+    for (const std::string robot : {"rover_a", "rover_b", "rover_c", "rover_d"}) {
+      if (!survey && (robot == "rover_c" || robot == "rover_d")) continue;
       ok &= node.Subscribe<gz::msgs::Pose_V>("/model/"+robot+"/pose",
         [robot](const gz::msgs::Pose_V &m){
           if (m.pose_size() > 8) return;

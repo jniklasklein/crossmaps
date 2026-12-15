@@ -1,0 +1,347 @@
+{
+  "scope": "E12: post-decision audit of the densified ROMAN clips.\n\nBlind DINO and metric-ORB orders are sealed before opening either reference.\nAn extra, explicitly *oracle* check diagnoses the verifier on every pair with\n>=25% reciprocal visible depth. It must not be used by a decision arm. Pairs\nbelow that proxy threshold were NOT exhaustively verified in this experiment.\n",
+  "sha256": {
+    "baseline": "2483b90cc9d60e566e66d4b4f3d6005de151bcf99f47655b2cc740b191b7b2ba",
+    "dino": "819b630e92f893b53eb2ce887620a2e4a2f27d3a3efcaaed9b55a63031e7d858",
+    "metric_orb": "8611d173d62aa3b459c9bdc8ad87a1ea9514ca03a2e9882bd866f21c97efb023",
+    "adapter": "81d088433cd993ae09f9e56e3d3e030eac6c4fc8c82a8485be81b54b9c846335",
+    "descriptors": "72d8a4cb4221d3b003292b5a9a22b390b3ee0139c9cbfdde8dee70d06b59569d"
+  },
+  "sources": {
+    "duo_roman.py": "b969a216735070fafc911655a585f0cb3eed7f0f127fc26fc542156e280f22ac",
+    "duo_roman_global.py": "eaf3e09e55f8e27b5687a7224384e919962666e30bc7ac2b491bb305658bf7ec",
+    "duo_roman_probe.py": "5b565b248e9549c0efbeb6d63eb6e2cc8a504edeccba955637e25adb10a74e50",
+    "duo_roman_score.py": "c0c6779192ec2499c2adec644e8934056d6b4bc67d533ad198aeb12c4db06b92",
+    "transfer_score.py": "407f21e333dab19b2e3240678c083f3192e8c2114312222f76ac1908c0ebd7ed",
+    "roman_adapter.py": "2d7e8413b310172c8732d30c863bc05fedf9fdf3c38c343cb49b6e938eca3489"
+  },
+  "verifier": {
+    "min_inliers": 12,
+    "min_overlap": 0.25,
+    "max_rmse": 0.065,
+    "matcher_mode": "auto"
+  },
+  "scoring": {
+    "max_translation_m": 0.1,
+    "max_rotation_deg": 5.0,
+    "ray_stride": 12,
+    "depth_tolerance_m": 0.15,
+    "min_directional_fraction": 0.25
+  },
+  "baseline": {
+    "views": 80,
+    "local": {
+      "rover_a": {
+        "checks": 39,
+        "verified": 1,
+        "rejected": {
+          "insufficient_correspondences": 20,
+          "insufficient_geometric_inliers": 15,
+          "localized_or_ambiguous_correspondences": 3
+        },
+        "rejected_stage": {
+          "depth_correspondences": 20,
+          "geometric_ransac": 15,
+          "correspondence_distribution": 3
+        }
+      },
+      "rover_b": {
+        "checks": 39,
+        "verified": 2,
+        "rejected": {
+          "insufficient_correspondences": 28,
+          "insufficient_geometric_inliers": 9
+        },
+        "rejected_stage": {
+          "depth_correspondences": 28,
+          "geometric_ransac": 9
+        }
+      }
+    },
+    "arms": {
+      "full": {
+        "checks": 97,
+        "verified": 0,
+        "rejected_stage": {
+          "depth_correspondences": 91,
+          "geometric_ransac": 5,
+          "correspondence_distribution": 1
+        }
+      },
+      "cold": {
+        "checks": 64,
+        "verified": 0,
+        "rejected_stage": {
+          "depth_correspondences": 61,
+          "geometric_ransac": 3
+        }
+      },
+      "all_sampled": {
+        "checks": 154,
+        "verified": 0,
+        "rejected_stage": {
+          "depth_correspondences": 147,
+          "geometric_ransac": 6,
+          "correspondence_distribution": 1
+        }
+      }
+    }
+  },
+  "dense": {
+    "views": 236,
+    "control": {
+      "matched": 80,
+      "worst": 0.0
+    },
+    "diagnostics": {
+      "full": {
+        "checks": 264,
+        "verified": 0,
+        "rejected": {
+          "insufficient_correspondences": 237,
+          "insufficient_geometric_inliers": 27
+        },
+        "rejected_stage": {
+          "depth_correspondences": 237,
+          "geometric_ransac": 27
+        }
+      },
+      "cold": {
+        "checks": 124,
+        "verified": 0,
+        "rejected": {
+          "insufficient_correspondences": 111,
+          "insufficient_geometric_inliers": 13
+        },
+        "rejected_stage": {
+          "depth_correspondences": 111,
+          "geometric_ransac": 13
+        }
+      },
+      "all_sampled": {
+        "checks": 460,
+        "verified": 0,
+        "rejected": {
+          "insufficient_correspondences": 420,
+          "insufficient_geometric_inliers": 40
+        },
+        "rejected_stage": {
+          "depth_correspondences": 420,
+          "geometric_ransac": 40
+        }
+      },
+      "adjacent": {
+        "checks": 234,
+        "verified": 31,
+        "rejected": {
+          "insufficient_geometric_inliers": 90,
+          "insufficient_depth_overlap": 56,
+          "localized_or_ambiguous_correspondences": 43,
+          "insufficient_correspondences": 7,
+          "localized_reprojection_support": 3,
+          "insufficient_held_out_pixel_support": 1,
+          "insufficient_refined_inliers": 2,
+          "icp_disagrees_with_visual_geometry": 1
+        },
+        "rejected_stage": {
+          "geometric_ransac": 92,
+          "depth_overlap": 56,
+          "correspondence_distribution": 43,
+          "depth_correspondences": 7,
+          "pixel_reprojection": 4,
+          "icp_agreement": 1
+        }
+      },
+      "metric_orb": {
+        "checks": 460,
+        "verified": 0,
+        "rejected": {
+          "insufficient_correspondences": 450,
+          "insufficient_geometric_inliers": 10
+        },
+        "rejected_stage": {
+          "depth_correspondences": 450,
+          "geometric_ransac": 10
+        }
+      }
+    },
+    "references": {
+      "reference": {
+        "associated": 230,
+        "possible": 13924,
+        "with_reference": 13224,
+        "under_4m": 781,
+        "median_optical_axis_deg_under_4m": 173.5894089777683,
+        "overlap": 31,
+        "overlap_queries": 30,
+        "local": {
+          "rover_a": {
+            "anchors": 1,
+            "evaluated": 115,
+            "rmse_m": 4.87306164787184,
+            "rmse_deg": 4.26288503129831
+          },
+          "rover_b": {
+            "anchors": 1,
+            "evaluated": 113,
+            "rmse_m": 4.6975276857142,
+            "rmse_deg": 2.8371913451211044
+          }
+        },
+        "arms": {
+          "full": {
+            "checks": 264,
+            "verified": 0,
+            "correct": 0,
+            "wrong": 0,
+            "unscored": 0,
+            "with_reference": 257,
+            "retrieved_overlap": 1,
+            "retrieved_overlap_queries": 1,
+            "scored_fits": []
+          },
+          "cold": {
+            "checks": 124,
+            "verified": 0,
+            "correct": 0,
+            "wrong": 0,
+            "unscored": 0,
+            "with_reference": 124,
+            "retrieved_overlap": 0,
+            "retrieved_overlap_queries": 0,
+            "scored_fits": []
+          },
+          "all_sampled": {
+            "checks": 460,
+            "verified": 0,
+            "correct": 0,
+            "wrong": 0,
+            "unscored": 0,
+            "with_reference": 440,
+            "retrieved_overlap": 1,
+            "retrieved_overlap_queries": 1,
+            "scored_fits": []
+          },
+          "metric_orb": {
+            "checks": 460,
+            "verified": 0,
+            "correct": 0,
+            "wrong": 0,
+            "unscored": 0,
+            "with_reference": 448,
+            "retrieved_overlap": 1,
+            "retrieved_overlap_queries": 1,
+            "scored_fits": []
+          }
+        },
+        "oracle_only": {
+          "checks": 31,
+          "verified": 0,
+          "correct": 0,
+          "wrong": 0,
+          "unscored": 0,
+          "with_reference": 31,
+          "retrieved_overlap": 31,
+          "retrieved_overlap_queries": 30,
+          "scored_fits": [],
+          "rejected_stage": {
+            "depth_correspondences": 25,
+            "geometric_ransac": 5,
+            "correspondence_distribution": 1
+          },
+          "max_overlap": 0.5347018572825024,
+          "max_depth_correspondences": 38,
+          "max_ransac_inliers": 23
+        }
+      },
+      "reference_lidar": {
+        "associated": 230,
+        "possible": 13924,
+        "with_reference": 13224,
+        "under_4m": 788,
+        "median_optical_axis_deg_under_4m": 169.62455633353193,
+        "overlap": 64,
+        "overlap_queries": 54,
+        "local": {
+          "rover_a": {
+            "anchors": 1,
+            "evaluated": 115,
+            "rmse_m": 3.2764087134552833,
+            "rmse_deg": 2.4817727692443516
+          },
+          "rover_b": {
+            "anchors": 1,
+            "evaluated": 113,
+            "rmse_m": 2.2333703450503486,
+            "rmse_deg": 2.074978508001057
+          }
+        },
+        "arms": {
+          "full": {
+            "checks": 264,
+            "verified": 0,
+            "correct": 0,
+            "wrong": 0,
+            "unscored": 0,
+            "with_reference": 257,
+            "retrieved_overlap": 3,
+            "retrieved_overlap_queries": 2,
+            "scored_fits": []
+          },
+          "cold": {
+            "checks": 124,
+            "verified": 0,
+            "correct": 0,
+            "wrong": 0,
+            "unscored": 0,
+            "with_reference": 124,
+            "retrieved_overlap": 1,
+            "retrieved_overlap_queries": 1,
+            "scored_fits": []
+          },
+          "all_sampled": {
+            "checks": 460,
+            "verified": 0,
+            "correct": 0,
+            "wrong": 0,
+            "unscored": 0,
+            "with_reference": 440,
+            "retrieved_overlap": 2,
+            "retrieved_overlap_queries": 2,
+            "scored_fits": []
+          },
+          "metric_orb": {
+            "checks": 460,
+            "verified": 0,
+            "correct": 0,
+            "wrong": 0,
+            "unscored": 0,
+            "with_reference": 448,
+            "retrieved_overlap": 3,
+            "retrieved_overlap_queries": 3,
+            "scored_fits": []
+          }
+        },
+        "oracle_only": {
+          "checks": 64,
+          "verified": 0,
+          "correct": 0,
+          "wrong": 0,
+          "unscored": 0,
+          "with_reference": 64,
+          "retrieved_overlap": 64,
+          "retrieved_overlap_queries": 54,
+          "scored_fits": [],
+          "rejected_stage": {
+            "depth_correspondences": 51,
+            "geometric_ransac": 12,
+            "correspondence_distribution": 1
+          },
+          "max_overlap": 0.5010775862068966,
+          "max_depth_correspondences": 38,
+          "max_ransac_inliers": 23
+        }
+      }
+    }
+  }
+}

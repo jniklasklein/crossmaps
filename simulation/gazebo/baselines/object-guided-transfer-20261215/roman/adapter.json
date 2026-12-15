@@ -1,0 +1,792 @@
+{
+  "dataset": "ROMAN Kimera-Multi demo",
+  "source": "https://drive.google.com/drive/folders/1ANdi4IyroWzJmd85ap1V-IMF8-I9haUB",
+  "files": {
+    "sparkal1_camera.bag": {
+      "drive_id": "1mVby2dkM9ZURGcAP7fcQ3nzBFOwJGVFU",
+      "bytes": 2166787293,
+      "sha256": "3939653ea1658ed03d2965009d892bc5588027dc20761ca8d45fe4c8f8ed195f"
+    },
+    "sparkal2_camera.bag": {
+      "drive_id": "1eJ3ozQZCJEtd20y2cWQRJEnSObAVKOUX",
+      "bytes": 2178099981,
+      "sha256": "ba68241fa59dc1d5871816a9a9a4297d1077ccd1a22302256b2f952b30d1cc03"
+    },
+    "sparkal1_vio.bag": {
+      "drive_id": "1SN0Y_jYYaTg9QYrfgQ1QhqWibfMSI9fv",
+      "bytes": 308407,
+      "sha256": "05e95d5e162cbbfaa18708898b791041c7913de6dbfaeef4580a015ac6144244"
+    },
+    "sparkal2_vio.bag": {
+      "drive_id": "1-ubVXZ1GP9WPmF5-mtRlbR_ZqECCg2fj",
+      "bytes": 315553,
+      "sha256": "36d968d5988789d63e43a376405209e1e284bb9fb794dcfb4c94545ecba89d93"
+    },
+    "sparkal1_gt.csv": {
+      "drive_id": "14uEvEXYRRrHPcQD38WQp2iYtHazahFHg",
+      "bytes": 151872,
+      "sha256": "adad447f6fa3ef1824981bf5acf768e48f085542a4b2db6b750c0985476830fa"
+    },
+    "sparkal2_gt.csv": {
+      "drive_id": "1Zl4Yr53LiZrm6xQSdjvKaRpo8TxqlipA",
+      "bytes": 150515,
+      "sha256": "09b4bffbad521598619b6bd9a1cd7f23b6fb99efa6f97d3b96cd62d5e9932167"
+    }
+  },
+  "calibration": "https://github.com/plusk01/Kimera-Multi-Data/blob/parker/kmd_tools/src/kmd_tools/tfs/acl_jackal2.py",
+  "rig": "acl_jackal2",
+  "depth_scale": 1000,
+  "T_depth_color": [
+    [
+      0.9999965269009772,
+      -0.000735408551105021,
+      -0.002530881318112936,
+      0.0591941364109516
+    ],
+    [
+      0.0007190141474819458,
+      0.999978794204781,
+      -0.0064725697684968565,
+      3.60944468411617e-05
+    ],
+    [
+      0.002535587631917357,
+      0.006470727549147797,
+      0.9999758499485604,
+      -0.000350560847437009
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_vio_body_depth": [
+    [
+      0.9998594511765999,
+      -0.014437212605026131,
+      0.008523191011929922,
+      -0.02647408
+    ],
+    [
+      0.01453775743008007,
+      0.9998240415335657,
+      -0.011854939071575707,
+      0.00914898
+    ],
+    [
+      -0.008350539008514367,
+      0.011977180957299391,
+      0.9998934021357394,
+      0.02575617
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "registration": "depth to rectified RGB, nearest optical Z, no filling or range crop",
+  "color_frame": "undistorted optical RDF",
+  "timing": "exact header RGB-D, elapsed + 1 ns",
+  "sampling": "uniform synchronized frame indices with VIO",
+  "per_robot": 40,
+  "pose": "Kimera VIO body to depth to color, first-frame XY+yaw, first-view height",
+  "vio_max_bracket_ns": 500000000,
+  "reference_max_bracket_ns": 250000000,
+  "reference_frame": "base_link (primary); lidar (sensitivity); CSV wxyz",
+  "robots": [
+    {
+      "agent": "sparkal1",
+      "robot_id": "rover_a",
+      "counts": {
+        "rgb": 3019,
+        "depth": 3018,
+        "synchronized": 3002,
+        "covered": 2394,
+        "selected": 40
+      },
+      "K": [
+        [
+          380.8096923828125,
+          0.0,
+          315.84698486328125
+        ],
+        [
+          0.0,
+          380.5378723144531,
+          238.04495239257812
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color_D": [
+        -0.054963257163763046,
+        0.06448927521705627,
+        0.00020229471556376666,
+        0.00045873370254412293,
+        -0.02038593403995037
+      ],
+      "depth_K": [
+        [
+          386.883056640625,
+          0.0,
+          312.7587585449219
+        ],
+        [
+          0.0,
+          386.883056640625,
+          237.32907104492188
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vio_rows": 374,
+      "vio_max_gap_s": 4.681220531,
+      "frames": [
+        {
+          "capture": "rover_a_00000",
+          "stamp_ns": 1,
+          "source_stamp_ns": 1665777910108452082,
+          "valid_fraction": 0.74626953125,
+          "median_depth_m": 1.8066966533660889
+        },
+        {
+          "capture": "rover_a_00001",
+          "stamp_ns": 2029471398,
+          "source_stamp_ns": 1665777912137923479,
+          "valid_fraction": 0.7948404947916666,
+          "median_depth_m": 2.9286625385284424
+        },
+        {
+          "capture": "rover_a_00002",
+          "stamp_ns": 4098754168,
+          "source_stamp_ns": 1665777914207206249,
+          "valid_fraction": 0.7790397135416667,
+          "median_depth_m": 3.355902910232544
+        },
+        {
+          "capture": "rover_a_00003",
+          "stamp_ns": 6235859395,
+          "source_stamp_ns": 1665777916344311476,
+          "valid_fraction": 0.7676302083333333,
+          "median_depth_m": 2.240997791290283
+        },
+        {
+          "capture": "rover_a_00004",
+          "stamp_ns": 8268783093,
+          "source_stamp_ns": 1665777918377235174,
+          "valid_fraction": 0.7598079427083333,
+          "median_depth_m": 2.9512598514556885
+        },
+        {
+          "capture": "rover_a_00005",
+          "stamp_ns": 10334731580,
+          "source_stamp_ns": 1665777920443183661,
+          "valid_fraction": 0.786142578125,
+          "median_depth_m": 2.820429563522339
+        },
+        {
+          "capture": "rover_a_00006",
+          "stamp_ns": 12367702246,
+          "source_stamp_ns": 1665777922476154327,
+          "valid_fraction": 0.8227701822916667,
+          "median_depth_m": 3.7764909267425537
+        },
+        {
+          "capture": "rover_a_00007",
+          "stamp_ns": 14438701869,
+          "source_stamp_ns": 1665777924547153950,
+          "valid_fraction": 0.858974609375,
+          "median_depth_m": 4.299335479736328
+        },
+        {
+          "capture": "rover_a_00008",
+          "stamp_ns": 16472873450,
+          "source_stamp_ns": 1665777926581325531,
+          "valid_fraction": 0.87537109375,
+          "median_depth_m": 3.629672050476074
+        },
+        {
+          "capture": "rover_a_00009",
+          "stamp_ns": 18573738814,
+          "source_stamp_ns": 1665777928682190895,
+          "valid_fraction": 0.82896484375,
+          "median_depth_m": 6.067050933837891
+        },
+        {
+          "capture": "rover_a_00010",
+          "stamp_ns": 20641271353,
+          "source_stamp_ns": 1665777930749723434,
+          "valid_fraction": 0.8464029947916667,
+          "median_depth_m": 4.971700668334961
+        },
+        {
+          "capture": "rover_a_00011",
+          "stamp_ns": 26994580746,
+          "source_stamp_ns": 1665777937103032827,
+          "valid_fraction": 0.89150390625,
+          "median_depth_m": 3.5133633613586426
+        },
+        {
+          "capture": "rover_a_00012",
+          "stamp_ns": 29035646439,
+          "source_stamp_ns": 1665777939144098520,
+          "valid_fraction": 0.8383235677083334,
+          "median_depth_m": 5.624759197235107
+        },
+        {
+          "capture": "rover_a_00013",
+          "stamp_ns": 31095271111,
+          "source_stamp_ns": 1665777941203723192,
+          "valid_fraction": 0.8611067708333333,
+          "median_depth_m": 4.220307350158691
+        },
+        {
+          "capture": "rover_a_00014",
+          "stamp_ns": 33129701615,
+          "source_stamp_ns": 1665777943238153696,
+          "valid_fraction": 0.8735091145833334,
+          "median_depth_m": 3.892702341079712
+        },
+        {
+          "capture": "rover_a_00015",
+          "stamp_ns": 35158980132,
+          "source_stamp_ns": 1665777945267432213,
+          "valid_fraction": 0.851259765625,
+          "median_depth_m": 2.3400018215179443
+        },
+        {
+          "capture": "rover_a_00016",
+          "stamp_ns": 37224924327,
+          "source_stamp_ns": 1665777947333376408,
+          "valid_fraction": 0.8010904947916667,
+          "median_depth_m": 2.2330100536346436
+        },
+        {
+          "capture": "rover_a_00017",
+          "stamp_ns": 39259332419,
+          "source_stamp_ns": 1665777949367784500,
+          "valid_fraction": 0.8521321614583334,
+          "median_depth_m": 2.6315534114837646
+        },
+        {
+          "capture": "rover_a_00018",
+          "stamp_ns": 41322142125,
+          "source_stamp_ns": 1665777951430594206,
+          "valid_fraction": 0.858505859375,
+          "median_depth_m": 3.1852450370788574
+        },
+        {
+          "capture": "rover_a_00019",
+          "stamp_ns": 43383378506,
+          "source_stamp_ns": 1665777953491830587,
+          "valid_fraction": 0.8582356770833334,
+          "median_depth_m": 2.7483882904052734
+        },
+        {
+          "capture": "rover_a_00020",
+          "stamp_ns": 45423994065,
+          "source_stamp_ns": 1665777955532446146,
+          "valid_fraction": 0.86154296875,
+          "median_depth_m": 2.8372864723205566
+        },
+        {
+          "capture": "rover_a_00021",
+          "stamp_ns": 47485068322,
+          "source_stamp_ns": 1665777957593520403,
+          "valid_fraction": 0.8432356770833334,
+          "median_depth_m": 2.49637508392334
+        },
+        {
+          "capture": "rover_a_00022",
+          "stamp_ns": 49586896897,
+          "source_stamp_ns": 1665777959695348978,
+          "valid_fraction": 0.8070638020833333,
+          "median_depth_m": 2.0677247047424316
+        },
+        {
+          "capture": "rover_a_00023",
+          "stamp_ns": 51617304803,
+          "source_stamp_ns": 1665777961725756884,
+          "valid_fraction": 0.8320084635416667,
+          "median_depth_m": 1.9922122955322266
+        },
+        {
+          "capture": "rover_a_00024",
+          "stamp_ns": 53755449534,
+          "source_stamp_ns": 1665777963863901615,
+          "valid_fraction": 0.8600944010416667,
+          "median_depth_m": 2.716110944747925
+        },
+        {
+          "capture": "rover_a_00025",
+          "stamp_ns": 55788433791,
+          "source_stamp_ns": 1665777965896885872,
+          "valid_fraction": 0.8264518229166666,
+          "median_depth_m": 2.492957353591919
+        },
+        {
+          "capture": "rover_a_00026",
+          "stamp_ns": 57833725215,
+          "source_stamp_ns": 1665777967942177296,
+          "valid_fraction": 0.8170345052083333,
+          "median_depth_m": 2.228410243988037
+        },
+        {
+          "capture": "rover_a_00027",
+          "stamp_ns": 60132020713,
+          "source_stamp_ns": 1665777970240472794,
+          "valid_fraction": 0.7993489583333333,
+          "median_depth_m": 2.463061571121216
+        },
+        {
+          "capture": "rover_a_00028",
+          "stamp_ns": 62165279389,
+          "source_stamp_ns": 1665777972273731470,
+          "valid_fraction": 0.8129264322916666,
+          "median_depth_m": 3.3653922080993652
+        },
+        {
+          "capture": "rover_a_00029",
+          "stamp_ns": 64196897269,
+          "source_stamp_ns": 1665777974305349350,
+          "valid_fraction": 0.76396484375,
+          "median_depth_m": 1.899081826210022
+        },
+        {
+          "capture": "rover_a_00030",
+          "stamp_ns": 66261830331,
+          "source_stamp_ns": 1665777976370282412,
+          "valid_fraction": 0.7927180989583333,
+          "median_depth_m": 2.91131329536438
+        },
+        {
+          "capture": "rover_a_00031",
+          "stamp_ns": 68293457270,
+          "source_stamp_ns": 1665777978401909351,
+          "valid_fraction": 0.72357421875,
+          "median_depth_m": 2.2082972526550293
+        },
+        {
+          "capture": "rover_a_00032",
+          "stamp_ns": 70325093032,
+          "source_stamp_ns": 1665777980433545113,
+          "valid_fraction": 0.71646484375,
+          "median_depth_m": 2.1154961585998535
+        },
+        {
+          "capture": "rover_a_00033",
+          "stamp_ns": 72489910126,
+          "source_stamp_ns": 1665777982598362207,
+          "valid_fraction": 0.6654036458333333,
+          "median_depth_m": 1.9725518226623535
+        },
+        {
+          "capture": "rover_a_00034",
+          "stamp_ns": 74530173302,
+          "source_stamp_ns": 1665777984638625383,
+          "valid_fraction": 0.6629361979166667,
+          "median_depth_m": 1.9878699779510498
+        },
+        {
+          "capture": "rover_a_00035",
+          "stamp_ns": 76609121800,
+          "source_stamp_ns": 1665777986717573881,
+          "valid_fraction": 0.675556640625,
+          "median_depth_m": 2.0985209941864014
+        },
+        {
+          "capture": "rover_a_00036",
+          "stamp_ns": 80815586329,
+          "source_stamp_ns": 1665777990924038410,
+          "valid_fraction": 0.6855110677083334,
+          "median_depth_m": 2.115596055984497
+        },
+        {
+          "capture": "rover_a_00037",
+          "stamp_ns": 82844639064,
+          "source_stamp_ns": 1665777992953091145,
+          "valid_fraction": 0.6187044270833333,
+          "median_depth_m": 2.6441097259521484
+        },
+        {
+          "capture": "rover_a_00038",
+          "stamp_ns": 84940277577,
+          "source_stamp_ns": 1665777995048729658,
+          "valid_fraction": 0.663974609375,
+          "median_depth_m": 1.850274920463562
+        },
+        {
+          "capture": "rover_a_00039",
+          "stamp_ns": 100842243911,
+          "source_stamp_ns": 1665778010950695992,
+          "valid_fraction": 0.704560546875,
+          "median_depth_m": 2.3012661933898926
+        }
+      ],
+      "height_m": 0.41303487049807824,
+      "reference_rows": 991,
+      "reference_max_gap_s": 0.108004864,
+      "associated": 39,
+      "median_vertical_disagreement_deg": {
+        "reference": 3.001519429818295,
+        "reference_lidar": 1.4233031898622712
+      }
+    },
+    {
+      "agent": "sparkal2",
+      "robot_id": "rover_b",
+      "counts": {
+        "rgb": 3025,
+        "depth": 3023,
+        "synchronized": 3015,
+        "covered": 2471,
+        "selected": 40
+      },
+      "K": [
+        [
+          380.8096923828125,
+          0.0,
+          315.84698486328125
+        ],
+        [
+          0.0,
+          380.5378723144531,
+          238.04495239257812
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color_D": [
+        -0.054963257163763046,
+        0.06448927521705627,
+        0.00020229471556376666,
+        0.00045873370254412293,
+        -0.02038593403995037
+      ],
+      "depth_K": [
+        [
+          386.883056640625,
+          0.0,
+          312.7587585449219
+        ],
+        [
+          0.0,
+          386.883056640625,
+          237.32907104492188
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vio_rows": 383,
+      "vio_max_gap_s": 5.031226158,
+      "frames": [
+        {
+          "capture": "rover_b_00000",
+          "stamp_ns": 1,
+          "source_stamp_ns": 1666030803710487366,
+          "valid_fraction": 0.8752766927083333,
+          "median_depth_m": 3.322927236557007
+        },
+        {
+          "capture": "rover_b_00001",
+          "stamp_ns": 7864190818,
+          "source_stamp_ns": 1666030811574678183,
+          "valid_fraction": 0.8490625,
+          "median_depth_m": 3.1670966148376465
+        },
+        {
+          "capture": "rover_b_00002",
+          "stamp_ns": 10027145863,
+          "source_stamp_ns": 1666030813737633228,
+          "valid_fraction": 0.8471354166666667,
+          "median_depth_m": 2.997882604598999
+        },
+        {
+          "capture": "rover_b_00003",
+          "stamp_ns": 12123843194,
+          "source_stamp_ns": 1666030815834330559,
+          "valid_fraction": 0.8432877604166666,
+          "median_depth_m": 3.4138989448547363
+        },
+        {
+          "capture": "rover_b_00004",
+          "stamp_ns": 14296775819,
+          "source_stamp_ns": 1666030818007263184,
+          "valid_fraction": 0.8885774739583333,
+          "median_depth_m": 4.407068729400635
+        },
+        {
+          "capture": "rover_b_00005",
+          "stamp_ns": 16431211711,
+          "source_stamp_ns": 1666030820141699076,
+          "valid_fraction": 0.83033203125,
+          "median_depth_m": 2.728573799133301
+        },
+        {
+          "capture": "rover_b_00006",
+          "stamp_ns": 18536102534,
+          "source_stamp_ns": 1666030822246589899,
+          "valid_fraction": 0.8091829427083334,
+          "median_depth_m": 2.366536855697632
+        },
+        {
+          "capture": "rover_b_00007",
+          "stamp_ns": 20661804677,
+          "source_stamp_ns": 1666030824372292042,
+          "valid_fraction": 0.8150846354166666,
+          "median_depth_m": 2.1039414405822754
+        },
+        {
+          "capture": "rover_b_00008",
+          "stamp_ns": 22799058438,
+          "source_stamp_ns": 1666030826509545803,
+          "valid_fraction": 0.84279296875,
+          "median_depth_m": 3.07159423828125
+        },
+        {
+          "capture": "rover_b_00009",
+          "stamp_ns": 24905288935,
+          "source_stamp_ns": 1666030828615776300,
+          "valid_fraction": 0.8293131510416667,
+          "median_depth_m": 2.625333786010742
+        },
+        {
+          "capture": "rover_b_00010",
+          "stamp_ns": 26998284341,
+          "source_stamp_ns": 1666030830708771706,
+          "valid_fraction": 0.8426106770833334,
+          "median_depth_m": 2.956653118133545
+        },
+        {
+          "capture": "rover_b_00011",
+          "stamp_ns": 29136440755,
+          "source_stamp_ns": 1666030832846928120,
+          "valid_fraction": 0.81453125,
+          "median_depth_m": 2.0974645614624023
+        },
+        {
+          "capture": "rover_b_00012",
+          "stamp_ns": 31243147851,
+          "source_stamp_ns": 1666030834953635216,
+          "valid_fraction": 0.8414811197916666,
+          "median_depth_m": 3.197932004928589
+        },
+        {
+          "capture": "rover_b_00013",
+          "stamp_ns": 33410906316,
+          "source_stamp_ns": 1666030837121393681,
+          "valid_fraction": 0.804384765625,
+          "median_depth_m": 2.6997880935668945
+        },
+        {
+          "capture": "rover_b_00014",
+          "stamp_ns": 35550525666,
+          "source_stamp_ns": 1666030839261013031,
+          "valid_fraction": 0.8079557291666667,
+          "median_depth_m": 2.3831613063812256
+        },
+        {
+          "capture": "rover_b_00015",
+          "stamp_ns": 37707085610,
+          "source_stamp_ns": 1666030841417572975,
+          "valid_fraction": 0.8365364583333333,
+          "median_depth_m": 2.543227195739746
+        },
+        {
+          "capture": "rover_b_00016",
+          "stamp_ns": 39805079461,
+          "source_stamp_ns": 1666030843515566826,
+          "valid_fraction": 0.7891373697916667,
+          "median_depth_m": 2.3028242588043213
+        },
+        {
+          "capture": "rover_b_00017",
+          "stamp_ns": 41931252003,
+          "source_stamp_ns": 1666030845641739368,
+          "valid_fraction": 0.8388932291666666,
+          "median_depth_m": 2.724155902862549
+        },
+        {
+          "capture": "rover_b_00018",
+          "stamp_ns": 44093703032,
+          "source_stamp_ns": 1666030847804190397,
+          "valid_fraction": 0.7962923177083333,
+          "median_depth_m": 2.381781816482544
+        },
+        {
+          "capture": "rover_b_00019",
+          "stamp_ns": 46192847968,
+          "source_stamp_ns": 1666030849903335333,
+          "valid_fraction": 0.76041015625,
+          "median_depth_m": 2.182905673980713
+        },
+        {
+          "capture": "rover_b_00020",
+          "stamp_ns": 48329924584,
+          "source_stamp_ns": 1666030852040411949,
+          "valid_fraction": 0.73591796875,
+          "median_depth_m": 2.099579334259033
+        },
+        {
+          "capture": "rover_b_00021",
+          "stamp_ns": 50510832787,
+          "source_stamp_ns": 1666030854221320152,
+          "valid_fraction": 0.7215625,
+          "median_depth_m": 1.902019739151001
+        },
+        {
+          "capture": "rover_b_00022",
+          "stamp_ns": 52613291026,
+          "source_stamp_ns": 1666030856323778391,
+          "valid_fraction": 0.7630989583333333,
+          "median_depth_m": 2.552229642868042
+        },
+        {
+          "capture": "rover_b_00023",
+          "stamp_ns": 54768290997,
+          "source_stamp_ns": 1666030858478778362,
+          "valid_fraction": 0.7942122395833333,
+          "median_depth_m": 2.3948354721069336
+        },
+        {
+          "capture": "rover_b_00024",
+          "stamp_ns": 56861845017,
+          "source_stamp_ns": 1666030860572332382,
+          "valid_fraction": 0.8042545572916666,
+          "median_depth_m": 3.889225959777832
+        },
+        {
+          "capture": "rover_b_00025",
+          "stamp_ns": 58956058503,
+          "source_stamp_ns": 1666030862666545868,
+          "valid_fraction": 0.8474153645833333,
+          "median_depth_m": 5.634233474731445
+        },
+        {
+          "capture": "rover_b_00026",
+          "stamp_ns": 61822107793,
+          "source_stamp_ns": 1666030865532595158,
+          "valid_fraction": 0.86609375,
+          "median_depth_m": 5.264535427093506
+        },
+        {
+          "capture": "rover_b_00027",
+          "stamp_ns": 63912556887,
+          "source_stamp_ns": 1666030867623044252,
+          "valid_fraction": 0.8604654947916667,
+          "median_depth_m": 4.755605697631836
+        },
+        {
+          "capture": "rover_b_00028",
+          "stamp_ns": 66016176463,
+          "source_stamp_ns": 1666030869726663828,
+          "valid_fraction": 0.85583984375,
+          "median_depth_m": 3.542098045349121
+        },
+        {
+          "capture": "rover_b_00029",
+          "stamp_ns": 76156912566,
+          "source_stamp_ns": 1666030879867399931,
+          "valid_fraction": 0.854384765625,
+          "median_depth_m": 2.9015917778015137
+        },
+        {
+          "capture": "rover_b_00030",
+          "stamp_ns": 78262392522,
+          "source_stamp_ns": 1666030881972879887,
+          "valid_fraction": 0.88748046875,
+          "median_depth_m": 7.010281562805176
+        },
+        {
+          "capture": "rover_b_00031",
+          "stamp_ns": 80360842705,
+          "source_stamp_ns": 1666030884071330070,
+          "valid_fraction": 0.87125,
+          "median_depth_m": 3.8810739517211914
+        },
+        {
+          "capture": "rover_b_00032",
+          "stamp_ns": 82506161452,
+          "source_stamp_ns": 1666030886216648817,
+          "valid_fraction": 0.8159049479166667,
+          "median_depth_m": 4.605490684509277
+        },
+        {
+          "capture": "rover_b_00033",
+          "stamp_ns": 84606892586,
+          "source_stamp_ns": 1666030888317379951,
+          "valid_fraction": 0.7827083333333333,
+          "median_depth_m": 2.1459856033325195
+        },
+        {
+          "capture": "rover_b_00034",
+          "stamp_ns": 86705590726,
+          "source_stamp_ns": 1666030890416078091,
+          "valid_fraction": 0.7802311197916667,
+          "median_depth_m": 1.796750545501709
+        },
+        {
+          "capture": "rover_b_00035",
+          "stamp_ns": 88837017775,
+          "source_stamp_ns": 1666030892547505140,
+          "valid_fraction": 0.6939029947916666,
+          "median_depth_m": 2.5046181678771973
+        },
+        {
+          "capture": "rover_b_00036",
+          "stamp_ns": 90930737496,
+          "source_stamp_ns": 1666030894641224861,
+          "valid_fraction": 0.7964485677083334,
+          "median_depth_m": 3.1928305625915527
+        },
+        {
+          "capture": "rover_b_00037",
+          "stamp_ns": 93026764155,
+          "source_stamp_ns": 1666030896737251520,
+          "valid_fraction": 0.8455436197916667,
+          "median_depth_m": 3.0415735244750977
+        },
+        {
+          "capture": "rover_b_00038",
+          "stamp_ns": 95154743672,
+          "source_stamp_ns": 1666030898865231037,
+          "valid_fraction": 0.836865234375,
+          "median_depth_m": 2.5449302196502686
+        },
+        {
+          "capture": "rover_b_00039",
+          "stamp_ns": 97249123097,
+          "source_stamp_ns": 1666030900959610462,
+          "valid_fraction": 0.8212727864583333,
+          "median_depth_m": 3.0746712684631348
+        }
+      ],
+      "height_m": 0.4263293933928644,
+      "reference_rows": 979,
+      "reference_max_gap_s": 1.3111518720000002,
+      "associated": 39,
+      "median_vertical_disagreement_deg": {
+        "reference": 3.147726583884422,
+        "reference_lidar": 0.9574036861265094
+      }
+    }
+  ],
+  "reference_sha256": "e3a20e2cc3cea9abbc6fec6215d09b8a47272430e494caeb1b91264586795357",
+  "reference_lidar_sha256": "6475b0e9ef74e3214964d4a51c46f63463db69f342afed1540a3f0558b97e324"
+}

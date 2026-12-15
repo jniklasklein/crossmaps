@@ -391,6 +391,27 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
   .wrap{width:100%}
   .image{width:90%}
 }
+#field-guide,#uncertainty{scroll-margin-top:calc(var(--head) + 22px)}
+.memory,.motion-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:26px 0}
+.memory svg,.motion-intro svg{display:block;width:100%;margin:0 auto 12px;max-width:400px}
+.memory text{font-size:16px;text-anchor:middle;font-weight:600}
+.memory text:not([fill]),.motion-intro text{fill:var(--ink)}
+.memory figcaption{font-size:1rem;color:var(--p)}
+.memory b{display:block;color:var(--ink);font-size:1.07rem;margin-bottom:7px}
+.motion-intro{grid-template-columns:38% 1fr;align-items:center}
+.motion-intro p{font-size:1rem}
+.motion-intro h4{margin-bottom:5px}
+.motion-intro p+h4{margin-top:20px}
+#motion-bars{margin-bottom:22px}
+@media(max-width:850px){
+  .memory,.motion-intro{grid-template-columns:100%}
+  .memory figure{display:grid;grid-template-columns:37% 1fr;align-items:center;gap:21px}
+}
+@media(max-width:600px){
+  .memory figure{display:block}
+  #motion-bars .bar-label{display:block}
+  #motion-bars .bar-label>span{justify-content:space-between}
+}
 </style>
 </head>
 <body>
@@ -406,14 +427,14 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow"><i></i> Research plan <span class="revision">v1.6</span></div>
+<div class="eyebrow"><i></i> Research plan <span class="revision">v1.7</span></div>
 <h1>Object-guided<br><em>map alignment</em></h1>
 <p>Can a team of robots use the objects around a match to recognize the wrong place before merging maps, without exchanging entire maps?</p>
 <div class="actions">
 <a href="#ledger" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Explore results</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#sparse-lab">Drift replay</a> · <a href="#architecture">Architecture</a> · <a href="#match-flow">Match flow</a> · <a href="#tracker">Contributions</a> · <a href="#ledger">All results</a>
+<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#uncertainty">Latest results</a> · <a href="#field-guide">Field guide</a> · <a href="#architecture">Architecture</a> · <a href="#match-flow">Match flow</a> · <a href="#tracker">Contributions</a> · <a href="#ledger">All results</a>
 </small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
@@ -460,10 +481,63 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <div class="lane peer"><b>Rover B</b><span>Colour, depth &amp; pose</span><span>3D parts &amp; features</span><span>Tracks &amp; keyframes</span></div>
 <svg viewBox="0 0 840 38" preserveAspectRatio="none" aria-hidden="true"><path d="M819 0V10Q819 17 811 17H104Q96 17 96 24V38" stroke="#7186ad" stroke-width="2" fill="none"/></svg>
 <div class="handoff"><span>Request candidates</span><span>Fit RGB-D pose</span><span class="probe">Check context</span><span>Corroborate</span></div>
-<div class="branches"><div><b>Live coordinator</b><strong>Confirmed constraints</strong>Optimize map poses. Check shared identity separately.</div><div><b>Offline replay · E5–E6</b><strong>Competing constraints</strong>Keep alternatives. Ask whether other rovers can support each one.</div></div>
+<div class="branches"><div><b>Live coordinator</b><strong>Confirmed constraints</strong>Optimize map poses. Check shared identity separately.</div><div><b>Offline replay · E5–E7</b><strong>Competing constraints</strong>Check competing views and loop errors under drift.</div></div>
 </div>
 <p><strong>The dashed stage is experimental.</strong> The live system skips it. A central coordinator currently processes both streams. The radio experiments simulate how work could be divided between peers.</p>
 </figure>
+<div id="field-guide" class="lab">
+<div class="eyebrow"><i></i> Pipeline field guide</div>
+<h3>What does a rover remember?</h3>
+<p>Imagine walking past a blue crate. Its outline changes and the side comes into view. What ties those observations together? Follow one patch of the front face through Rover A’s local map.</p>
+<div class="memory">
+<figure>
+<svg viewBox="0 0 300 176" role="img" aria-label="Two camera views of a crate with the same front surface outlined. Its right side is now visible.">
+<rect x="3" y="12" width="138" height="118" fill="#eaf0fb" rx="8"/><rect x="159" y="12" width="138" height="118" fill="#eaf0fb" rx="8"/>
+<path d="M3 88H141V122Q141 130 133 130H11Q3 130 3 122ZM159 88H297V122Q297 130 289 130H167Q159 130 159 122Z" fill="#dbe4f3"/>
+<path d="M32 46L42 34H116L110 46M179 54L211 34L277 43L241 65" fill="#88a8fe"/>
+<path d="M110 46L116 34V93L110 105M241 65L277 43V91L241 114" fill="#203f92"/>
+<path d="M32 46H110V105H32ZM179 54L241 65V114L179 103Z" stroke="#154bc8" stroke-width="2" fill="#4971e5"/>
+<path d="M54 63H88M196 70L222 75" stroke="#152f70" stroke-width="7" stroke-linecap="round"/>
+<path d="M25 40H116V111H25ZM173 48L247 60V121L173 108Z" stroke="#027764" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+<text x="72" y="155">Frame 12</text><text x="228" y="155">Frame 16</text>
+</svg>
+<figcaption><b>01 · Mask</b>EfficientSAM outlines a region of pixels in one colour image. It may split the crate in two or include part of a nearby pot. A mask has no lasting identity.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 300 176" role="img" aria-label="Dots on a measured surface and two numerical vectors for comparing its appearance.">
+<rect x="3" y="12" width="294" height="118" fill="#eef3fc" rx="8"/>
+<path d="M17 29L113 42V118L17 106Z" stroke="#718abb" fill="#dce8ff"/>
+<g fill="#315ce5"><circle cx="26" cy="38" r="3.5"/><circle cx="37" cy="40" r="3.5"/><circle cx="48" cy="41" r="3.5"/><circle cx="59" cy="43" r="3.5"/><circle cx="70" cy="44" r="3.5"/><circle cx="81" cy="46" r="3.5"/><circle cx="92" cy="48" r="3.5"/><circle cx="103" cy="49" r="3.5"/><circle cx="26" cy="50" r="3.5"/><circle cx="37" cy="52" r="3.5"/><circle cx="48" cy="53" r="3.5"/><circle cx="59" cy="55" r="3.5"/><circle cx="70" cy="56" r="3.5"/><circle cx="81" cy="58" r="3.5"/><circle cx="92" cy="60" r="3.5"/><circle cx="103" cy="61" r="3.5"/><circle cx="26" cy="62" r="3.5"/><circle cx="37" cy="64" r="3.5"/><circle cx="48" cy="65" r="3.5"/><circle cx="59" cy="67" r="3.5"/><circle cx="70" cy="68" r="3.5"/><circle cx="81" cy="70" r="3.5"/><circle cx="92" cy="72" r="3.5"/><circle cx="103" cy="73" r="3.5"/><circle cx="26" cy="74" r="3.5"/><circle cx="37" cy="76" r="3.5"/><circle cx="48" cy="77" r="3.5"/><circle cx="59" cy="79" r="3.5"/><circle cx="70" cy="80" r="3.5"/><circle cx="81" cy="82" r="3.5"/><circle cx="92" cy="84" r="3.5"/><circle cx="103" cy="85" r="3.5"/><circle cx="26" cy="86" r="3.5"/><circle cx="37" cy="88" r="3.5"/><circle cx="48" cy="89" r="3.5"/><circle cx="59" cy="91" r="3.5"/><circle cx="70" cy="92" r="3.5"/><circle cx="81" cy="94" r="3.5"/><circle cx="92" cy="96" r="3.5"/><circle cx="103" cy="97" r="3.5"/><circle cx="26" cy="98" r="3.5"/><circle cx="37" cy="100" r="3.5"/><circle cx="48" cy="101" r="3.5"/><circle cx="59" cy="103" r="3.5"/><circle cx="70" cy="104" r="3.5"/><circle cx="81" cy="106" r="3.5"/><circle cx="92" cy="108" r="3.5"/><circle cx="103" cy="109" r="3.5"/></g>
+<path d="M117 76H166M159 69L166 76L159 83" fill="none" stroke="#7591b7" stroke-width="2"/>
+<path d="M180 63V42M196 63V28M212 63V47M228 63V38M244 63V50M260 63V26M276 63V45" stroke="#365de1" stroke-width="10"/>
+<path d="M180 112V80M196 112V95M212 112V79M228 112V97M244 112V82M260 112V93M276 112V78" stroke="#17826a" stroke-width="10"/>
+<text x="66" y="155">XYZ</text><text x="227" y="155">Features</text>
+</svg>
+<figcaption><b>02 · 3D part &amp; features</b>Depth turns pixels into points on the visible surface. Those points are a <em>part</em>, not a whole crate. Feature vectors describe appearance. DINO compares visual detail; MobileCLIP connects a crop to words like “blue crate.” Neither says where it is.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 300 176" role="img" aria-label="Rover A’s track 17 refers back to keyframes 12 and 16. Another observation updated memory without becoming a keyframe.">
+<rect x="3" y="12" width="294" height="118" fill="#eef3fc" rx="8"/>
+<path d="M56 96V77H244V96M150 55V77" stroke="#4261ae" stroke-width="2" fill="none"/>
+<path d="M150 77V101" stroke="#688097" stroke-dasharray="3 4" stroke-width="2"/>
+<rect x="87" y="24" width="126" height="34" rx="17" fill="#234bbe"/>
+<text x="150" y="46" fill="white">A · Track 17</text>
+<g fill="#d1eee4" stroke="#14745c"><rect x="18" y="92" width="76" height="30" rx="5"/><rect x="206" y="92" width="76" height="30" rx="5"/></g>
+<circle cx="150" cy="106" r="6" fill="#8298b2"/><text x="56" y="112">K12</text><text x="244" y="112">K16</text><text x="150" y="155">Two saved views</text>
+</svg>
+<figcaption><b>03 · Track &amp; keyframes</b>A track links observations that likely belong together over time. One local segment can support an entity, or several can describe its parts. A keyframe is a selected view with RGB, depth, camera calibration, time, local pose and measured evidence. Many frames update memory without being saved.</figcaption>
+</figure>
+</div>
+<p class="note">Illustrative IDs and features. Track 17 belongs to A. B can call the same surface 53. Their names are irrelevant when asking whether the two camera views align.</p>
+<details><summary>How do we keep or replace evidence?<span>Live mapper vs survey</span></summary>
+<div class="detail-body">
+<dl>
+<dt>Local geometry</dt><dd>For a pixel (u, v) at depth z, the camera point is ((u − cₓ)z/fₓ, (v − cᵧ)z/fᵧ, z). The capture pose places it in the local map. The Gazebo profile samples every eighth pixel per axis at 0.2–8 m and stores evidence in 15 cm cells called voxels. Reprojecting existing cells into later images lets us compare ownership even when the mask moves.</dd>
+<dt>Local identity</dt><dd>In the ordinary path, a new entity needs at least eight owned voxels and three measured observations without a rival. Reassociation normally needs eight common voxels, 65% support, a 0.20 lead over the runner-up and DINO similarity of at least 0.25 if available. The same candidate must win twice in succession. A separate neighbor tie-break takes three updates. These are local decisions, not a cross-rover merge.</dd>
+<dt>Saving a view</dt><dd>Local mapping comes first. The live coordinator keeps the first view, then checks for 15 cm of motion, 8° of turn, calibration or feature changes, or better evidence such as sharper tiles, five percentage points more valid depth or 5% newly measured thumbnail area. A timed fallback also checks for limited early coverage or broader change. A submap bundles nearby keyframes so the optimizer can reposition their measurements together.</dd>
+<dt>Research replay</dt><dd>E5–E7 use a fixed survey instead of that live selection policy. The context test uses the parts the cameras actually observed. It does not need a complete object graph, a shared ID, or a label saying “crate.”</dd>
+</dl></div></details>
+</div>
 <div id="match-flow" class="walk">
 <h3>Follow a candidate match</h3>
 <p>Inspect each decision for a repeated ticket counter. The illustrations explain the logic, not measured camera frames.</p>
@@ -472,7 +546,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <figure><svg id="walk-art" viewBox="0 0 520 340" role="img"></svg><figcaption id="walk-caption"></figcaption></figure>
 <div aria-live="polite"><b id="walk-kind"></b><h3 id="walk-title"></h3><p id="walk-text"></p><p id="walk-rule"></p><p id="walk-out"></p></div>
 </div></div>
-<p class="note">For exact implementation details, expand the rules below. The <a href="#e6">sparse test</a> changes overlap and local poses, not the numerical gates.</p>
+<p class="note">For exact implementation details, expand the rules below. The <a href="#e6">sparse test</a> changes overlap and local poses. The <a href="#e7">follow-up</a> changes how loops and competing matches are checked.</p>
 <details><summary>How did the split shortlist work? <span>E4 · ranking variant</span></summary><figure class="pipeline">
 <figcaption><strong>01 · From local memory to an image request</strong>Split shortlist · experimental replay</figcaption>
 <div class="flow">
@@ -528,6 +602,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <dt>E2 · depth control</dt><dd>Up to 16 views per side within 6 m, separated by ≥ 40 cm or ≥ 20°. Two source views must place surfaces in free space with &gt; 35 cm clearance across a ±3° window. Withhold at ≥ 18 of 144 tiles in a single target view. The combined test withholds if either this or the scene test fires. These replays have both local archives; no transfer costs are included.</dd>
 <dt>Provisional preview</dt><dd>A separate display path for three agreeing strong pairs with separate captures on each rover. Each needs ≥ 24 inliers, ≤ 6 cm RMSE, ≥ 35% overlap and at least four cells on each image. No graph or identity authority.</dd>
 <dt>First automatic constraint</dt><dd>With shadow mode off, require two compatible verified pairs from the same sessions. In a common direction their implied map transforms must agree within <strong>18 cm and 7°</strong>. On at least one rover require <strong>≥ 12 cm translation or ≥ 6° rotation</strong>, plus ≥ 0.12 mean absolute change in the brightness-normalized thumbnail. Rejected evidence and conflicts with existing alignment still matter.</dd>
+<dt>E7 · Loop check</dt><dd>Offline only. Evaluate disagreement at each camera, not just at rover origins. Compare the same 50 cm cap with and without motion uncertainty. This does not relax the earlier RGB-D or two-view tests. <a href="#e7">Full rule and controls</a>.</dd>
 <dt>Shared identity</dt><dd>Separate downstream test. The generic proposal path requires confirmed geometry, DINO cosine ≥ 0.80, CLIP ≥ 0.50 when available, and at least 25% of points on each side within 12 cm of the other. Further part, witness and corroboration checks apply; specialized evidence paths also exist. These experiments do not score shared IDs.</dd>
 <dt>Scoring only</dt><dd>For an Annex hit, a verified pair must come from the same room and be within <strong>10 cm and 5°</strong> of Gazebo camera truth. The verifier never sees that answer. Its internal residuals measure how well two observations fit, not whether the rooms are the same.</dd>
 </dl>
@@ -571,9 +646,9 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <section id="contribution" data-chapter="Hypotheses"><div class="wrap">
 <div class="eyebrow"><i></i> Contributions &amp; hypotheses</div>
 <h2 id="tracker">What is the graph good for?</h2>
-<p class="lead">Our strongest result is <strong>challenging a proposed pose with its surroundings</strong>. Evidence that persistent object names help us <em>find</em> a pose is much weaker. Neither result proves that a team can yet merge its maps reliably.</p>
+<p class="lead">Our strongest result is <strong>challenging a proposed pose with its surroundings</strong>. Evidence that persistent object names help us <em>find</em> a pose is much weaker. In <a href="#uncertainty">E7</a>, holding back an entire disputed encounter helped. Propagating uncertainty did no better than a simple fixed distance limit with the same DINO shortlist and encounter check.</p>
 <div class="claims">
-<article><b>01 · Method</b><h3>Predict before merging</h3><p>Turn incomplete, local parts into a test of what another camera should see. No prior shared identity is required. The contribution to test is the arrangement of contradictions, not a new mask model.</p></article>
+<article><b>01 · Method</b><h3>Predict before merging</h3><p>Turn incomplete, local parts into a test of what another camera should see. No prior shared identity is required. Test whether a contradiction should challenge other candidates from the same visit.</p></article>
 <article><b>02 · Evaluation</b><h3>Expose confident mistakes</h3><p>Separate retrieval, pose fit, two-view agreement and team support. Test repeated rooms, missing meetings and a team that never overlaps. Keep wrong choices and abstentions visible.</p></article>
 <article><b>03 · Systems</b><h3>Spend requests on uncertainty</h3><p>Recheck downloaded views locally and search at the archive owner. Choosing the next view to distinguish rival poses remains a proposal, not an implemented policy.</p></article>
 </div>
@@ -583,8 +658,9 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <article><div><b>H1 · Discovery</b><strong>Mixed</strong></div><div><h4>Local track memory improves the shortlist.</h4><p>One extra hit in 64 eligible maze queries. Resetting IDs every frame left graph recall unchanged. The Annex gain reversed with a smaller library.</p></div><div><p><strong>Next test.</strong> Test on an unseen archive with the same images, comparing persistent and reset IDs at equal cost.</p><a href="#e1">E1</a> · <a href="#e4">E4</a></div></article>
 <article><div><b>H2 · Ambiguity</b><strong>Partial support</strong></div><div><h4>A wrong pose can contradict several independent parts.</h4><p>The contradiction test protected the Annex. Repeated counters in the terminal still fooled it. The scene test costs correct combinations under drift.</p></div><div><p><strong>Next test.</strong> Hold geometry fixed. Shuffle part ownership and remove colour separately to see what the graph adds.</p><a href="#e2">E2</a> · <a href="#e6">E6</a></div></article>
 <article><div><b>H3 · Communication</b><strong>Promising in replay</strong></div><div><h4>Local rechecks can save image requests.</h4><p>Reusing a download helped both peers confirm. Four-rover evidence traffic still missed the deadline on slow links.</p></div><div><p><strong>Next test.</strong> Measure latency and losses on independent workers, including the cost of rejected requests.</p><a href="#e3">E3</a> · <a href="#e5">E5</a></div></article>
-<article><div><b>H4 · Team geometry</b><strong>Fails under drift</strong></div><div><h4>Independent meetings make false links distinguishable.</h4><p>A complete survey with ideal local motion hid the need for scene evidence. Under drift, certificates that pass strict checks are scarce even at real meetings.</p></div><div><p><strong>Next test.</strong> Compare fixed gates with uncertainty propagated along each candidate path. Keep a no-overlap option.</p><a href="#e5">E5</a> · <a href="#e6">E6</a></div></article>
+<article><div><b>H4 · Team geometry</b><strong>No added gain yet</strong></div><div><h4>Can propagated uncertainty distinguish drift from a wrong match?</h4><p>Under DINO ranking and the encounter rule, the covariance test tied a fixed cap on every sparse pair outcome. Ordinary motion error and repeated counters can look alike.</p></div><div><p><strong>Next test.</strong> Use measured localization uncertainty and a new drive. Compare to a fixed radius at equal error.</p><a href="#e6">E6</a> · <a href="#e7">E7</a></div></article>
 <article><div><b>H5 · Next view</b><strong>Proposed</strong></div><div><h4>A discriminating view beats another high-similarity view.</h4><p>We have not yet compared active requests against the best passive baseline.</p></div><div><p><strong>Next test.</strong> Freeze a byte and time budget. Count first correct links, false commitments and deferrals before the deadline.</p><a href="#boundaries">Gates</a> · <a href="#metrics">Scoring</a></div></article>
+<article><div><b>H6 · Encounter memory</b><strong>Exploratory</strong></div><div><h4>Should one contradiction challenge every match from the same visit?</h4><p>The 50 cm DINO result held on fresh noise, but not with depth-shape ranking. The shortlist determines which conflicts are visible.</p></div><div><p><strong>Next test.</strong> Freeze the veto. Compare independent visits and moved objects before allowing it to withdraw a real link.</p><a href="#uncertainty">E7 comparison</a></div></article>
 </div>
 <details><summary>How to test a rival explanation <span>Design proposal</span></summary>
 <div class="detail-body">
@@ -595,7 +671,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 </div></section>
 <section id="protocol" data-chapter="Experiments" class="tint"><div class="wrap">
 <div class="eyebrow"><i></i> Experiment register</div>
-<h2 id="ledger">Seven tests, seven different questions</h2>
+<h2 id="ledger">Eight tests, eight different questions</h2>
 <p class="lead">Finding a usable image is not the same as accepting the right map alignment. Each row names what we counted. Open the experiment for its controls, misses and limitations.</p>
 <div class="register">
 <a href="#e0"><b>E0</b><div><strong>Where is the bottleneck?</strong><small>Two maze cutoffs</small></div><strong>189 / 221</strong><span>Accurate fits among RGB-D passes in 5,376 pairs. Only 64 of 207 queries had an earlier usable peer view.</span></a>
@@ -605,6 +681,47 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <a href="#e4"><b>E4</b><div><strong>Does archive size change the ranking?</strong><small>H1 · 72 Annex views</small></div><strong>11 to 12 / 12</strong><span>Top-two query hits after reranking. Two hits lost in the smaller 24-view bank. Not consistent across scales.</span></a>
 <a href="#e5"><b>E5</b><div><strong>Can a fourth rover help?</strong><small>H2–H4 · terminal survey</small></div><strong>413 to 0 wrong</strong><span>Requiring both third-rover witnesses, adding scene checks kept 137 correct certificates. A stricter joint geometry control also removed all errors.</span></a>
 <a href="#e6"><b>E6</b><div><strong>What if meetings disappear?</strong><small>H2, H4 · sparse replay</small></div><strong>36 / 2,760</strong><span>Real contacts recovered with the combined guard and separate loop witnesses under drift. All successes came from just one of ten draws.</span></a>
+<a href="#e7"><b>E7</b><div><strong>Does modeling drift help?</strong><small>H2, H4, H6 · paired replay</small></div><strong>36 to 116</strong><span>Correct picks with no errors in 2,760 real contacts plus 1,680 absent pairs. A fixed cap tied the uncertainty model once conflicting encounters were excluded.</span></a>
+</div>
+<div id="uncertainty" class="lab">
+<div class="eyebrow"><i></i> E7 · Four-rover terminal · Offline</div>
+<h3>How much drift can a match survive?</h3>
+<p>Rovers A and B have a plausible match. Going from A to C to B gives a slightly different answer. Is that ordinary tracking error, or the wrong ticket counter?</p>
+<div class="motion-intro">
+<figure>
+<svg viewBox="0 0 360 202" role="img" aria-label="The direct estimate of B and an indirect estimate through C differ. The indirect estimate falls outside a small fixed circle but inside an elongated horizontal uncertainty region.">
+<defs><pattern id="grid-motion" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#dfe8f8"/></pattern></defs>
+<rect width="360" height="202" fill="url(#grid-motion)" rx="8"/>
+<ellipse cx="249" cy="134" rx="88" ry="33" fill="#d2e7fb" stroke="#557dcc" stroke-width="1.5" transform="rotate(-23 249 134)"/>
+<circle cx="249" cy="134" r="21" fill="white" stroke="#5d7294" stroke-dasharray="4 3" stroke-width="1.7"/>
+<path d="M43 134H249" stroke="#2f57d7" stroke-width="3"/><path d="M43 134L137 32L303 111" fill="none" stroke="#148469" stroke-width="3"/>
+<path d="M249 134L303 111" stroke="#182d55" stroke-dasharray="4 3" stroke-width="2"/>
+<g fill="#244dc6"><circle cx="43" cy="134" r="7"/><circle cx="249" cy="134" r="7"/></g>
+<g fill="#0b785d"><circle cx="137" cy="32" r="7"/><circle cx="303" cy="111" r="7"/></g>
+<g font-size="16" font-weight="600"><text x="36" y="162">A</text><text x="151" y="31">C</text><text x="250" y="189">B direct</text><text x="280" y="79">B via C</text></g>
+</svg>
+<figcaption>Illustration · A small heading error on a long route can shift a prediction sideways. The blue region allows more error in that direction.</figcaption>
+</figure>
+<div>
+<h4>1. Check where the cameras were</h4>
+<p>Carry the estimated pose around a loop. Measure how far it misses each participating camera. Compare a fixed radius with a tolerance that grows in directions where motion errors accumulate.</p>
+<h4>2. Ask what the other views ruled out</h4>
+<p>Normally a conflict rejects only one candidate. Our stricter rule holds back the whole encounter if another two-view match between the same local areas contradicts the measured scene or depth.</p>
+</div>
+</div>
+<div class="selectors">
+<label>Local drift<select id="motion-series"><option value="1">1× · Original draws</option><option value="audit">1× · Fresh draws</option><option value="0">0× · No added drift</option><option value="2">2× · Stress test</option></select></label>
+<label>Meetings<select id="motion-shape"><option value="sparse">Sparse layouts</option><option value="full">All six</option><option value="empty">None</option></select></label>
+<label>Nominate by<select id="motion-rank"><option value="image">Image · DINO</option><option value="range">Depth shape</option></select></label>
+<label>Distance cap<select id="motion-cap"><option value="uncertain">50 cm · Primary</option><option value="long">2 m · Sensitivity</option></select></label>
+</div>
+<div class="plot" aria-live="polite">
+<strong id="motion-cohort"></strong>
+<div class="legend"><span>Correct</span><span>Wrong</span><span>No choice</span></div>
+<div id="motion-bars"></div>
+<div class="reading"><p id="motion-read"></p><p id="motion-delta"></p></div>
+</div>
+<p class="note">All rows use the same scene and depth checks on individual candidates. The last three also check the whole encounter. Each row counts one decision per rover pair and layout per draw. The cap bounds the loop discrepancy. We still require <strong>both RGB-D fits</strong> to be within 10 cm and 5° of truth to score a correct choice. <a href="#e7">Protocol and failures</a> · <a href="#sparse-lab">Original E6 explorer</a></p>
 </div>
 <div id="sparse-lab" class="lab">
 <div class="eyebrow"><i></i> E6 · Four-rover replay</div>
@@ -627,6 +744,33 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <p class="note">One certificate means two agreeing camera matches. After the survey we select the earliest completing certificate that survives each rule per pair. This diagnostic is not an online decision or a joint map. <a href="#e6">Read how the replay works</a>.</p>
 </div>
 <div class="tests">
+<details id="e7"><summary><b>E7</b> Can uncertainty recover correct alignments? <span>Terminal · controlled replay</span></summary>
+<div class="detail-body">
+<h3>Giving drift more room also admits lookalikes</h3>
+<p>Keep the original DINO shortlist and per-candidate conflict checks. Under 1× drift, checking closure at the cameras instead of the local origins changes 36 correct and 0 wrong picks to <strong>88 correct and 52 wrong</strong>. Letting motion uncertainty widen the test up to 50 cm gives <strong>390 correct and 524 wrong</strong>. That fails our safety criterion.</p>
+<p><strong>Follow-up after seeing the failures.</strong> When a competing two-fit candidate contradicts the surroundings, withhold the entire encounter. With the same 50 cm cap this keeps all 36 original successes, adds 80, and selects no wrong pair. Only three of ten draws yield anything. A <em>fixed</em> 50 cm gate with the same encounter rule gives the same correct, wrong and deferred outcomes pair by pair. We cannot credit the covariance model.</p>
+<figure class="comparison" tabindex="0" aria-label="Scroll to compare the original, primary and wide loop rules">
+<table>
+<thead><tr><th>Sparse · DINO</th><th>Original rule</th><th>Encounter · 50 cm</th><th>Encounter · 2 m</th></tr></thead>
+<tbody><tr><td>No added drift</td><td>144 / 120</td><td>156 / 0</td><td>156 / 0</td></tr>
+<tr><td>1× · seeds 0–9</td><td>36 / 0</td><td>116 / 0</td><td>844 / 0</td></tr>
+<tr><td>1× · seeds 10–19</td><td>0 / 0</td><td>214 / 0</td><td>852 / 120</td></tr>
+<tr><td>2× · seeds 0–9</td><td>0 / 0</td><td>36 / 0</td><td>202 / 52</td></tr></tbody>
+</table>
+<figcaption>Correct / wrong picks. Each noisy row has 4,440 opportunities, including 2,760 real contacts. The no-drift row has 444 and 276 respectively. All other outcomes are deferrals.</figcaption>
+</figure>
+<p><strong>Failure audit.</strong> Without retuning, ten new noise draws on the same images gave 214 correct picks on four draws at 50 cm. At 2 m, all 120 errors came from pairs A–C and A–D on seed 13, repeated across 60 layouts. In 52 cases those pairs had no shared visit. Replacing DINO ranking with depth shape also breaks the 50 cm result: 214 correct and 144 wrong on the original nominal draws. Which views enter the shortlist determines which contradictions we can see.</p>
+<p><strong>Why so many deferrals?</strong> Of 2,760 real contacts, 1,200 are the only connection between two sides of the true network. They have no independent return path. On the original 1× draws the 50 cm rule recovers 116 of 1,560 contacts on genuine loops (7.4%), or 4.2% of all real contacts. A wrong extra link can create a fake loop. Even a correct pick in such a loop is not proof of a correct team map.</p>
+<dl>
+<dt>Reproduction</dt><dd>Same 120 captures, 5,392 cached RGB-D checks, schedules, 74 sparse layouts, full control and two no-contact controls as E6. All 12,936 comparable baseline rows reproduced. We also ran ten fresh 1× draws. These are repeated measurements on one four-rover survey. We did not record new drives.</dd>
+<dt>Decision</dt><dd>A certificate is two compatible fits. Group certificates by the pair of local camera neighborhoods of their second fit, using measured positions, not place names. If scene or depth contradicts either fit of any scheduled certificate for the encounter, set all its candidates aside. Missing evidence alone does not count. A single bad proposal can suppress a true one.</dd>
+<dt>Loop geometry</dt><dd>Keep the 4 m separation and require a triangle or square in the observed graph. Alternate the measured camera fits with each rover’s local motions. Check every participating trigger camera. The two-fit agreement limits stay 18 cm and 7°. The new tolerance applies only to the loop. Rotation stays bounded at 7°.</dd>
+<dt>Uncertainty</dt><dd>Accumulate travel in metres plus absolute yaw change in radians from noisy local poses, including the motion past withheld images. Nominal noise is 6.23 mm per horizontal axis and 0.12064° yaw per square root of that sum. Propagate horizontal motion and heading uncertainty along the path into a covariance Σ. With loop displacement r, require <code>rᵀ(0.18² I + 7.8147 Σ)⁻¹r ≤ 1</code> as well as the distance cap. Vertical allowance stays at 18 cm. This is a geometric test, not a probability that the match is correct.</dd>
+<dt>Limits</dt><dd>The estimator never sees which noise scale, meeting or label is true. Its nominal model does match the kind of drift we generated. Later contradictions can withdraw earlier evidence. We choose the earliest surviving certificate separately for each pair at survey end. No online latency, joint fleet map, physical SLAM accuracy or general guarantee follows.</dd>
+</dl>
+<p><strong>Decision.</strong> Retain the simple fixed-radius control. Keep the 50 cm encounter check experimental. Do not adopt the 2 m rule. Next, ask for a different view at a disputed encounter and test on another route, including links with no alternate path.</p>
+<small>Source: <code>simulation/gazebo/baselines/object-guided-uncertainty-20261215/</code> · replay.json and audit0/1.json · 31 draws × 77 layouts × 96 configurations. <a href="#uncertainty">Return to comparison</a></small>
+</div></details>
 <details id="e6"><summary><b>E6</b> What survives missing meetings and drift? <span>Terminal · paired replay</span></summary>
 <div class="detail-body">
 <h3>Fewer bad candidates, still too many false links</h3>
@@ -664,7 +808,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <dt>Team tests</dt><dd>Keep all compatible directed pairs of fits. A certificate carries the later fit’s transform. Check triangles and squares at every rover origin. A separate loop requires all views used for different partners to be at least 4 m apart at that rover. Joint checks all observed loops with common edge choices, without the 4 m gate. These are alternatives, not E5’s six-link rule. An edge outside every loop gets no support. A spurious edge can create a loop or block a joint solution.</dd>
 <dt>Scoring</dt><dd>Pick per unordered link by earliest second check, then earliest first check. Selections may come from different assignments. Correct means <em>both</em> fits are within 10 cm and 5° of their true relative camera transforms. Wrong includes links between non-visitors. Missing means no surviving candidate. Neither a selected global map nor optimized pose accuracy is measured.</dd>
 </dl>
-<p><strong>Next test.</strong> Check contradictions near the observed surfaces instead of comparing every transform only at distant origins. Predict the uncertainty of each path, keep competing poses reversible and request an independent view. Freeze thresholds on separate data, then test on a new continuous drive with true negatives. A wider tolerance alone might admit more lookalikes.</p>
+<p><strong>Follow-up in <a href="#e7">E7</a>.</strong> Check contradictions near the observed surfaces instead of comparing every transform only at distant origins. Predict the uncertainty of each path, keep competing poses reversible and request an independent view. Freeze thresholds on separate data, then test on a new continuous drive with true negatives. A wider tolerance alone might admit more lookalikes.</p>
 <small>Source: <code>simulation/gazebo/baselines/object-guided-sparse-20261215/replay.json</code>. Audit: 21 drift settings × 77 cuts × 2 rankings × 4 veto combinations × 5 support rules.</small>
 </div></details>
 <details id="e5"><summary><b>E5</b> Can four rovers tell lookalike places apart? <span>Terminal · measured</span></summary>
@@ -886,10 +1030,14 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <div class="split">
 <div>
 <p class="lead">Next decision: can the team reject a bad pose without rejecting the route?</p>
-<p>Keep the current gates as controls. Test a check near measured surfaces that accounts for pose uncertainty. Request a view that separates alternatives. Count lost correct meetings, false links, time and bytes before considering deployment.</p>
-<a class="btn primary" href="#sparse-lab">Explore the drift replay</a>
+<p>A loop cannot verify a bridge between two groups of rovers. Request another view that would distinguish the leading poses. Compare it with the fixed 50 cm encounter rule on a new continuous drive. Count lost correct meetings, false links, time and bytes.</p>
+<a class="btn primary" href="#uncertainty">Explore the new evidence</a>
 </div>
 <div class="timeline">
+<article><small>15 Dec 2026 · <strong>v1.7</strong> · E7 / H2, H4, H6 · Motion uncertainty</small>
+<h3>Keep the encounter check. Withhold the wider gate.</h3>
+<p>Same terminal. All comparable E6 checks reproduced. Combining a 50 cm camera loop with a veto across competing matches raised correct picks from 36 to 116 of 2,760 with zero errors on the original nominal draws. Fresh draws: 214 correct, zero wrong. A fixed cap tied propagated uncertainty on both for DINO.</p>
+<p>The 2 m variant’s 844 correct and no errors did not hold up: 120 errors with fresh noise. No live change. Test the veto on new footage and request evidence where another rover cannot close a loop. <a href="#e7">Protocol and audit</a></p></article>
 <article><small>15 Dec 2026 · <strong>v1.6</strong> · E6 / H2, H4 · Sparse overlap</small>
 <h3>Keep the scene check in research. Defer fleet rollout.</h3>
 <p>One terminal recording, 74 sparse cuts and three controls. At 1× drift local scene checks removed 80.9% of wrong combinations but also 5.8% of correct ones. Combining both vetoes with separate loops recovered only 36 of 2,760 true contacts, all from one seed. Do not equate abstention with success.</p>
@@ -1205,7 +1353,7 @@ drawStudio(document.getElementById('studio'));
       "Back-project depth through the camera model. In each rover’s own coordinates, accumulate surface evidence and associate parts with local tracks. Save the original keyframe and its pose in a submap.",
       "A track can lead back to several camera views. The experimental dictionary keeps diverse appearances. One object can still be split across tracks, so whole-image search remains available.",
       "Local references, never an assumed cross-rover ID.","A’s part 17 points to three source views. B uses its own names."],
-    ["E5–E6 · offline shortlist","Which images merit a check?",
+    ["E5–E7 · offline shortlist","Which images merit a check?",
       "When A receives a new frame, rank each peer’s earlier archive independently. Compare pooled DINO descriptors. In the depth control, compare the shapes of measured point clouds instead.",
       "Take up to two views per peer, not two across the fleet. E4 separately tested adding object votes and reranking. The live scheduler mixes several cues.",
       "A ranked list. A low rank can leave a pair unchecked.","Two choices from B. Each other peer has a separate budget."],
@@ -1213,7 +1361,7 @@ drawStudio(document.getElementById('studio'));
       "Match image details and use measured depth to estimate a rigid camera transform. Test it on pixels withheld from fitting and check dense overlap and free space in both directions.",
       "At least 12 inliers, at least 25% overlap in both directions and at most 6.5 cm registration RMSE are necessary, not sufficient. Repeated counters can pass every test.",
       "A verified pair, not a confirmed map link.","A repeated facade can give a precise fit in the wrong place."],
-    ["E2, E5, E6 · experimental veto","Does the rest of the room agree?",
+    ["E2, E5–E7 · experimental veto","Does the rest of the room agree?",
       "Project compact parts from one view into the other using the proposed pose. A measured empty ray or incompatible colour at matching depth can contradict a prediction. Occlusion is unknown.",
       "Require three conflicting parts with distinct owner keys, all at least 35 cm apart and one pair at least 90 cm apart. Nearby views need a majority too. A separate depth check tests free space across views.",
       "Withhold conflicting fits. Silence is not a vote to merge.","The counter fits. Three separated predictions fail together."],
@@ -1221,9 +1369,9 @@ drawStudio(document.getElementById('studio'));
       "Convert both camera fits to transforms between local maps. Compare them in the same direction. At least one rover must supply a different viewpoint, not just another exposure.",
       "Map estimates must agree within 18 cm and 7°. One camera must move at least 12 cm or rotate 6°, with normalized thumbnail change of at least 0.12. A preview never activates the pose graph.",
       "Live: a possible constraint. Replay: one two-fit certificate.","Two measurements can share one image. At least one side changes."],
-    ["E6 · end of survey","Does another path close?",
+    ["E6–E7 · end of survey","Does another path close?",
       "Compare a direct A–B estimate with the path through other rovers. Test every starting point on the loop, because the translation error depends on the origin.",
-      "A triangle uses three rovers. A square adds a fourth. Joint consistency asks for the same choice on every shared edge across all observed loops. A bridge alone cannot be checked this way.",
+      "E7 checks a triangle or square at each camera, allowing extra horizontal error from local motion. The encounter rule can block a whole group of fits. A link without an alternate path cannot be confirmed this way.",
       "A set of supported alternatives, not a chosen fleet map.","The A–B estimate competes with the longer path through D and C."]
   ];
   function stageArt(step){
@@ -1315,6 +1463,47 @@ drawStudio(document.getElementById('studio'));
   }
   ids.forEach(el=>el.onchange=lab);
   lab();
+  // Counts recomputed by summarize_terminal_motion.py. No frames or identifiers.
+  const motionData = {"0/empty":{"eligible":0,"image/coherent/apart":[0,0,0,0,0,0],"image/coherent/flat":[0,0,0,0,0,0],"image/coherent/long":[0,0,0,0,0,0],"image/coherent/uncertain":[0,0,0,0,0,0],"image/coherent/wide":[0,0,0,0,0,0],"image/union/apart":[0,0,0,0,0,0],"image/union/camera":[0,0,0,0,0,0],"image/union/long":[0,0,0,0,0,0],"image/union/uncertain":[0,0,0,0,0,0],"k":0,"n":12,"range/coherent/apart":[0,0,0,0,0,0],"range/coherent/flat":[0,0,0,0,0,0],"range/coherent/long":[0,0,0,0,0,0],"range/coherent/uncertain":[0,0,0,0,0,0],"range/coherent/wide":[0,0,0,0,0,0],"range/union/apart":[0,0,0,0,0,0],"range/union/camera":[0,0,0,0,0,0],"range/union/long":[0,0,0,0,0,0],"range/union/uncertain":[0,0,0,0,0,0]},"0/full":{"eligible":6,"image/coherent/apart":[6,0,0,0,0,6],"image/coherent/flat":[6,0,0,0,0,6],"image/coherent/long":[6,0,0,0,0,6],"image/coherent/uncertain":[6,0,0,0,0,6],"image/coherent/wide":[6,0,0,0,0,6],"image/union/apart":[4,2,0,0,0,4],"image/union/camera":[4,2,0,0,0,4],"image/union/long":[4,2,0,0,0,4],"image/union/uncertain":[4,2,0,0,0,4],"k":6,"n":6,"range/coherent/apart":[4,2,0,0,0,4],"range/coherent/flat":[4,2,0,0,0,4],"range/coherent/long":[4,2,0,0,0,4],"range/coherent/uncertain":[4,2,0,0,0,4],"range/coherent/wide":[4,2,0,0,0,4],"range/union/apart":[4,2,0,0,0,4],"range/union/camera":[4,2,0,0,0,4],"range/union/long":[4,2,0,0,0,4],"range/union/uncertain":[4,2,0,0,0,4]},"0/sparse":{"eligible":156,"image/coherent/apart":[156,0,36,0,0,156],"image/coherent/flat":[156,0,36,0,0,156],"image/coherent/long":[156,0,36,0,0,156],"image/coherent/uncertain":[156,0,36,0,0,156],"image/coherent/wide":[156,0,36,0,0,156],"image/union/apart":[144,120,0,52,0,108],"image/union/camera":[144,120,0,52,0,108],"image/union/long":[144,120,0,52,0,108],"image/union/uncertain":[144,120,0,52,0,108],"k":276,"n":444,"range/coherent/apart":[140,92,0,40,0,120],"range/coherent/flat":[144,120,12,52,0,108],"range/coherent/long":[144,120,12,52,0,108],"range/coherent/uncertain":[144,120,12,52,0,108],"range/coherent/wide":[144,120,12,52,0,108],"range/union/apart":[140,92,0,40,0,120],"range/union/camera":[140,92,0,40,0,120],"range/union/long":[144,120,12,52,0,108],"range/union/uncertain":[144,120,12,52,0,108]},"1/empty":{"eligible":0,"image/coherent/apart":[0,0,0,0,0,0],"image/coherent/flat":[0,0,0,0,0,0],"image/coherent/long":[0,0,0,0,0,0],"image/coherent/uncertain":[0,0,0,0,0,0],"image/coherent/wide":[0,0,0,0,0,0],"image/union/apart":[0,0,0,0,0,0],"image/union/camera":[0,0,0,0,0,0],"image/union/long":[0,0,0,0,0,0],"image/union/uncertain":[0,0,0,0,0,0],"k":0,"n":120,"range/coherent/apart":[0,0,0,0,0,0],"range/coherent/flat":[0,0,0,0,0,0],"range/coherent/long":[0,0,0,0,0,0],"range/coherent/uncertain":[0,0,0,0,0,0],"range/coherent/wide":[0,0,0,0,0,0],"range/union/apart":[0,0,0,0,0,0],"range/union/camera":[0,0,0,0,0,0],"range/union/long":[0,0,0,0,0,0],"range/union/uncertain":[0,0,0,0,0,0]},"1/full":{"eligible":60,"image/coherent/apart":[3,0,0,0,0,3],"image/coherent/flat":[12,0,0,0,0,12],"image/coherent/long":[42,0,0,0,0,42],"image/coherent/uncertain":[12,0,0,0,0,12],"image/coherent/wide":[42,0,0,0,0,42],"image/union/apart":[3,0,0,0,0,3],"image/union/camera":[5,2,0,0,0,5],"image/union/long":[31,18,1,0,1,31],"image/union/uncertain":[13,14,1,0,0,13],"k":60,"n":60,"range/coherent/apart":[3,0,0,0,0,3],"range/coherent/flat":[15,4,0,0,0,15],"range/coherent/long":[30,12,1,0,2,30],"range/coherent/uncertain":[15,4,0,0,0,15],"range/coherent/wide":[28,14,1,0,0,28],"range/union/apart":[3,0,0,0,0,3],"range/union/camera":[3,0,0,0,0,3],"range/union/long":[34,13,1,0,3,34],"range/union/uncertain":[15,4,0,0,0,15]},"1/sparse":{"eligible":1560,"image/coherent/apart":[36,0,0,0,0,36],"image/coherent/flat":[116,0,0,0,0,116],"image/coherent/long":[844,0,0,0,0,844],"image/coherent/uncertain":[116,0,0,0,0,116],"image/coherent/wide":[844,0,0,0,0,844],"image/union/apart":[36,0,0,0,0,36],"image/union/camera":[88,52,0,24,0,72],"image/union/long":[944,928,10,404,28,688],"image/union/uncertain":[390,524,6,232,0,262],"k":2760,"n":4440,"range/coherent/apart":[36,0,0,0,0,36],"range/coherent/flat":[214,144,0,64,0,178],"range/coherent/long":[794,636,10,276,210,626],"range/coherent/uncertain":[214,144,0,64,0,178],"range/coherent/wide":[810,784,10,340,0,590],"range/union/apart":[36,0,0,0,0,36],"range/union/camera":[36,0,0,0,0,36],"range/union/long":[844,642,10,276,238,676],"range/union/uncertain":[214,144,0,64,0,178]},"2/empty":{"eligible":0,"image/coherent/apart":[0,0,0,0,0,0],"image/coherent/flat":[0,0,0,0,0,0],"image/coherent/long":[0,0,0,0,0,0],"image/coherent/uncertain":[0,0,0,0,0,0],"image/coherent/wide":[0,0,0,0,0,0],"image/union/apart":[0,0,0,0,0,0],"image/union/camera":[0,0,0,0,0,0],"image/union/long":[0,0,0,0,0,0],"image/union/uncertain":[0,0,0,0,0,0],"k":0,"n":120,"range/coherent/apart":[0,0,0,0,0,0],"range/coherent/flat":[0,0,0,0,0,0],"range/coherent/long":[0,0,0,0,0,0],"range/coherent/uncertain":[0,0,0,0,0,0],"range/coherent/wide":[0,0,0,0,0,0],"range/union/apart":[0,0,0,0,0,0],"range/union/camera":[0,0,0,0,0,0],"range/union/long":[0,0,0,0,0,0],"range/union/uncertain":[0,0,0,0,0,0]},"2/full":{"eligible":60,"image/coherent/apart":[0,0,0,0,0,0],"image/coherent/flat":[3,0,0,0,0,3],"image/coherent/long":[13,2,0,0,0,13],"image/coherent/uncertain":[3,0,0,0,0,3],"image/coherent/wide":[13,2,0,0,0,13],"image/union/apart":[0,0,0,0,0,0],"image/union/camera":[0,0,0,0,0,0],"image/union/long":[19,16,0,0,0,19],"image/union/uncertain":[3,0,0,0,0,3],"k":60,"n":60,"range/coherent/apart":[0,0,0,0,0,0],"range/coherent/flat":[0,0,0,0,0,0],"range/coherent/long":[12,6,0,0,0,12],"range/coherent/uncertain":[0,0,0,0,0,0],"range/coherent/wide":[12,6,0,0,0,12],"range/union/apart":[0,0,0,0,0,0],"range/union/camera":[0,0,0,0,0,0],"range/union/long":[20,6,0,0,0,20],"range/union/uncertain":[0,0,0,0,0,0]},"2/sparse":{"eligible":1560,"image/coherent/apart":[0,0,0,0,0,0],"image/coherent/flat":[36,0,0,0,0,36],"image/coherent/long":[202,52,0,24,0,186],"image/coherent/uncertain":[36,0,0,0,0,36],"image/coherent/wide":[202,52,0,24,0,186],"image/union/apart":[0,0,0,0,0,0],"image/union/camera":[0,0,0,0,0,0],"image/union/long":[542,684,0,300,0,374],"image/union/uncertain":[36,0,0,0,0,36],"k":2760,"n":4440,"range/coherent/apart":[0,0,0,0,0,0],"range/coherent/flat":[0,0,0,0,0,0],"range/coherent/long":[254,236,0,104,0,198],"range/coherent/uncertain":[0,0,0,0,0,0],"range/coherent/wide":[254,236,0,104,0,198],"range/union/apart":[0,0,0,0,0,0],"range/union/camera":[0,0,0,0,0,0],"range/union/long":[374,304,0,132,0,298],"range/union/uncertain":[0,0,0,0,0,0]},"audit/empty":{"eligible":0,"image/coherent/apart":[0,0,0,0,0,0],"image/coherent/flat":[0,0,0,0,0,0],"image/coherent/long":[0,0,0,0,0,0],"image/coherent/uncertain":[0,0,0,0,0,0],"image/coherent/wide":[0,0,0,0,0,0],"image/union/apart":[0,0,0,0,0,0],"image/union/camera":[0,0,0,0,0,0],"image/union/long":[0,0,0,0,0,0],"image/union/uncertain":[0,0,0,0,0,0],"k":0,"n":120,"range/coherent/apart":[0,0,0,0,0,0],"range/coherent/flat":[0,0,0,0,0,0],"range/coherent/long":[0,0,0,0,0,0],"range/coherent/uncertain":[0,0,0,0,0,0],"range/coherent/wide":[0,0,0,0,0,0],"range/union/apart":[0,0,0,0,0,0],"range/union/camera":[0,0,0,0,0,0],"range/union/long":[0,0,0,0,0,0],"range/union/uncertain":[0,0,0,0,0,0]},"audit/full":{"eligible":60,"image/coherent/apart":[0,0,0,0,0,0],"image/coherent/flat":[16,0,0,0,0,16],"image/coherent/long":[39,2,0,0,0,39],"image/coherent/uncertain":[16,0,0,0,0,16],"image/coherent/wide":[39,2,0,0,0,39],"image/union/apart":[0,0,0,0,0,0],"image/union/camera":[3,0,0,0,0,3],"image/union/long":[31,16,0,0,0,31],"image/union/uncertain":[18,6,0,0,0,18],"k":60,"n":60,"range/coherent/apart":[0,0,0,0,0,0],"range/coherent/flat":[10,6,0,0,0,10],"range/coherent/long":[32,10,0,0,0,32],"range/coherent/uncertain":[10,6,0,0,0,10],"range/coherent/wide":[32,10,0,0,0,32],"range/union/apart":[0,0,0,0,0,0],"range/union/camera":[0,0,0,0,0,0],"range/union/long":[36,10,0,0,0,36],"range/union/uncertain":[13,6,0,0,0,13]},"audit/sparse":{"eligible":1560,"image/coherent/apart":[0,0,0,0,0,0],"image/coherent/flat":[214,0,0,0,0,214],"image/coherent/long":[852,120,0,52,0,816],"image/coherent/uncertain":[214,0,0,0,0,214],"image/coherent/wide":[852,120,0,52,0,816],"image/union/apart":[0,0,0,0,0,0],"image/union/camera":[36,0,0,0,0,36],"image/union/long":[1040,932,0,404,0,768],"image/union/uncertain":[308,276,0,120,0,248],"k":2760,"n":4440,"range/coherent/apart":[0,0,0,0,0,0],"range/coherent/flat":[218,276,0,120,0,158],"range/coherent/long":[836,600,0,260,0,656],"range/coherent/uncertain":[218,276,0,120,0,158],"range/coherent/wide":[836,600,0,260,0,656],"range/union/apart":[0,0,0,0,0,0],"range/union/camera":[0,0,0,0,0,0],"range/union/long":[920,600,0,260,0,740],"range/union/uncertain":[254,276,0,120,0,194]}};
+  const motionInputs = ['series','shape','rank','cap'].map(key=>$('motion-'+key));
+  function compareMotion(){
+    const [series,shape,rank,gate] = motionInputs.map(el=>el.value);
+    const group = motionData[series+'/'+shape], {n,k,eligible}=group;
+    const fmt = n=>n.toLocaleString('en-US');
+    const fixed = gate==='long'?'wide':'flat';
+    const cap = gate==='long'?'2 m':'50 cm';
+    const get = arm=>group[rank+'/'+arm];
+    const arms = [
+      ['E6 · 18 cm at rover origins','union/apart'],
+      ['18 cm at cameras','union/camera'],
+      [cap+' · Uncertainty per candidate','union/'+gate],
+      ['18 cm at origins + encounter check','coherent/apart'],
+      [cap+' · Fixed + encounter check','coherent/'+fixed],
+      [cap+' · Uncertainty + encounter check','coherent/'+gate]
+    ];
+    $('motion-cohort').textContent=fmt(n)+' decisions · '+fmt(k)+' true contacts · '+fmt(n-k)+' absent pairs';
+    $('motion-bars').innerHTML=arms.map(([label,arm])=>{
+      const [good,bad]=get(arm), stats=[good,bad,n-good-bad];
+      const values = stats.map((v,i)=>'<span>'+fmt(v)+'<u> '+['correct','wrong','no choice'][i]+'</u></span>');
+      const bars = stats.map(v=>'<i style="width:'+100*v/n+'%"></i>');
+      return '<div class="bar-label"><b>'+label+'</b><span>'+values.join('')+'</span></div>'+
+        '<div class="segments" aria-hidden="true">'+bars.join('')+'</div>';
+    }).join('');
+    const [right,wrong,lost,absent,changed,onLoop] = get('coherent/'+gate);
+    const old = get('union/apart')[0];
+    const compared = changed ? fmt(changed)+' pair outcomes differ from the same fixed cap.' :
+      'Exactly the same pair outcomes as the fixed cap.';
+    $('motion-read').textContent = k ?
+      'Final row: '+fmt(right)+' of '+fmt(k)+' true contacts recovered ('+(100*right/k).toFixed(1)+'%). '+
+      fmt(onLoop)+' of '+fmt(eligible)+' contacts with a real return path were recovered. '+
+      (wrong ? fmt(absent)+' of '+fmt(wrong)+' errors involved an absent pair.' : 'No wrong picks observed.') :
+      'No rover pair shared a visit. Every choice is wrong. The final row declined '+fmt(n-wrong)+' of '+fmt(n)+' possible links.';
+    $('motion-delta').textContent = compared+(k ?
+      ' Versus E6: '+fmt(right-old+lost)+' newly correct, '+fmt(lost)+' previously correct lost.' : '')+
+      (series==='audit'?' Fresh noise on the same images.':'');
+  }
+  motionInputs.forEach(el=>el.onchange=compareMotion);
+  compareMotion();
 })();
 </script>
 </body>

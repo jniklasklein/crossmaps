@@ -384,3 +384,24 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
   .wrap{width:100%}
   .image{width:90%}
 }
+#field-guide,#uncertainty{scroll-margin-top:calc(var(--head) + 22px)}
+.memory,.motion-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:26px 0}
+.memory svg,.motion-intro svg{display:block;width:100%;margin:0 auto 12px;max-width:400px}
+.memory text{font-size:16px;text-anchor:middle;font-weight:600}
+.memory text:not([fill]),.motion-intro text{fill:var(--ink)}
+.memory figcaption{font-size:1rem;color:var(--p)}
+.memory b{display:block;color:var(--ink);font-size:1.07rem;margin-bottom:7px}
+.motion-intro{grid-template-columns:38% 1fr;align-items:center}
+.motion-intro p{font-size:1rem}
+.motion-intro h4{margin-bottom:5px}
+.motion-intro p+h4{margin-top:20px}
+#motion-bars{margin-bottom:22px}
+@media(max-width:850px){
+  .memory,.motion-intro{grid-template-columns:100%}
+  .memory figure{display:grid;grid-template-columns:37% 1fr;align-items:center;gap:21px}
+}
+@media(max-width:600px){
+  .memory figure{display:block}
+  #motion-bars .bar-label{display:block}
+  #motion-bars .bar-label>span{justify-content:space-between}
+}

@@ -2,15 +2,16 @@
 
 [Private research plan](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site) · [Self-contained handout](dist/index.html)
 
-The offline and private hosted editions are v1.6 (15 Dec 2026).
+The offline and private hosted editions are v1.7 (15 Dec 2026).
 Send **only** `dist/index.html` to peers who
 do not have access. Double-click the file in a modern browser. It needs no
 server, fonts, telemetry, external assets or packages. Following a reference
 requires connectivity. **Present** uses seven chapters; navigate with Previous,
 Next or the left/right keys, and Esc to exit. Open a protocol directly with
-`#e0`, `#e1`, `#e2`, `#e3`, `#e4`, [`#e5`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e5), [`#e6`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e6) or `#metrics`. Use `#architecture` for the
+`#e0`, `#e1`, `#e2`, `#e3`, `#e4`, [`#e5`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e5), [`#e6`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e6) or [`#e7`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e7); see `#metrics` for definitions. Use `#architecture` for the
 system, `#match-flow` for the illustrated walkthrough, `#boundaries` for numerical gates,
-`#tracker` for contributions, `#ledger` for E0–E6 and `#sparse-lab` for the replay explorer.
+`#field-guide` for illustrated definitions, `#tracker` for contributions, `#ledger` for E0–E7,
+`#sparse-lab` for the original replay and `#uncertainty` for the E7 comparison.
 Offline snapshots never update
 themselves.
 
@@ -21,7 +22,8 @@ This branch starts at `c574c0b`. The first [paired development replays](../../si
 [17-room Annex tests](../../simulation/gazebo/baselines/object-guided-annex-20261215/README.md)
 [room-context checks](../../simulation/gazebo/baselines/object-guided-context-20261215/README.md)
 [four-rover terminal transfer](../../simulation/gazebo/baselines/object-guided-terminal-20261215/README.md)
-and [sparse contact and drift replay](../../simulation/gazebo/baselines/object-guided-sparse-20261215/README.md)
+[sparse contact and drift replay](../../simulation/gazebo/baselines/object-guided-sparse-20261215/README.md)
+and [uncertainty and encounter replay](../../simulation/gazebo/baselines/object-guided-uncertainty-20261215/README.md)
 use the 15 Dec 2026 working tree, including local changes. Keep the actual baseline,
 inputs, configuration and scorer frozen per experiment. Historical numbers are traceable to reports
 named under Motivation; the interactive object IDs and scores are invented.
@@ -40,7 +42,7 @@ No simulator truth may determine an online ranking.
    > Cohort and budget · raw counts, misses and unknowns · paired effect and uncertainty
    > What this supports / does not support · decision and next falsifying test
 
-3. For E6 data, follow the sparse replay README to verify or regenerate the
+3. For E6 and E7 data, follow the corresponding baseline READMEs to verify or regenerate the
    aggregate in `app.js`. From the repository root run `node docs/object-guided-alignment/build.mjs`.
    Inspect the updated handout, chapter links, demo cases and the experiment
    disclosures. Check that the generated file matches a second build. Commit

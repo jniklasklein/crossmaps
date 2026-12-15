@@ -20,14 +20,14 @@
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow"><i></i> Research plan <span class="revision">v1.10</span></div>
+<div class="eyebrow"><i></i> Research plan <span class="revision">v1.11</span></div>
 <h1>Object-guided<br><em>map alignment</em></h1>
 <p>Can a team of robots use the objects around a match to recognize the wrong place before merging maps, without exchanging entire maps?</p>
 <div class="actions">
 <a href="#ledger" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Explore results</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#transfer">Latest results</a> · <a href="#field-guide">Field guide</a> · <a href="#architecture">Architecture</a> · <a href="#match-flow">Match flow</a> · <a href="#tracker">Contributions</a> · <a href="#ledger">All results</a>
+<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#fallback">Latest results</a> · <a href="#field-guide">Field guide</a> · <a href="#architecture">Architecture</a> · <a href="#match-flow">Match flow</a> · <a href="#tracker">Contributions</a> · <a href="#ledger">All results</a>
 </small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
@@ -78,7 +78,8 @@
 <div class="lane peer"><b>Rover B</b><span>Colour, depth &amp; pose</span><span>3D parts &amp; features</span><span>Tracks &amp; keyframes</span></div>
 <svg viewBox="0 0 840 38" preserveAspectRatio="none" aria-hidden="true"><path d="M819 0V10Q819 17 811 17H104Q96 17 96 24V38" stroke="#7186ad" stroke-width="2" fill="none"/></svg>
 <div class="handoff"><span>Request candidates</span><span>Fit RGB-D pose</span><span class="probe">Check context</span><span>Corroborate</span></div>
-<div class="branches"><div><b>Live coordinator</b><strong>Confirmed constraints</strong>Optimize map poses. Check shared identity separately.</div><div><b>Offline replay · E5–E10</b><strong>Competing constraints</strong>Check the surroundings and rival places. Try a loop or <a href="#active">a direct challenge</a> using another archived view.</div></div>
+<div class="branches"><div><b>Live coordinator</b><strong>Confirmed constraints</strong>Optimize map poses. Check shared identity separately.</div><div><b>Offline replay · E5–E11</b><strong>Competing constraints</strong>Check the surroundings and rival places. Try a loop or <a href="#active">a direct challenge</a> using another archived view.</div></div>
+<div class="lane"><b><a href="#fallback">E11 · One place</a></b><span>Recheck local motion</span><span>Find three measured links</span><span>Test all eight loops</span></div>
 </div>
 <p><strong>The dashed stage is experimental.</strong> The live system skips it. A central coordinator currently processes both streams. The radio experiments simulate how work could be divided between peers.</p>
 </figure>
@@ -134,6 +135,7 @@
 <dt>Saving a view</dt><dd>Local mapping comes first. The live coordinator keeps the first view, then checks for 15 cm of motion, 8° of turn, calibration or feature changes, or better evidence such as sharper tiles, five percentage points more valid depth or 5% newly measured thumbnail area. A timed fallback also checks for limited early coverage or broader change. A submap bundles nearby keyframes so the optimizer can reposition their measurements together.</dd>
 <dt>Outdoor stereo · E9</dt><dd>For each of three robots, the same feature shifts between the two cameras. That shift estimates depth. Gyro readings guide visual tracking, and a 3D-to-image fit estimates motion. This is not a full inertial navigation system. Loss starts a new track. <a href="#playground">See the range test</a>.</dd>
 <dt>Recorded RGB-D · E10</dt><dd>Aria gives each clip an independent origin. Its depth comes from the digital twin, not a sensor. The Kimera-Multi recordings use depth measured by a second camera. We transform each depth point into the colour camera and keep the nearest surface where projections compete. The reference trajectories are for <a href="#transfer">scoring only</a>.</dd>
+<dt>One-place fallback · E11</dt><dd>When agents cannot compare rival places, require three agents to measure all sides of a triangle with separate captures. Recheck a conflict transferred from another view before it can rule out an encounter. <a href="#fallback">See the decision and its limits.</a></dd>
 <dt>Research replay</dt><dd>E5–E8 use a fixed survey instead of that live selection policy. The context test uses the parts the cameras actually observed. It does not need a complete object graph, a shared ID, or a label saying “crate.”</dd>
 </dl></div></details>
 </div>
@@ -262,9 +264,10 @@
 <article><div><b>H4 · Team geometry</b><strong>No added gain yet</strong></div><div><h4>Can propagated uncertainty distinguish drift from a wrong match?</h4><p>Under DINO ranking and the encounter rule, the covariance test tied a fixed cap on every sparse pair outcome. Ordinary motion error and repeated counters can look alike.</p></div><div><p><strong>Next test.</strong> Use measured localization uncertainty and a new drive. Compare to a fixed radius at equal error.</p><a href="#e6">E6</a> · <a href="#e7">E7</a></div></article>
 <article><div><b>H5 · Next view</b><strong>Mixed</strong></div><div><h4>A discriminating view beats another high-similarity view.</h4><p>Active ranking lost with a fixed anchor. With a flexible anchor it narrowly beat similarity search on a limited cache. The full schedule showed no advantage.</p></div><div><p><strong>Next test.</strong> Match a byte and time budget, vary overlap, and compare on new routes.</p><a href="#active">E8</a></div></article>
 <article><div><b>H6 · Encounter memory</b><strong>Exploratory</strong></div><div><h4>Should one contradiction challenge every match from the same visit?</h4><p>The 50 cm DINO result held on fresh noise, but not with depth-shape ranking. The shortlist determines which conflicts are visible.</p></div><div><p><strong>Next test.</strong> Freeze the veto. Compare independent visits and moved objects before allowing it to withdraw a real link.</p><a href="#uncertainty">E7 comparison</a></div></article>
-<article><div><b>H7 · Direct links</b><strong>Promising in replay</strong></div><div><h4>Rival places can help verify a link without an independent loop.</h4><p>On extra 1× noise draws, the two archives alone recovered 960 of 1,200 bridges before a request. The simple colour summary added 284 correct picks overall.</p></div><div><p><strong>Next test.</strong> E9 had no fits. E10 had correct fits but no rival place in Aria. Test a fallback on true and false single-place encounters.</p><a href="#e8-notes">E8 controls</a> · <a href="#transfer">E10</a></div></article>
+<article><div><b>H7 · Direct links</b><strong>Promising in replay</strong></div><div><h4>Rival places can help verify a link without an independent loop.</h4><p>On extra 1× noise draws, the two archives alone recovered 960 of 1,200 bridges before a request. The simple colour summary added 284 correct picks overall.</p></div><div><p><strong>Limit.</strong> E10 had no rival in Aria. E11’s two-agent alternative mistook two ticket islands for one.</p><a href="#e8-notes">E8 controls</a> · <a href="#transfer">E10</a></div></article>
 <article><div><b>H8 · Real stereo</b><strong>Not supported here</strong></div><div><h4>Will a longer depth range alone unlock outdoor alignment?</h4><p>More pixels qualified, but none of the 987 proposed pairs passed verification at any range. The fixed depth-spread test is severe for distant features.</p></div><div><p><strong>Next test.</strong> Check distant directions and nearby metric evidence separately on labeled overlaps.</p><a href="#playground">E9 · S3E</a></div></article>
-<article><div><b>H9 · Transfer</b><strong>Mixed</strong></div><div><h4>Can reliable depth carry us from image matches to confirmed links?</h4><p>Aria supplied clean depth and 251 correct fits, but the rival check abstained. On ROMAN, opposite views rarely supplied enough usable correspondences.</p></div><div><p><strong>Next test.</strong> Check the uncertainty of nearby views before using them to reject a match.</p><a href="#transfer">E10 · Two depth sources</a></div></article>
+<article><div><b>H9 · Transfer</b><strong>Mixed</strong></div><div><h4>Can reliable depth carry us from image matches to confirmed links?</h4><p>Aria supplied clean depth and 251 correct fits, but the rival check abstained. On ROMAN, opposite views rarely supplied enough usable correspondences.</p></div><div><p><strong>Follow-up.</strong> E11 withdrew three objections using local motion. ROMAN still provides no verified pair.</p><a href="#transfer">E10 · Two depth sources</a></div></article>
+<article><div><b>H10 · One place</b><strong>Promising in replay</strong></div><div><h4>Can a third camera challenge a match when no rival place exists?</h4><p>Rechecking motion and requiring all eight triangle closures recovered six Aria links. Geometry alone also closed wrong loops in repeated rooms. Context guards stopped those, at the cost of valid sides.</p></div><div><p><strong>Next test.</strong> Freeze the rule. Test a new three-agent location with genuine and deceptive overlaps. Compare against shuffled search with and without layout evidence.</p><a href="#fallback">E11 · One-place test</a></div></article>
 </div>
 <details><summary>Beyond E8: test two competing poses directly <span>Design proposal</span></summary>
 <div class="detail-body">
@@ -280,6 +283,72 @@
 <div class="topics"><a href="#field-test">Real data</a><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a><a href="#metrics">Scoring rules</a></div>
 <div class="tests">
 <div class="topic" id="field-test"><b>Real data</b><h3>Which real views can we align?</h3></div>
+<details class="study" id="e11"><summary><b>E11</b><span><strong>Can three agents confirm one place?</strong><small>H7, H9, H10 · Aria and repeated rooms</small></span><strong>6 of 6</strong><span>Correct Aria links with the full archive. No false twin-room links, but no two-agent gallery links either.</span></summary>
+<div id="fallback" class="lab">
+<div class="eyebrow"><i></i> E11 · Development replay · Same Aria images as E10</div>
+<h3>Three cameras recovered all six Aria links</h3>
+<p>Each agent had only one place to compare. The old rule needed a rival place, so it confirmed nothing. We rechecked three apparent conflicts in Room 0, then asked whether a third agent could back up the other two. All twelve camera measurements behind the six links passed the reference test. The live coordinator has not changed.</p>
+<div class="readouts"><div><span>Aria · full archive</span><strong>6 / 6 links</strong></div><div><span>Aria · limited cache</span><strong>0 / 6 links</strong></div><div><span>New cross-agent fits needed</span><strong>0</strong></div></div>
+<div class="active-intro"><figure>
+<svg viewBox="0 0 386 288" role="img" aria-labelledby="trio-title trio-desc">
+<title id="trio-title">The Room 0 proof: eleven distinct images, six fits</title>
+<desc id="trio-desc">The A to B fits reuse A’s first image. A to C and B to C each use four other images and agree on the arrangement of at least two landmarks.</desc>
+<rect width="386" height="288" rx="14" fill="#f3f6fd"/>
+<g fill="none" stroke-width="3">
+<path d="M56 222L189 35L327 222" stroke="#126d62"/>
+<path d="M67 226L192 51L319 226" stroke="#126d62"/>
+<path d="M56 216H326M56 225H326" stroke="#ab501f" stroke-dasharray="6 4"/>
+</g>
+<g fill="#132c64"><circle cx="191" cy="40" r="23"/><circle cx="59" cy="221" r="23"/><circle cx="325" cy="221" r="23"/></g>
+<g text-anchor="middle" font-weight="680" font-size="18" fill="white"><text x="191" y="46">C</text><text x="59" y="227">A</text><text x="325" y="227">B</text></g>
+<g font-size="15" font-weight="620" fill="#076659"><text x="17" y="82">4 images</text><text x="17" y="101">+ layout</text><text x="366" y="82" text-anchor="end">4 images</text><text x="366" y="101" text-anchor="end">+ layout</text></g>
+<g text-anchor="middle"><text x="192" y="163" font-size="30" fill="#244eb7" font-weight="700">8 / 8</text><text x="192" y="185" fill="#43516e" font-size="15">loops close</text>
+<text x="192" y="251" font-size="15" font-weight="620" fill="#984017">3 images · A0 used twice</text>
+<text x="192" y="271" fill="#43516e" font-size="14">B250 → A0 and B400 → A0</text></g>
+</svg>
+<figcaption>Room 0 · Each line is a measured camera pair. The triangle shows evidence, not the agents’ positions.</figcaption>
+</figure>
+<div><h4>Why a third camera helped</h4>
+<p>In Room 0, B saw the same part of A’s first image twice. That did not give A a second viewpoint. C could match <strong>other images</strong> from A and B. We required two measured fits for every side. We never inferred A–B from the other sides alone.</p>
+<p>Choosing either fit on each side gives 2 × 2 × 2 ways to travel from A to B to C and back. Every route must come back within <strong>18 cm and 7°</strong> at every camera used. The largest errors were 9.6 cm and 1.69° in Room 0, 4.6 cm and 1.83° in Room 1. These measure internal consistency, not accuracy against a reference.</p></div></div><figure class="comparison"><table>
+<caption>Which change recovered the links? · Aria, six possible links</caption>
+<thead><tr><th scope="col">Decision rule</th><th scope="col">Original motion</th><th scope="col">After motion check</th></tr></thead>
+<tbody>
+<tr><th scope="row">Existing rival-place rule</th><td>0 / 6</td><td>0 / 6</td></tr>
+<tr><th scope="row">Two pairs with four different images, no rival required</th><td>4 / 6</td><td>5 / 6</td></tr>
+<tr><th scope="row">Three pairs with two layout matches, no third agent required</th><td>3 / 6</td><td>4 / 6</td></tr>
+<tr><th scope="row">Three agents, all eight loops and layout support</th><td>3 / 6</td><td>6 / 6</td></tr>
+</tbody></table>
+<figcaption>All selected Aria links were correct. The two middle rows are alternatives, not extra ways to pass. Each link needs both supporting poses within 10 cm and 5° of the reference (all three for the three-pair test).</figcaption></figure>
+<div class="reading"><p><strong>Recheck the motion, keep the match.</strong> Three apparent conflicts arose when we used local motion to predict another camera’s view. We made 19 local RGB-D checks. In both directions the new predictions explained more depth samples, reducing the worst errors from 8.7–10.1 cm to 3.4–4.4 cm. This withdrew three objections, not three votes for alignment.</p>
+<p><strong>How fragile is it?</strong> We removed one image at a time from the evidence allowed to support a triangle, keeping the rankings and vetoes fixed. Room 1 still linked all agents in 60 of 60 cases. Room 0 survived 56 of 60. Removing A0, A25, A50 or C450 broke the only available proof under this budget.</p></div>
+<h3>What stopped a convincing wrong triangle?</h3>
+<p>In the terminal, separate ticket islands can agree on geometry all the way around a loop. We built 1,680 three-agent combinations from the larger survey. Only 69 had a verified match on every side. None had all three agents in one place. Sixteen of those 69 did contain a genuine pair.</p>
+<figure class="comparison"><table>
+<caption>Same search budget · correct / wrong link selections</caption>
+<thead><tr><th scope="col">Three-agent rule</th><th scope="col">Aria</th><th scope="col">Terminal · 69 eligible trios</th></tr></thead>
+<tbody>
+<tr><th scope="row">Geometry alone</th><td>3 / 0</td><td>9 / 42</td></tr>
+<tr><th scope="row">Also reject contradictory surroundings</th><td>3 / 0</td><td>0 / 0</td></tr>
+<tr><th scope="row">Also require positive layout support</th><td>6 / 0</td><td>0 / 0</td></tr>
+</tbody></table>
+<figcaption>These are occurrences in overlapping replays, not independent samples. All 17 triangles selected by geometry in the terminal contained at least one error. Rejecting a whole triangle also costs the correct sides.</figcaption></figure>
+<p><strong>Search order mattered.</strong> Each rule examines up to 1,024 eligible triangles. With the original order, checking landmark layout first helped us reach a good triangle sooner. With eight shuffled orders, every rule found all six Aria links every time. We have evidence for checking contradictions on repeated scenes, not for a general recall gain from the positive layout test.</p>
+<div class="reading">
+<p><strong>Twin rooms.</strong> In four original two-rover recordings, the direct rule made one known wrong link during a turn. The new policy made no links during the holds, turns, routes or shared gallery. A two-agent recording cannot invoke the new three-agent check.</p>
+<p><strong>A harder control.</strong> We added a third stream from another traversal, making 24 combinations. In the turns, geometry alone accepted two wrong links and one with missing truth. The guarded version accepted none. Some simulated images are identical across runs. These are correlated replays, not new independent drives.</p></div>
+<p><strong>Decision: keep this in replay.</strong> Across 361 isolated two-agent comparisons in the terminal and Annex, the alternative three-pair test got eight correct links but also joined two distinct ticket islands. The three-agent fallback retained none of those eight. It cannot solve two-agent matching on its own. The ROMAN sample still had no verified fit in 97 checks.</p>
+</div>
+<div class="detail-body">
+<h4>What exactly had to agree?</h4>
+<dl>
+<dt>One place per agent</dt><dd>A place is a local group of cameras within 4 m of each other. Keep the existing guarded decision if available. A real competing place cannot be bypassed. Test three agents, each with a single place, using the <a href="#transfer">E10 observations</a>. Grade only after selection. Aria uses real photographs with rendered depth, from two rooms in the same collection.</dd>
+<dt>Transferred conflict</dt><dd>Recheck only a conflict caused mainly by free space in another view, never a direct objection. At least one local path of up to 16 views must verify at every step. Bound both the steps and the final change to 18 cm and 7°. Require no fewer testable surfaces, fewer than half in conflict, no remaining scene veto and better depth agreement in both directions. Keep the separate depth veto.</dd>
+<dt>Six measured fits</dt><dd>Each side needs two corroborating RGB-D matches. No image can support two sides. At least two sides each need four distinct captures and a matching arrangement of two landmarks in one of their fits. Compare distinct parts, excluding repeated known owners: DINO ≥0.80, centers within 20 cm, spacing ≥50 cm and spacing difference ≤18 cm. No material contradiction on any fit.</dd>
+<dt>Joint decision</dt><dd>Check loop error at every participating camera for all eight choices of fits. Among the first 1,024 eligible triangles, take the one with the smallest worst error relative to its limit. In Room 0, 41 passed. In Room 1, all 1,024 passed. Overlapping combinations are not independent votes.</dd>
+<dt>Evidence</dt><dd><code>object-guided-fallback-20261215</code> · per-case decisions, checksums and sensitivity tests. We designed the rule using these examples. No independent test set, live radio claim or proof of precision from abstentions.</dd>
+</dl></div>
+<a class="back-index" href="#ledger">All experiments</a></details>
 <details class="study" id="e10"><summary><b>E10</b><span><strong>When do correct matches become links?</strong><small>H7, H9 · AriaMultiagent and Kimera-Multi</small></span><strong>4 vs 0</strong><span>Correct Aria links with the direct control versus the policy that checks competing places. No cross-agent fits on the ROMAN shortlist.</span></summary>
 <div id="transfer" class="lab">
 <div class="eyebrow"><i></i> E10 · Real recordings · Frozen decision rules</div>
@@ -827,11 +896,15 @@
 <h2>What would change our minds?</h2>
 <div class="split">
 <div>
-<p class="lead">Next decision: when should another view overturn a good match?</p>
-<p>Test whether a scene conflict survives plausible errors in local motion. Separately, compare a single-place fallback against the strict rival check. Keep lookalike rooms as negatives and require no increase in false links. For opposite-direction recordings, first test whether matching several views together can produce a pose.</p>
-<a class="btn primary" href="#transfer">Explore the new evidence</a>
+<p class="lead">Next decision: can two agents rule out an identical room?</p>
+<p>Keep the three-agent rule fixed for a new scene. For two agents, request a view beyond the repeated objects. Require more correct links in the shared gallery without a new false confirmation in the twin rooms or the terminal.</p>
+<a class="btn primary" href="#fallback">Explore the new evidence</a>
 </div>
 <div class="timeline">
+<article><small>15 Dec 2026 · <strong>v1.11</strong> · E11 / H7, H9, H10 · Measured in replay</small>
+<h3>Recheck the motion, then ask a third agent</h3>
+<p>On the same 251 Aria fits, updating the veto alone kept the rival rule at zero links. Three-agent corroboration alone found three. Together they found six. No new links in the twin-room tests, including the true gallery. A two-agent alternative falsely linked duplicate ticket islands.</p>
+<p>Keep the new rule offline. Test unseen places, scarce views and a separate two-agent request before adoption. <a href="#fallback">Read E11</a></p></article>
 <article><small>15 Dec 2026 · <strong>v1.10</strong> · E10 / H7, H9 · Recorded RGB-D</small>
 <h3>A correct camera match can still fail the room check</h3>
 <p>Replayed 120 Aria views and 80 from the ROMAN demo. Neither the rival policy nor the active policy selected a link. The direct control made four correct Aria links. Three vetoes came from propagated poses, not the original fits. ROMAN had no verified shortlist pair.</p>

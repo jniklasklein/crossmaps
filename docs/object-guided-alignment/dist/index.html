@@ -405,7 +405,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 }
 
 /* Experiments: question index, expandable study summaries and paired decisions */
-.topic,#active,#e8-notes{scroll-margin-top:calc(var(--head) + 22px)}
+.topic,#active,#e8-notes,#playground{scroll-margin-top:calc(var(--head) + 22px)}
 .topics{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:24px;font-size:1rem;font-weight:560}
 .topic{margin-top:48px}
 .topic b,.study>summary>b{font:620 .94rem/1.5 ui-monospace,Menlo,monospace;color:#2954bd}
@@ -462,14 +462,14 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow"><i></i> Research plan <span class="revision">v1.8</span></div>
+<div class="eyebrow"><i></i> Research plan <span class="revision">v1.9</span></div>
 <h1>Object-guided<br><em>map alignment</em></h1>
 <p>Can a team of robots use the objects around a match to recognize the wrong place before merging maps, without exchanging entire maps?</p>
 <div class="actions">
 <a href="#ledger" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Explore results</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#active">Latest results</a> · <a href="#field-guide">Field guide</a> · <a href="#architecture">Architecture</a> · <a href="#match-flow">Match flow</a> · <a href="#tracker">Contributions</a> · <a href="#ledger">All results</a>
+<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#playground">Latest results</a> · <a href="#field-guide">Field guide</a> · <a href="#architecture">Architecture</a> · <a href="#match-flow">Match flow</a> · <a href="#tracker">Contributions</a> · <a href="#ledger">All results</a>
 </small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
@@ -512,11 +512,12 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <figcaption><strong>From sensor to shared map</strong> Schematic · the blue and green paths run independently</figcaption>
 <div class="lanes">
 <div class="lane-label">On each rover’s stream</div>
+<div class="lane"><b>E9 input</b><span>Stereo RGB + gyro</span><span>Rectify &amp; estimate depth</span><span>Track camera motion</span></div>
 <div class="lane"><b>Rover A</b><span>Colour, depth &amp; pose</span><span>3D parts &amp; features</span><span>Tracks &amp; keyframes</span></div>
 <div class="lane peer"><b>Rover B</b><span>Colour, depth &amp; pose</span><span>3D parts &amp; features</span><span>Tracks &amp; keyframes</span></div>
 <svg viewBox="0 0 840 38" preserveAspectRatio="none" aria-hidden="true"><path d="M819 0V10Q819 17 811 17H104Q96 17 96 24V38" stroke="#7186ad" stroke-width="2" fill="none"/></svg>
 <div class="handoff"><span>Request candidates</span><span>Fit RGB-D pose</span><span class="probe">Check context</span><span>Corroborate</span></div>
-<div class="branches"><div><b>Live coordinator</b><strong>Confirmed constraints</strong>Optimize map poses. Check shared identity separately.</div><div><b>Offline replay · E5–E8</b><strong>Competing constraints</strong>Check the surroundings and rival places. Try a loop or <a href="#active">a direct challenge</a> using another archived view.</div></div>
+<div class="branches"><div><b>Live coordinator</b><strong>Confirmed constraints</strong>Optimize map poses. Check shared identity separately.</div><div><b>Offline replay · E5–E9</b><strong>Competing constraints</strong>Check the surroundings and rival places. Try a loop or <a href="#active">a direct challenge</a> using another archived view.</div></div>
 </div>
 <p><strong>The dashed stage is experimental.</strong> The live system skips it. A central coordinator currently processes both streams. The radio experiments simulate how work could be divided between peers.</p>
 </figure>
@@ -570,6 +571,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <dt>Local geometry</dt><dd>For a pixel (u, v) at depth z, the camera point is ((u − cₓ)z/fₓ, (v − cᵧ)z/fᵧ, z). The capture pose places it in the local map. The Gazebo profile samples every eighth pixel per axis at 0.2–8 m and stores evidence in 15 cm cells called voxels. Reprojecting existing cells into later images lets us compare ownership even when the mask moves.</dd>
 <dt>Local identity</dt><dd>In the ordinary path, a new entity needs at least eight owned voxels and three measured observations without a rival. Reassociation normally needs eight common voxels, 65% support, a 0.20 lead over the runner-up and DINO similarity of at least 0.25 if available. The same candidate must win twice in succession. A separate neighbor tie-break takes three updates. These are local decisions, not a cross-rover merge.</dd>
 <dt>Saving a view</dt><dd>Local mapping comes first. The live coordinator keeps the first view, then checks for 15 cm of motion, 8° of turn, calibration or feature changes, or better evidence such as sharper tiles, five percentage points more valid depth or 5% newly measured thumbnail area. A timed fallback also checks for limited early coverage or broader change. A submap bundles nearby keyframes so the optimizer can reposition their measurements together.</dd>
+<dt>Outdoor stereo · E9</dt><dd>For each of three robots, the same feature shifts between the two cameras. That shift estimates depth. Gyro readings guide visual tracking, and a 3D-to-image fit estimates motion. This is not a full inertial navigation system. Loss starts a new track. <a href="#playground">See the range test</a>.</dd>
 <dt>Research replay</dt><dd>E5–E8 use a fixed survey instead of that live selection policy. The context test uses the parts the cameras actually observed. It does not need a complete object graph, a shared ID, or a label saying “crate.”</dd>
 </dl></div></details>
 </div>
@@ -698,7 +700,8 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <article><div><b>H4 · Team geometry</b><strong>No added gain yet</strong></div><div><h4>Can propagated uncertainty distinguish drift from a wrong match?</h4><p>Under DINO ranking and the encounter rule, the covariance test tied a fixed cap on every sparse pair outcome. Ordinary motion error and repeated counters can look alike.</p></div><div><p><strong>Next test.</strong> Use measured localization uncertainty and a new drive. Compare to a fixed radius at equal error.</p><a href="#e6">E6</a> · <a href="#e7">E7</a></div></article>
 <article><div><b>H5 · Next view</b><strong>Mixed</strong></div><div><h4>A discriminating view beats another high-similarity view.</h4><p>Active ranking lost with a fixed anchor. With a flexible anchor it narrowly beat similarity search on a limited cache. The full schedule showed no advantage.</p></div><div><p><strong>Next test.</strong> Match a byte and time budget, vary overlap, and compare on new routes.</p><a href="#active">E8</a></div></article>
 <article><div><b>H6 · Encounter memory</b><strong>Exploratory</strong></div><div><h4>Should one contradiction challenge every match from the same visit?</h4><p>The 50 cm DINO result held on fresh noise, but not with depth-shape ranking. The shortlist determines which conflicts are visible.</p></div><div><p><strong>Next test.</strong> Freeze the veto. Compare independent visits and moved objects before allowing it to withdraw a real link.</p><a href="#uncertainty">E7 comparison</a></div></article>
-<article><div><b>H7 · Direct links</b><strong>Promising in replay</strong></div><div><h4>Rival places can help verify a link without an independent loop.</h4><p>On extra 1× noise draws, the two archives alone recovered 960 of 1,200 bridges before a request. The simple colour summary added 284 correct picks overall.</p></div><div><p><strong>Next test.</strong> Move beyond one terminal. Change lighting and remove plausible rivals from the archive.</p><a href="#e8-notes">E8 controls</a></div></article>
+<article><div><b>H7 · Direct links</b><strong>Promising in replay</strong></div><div><h4>Rival places can help verify a link without an independent loop.</h4><p>On extra 1× noise draws, the two archives alone recovered 960 of 1,200 bridges before a request. The simple colour summary added 284 correct picks overall.</p></div><div><p><strong>Next test.</strong> E9 produced no seed poses. Revisit this rule on real, independently verified overlaps.</p><a href="#e8-notes">E8 controls</a> · <a href="#playground">E9</a></div></article>
+<article><div><b>H8 · Real stereo</b><strong>Not supported here</strong></div><div><h4>Will a longer depth range alone unlock outdoor alignment?</h4><p>More pixels qualified, but none of the 987 proposed pairs passed verification at any range. The fixed depth-spread test is severe for distant features.</p></div><div><p><strong>Next test.</strong> Check distant directions and nearby metric evidence separately on labeled overlaps.</p><a href="#playground">E9 · S3E</a></div></article>
 </div>
 <details><summary>Beyond E8: test two competing poses directly <span>Design proposal</span></summary>
 <div class="detail-body">
@@ -710,9 +713,64 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <section id="protocol" data-chapter="Experiments" class="tint"><div class="wrap">
 <div class="eyebrow"><i></i> Experiments</div>
 <h2 id="ledger">Evidence by research question</h2>
-<p class="lead">Start with the latest bridge test or choose a question. Open a row for its method, controls and failures. The counts measure different outcomes across experiments.</p>
-<div class="topics"><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a><a href="#metrics">Scoring rules</a></div>
+<p class="lead">Start with the first outdoor replay or choose a question. Open a row for its method, controls and failures. The counts measure different outcomes across experiments.</p>
+<div class="topics"><a href="#field-test">Real data</a><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a><a href="#metrics">Scoring rules</a></div>
 <div class="tests">
+<div class="topic" id="field-test"><b>Real data</b><h3>Can we align outdoors?</h3></div>
+<details class="study" id="e9"><summary><b>E9</b><span><strong>Does stereo give us enough depth?</strong><small>H7, H8 · S3E Playground 2</small></span><strong>0 / 987</strong><span>Cross-robot pairs verified, even with no far limit. The scene test never received a pose.</span></summary>
+<div id="playground" class="lab">
+<div class="eyebrow"><i></i> E9 · Playground 2 · Three real robots</div>
+<h3>More depth, still no cross-robot pose</h3>
+<p>On an outdoor sports field, the cameras mostly matched distant details. Removing our rovers’ 8 m limit doubled the share of pixels with depth. But the measurements rarely agreed well enough to fit a pose. <strong>We could not test whether the scene graph helps outdoors.</strong></p>
+<div class="readouts"><div><span>Paired stereo images</span><strong>6,558</strong></div><div><span>Views sampled</span><strong>251</strong></div><div><span>Verified · all views</span><strong>0 of 987</strong></div></div>
+<div class="active-intro">
+<figure>
+<svg viewBox="0 0 360 224" role="img" aria-label="One disparity step changes estimated depth by about 2 centimetres at 8 metres and 16 centimetres at 24 metres, above the 15 centimetre patch limit.">
+<rect width="360" height="224" rx="14" fill="#eff4fd"/>
+<g fill="#18325d" font-size="13">
+<text x="17" y="25" font-weight="650">Depth change per disparity step</text>
+<text x="17" y="68">8 m</text><text x="17" y="112">16 m</text><text x="17" y="156">24 m</text>
+<rect x="61" y="50" width="21" height="25" rx="4" fill="#3868d7"/>
+<rect x="61" y="94" width="84" height="25" rx="4" fill="#3868d7"/>
+<rect x="61" y="138" width="190" height="25" rx="4" fill="#b9572b"/>
+<g font-weight="630"><text x="91" y="68">1.8 cm</text><text x="154" y="112">7.2 cm</text><text x="261" y="156">16.2 cm</text></g>
+<path d="M237 39V179" stroke="#7d330f" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="237" y="202" fill="#7d330f" text-anchor="middle" font-weight="640">15 cm patch limit</text></g>
+</svg>
+<figcaption>Illustration using f × baseline = 220 px·m and one 1/16-pixel step. This is resolution, not measured error.</figcaption>
+</figure>
+<div><h4>Why a range dial is not enough</h4>
+<p>Stereo estimates distance from how far a feature shifts between the left and right cameras. The farther the feature, the smaller the shift. At 24 m, even the smallest output step can move the depth estimate more than our verifier allows across a 3 × 3 pixel patch.</p>
+<p>In a fixed sample of 96 pairs, <strong>9,842 of 10,275</strong> training matches with depth on both sides had at least one estimate of 24 m or more. A distant estimate can also be wrong. Even a perfectly flat patch can be at the wrong distance.</p></div>
+</div>
+<figure class="comparison"><table>
+<caption>Same views, rankings and match criteria. Only the far limit for verification changes.</caption>
+<thead><tr><th scope="col">Limit</th><th scope="col">Depth pixels</th><th scope="col">Usable matches¹</th><th scope="col">Same robot</th><th scope="col">Across robots</th></tr></thead>
+<tbody>
+<tr><th scope="row">8 m</th><td>27.9%</td><td>73</td><td>39 / 246</td><td>0 / 987</td></tr>
+<tr><th scope="row">12 m</th><td>31.0%</td><td>73</td><td>40 / 246</td><td>0 / 987</td></tr>
+<tr><th scope="row">16 m</th><td>32.2%</td><td>73</td><td>40 / 246</td><td>0 / 987</td></tr>
+<tr><th scope="row">24 m</th><td>33.5%</td><td>82</td><td>39 / 246</td><td>0 / 987</td></tr>
+<tr><th scope="row">None</th><td>58.1%</td><td>294</td><td>39 / 246</td><td>0 / 987</td></tr>
+</tbody></table>
+<figcaption>Median pixel coverage across 251 views. ¹ Training matches with stable depth at both ends across the same 96 pairs. The verifier may select different pixels for fitting as depth availability changes. These are counts, not object IDs.</figcaption></figure>
+<div class="reading"><p><strong>Where the checks stopped.</strong> Without a cap, 931 of 987 pairs lacked enough depth correspondences. Another 52 failed geometric fitting, one failed reprojection and three failed overlap.</p>
+<p><strong>Why local success is not enough.</strong> At 8 m, 25 of 33 pairs with under 25 cm of movement passed, but just 9 of 206 at or above 25 cm did. Seven lacked position data. Uncapping gained nine local fits and lost nine others.</p></div>
+<p><strong>Does higher resolution help?</strong> Computing stereo at 1,224 × 1,024 on the same rays also gave 0/987 at both 8 m and full range. Local fits fell from 39 to 35 at 8 m and from 39 to 14 without a cap. One pixel is a tighter angular tolerance at native resolution, so this tests a particular configuration, not the value of resolution alone.</p>
+<p><strong>Next test, not yet implemented.</strong> Let distant details constrain viewing direction. Ask for translation only when nearer points or several viewpoints give enough metric information. Compare against these fixed controls on independently labeled overlaps, including negative pairs.</p>
+</div>
+<div class="detail-body">
+<h4>What exactly did we replay?</h4>
+<dl>
+<dt>Inputs</dt><dd>Three streams of stereo colour images with gyroscope guidance. No LiDAR, UWB or positioning input. Every 80 image pairs, keep three views six frames apart. The mapper produced 2,058 surface observations, not 2,058 distinct objects.</dd>
+<dt>Frozen E8 rules</dt><dd>Use one continuous track per agent and exclude a view that would join incompatible 4 m neighborhoods. That retained 171 of 251 views. DINO proposed up to two images per earlier peer. Neither the 667 full-schedule checks nor the 303 limited-cache checks produced a pose, so there was no request, confirmation or graph veto. The separate 987-pair diagnostic above includes all views. Do not add the counts.</dd>
+<dt>Proximity check</dt><dd>In 104 of 481 scorable query and peer combinations, the archive had a capture within 5 m. DINO returned one in 40. Two cameras can be close and look in opposite directions. These are not overlap labels or a recall score.</dd>
+<dt>Local trajectory</dt><dd>We scored horizontal positions only after replay. After a rigid fit per continuous track, Alpha had 0.33 and 0.21 m RMSE, Bob 3.10 m, and Carol 0.69 and 0.55 m. The scorer matched 215/220, 218/218 and 219/219 reference positions. No scale fitting, no bridging tracking gaps. Antenna offset and camera orientation are not scored.</dd>
+<dt>Limits</dt><dd>One development recording, reused images, no independent trials. Constant camera height assumes level ground. The position references cannot tell us whether the views saw the same surface. Zero confirmations gives no precision estimate.</dd>
+</dl>
+<small><a href="https://pengyu-team.github.io/S3E/">S3E benchmark</a> · <a href="https://huggingface.co/datasets/PengYu-Team/S3E/tree/main/S3Ev1/S3E_Playground_2">Playground 2</a> · Report: <code>simulation/gazebo/baselines/object-guided-s3e-20261215/README.md</code></small>
+</div>
+<a class="back-index" href="#ledger">All experiments</a></details>
 <div class="topic" id="overlap"><b>Sparse overlap</b><h3>Can we recover missing links?</h3></div>
 <details class="study" id="e8"><summary><b>E8</b><span><strong>Can we align without an independent loop?</strong><small>H5, H7 · four-rover replay</small></span><strong>1,020 / 1,200</strong><span>True bridge contacts recovered with no wrong picks in the original 1× DINO test. Existing evidence accounted for all of this gain.</span></summary>
 <div id="active" class="lab">
@@ -1141,11 +1199,15 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <h2>What would change our minds?</h2>
 <div class="split">
 <div>
-<p class="lead">Next decision: does the direct rule transfer to a different environment?</p>
-<p>Keep the E8 thresholds fixed. On new continuous drives, vary illumination, repeated objects and missing alternatives. Compare reuse with active and similarity-based requests under the same byte and time limits. Count false links before and after each new observation.</p>
-<a class="btn primary" href="#active">Explore the new evidence</a>
+<p class="lead">Next decision: which outdoor matches can support a metric pose?</p>
+<p>Label shared and disjoint views independently. Test direction from distant features, then require near depth or multi-view evidence for translation. Keep the 8 m and uncapped baselines. Only compare scene and request policies once there are verified poses to test.</p>
+<a class="btn primary" href="#playground">Explore the new evidence</a>
 </div>
 <div class="timeline">
+<article><small>15 Dec 2026 · <strong>v1.9</strong> · E9 / H7, H8 · Outdoor transfer</small>
+<h3>Distance alone did not explain the missing matches</h3>
+<p>Measured one S3E Playground 2 drive. Stereo and gyro only, frozen E8 decisions. No fits among 667 primary checks or the 987-pair all-view diagnostic at 8, 12, 16, 24 m or without a far limit. Full-resolution depth also failed to recover a cross-robot fit. Local controls passed mainly at small displacements.</p>
+<p>Keep the rover settings intact. Test uncertainty in stereo depth before evaluating context on real scenes. <a href="#playground">Read E9</a></p></article>
 <article><small>15 Dec 2026 · <strong>v1.8</strong> · E8 / H5, H7 · Archived views</small>
 <h3>Compare rival places before spending another request</h3>
 <p>With the same DINO schedule and original nominal drift, the direct rule recovered 2,346 of 2,760 real contacts, 1,020 without a loop, and selected no wrong links. No further check helped. On extra draws it recovered 2,208, rising to 2,244 with either request policy.</p>

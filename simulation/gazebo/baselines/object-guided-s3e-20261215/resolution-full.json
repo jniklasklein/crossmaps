@@ -1,0 +1,183 @@
+{
+  "captures": 251,
+  "control_sha256": "19dd8e53ae24fddeabed622c487ba331a48b8e9e17a10b29aee48043f34d2504",
+  "cross": {
+    "checks": 987,
+    "control_rejected": {
+      "insufficient_correspondences": 931,
+      "insufficient_depth_overlap": 3,
+      "insufficient_geometric_inliers": 52,
+      "insufficient_held_out_pixel_support": 1
+    },
+    "control_verified": 0,
+    "gained": [],
+    "lost": [],
+    "rejected": {
+      "insufficient_correspondences": 987
+    },
+    "rejected_stage": {
+      "depth_correspondences": 987
+    },
+    "verified": 0
+  },
+  "depth_audit": {
+    "control": {
+      "in_range": 9435,
+      "present": 9435,
+      "stable": 294,
+      "train": 10700
+    },
+    "native": {
+      "in_range": 7930,
+      "present": 7930,
+      "stable": 61,
+      "train": 11255
+    },
+    "seed": 20261215,
+    "size": 96
+  },
+  "local": {
+    "checks": 246,
+    "control_rejected": {
+      "degenerate_correspondence_support": 1,
+      "icp_disagrees_with_visual_geometry": 4,
+      "insufficient_correspondences": 99,
+      "insufficient_depth_overlap": 63,
+      "insufficient_geometric_inliers": 36,
+      "insufficient_held_out_pixel_support": 1,
+      "insufficient_refined_inliers": 1,
+      "localized_or_ambiguous_correspondences": 1,
+      "mutually_observed_free_space_conflict": 1
+    },
+    "control_verified": 39,
+    "gained": [],
+    "lost": [
+      [
+        "rover_c_00006",
+        "rover_c_00000"
+      ],
+      [
+        "rover_c_00012",
+        "rover_c_00006"
+      ],
+      [
+        "rover_b_00246",
+        "rover_b_00240"
+      ],
+      [
+        "rover_b_01846",
+        "rover_b_01840"
+      ],
+      [
+        "rover_b_01852",
+        "rover_b_01846"
+      ],
+      [
+        "rover_b_01920",
+        "rover_b_01852"
+      ],
+      [
+        "rover_b_01926",
+        "rover_b_01920"
+      ],
+      [
+        "rover_b_01932",
+        "rover_b_01926"
+      ],
+      [
+        "rover_b_02000",
+        "rover_b_01932"
+      ],
+      [
+        "rover_b_02006",
+        "rover_b_02000"
+      ],
+      [
+        "rover_b_02012",
+        "rover_b_02006"
+      ],
+      [
+        "rover_c_02006",
+        "rover_c_02000"
+      ],
+      [
+        "rover_c_02012",
+        "rover_c_02006"
+      ],
+      [
+        "rover_b_02080",
+        "rover_b_02012"
+      ],
+      [
+        "rover_b_02086",
+        "rover_b_02080"
+      ],
+      [
+        "rover_c_02080",
+        "rover_c_02012"
+      ],
+      [
+        "rover_b_02092",
+        "rover_b_02086"
+      ],
+      [
+        "rover_c_02086",
+        "rover_c_02080"
+      ],
+      [
+        "rover_c_02092",
+        "rover_c_02086"
+      ],
+      [
+        "rover_b_02160",
+        "rover_b_02092"
+      ],
+      [
+        "rover_b_02166",
+        "rover_b_02160"
+      ],
+      [
+        "rover_c_02160",
+        "rover_c_02092"
+      ],
+      [
+        "rover_b_02172",
+        "rover_b_02166"
+      ],
+      [
+        "rover_c_02166",
+        "rover_c_02160"
+      ],
+      [
+        "rover_c_02172",
+        "rover_c_02166"
+      ]
+    ],
+    "rejected": {
+      "depth_alignment_residual_too_large": 14,
+      "insufficient_correspondences": 188,
+      "insufficient_depth_overlap": 24,
+      "insufficient_geometric_inliers": 4,
+      "localized_or_ambiguous_correspondences": 2
+    },
+    "rejected_stage": {
+      "correspondence_distribution": 2,
+      "depth_correspondences": 188,
+      "depth_overlap": 24,
+      "depth_residual": 14,
+      "geometric_ransac": 4
+    },
+    "verified": 14
+  },
+  "median_pixel_coverage": {
+    "control": {
+      "in_range": 0.5806078941993464,
+      "valid": 0.5806078941993464
+    },
+    "native": {
+      "in_range": 0.4301949295343137,
+      "valid": 0.4301949295343137
+    }
+  },
+  "scope": "Post-hoc E9 depth resolution diagnostic, not a new decision policy.\n\nRun SGBM at native raster size, with twice the disparity range and bf.\nKeep its block size, speckle filters and 1 px reciprocal test in *working*\npixels. This halves the angular tolerance, so it is not pure quantization.\nUse even rows and columns on the original rays. Never rerank or promote.\n"
+}

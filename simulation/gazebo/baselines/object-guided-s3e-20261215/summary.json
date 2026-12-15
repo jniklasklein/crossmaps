@@ -1,0 +1,596 @@
+{
+  "scope": "Paired S3E range sensitivity probe. Run as a standalone offline process.\n\nChange ONLY the maximum usable stereo depth in native verification. Keep\nthe 15 cm patch-spread test, ICP, reprojection, context and confirmation\nrules, local odometry, survey, and peer ranking. The training/holdout split\nis recomputed because it depends on depth eligibility. No range extension\nin stored object features, witness planning/assessment or context guards.\n",
+  "arms": {
+    "8": {
+      "local": {
+        "rover_a": {
+          "checks": 81,
+          "verified": 21,
+          "rejected": {
+            "insufficient_correspondences": 54,
+            "insufficient_geometric_inliers": 2,
+            "localized_or_ambiguous_correspondences": 2,
+            "degenerate_correspondence_support": 1,
+            "depth_alignment_residual_too_large": 1
+          },
+          "rejected_stage": {
+            "depth_correspondences": 54,
+            "geometric_ransac": 3,
+            "correspondence_distribution": 2,
+            "depth_residual": 1
+          }
+        },
+        "rover_b": {
+          "checks": 83,
+          "verified": 16,
+          "rejected": {
+            "insufficient_correspondences": 63,
+            "insufficient_depth_overlap": 1,
+            "localized_or_ambiguous_correspondences": 1,
+            "insufficient_geometric_inliers": 1,
+            "localized_reprojection_support": 1
+          },
+          "rejected_stage": {
+            "depth_correspondences": 63,
+            "depth_overlap": 1,
+            "correspondence_distribution": 1,
+            "geometric_ransac": 1,
+            "pixel_reprojection": 1
+          }
+        },
+        "rover_c": {
+          "checks": 82,
+          "verified": 2,
+          "rejected": {
+            "insufficient_correspondences": 78,
+            "insufficient_geometric_inliers": 1,
+            "localized_or_ambiguous_correspondences": 1
+          },
+          "rejected_stage": {
+            "depth_correspondences": 78,
+            "geometric_ransac": 1,
+            "correspondence_distribution": 1
+          }
+        }
+      },
+      "all_observations": {
+        "checks": 987,
+        "verified": 0,
+        "rejected_stage": {
+          "depth_correspondences": 983,
+          "geometric_ransac": 4
+        }
+      },
+      "audit": {
+        "train": 11603,
+        "present": 10275,
+        "in_range": 107,
+        "stable": 73
+      },
+      "full": {
+        "checks": 667,
+        "verified": 0,
+        "certificates": {
+          "raw": 0,
+          "depth": 0,
+          "scene": 0,
+          "union": 0
+        },
+        "coherent": 0,
+        "links": {
+          "loop": 0,
+          "direct": 0,
+          "dino": 0,
+          "reuse": 0,
+          "passive": 0,
+          "active": 0,
+          "passive_rgbd": 0,
+          "active_rgbd": 0,
+          "passive_any": 0,
+          "active_any": 0,
+          "passive_bundle": 0,
+          "active_bundle": 0
+        }
+      },
+      "cold": {
+        "checks": 303,
+        "verified": 0,
+        "certificates": {
+          "raw": 0,
+          "depth": 0,
+          "scene": 0,
+          "union": 0
+        },
+        "coherent": 0,
+        "links": {
+          "loop": 0,
+          "direct": 0,
+          "dino": 0,
+          "reuse": 0,
+          "passive": 0,
+          "active": 0,
+          "passive_rgbd": 0,
+          "active_rgbd": 0,
+          "passive_any": 0,
+          "active_any": 0,
+          "passive_bundle": 0,
+          "active_bundle": 0
+        }
+      }
+    },
+    "12": {
+      "local": {
+        "rover_a": {
+          "checks": 81,
+          "verified": 21,
+          "rejected": {
+            "insufficient_correspondences": 53,
+            "insufficient_geometric_inliers": 3,
+            "localized_or_ambiguous_correspondences": 3,
+            "depth_alignment_residual_too_large": 1
+          },
+          "rejected_stage": {
+            "depth_correspondences": 53,
+            "geometric_ransac": 3,
+            "correspondence_distribution": 3,
+            "depth_residual": 1
+          }
+        },
+        "rover_b": {
+          "checks": 83,
+          "verified": 17,
+          "rejected": {
+            "insufficient_correspondences": 62,
+            "insufficient_depth_overlap": 1,
+            "localized_or_ambiguous_correspondences": 2,
+            "localized_reprojection_support": 1
+          },
+          "rejected_stage": {
+            "depth_correspondences": 62,
+            "depth_overlap": 1,
+            "correspondence_distribution": 2,
+            "pixel_reprojection": 1
+          }
+        },
+        "rover_c": {
+          "checks": 82,
+          "verified": 2,
+          "rejected": {
+            "insufficient_correspondences": 76,
+            "insufficient_geometric_inliers": 1,
+            "localized_or_ambiguous_correspondences": 3
+          },
+          "rejected_stage": {
+            "depth_correspondences": 76,
+            "geometric_ransac": 1,
+            "correspondence_distribution": 3
+          }
+        }
+      },
+      "all_observations": {
+        "checks": 987,
+        "verified": 0,
+        "rejected_stage": {
+          "depth_correspondences": 984,
+          "geometric_ransac": 3
+        }
+      },
+      "audit": {
+        "train": 11591,
+        "present": 10263,
+        "in_range": 148,
+        "stable": 73
+      },
+      "full": {
+        "checks": 667,
+        "verified": 0,
+        "certificates": {
+          "raw": 0,
+          "depth": 0,
+          "scene": 0,
+          "union": 0
+        },
+        "coherent": 0,
+        "links": {
+          "loop": 0,
+          "direct": 0,
+          "dino": 0,
+          "reuse": 0,
+          "passive": 0,
+          "active": 0,
+          "passive_rgbd": 0,
+          "active_rgbd": 0,
+          "passive_any": 0,
+          "active_any": 0,
+          "passive_bundle": 0,
+          "active_bundle": 0
+        }
+      },
+      "cold": {
+        "checks": 303,
+        "verified": 0,
+        "certificates": {
+          "raw": 0,
+          "depth": 0,
+          "scene": 0,
+          "union": 0
+        },
+        "coherent": 0,
+        "links": {
+          "loop": 0,
+          "direct": 0,
+          "dino": 0,
+          "reuse": 0,
+          "passive": 0,
+          "active": 0,
+          "passive_rgbd": 0,
+          "active_rgbd": 0,
+          "passive_any": 0,
+          "active_any": 0,
+          "passive_bundle": 0,
+          "active_bundle": 0
+        }
+      }
+    },
+    "16": {
+      "local": {
+        "rover_a": {
+          "checks": 81,
+          "verified": 21,
+          "rejected": {
+            "insufficient_correspondences": 52,
+            "insufficient_geometric_inliers": 4,
+            "localized_or_ambiguous_correspondences": 3,
+            "depth_alignment_residual_too_large": 1
+          },
+          "rejected_stage": {
+            "depth_correspondences": 52,
+            "geometric_ransac": 4,
+            "correspondence_distribution": 3,
+            "depth_residual": 1
+          }
+        },
+        "rover_b": {
+          "checks": 83,
+          "verified": 17,
+          "rejected": {
+            "insufficient_correspondences": 62,
+            "insufficient_depth_overlap": 1,
+            "localized_or_ambiguous_correspondences": 2,
+            "localized_reprojection_support": 1
+          },
+          "rejected_stage": {
+            "depth_correspondences": 62,
+            "depth_overlap": 1,
+            "correspondence_distribution": 2,
+            "pixel_reprojection": 1
+          }
+        },
+        "rover_c": {
+          "checks": 82,
+          "verified": 2,
+          "rejected": {
+            "insufficient_correspondences": 75,
+            "insufficient_geometric_inliers": 2,
+            "localized_or_ambiguous_correspondences": 3
+          },
+          "rejected_stage": {
+            "depth_correspondences": 75,
+            "geometric_ransac": 2,
+            "correspondence_distribution": 3
+          }
+        }
+      },
+      "all_observations": {
+        "checks": 987,
+        "verified": 0,
+        "rejected_stage": {
+          "depth_correspondences": 983,
+          "geometric_ransac": 4
+        }
+      },
+      "audit": {
+        "train": 11588,
+        "present": 10261,
+        "in_range": 189,
+        "stable": 73
+      },
+      "full": {
+        "checks": 667,
+        "verified": 0,
+        "certificates": {
+          "raw": 0,
+          "depth": 0,
+          "scene": 0,
+          "union": 0
+        },
+        "coherent": 0,
+        "links": {
+          "loop": 0,
+          "direct": 0,
+          "dino": 0,
+          "reuse": 0,
+          "passive": 0,
+          "active": 0,
+          "passive_rgbd": 0,
+          "active_rgbd": 0,
+          "passive_any": 0,
+          "active_any": 0,
+          "passive_bundle": 0,
+          "active_bundle": 0
+        }
+      },
+      "cold": {
+        "checks": 303,
+        "verified": 0,
+        "certificates": {
+          "raw": 0,
+          "depth": 0,
+          "scene": 0,
+          "union": 0
+        },
+        "coherent": 0,
+        "links": {
+          "loop": 0,
+          "direct": 0,
+          "dino": 0,
+          "reuse": 0,
+          "passive": 0,
+          "active": 0,
+          "passive_rgbd": 0,
+          "active_rgbd": 0,
+          "passive_any": 0,
+          "active_any": 0,
+          "passive_bundle": 0,
+          "active_bundle": 0
+        }
+      }
+    },
+    "24": {
+      "local": {
+        "rover_a": {
+          "checks": 81,
+          "verified": 21,
+          "rejected": {
+            "insufficient_correspondences": 52,
+            "insufficient_geometric_inliers": 2,
+            "localized_or_ambiguous_correspondences": 3,
+            "depth_alignment_residual_too_large": 2,
+            "insufficient_depth_overlap": 1
+          },
+          "rejected_stage": {
+            "depth_correspondences": 52,
+            "geometric_ransac": 2,
+            "correspondence_distribution": 3,
+            "depth_residual": 2,
+            "depth_overlap": 1
+          }
+        },
+        "rover_b": {
+          "checks": 83,
+          "verified": 16,
+          "rejected": {
+            "insufficient_correspondences": 61,
+            "insufficient_depth_overlap": 1,
+            "localized_or_ambiguous_correspondences": 2,
+            "depth_alignment_residual_too_large": 1,
+            "localized_reprojection_support": 1,
+            "insufficient_geometric_inliers": 1
+          },
+          "rejected_stage": {
+            "depth_correspondences": 61,
+            "depth_overlap": 1,
+            "correspondence_distribution": 2,
+            "depth_residual": 1,
+            "pixel_reprojection": 1,
+            "geometric_ransac": 1
+          }
+        },
+        "rover_c": {
+          "checks": 82,
+          "verified": 2,
+          "rejected": {
+            "insufficient_correspondences": 73,
+            "insufficient_geometric_inliers": 2,
+            "insufficient_depth_overlap": 2,
+            "localized_or_ambiguous_correspondences": 3
+          },
+          "rejected_stage": {
+            "depth_correspondences": 73,
+            "geometric_ransac": 2,
+            "depth_overlap": 2,
+            "correspondence_distribution": 3
+          }
+        }
+      },
+      "all_observations": {
+        "checks": 987,
+        "verified": 0,
+        "rejected_stage": {
+          "depth_correspondences": 981,
+          "geometric_ransac": 6
+        }
+      },
+      "audit": {
+        "train": 11506,
+        "present": 10187,
+        "in_range": 402,
+        "stable": 82
+      },
+      "full": {
+        "checks": 667,
+        "verified": 0,
+        "certificates": {
+          "raw": 0,
+          "depth": 0,
+          "scene": 0,
+          "union": 0
+        },
+        "coherent": 0,
+        "links": {
+          "loop": 0,
+          "direct": 0,
+          "dino": 0,
+          "reuse": 0,
+          "passive": 0,
+          "active": 0,
+          "passive_rgbd": 0,
+          "active_rgbd": 0,
+          "passive_any": 0,
+          "active_any": 0,
+          "passive_bundle": 0,
+          "active_bundle": 0
+        }
+      },
+      "cold": {
+        "checks": 303,
+        "verified": 0,
+        "certificates": {
+          "raw": 0,
+          "depth": 0,
+          "scene": 0,
+          "union": 0
+        },
+        "coherent": 0,
+        "links": {
+          "loop": 0,
+          "direct": 0,
+          "dino": 0,
+          "reuse": 0,
+          "passive": 0,
+          "active": 0,
+          "passive_rgbd": 0,
+          "active_rgbd": 0,
+          "passive_any": 0,
+          "active_any": 0,
+          "passive_bundle": 0,
+          "active_bundle": 0
+        }
+      }
+    },
+    "full": {
+      "local": {
+        "rover_a": {
+          "checks": 81,
+          "verified": 12,
+          "rejected": {
+            "insufficient_correspondences": 38,
+            "insufficient_depth_overlap": 26,
+            "insufficient_geometric_inliers": 4,
+            "degenerate_correspondence_support": 1
+          },
+          "rejected_stage": {
+            "depth_correspondences": 38,
+            "depth_overlap": 26,
+            "geometric_ransac": 5
+          }
+        },
+        "rover_b": {
+          "checks": 83,
+          "verified": 17,
+          "rejected": {
+            "insufficient_correspondences": 24,
+            "insufficient_depth_overlap": 24,
+            "insufficient_geometric_inliers": 14,
+            "localized_or_ambiguous_correspondences": 1,
+            "insufficient_held_out_pixel_support": 1,
+            "mutually_observed_free_space_conflict": 1,
+            "icp_disagrees_with_visual_geometry": 1
+          },
+          "rejected_stage": {
+            "depth_correspondences": 24,
+            "depth_overlap": 24,
+            "geometric_ransac": 14,
+            "correspondence_distribution": 1,
+            "pixel_reprojection": 1,
+            "free_space_consistency": 1,
+            "icp_agreement": 1
+          }
+        },
+        "rover_c": {
+          "checks": 82,
+          "verified": 10,
+          "rejected": {
+            "insufficient_correspondences": 37,
+            "insufficient_geometric_inliers": 18,
+            "insufficient_depth_overlap": 13,
+            "insufficient_refined_inliers": 1,
+            "icp_disagrees_with_visual_geometry": 3
+          },
+          "rejected_stage": {
+            "depth_correspondences": 37,
+            "geometric_ransac": 19,
+            "depth_overlap": 13,
+            "icp_agreement": 3
+          }
+        }
+      },
+      "all_observations": {
+        "checks": 987,
+        "verified": 0,
+        "rejected_stage": {
+          "depth_correspondences": 931,
+          "geometric_ransac": 52,
+          "pixel_reprojection": 1,
+          "depth_overlap": 3
+        }
+      },
+      "audit": {
+        "train": 10700,
+        "present": 9435,
+        "in_range": 9435,
+        "stable": 294
+      },
+      "full": {
+        "checks": 667,
+        "verified": 0,
+        "certificates": {
+          "raw": 0,
+          "depth": 0,
+          "scene": 0,
+          "union": 0
+        },
+        "coherent": 0,
+        "links": {
+          "loop": 0,
+          "direct": 0,
+          "dino": 0,
+          "reuse": 0,
+          "passive": 0,
+          "active": 0,
+          "passive_rgbd": 0,
+          "active_rgbd": 0,
+          "passive_any": 0,
+          "active_any": 0,
+          "passive_bundle": 0,
+          "active_bundle": 0
+        }
+      },
+      "cold": {
+        "checks": 303,
+        "verified": 0,
+        "certificates": {
+          "raw": 0,
+          "depth": 0,
+          "scene": 0,
+          "union": 0
+        },
+        "coherent": 0,
+        "links": {
+          "loop": 0,
+          "direct": 0,
+          "dino": 0,
+          "reuse": 0,
+          "passive": 0,
+          "active": 0,
+          "passive_rgbd": 0,
+          "active_rgbd": 0,
+          "passive_any": 0,
+          "active_any": 0,
+          "passive_bundle": 0,
+          "active_bundle": 0
+        }
+      }
+    }
+  }
+}

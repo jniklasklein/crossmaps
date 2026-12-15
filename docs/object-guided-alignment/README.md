@@ -2,16 +2,16 @@
 
 [Private research plan](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site) · [Self-contained handout](dist/index.html)
 
-The offline and private hosted editions are v1.8 (15 Dec 2026).
+The offline and private hosted editions are v1.9 (15 Dec 2026).
 Send **only** `dist/index.html` to peers who
 do not have access. Double-click the file in a modern browser. It needs no
 server, fonts, telemetry, external assets or packages. Following a reference
 requires connectivity. **Present** uses seven chapters; navigate with Previous,
 Next or the left/right keys, and Esc to exit. Open a protocol directly with
-`#e0`, `#e1`, `#e2`, `#e3`, `#e4`, [`#e5`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e5), [`#e6`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e6), [`#e7`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e7) or [`#e8`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e8); see `#metrics` for definitions. Use `#architecture` for the
+`#e0`, `#e1`, `#e2`, `#e3`, `#e4`, [`#e5`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e5), [`#e6`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e6), [`#e7`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e7), [`#e8`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e8) or [`#e9`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e9); see `#metrics` for definitions. Use `#architecture` for the
 system, `#match-flow` for the illustrated walkthrough, `#boundaries` for numerical gates,
-`#field-guide` for illustrated definitions, `#tracker` for contributions, `#ledger` for E0–E8 by question,
-`#sparse-lab` for the original replay, `#uncertainty` for E7 and `#active` for E8’s bridge and request comparisons.
+`#field-guide` for illustrated definitions, `#tracker` for contributions, `#ledger` for E0–E9 by question,
+`#sparse-lab` for the original replay, `#uncertainty` for E7, `#active` for E8’s bridge and request comparisons and `#playground` for E9’s outdoor stereo replay.
 Offline snapshots never update
 themselves.
 
@@ -24,7 +24,8 @@ This branch starts at `c574c0b`. The first [paired development replays](../../si
 [four-rover terminal transfer](../../simulation/gazebo/baselines/object-guided-terminal-20261215/README.md)
 [sparse contact and drift replay](../../simulation/gazebo/baselines/object-guided-sparse-20261215/README.md)
 [uncertainty and encounter replay](../../simulation/gazebo/baselines/object-guided-uncertainty-20261215/README.md)
-and [direct links and archived requests](../../simulation/gazebo/baselines/object-guided-active-20261215/README.md)
+[direct links and archived requests](../../simulation/gazebo/baselines/object-guided-active-20261215/README.md)
+and [S3E Playground 2](../../simulation/gazebo/baselines/object-guided-s3e-20261215/README.md)
 use the 15 Dec 2026 working tree, including local changes. Keep the actual baseline,
 inputs, configuration and scorer frozen per experiment. Historical numbers are traceable to reports
 named under Motivation; the interactive object IDs and scores are invented.
@@ -44,7 +45,7 @@ No simulator truth may determine an online ranking.
    > What this supports / does not support · decision and next falsifying test
 
 3. For E6, E7 and E8 data, follow the corresponding baseline READMEs to verify or regenerate the
-   aggregate in `app.js`. From the repository root run `node docs/object-guided-alignment/build.mjs`.
+   aggregate in `app.js`. E9 tables are in `page.html`; use the recorded `compare.json`, `summary.json` and score files in its baseline. From the repository root run `node docs/object-guided-alignment/build.mjs`.
    Inspect the updated handout, chapter links, demo cases and the experiment
    disclosures. Check that the generated file matches a second build. Commit
    both source and output. No build dependencies other than Node are required.

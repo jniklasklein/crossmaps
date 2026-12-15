@@ -1,0 +1,100 @@
+{
+  "captures": 251,
+  "control_sha256": "3feb4f372c60879b578de0b490ac7ab400f3c12c9604599e850a71a01d641b47",
+  "cross": {
+    "checks": 987,
+    "control_rejected": {
+      "insufficient_correspondences": 983,
+      "insufficient_geometric_inliers": 4
+    },
+    "control_verified": 0,
+    "gained": [],
+    "lost": [],
+    "rejected": {
+      "insufficient_correspondences": 986,
+      "insufficient_geometric_inliers": 1
+    },
+    "rejected_stage": {
+      "depth_correspondences": 986,
+      "geometric_ransac": 1
+    },
+    "verified": 0
+  },
+  "depth_audit": {
+    "control": {
+      "in_range": 107,
+      "present": 10275,
+      "stable": 73,
+      "train": 11603
+    },
+    "native": {
+      "in_range": 72,
+      "present": 8216,
+      "stable": 51,
+      "train": 11611
+    },
+    "seed": 20261215,
+    "size": 96
+  },
+  "local": {
+    "checks": 246,
+    "control_rejected": {
+      "degenerate_correspondence_support": 1,
+      "depth_alignment_residual_too_large": 1,
+      "insufficient_correspondences": 195,
+      "insufficient_depth_overlap": 1,
+      "insufficient_geometric_inliers": 4,
+      "localized_or_ambiguous_correspondences": 4,
+      "localized_reprojection_support": 1
+    },
+    "control_verified": 39,
+    "gained": [],
+    "lost": [
+      [
+        "rover_a_00886",
+        "rover_a_00880"
+      ],
+      [
+        "rover_b_01932",
+        "rover_b_01926"
+      ],
+      [
+        "rover_b_02012",
+        "rover_b_02006"
+      ],
+      [
+        "rover_b_02086",
+        "rover_b_02080"
+      ]
+    ],
+    "rejected": {
+      "depth_alignment_residual_too_large": 1,
+      "insufficient_correspondences": 200,
+      "insufficient_depth_overlap": 2,
+      "insufficient_geometric_inliers": 1,
+      "insufficient_held_out_pixel_support": 3,
+      "localized_or_ambiguous_correspondences": 3,
+      "localized_reprojection_support": 1
+    },
+    "rejected_stage": {
+      "correspondence_distribution": 3,
+      "depth_correspondences": 200,
+      "depth_overlap": 2,
+      "depth_residual": 1,
+      "geometric_ransac": 1,
+      "pixel_reprojection": 4
+    },
+    "verified": 35
+  },
+  "median_pixel_coverage": {
+    "control": {
+      "in_range": 0.27899369383169936,
+      "valid": 0.5806078941993464
+    },
+    "native": {
+      "in_range": 0.21350017871732027,
+      "valid": 0.4301949295343137
+    }
+  },
+  "scope": "Post-hoc E9 depth resolution diagnostic, not a new decision policy.\n\nRun SGBM at native raster size, with twice the disparity range and bf.\nKeep its block size, speckle filters and 1 px reciprocal test in *working*\npixels. This halves the angular tolerance, so it is not pure quantization.\nUse even rows and columns on the original rays. Never rerank or promote.\n"
+}

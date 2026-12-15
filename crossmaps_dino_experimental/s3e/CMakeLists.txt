@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.14)
+project(s3e_frontend LANGUAGES CXX)
+find_package(RTABMap REQUIRED COMPONENTS core)
+find_package(OpenCV REQUIRED COMPONENTS imgcodecs)
+add_executable(s3e_frontend frontend.cpp)
+target_compile_features(s3e_frontend PRIVATE cxx_std_17)
+target_link_libraries(s3e_frontend PRIVATE rtabmap::core ${OpenCV_LIBS})

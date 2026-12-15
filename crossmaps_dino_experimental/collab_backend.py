@@ -146,7 +146,7 @@ def validate_config(config):
         if type(values[key]) is not bool:
             raise ValueError(f'{key} must be a JSON boolean')
     integers = dict(submap_keyframes=(1, 64), stationary_bootstrap_keyframes=(1, 32),
-                    max_keyframes=(1, 512), max_submaps=(1, 256),
+                    max_keyframes=(1, 512), max_submaps=(1, 512),
                     max_store_bytes=(1024, 64*1024**3), keyframe_points=(12, 10000),
                     submap_points=(12, 20000), snapshot_points=(32, 100000), candidate_top_k=(1, 10),
                     verifications_per_keyframe=(0, 10), min_visual_inliers=(6, 200), max_entities=(1, 512))

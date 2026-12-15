@@ -140,7 +140,7 @@ class CollaborativeDashboard:
                         self._reply(200, (owner._static_root / name).read_bytes(), mime)
                     elif parsed.path == "/api/state":
                         state = dict(owner.state_provider())
-                        local = _loopback(self.client_address[0])
+                        local = _loopback(self.client_address[0]) and owner.command_handler is not None
                         state["_dashboard"] = {"commands_enabled": local,
                                                "command_token": owner._token if local else None}
                         self._reply(200, state)
@@ -216,7 +216,7 @@ class CollaborativeDashboard:
                     return
                 origin = self.headers.get("Origin")
                 expected_origin = "http://" + self.headers.get("Host", "")
-                if (not self._host_valid() or not _loopback(self.client_address[0])
+                if (owner.command_handler is None or not self._host_valid() or not _loopback(self.client_address[0])
                         or (origin is not None and origin != expected_origin)
                         or not secrets.compare_digest(self.headers.get("X-CrossMaps-Token", ""), owner._token)):
                     self._reply(403, {"ok": False, "error": "Commands require a local, same-origin dashboard session"})

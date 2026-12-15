@@ -614,7 +614,7 @@ function activeEntityLink(link) {
 }
 function modePresentation(snapshot) {
   if (snapshot.mode === "synthetic_demo") return { label: "Synthetic demo · no robots", style: "supplied" };
-  if (snapshot.mode === "recorded_replay") return { label: "Recorded replay · no robots", style: "supplied" };
+  if (snapshot.mode === "recorded_replay") return { label: snapshot.replay_label || "Recorded replay · no robots", style: "supplied" };
   return snapshot.shadow_mode !== false ? { label: "Live · shadow mode", style: "shadow" } : { label: "Live · automatic alignment", style: "verified" };
 }
 function imageAge(robot, view) {
@@ -802,11 +802,19 @@ function roverCardRenderer(container) {
   const labels = ["Camera age", "Perception completed", "Shared evidence saved", "Mean cycle", "Keyframes / submaps"];
   let key, cards = [];
   const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
-  return (robots, stats) => {
+  return (robots, stats, preparing = false) => {
+    if (preparing) {
+      key = undefined;
+      container.innerHTML = robots.map((robot, index) => {
+        const id = robotId(robot);
+        return `<article class="robot-card"><div class="robot-name"><i class="source-dot" style="background:rgb(${PALETTE[index % PALETTE.length].join(",")})"></i>${escapeText(robot.name)} · ${escapeText(id)}</div><p>${robot.prepared.toLocaleString()} / ${robot.target.toLocaleString()} stereo pairs</p><progress value="${robot.prepared}" max="${robot.target}"></progress><p>Awaiting CrossMaps evaluation</p></article>`;
+      }).join("");
+      return;
+    }
     const next = JSON.stringify(robots.map(robotId));
     if (next !== key) {
       key = next;
-      container.innerHTML = robots.map((r,i) => `<article class="robot-card"><div class="robot-top"><div class="robot-name"><i class="source-dot ${i%2 ? "violet" : ""}"></i>Rover ${escapeText(robotId(r))}</div><span class="badge"></span></div>
+      container.innerHTML = robots.map((r,i) => `<article class="robot-card"><div class="robot-top"><div class="robot-name"><i class="source-dot" style="background:rgb(${PALETTE[i % PALETTE.length].join(",")})"></i>Rover ${escapeText(robotId(r))}</div><span class="badge"></span></div>
         <div class="robot-details">${labels.map(l => `<div class="metric"><span>${l}</span><strong></strong></div>`).join("")}</div>
         <div class="robot-meta"></div><details class="rover-diagnostics"><summary><span class="rover-summary"></span><span class="rover-details-label">Diagnostics</span></summary>
         <pre tabindex="0" aria-label="Full diagnostics for rover ${escapeText(robotId(r))}"></pre></details></article>`).join("") || '<div class="robot-card muted">Waiting for rover configuration from the coordinator.</div>';
@@ -1557,7 +1565,7 @@ function startDashboard() {
     cameraState.clear();
     $("source-tabs").innerHTML = '<button data-source="combined">Combined</button>' + snapshot.robots.map((robot) => `<button data-source="${escapeText(robotId(robot))}">Rover ${escapeText(robotId(robot))}</button>`).join("");
     if (source !== "combined" && !snapshot.robots.some((robot) => robotId(robot) === source)) source = "combined";
-    $("cameras").innerHTML = snapshot.robots.map((robot, i) => `<article class="camera-card" data-robot="${escapeText(robotId(robot))}"><div class="camera-header"><strong><i class="source-dot ${i % 2 ? "violet" : ""}"></i> Rover ${escapeText(robotId(robot))}</strong><div class="camera-controls"><select aria-label="Rover ${escapeText(robotId(robot))} camera view">${Object.entries(cameraViews).map(([value,label])=>`<option value="${value}">${label}</option>`).join("")}</select><button data-expand>Expand</button></div></div><div class="camera-image"><img alt="Rover ${escapeText(robotId(robot))} camera" hidden><span class="camera-placeholder">Waiting for first image</span><span class="frame-warning" data-frame-warning hidden></span></div><div class="camera-caption"><span data-image-status>Not received</span><span data-image-age></span></div><p class="camera-identity-key" data-identity-key hidden></p></article>`).join("");
+    $("cameras").innerHTML = snapshot.robots.map((robot, i) => `<article class="camera-card" data-robot="${escapeText(robotId(robot))}"><div class="camera-header"><strong><i class="source-dot" style="background:rgb(${PALETTE[i % PALETTE.length].join(",")})"></i> Rover ${escapeText(robotId(robot))}</strong><div class="camera-controls"><select aria-label="Rover ${escapeText(robotId(robot))} camera view">${Object.entries(cameraViews).map(([value,label])=>`<option value="${value}">${label}</option>`).join("")}</select><button data-expand>Expand</button></div></div><div class="camera-image"><img alt="Rover ${escapeText(robotId(robot))} camera" hidden><span class="camera-placeholder">Waiting for first image</span><span class="frame-warning" data-frame-warning hidden></span></div><div class="camera-caption"><span data-image-status>Not received</span><span data-image-age></span></div><p class="camera-identity-key" data-identity-key hidden></p></article>`).join("");
     for (const card of $("cameras").querySelectorAll(".camera-card")) {
       const id = card.dataset.robot, robot = snapshot.robots.find(r => robotId(r) === id);
       const camera = { card, view: initialView, busy: false, generation: 0, url: null,
@@ -1630,7 +1638,7 @@ function startDashboard() {
       if (source !== "combined" && robotId(robot) !== source) return "";
       const tentative = !robot.aligned && robot.alignment_state === "provisional" && snapshot.shadow_mode === false;
       const label = roverPoseLegend(robot, roverOverlay.markers.find(m => m.id === robotId(robot)), source, showMarkers);
-      return `<span><i class="source-dot ${index % 2 ? "violet" : ""} ${source === "combined" && tentative ? "tentative" : ""}"></i>Rover ${escapeText(robotId(robot))} · ${label}</span>`;
+      return `<span><i style="background:rgb(${PALETTE[index % PALETTE.length].join(",")})" class="source-dot ${source === "combined" && tentative ? "tentative" : ""}"></i>Rover ${escapeText(robotId(robot))} · ${label}</span>`;
     }).join("");
   }
   function renderEvidence() {
@@ -1706,7 +1714,7 @@ $("entities").insertAdjacentHTML("beforeend", proposedLinks.map((link) => `<arti
       const mode = modePresentation(snapshot); $("mode-badge").textContent = mode.label; $("mode-badge").className = `badge ${mode.style}`;
       $("shadow").checked = snapshot.shadow_mode !== false; $("shadow").disabled = !snapshot._dashboard?.commands_enabled;
       $("shadow-explanation").textContent = shadowDescription(snapshot.shadow_mode);
-      renderRobots(snapshot.robots, snapshot.stats); ensureCameras(); renderEvidence(); inspector.checkSnapshot(); decisionHistory.update(snapshot); storage.refresh();
+      renderRobots(snapshot.robots, snapshot.stats, snapshot.preparing); ensureCameras(); renderEvidence(); inspector.checkSnapshot(); decisionHistory.update(snapshot); storage.refresh();
       renderSimulationEvaluation($("simulation-evaluation"), $("simulation-evaluation-content"), snapshot, connected);
       const key = JSON.stringify([snapshot.revision, snapshot.shadow_mode, source, $("color-mode").value, $("budget").value,
         snapshot.robots.map(r => [r.session_id, r.trajectory?.latest?.seq, r.trajectory?.tracking_lost, mappingPaused(r), r.map_observation_age_s > 8]),

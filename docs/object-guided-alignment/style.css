@@ -134,6 +134,43 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 .presenting .eyebrow{font-size:.86rem}
 .presenting .papers{gap:0 4%;margin-top:20px}
 .presenting .papers article{padding:12px 0}
+.pipeline{margin:28px 0;padding:clamp(16px,2.1vw,30px);border:1px solid var(--line);border-radius:16px;background:white;scroll-margin-top:calc(var(--head) + 10px)}
+.pipeline figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.pipeline figcaption strong{font-size:1.12rem;letter-spacing:-.02em}
+.pipeline p{max-width:94ch;font-size:.92rem}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px;margin:20px 0}
+.flow.gates{grid-template-columns:repeat(4,minmax(0,1fr))}
+.flow>div{position:relative}
+.flow>div:not(:last-child):after{content:"→";position:absolute;top:50%;right:-16px;transform:translate(50%,-50%);color:var(--blue);font-size:1.35rem}
+.station,.fork div{font-size:.92rem;line-height:1.43;color:var(--p);background:var(--tint);padding:15px;border-radius:10px;overflow-wrap:anywhere}
+.flow b,.flow strong,.flow i{display:block}
+.flow b{color:#2c51c6;font-size:.75rem;letter-spacing:.055em;text-transform:uppercase;margin-bottom:7px}
+.flow strong{font-size:1rem;margin-bottom:6px;line-height:1.25}
+.flow i{color:#864716;font-size:.85rem;font-style:normal;margin-top:12px}
+.fork{display:grid;gap:8px}
+.fork div{background:#edf2ff}
+.fork div+div{background:#e5f6ef}
+.fork div+div b{color:#116449}
+.station.end{background:#192d54;color:#e3eafe}
+.end strong{color:white}
+.end b{color:#b4ceff}
+#boundaries .note{margin-bottom:26px}
+.comparison{max-width:90ch;overflow:auto;margin:22px 0}
+.comparison table{border-collapse:collapse;font-size:.95rem;background:white;width:100%;font-variant-numeric:tabular-nums}
+.comparison th,.comparison td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:right}
+.comparison th:first-child{text-align:left}
+.comparison thead{background:#e8efff;color:#244491}
+.comparison caption{text-align:left;font-weight:630;padding:0 0 10px}
+.comparison figcaption{margin-top:9px}
+@media(max-width:600px){
+  .comparison table{font-size:.8rem}
+  .comparison th,.comparison td{padding:7px 4px}
+}
+@media(max-width:1100px){
+  .flow,.flow.gates{grid-template-columns:1fr;gap:26px}
+  .flow>div:not(:last-child):after{content:"↓";top:auto;bottom:-13px;right:50%;transform:translate(50%,50%)}
+  .fork{grid-template-columns:1fr 1fr}
+}
 @media(max-width:1150px){
   .wrap{width:91%}
   nav{gap:16px}

@@ -405,7 +405,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 }
 
 /* Experiments: question index, expandable study summaries and paired decisions */
-.topic,#active,#e8-notes,#playground,#transfer,#fallback,#duo,#submaps,#dense{scroll-margin-top:calc(var(--head) + 22px)}
+.topic,#active,#e8-notes,#playground,#transfer,#fallback,#duo,#submaps,#dense,#calibration{scroll-margin-top:calc(var(--head) + 22px)}
 .topics{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:24px;font-size:1rem;font-weight:560}
 .topic{margin-top:48px}
 .topic b,.study>summary>b{font:620 .94rem/1.5 ui-monospace,Menlo,monospace;color:#2954bd}
@@ -462,14 +462,14 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow"><i></i> Research plan <span class="revision">v1.14</span></div>
+<div class="eyebrow"><i></i> Research plan <span class="revision">v1.15</span></div>
 <h1>Object-guided<br><em>map alignment</em></h1>
 <p>Can a team of robots use the objects around a match to recognize the wrong place before merging maps, without exchanging entire maps?</p>
 <div class="actions">
 <a href="#ledger" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Explore results</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#dense">Latest results</a> · <a href="#field-guide">Field guide</a> · <a href="#architecture">Architecture</a> · <a href="#match-flow">Match flow</a> · <a href="#tracker">Contributions</a> · <a href="#ledger">All results</a>
+<small class="stamp">Updated <time datetime="2026-12-16">16 Dec 2026</time> <b>·</b> <a href="#calibration">Latest results</a> · <a href="#field-guide">Field guide</a> · <a href="#architecture">Architecture</a> · <a href="#match-flow">Match flow</a> · <a href="#tracker">Contributions</a> · <a href="#ledger">All results</a>
 </small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
@@ -520,12 +520,13 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <div class="lane peer"><b>Rover B</b><span>Colour, depth &amp; pose</span><span>3D parts &amp; features</span><span>Tracks &amp; keyframes</span></div>
 <svg viewBox="0 0 840 38" preserveAspectRatio="none" aria-hidden="true"><path d="M819 0V10Q819 17 811 17H104Q96 17 96 24V38" stroke="#7186ad" stroke-width="2" fill="none"/></svg>
 <div class="handoff"><span>Request candidates</span><span>Fit RGB-D pose</span><span class="probe">Check context</span><span>Corroborate</span></div>
-<div class="branches"><div><b>Live coordinator</b><strong>Confirmed constraints</strong>Optimize map poses. Check shared identity separately.</div><div><b>Offline replay · E5–E14</b><strong>Competing constraints</strong>Check the surroundings and rival places. Try a loop or <a href="#active">a direct challenge</a> using another archived view.</div></div>
+<div class="branches"><div><b>Live coordinator</b><strong>Confirmed constraints</strong>Optimize map poses. Check shared identity separately.</div><div><b>Offline replay · E5–E15</b><strong>Competing constraints</strong>Check the surroundings and rival places. Try a loop or <a href="#active">a direct challenge</a> using another archived view.</div></div>
 <div class="lane"><b><a href="#fallback">E11 · One place</a></b><span>Recheck local motion</span><span>Find three measured links</span><span>Test all eight loops</span></div>
 <div class="lane"><b><a href="#duo">E12 · Two agents</a></b><span>Choose diverse targets</span><span>Compare two direct fits</span><span>Measure repeated surfaces</span></div>
 <div class="lane"><b><a href="#submaps">E13 · Indoors</a></b><span>Remember stops or recent views</span><span>Track parts in 3D</span><span>Check three of four fits</span></div>
 <div class="lane peer"><b><a href="#submaps">E13 · Outdoors</a></b><span>Pool upright structures</span><span>Compare competing layouts</span><span>Refine a coarse pose</span></div>
 <div class="lane"><b><a href="#dense">E14 · Recheck</a></b><span>Fit measured surfaces</span><span>Test unused points</span><span>Check for colour conflicts indoors</span></div>
+<div class="lane"><b><a href="#calibration">E15 · Evaluate</a></b><span>Estimate mount from motion</span><span>Freeze before testing</span><span>Score unseen drives separately</span></div>
 </div>
 <p><strong>The dashed stage is experimental.</strong> The live system skips it. A central coordinator currently processes both streams. The radio experiments simulate how work could be divided between peers.</p>
 </figure>
@@ -585,6 +586,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <dt>Two-agent fallback · E12</dt><dd>With no third observer, look for a measured shift in viewpoint and surfaces outside the previous field of view. A selection made under a packet limit need not fit the equivalent byte limit. <a href="#duo">See the two budgets.</a></dd>
 <dt>Object submap · E13</dt><dd>A small local map that pools observations from several cameras or times. A track in one robot’s submap can match a track in another without a permanent shared object ID. We test <a href="#submaps">two ways to build it</a>, one for overlapping views and one for opposing views.</dd>
 <dt>Dense refinement · E14</dt><dd>A small pose adjustment using thousands of measured surface points. The <a href="#dense">two checks</a> ask different questions: do the surfaces line up, and do the visible colours contradict the proposed place?</dd>
+<dt>Camera calibration · E15</dt><dd>A fixed transform relates the vehicle reference to the camera. We <a href="#calibration">estimate it using motion</a> on two development drives. It changes how we score results, not which matches we select.</dd>
 <dt>Research replay</dt><dd>E5–E8 use a fixed survey instead of that live selection policy. The context test uses the parts the cameras actually observed. It does not need a complete object graph, a shared ID, or a label saying “crate.”</dd>
 </dl></div></details>
 </div>
@@ -715,11 +717,12 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <article><div><b>H6 · Encounter memory</b><strong>Exploratory</strong></div><div><h4>Should one contradiction challenge every match from the same visit?</h4><p>The 50 cm DINO result held on fresh noise, but not with depth-shape ranking. The shortlist determines which conflicts are visible.</p></div><div><p><strong>Next test.</strong> Freeze the veto. Compare independent visits and moved objects before allowing it to withdraw a real link.</p><a href="#uncertainty">E7 comparison</a></div></article>
 <article><div><b>H7 · Direct links</b><strong>Promising in replay</strong></div><div><h4>Rival places can help verify a link without an independent loop.</h4><p>On extra 1× noise draws, the two archives alone recovered 960 of 1,200 bridges before a request. The simple colour summary added 284 correct picks overall.</p></div><div><p><strong>Limit.</strong> E10 had no rival in Aria. E11’s two-agent alternative mistook two ticket islands for one. E12 avoided the mistake but lost six true links.</p><a href="#e8-notes">E8 controls</a> · <a href="#transfer">E10</a></div></article>
 <article><div><b>H8 · Real stereo</b><strong>Not supported here</strong></div><div><h4>Will a longer depth range alone unlock outdoor alignment?</h4><p>More pixels qualified, but none of the 987 proposed pairs passed verification at any range. The fixed depth-spread test is severe for distant features.</p></div><div><p><strong>Next test.</strong> Check distant directions and nearby metric evidence separately on labeled overlaps.</p><a href="#playground">E9 · S3E</a></div></article>
-<article><div><b>H9 · Transfer</b><strong>Mixed</strong></div><div><h4>Can reliable depth carry us from image matches to confirmed links?</h4><p>Aria supplied clean depth and 251 correct fits, but the rival check abstained. On ROMAN, opposite views rarely supplied enough usable correspondences.</p></div><div><p><strong>Follow-up.</strong> E12 could not align even the 31 high-overlap pairs directly. E13 found one layout. Even after E14 refinement, none of nine pairs passed in the original camera frame.</p><a href="#transfer">E10 · Two depth sources</a></div></article>
+<article><div><b>H9 · Transfer</b><strong>Mixed</strong></div><div><h4>Can reliable depth carry us from image matches to confirmed links?</h4><p>Aria supplied clean depth and 251 correct fits, but the rival check abstained. On ROMAN, opposite views rarely supplied enough usable correspondences.</p></div><div><p><strong>Follow-up.</strong> E12 could not align even the 31 high-overlap pairs directly. E13 found one layout. Even after E14 refinement, none of nine pairs passed in the original camera frame. E15 found three accurate direct fits on new drives but no layout estimate.</p><a href="#transfer">E10 · Two depth sources</a></div></article>
 <article><div><b>H10 · One place</b><strong>Promising in replay</strong></div><div><h4>Can a third camera challenge a match when no rival place exists?</h4><p>Rechecking motion and requiring all eight triangle closures recovered six Aria links. Geometry alone also closed wrong loops in repeated rooms. Context guards stopped those, at the cost of valid sides.</p></div><div><p><strong>Next test.</strong> E12 lost A–B in Room 0 without C. Test a new three-agent location with genuine and deceptive overlaps. Compare against shuffled search with and without layout evidence.</p><a href="#fallback">E11 · One-place test</a></div></article>
 <article><div><b>H11 · Two views</b><strong>Mixed</strong></div><div><h4>Can different surfaces and camera motion replace a third agent?</h4><p>Five of six correct Aria links. A fixed byte budget recovered four instead of two. No false twin confirmations, but every true gallery was missed.</p></div><div><p><strong>Next test.</strong> E13 recovered six Aria links and the gallery with short submaps. Repeated layouts still defeat the positive track test.</p><a href="#duo">E12 · Two agents</a></div></article>
 <article><div><b>H12 · Submaps</b><strong>Mixed</strong></div><div><h4>Can object tracks bridge gaps in the image history?</h4><p>Remembering pauses recovered four galleries under the small budget. Tracks also suggest a Kimera street pose. Requiring a positive track alone did not improve the Aria count or stop false Terminal links.</p></div><div><p><strong>Follow-up.</strong> Moving through the twins exposed two false links. The E14 colour check caught both. An unseen street is still needed.</p><a href="#submaps">E13 · Object submaps</a></div></article>
-<article><div><b>H13 · Refinement</b><strong>Mixed</strong></div><div><h4>Can dense surfaces turn a coarse match into a safe one?</h4><p>Better surface agreement produced worse Kimera poses. Upright centres and ground texture helped, but the result below 10 cm depends on the inferred mount.</p></div><div><p><strong>Next test.</strong> Freeze calibration on an independent route and test moving rooms with lighting changes.</p><a href="#dense">E14 · Geometry and colour</a></div></article>
+<article><div><b>H13 · Refinement</b><strong>Mixed</strong></div><div><h4>Can dense surfaces turn a coarse match into a safe one?</h4><p>Better surface agreement produced worse Kimera poses. Upright centres and ground texture helped, but the result below 10 cm depends on the inferred mount.</p></div><div><p><strong>Follow-up.</strong> E15’s independent motion estimate did not reproduce the earlier 9.34 cm. Test moving rooms with lighting changes separately.</p><a href="#dense">E14 · Geometry and colour</a></div></article>
+<article><div><b>H14 · Calibration</b><strong>Not supported</strong></div><div><h4>Does an independently estimated mount make sub-10 cm alignment repeatable?</h4><p>Motion prediction improved across the two calibration drives. On new recordings only 3 of 9 verified image pairs passed both limits. All came from one route pair.</p></div><div><p><strong>Next test.</strong> Check the mount independently of odometry and test several short-baseline fits together.</p><a href="#calibration">E15 · Campus Outdoor</a></div></article>
 </div>
 <details><summary>Beyond E8: test two competing poses directly <span>Design proposal</span></summary>
 <div class="detail-body">
@@ -735,6 +738,82 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <div class="topics"><a href="#field-test">Real data</a><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a><a href="#metrics">Scoring rules</a></div>
 <div class="tests">
 <div class="topic" id="field-test"><b>Real data</b><h3>Which real views can we align?</h3></div>
+<details class="study" id="e15"><summary><b>E15</b><span><strong>Does independent calibration get us below 10 cm?</strong><small>H9, H13, H14 · Three held-out Kimera-Multi drives</small></span><strong>Not consistently</strong><span>Motion calibration helped rotation on the demo. New routes expose the difference between finding a place and accurately aligning cameras.</span></summary>
+<div id="calibration" class="lab">
+<div class="eyebrow"><i></i> E15 · Campus Outdoor · Recorded data</div>
+<h3>Calibrate on two drives. Test on three others.</h3>
+<p>We fixed the transform from the dataset’s reference frame to the colour camera using motion within each of two demo traversals. No cross-robot matches entered that estimate. We then tested different recordings from the same physical rig. The target stayed at 10 cm and 5° together, with at most 22,528,921 bytes per method per encounter.</p>
+<div class="readouts"><div><span>Direct fits within both limits</span><strong>3 of 9</strong></div><div><span>Direct fits within 5°</span><strong>9 of 9</strong></div><div><span>Layout estimates</span><strong>0 of 4 encounters</strong></div></div>
+<div class="active-intro"><figure>
+<svg viewBox="0 0 404 310" role="img" aria-labelledby="k-title k-desc">
+<title id="k-title">Translation error for every verified street pair</title>
+<desc id="k-desc">A dot to the left of the 10 cm line passes. Two of four pairs pass in the first section and one of five passes in the next. All meet the angle limit.</desc>
+<rect width="404" height="310" rx="14" fill="#f3f6fe"/>
+<g fill="#20375e" font-size="14" font-weight="600"><text x="16" y="24">Translation error · cm</text>
+<text x="16" y="93">Street 1</text><text x="16" y="216">Street 2</text></g>
+<rect x="88" y="38" width="145" height="237" fill="#dcf3eb"/>
+<path d="M233 38V275" stroke="#1b5b54" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M88 38V275H378V38M12 145H390" stroke="#becbe0" fill="none"/>
+<g fill="#445774" font-size="14" text-anchor="middle"><text x="88" y="295">0</text><text x="160.5" y="295">5</text><text x="233" y="295">10</text><text x="305.5" y="295">15</text><text x="378" y="295">20</text></g>
+<g fill="#077660"><title>1: 2.61 cm / 0.89°</title><circle cx="125.8" cy="55" r="6"/><text x="135.8" y="60" font-size="14" text-anchor="start">2.6</text></g>
+<g fill="#077660"><title>2: 6.70 cm / 0.27°</title><circle cx="185.1" cy="79" r="6"/><text x="195.1" y="84" font-size="14" text-anchor="start">6.7</text></g>
+<g fill="#b64613"><title>3: 18.60 cm / 0.91°</title><circle cx="357.7" cy="103" r="6"/><text x="347.7" y="108" font-size="14" text-anchor="end">18.6</text></g>
+<g fill="#b64613"><title>4: 10.40 cm / 1.01°</title><circle cx="238.8" cy="127" r="6"/><text x="248.8" y="132" font-size="14" text-anchor="start">10.4</text></g>
+<g fill="#b64613"><title>5: 13.84 cm / 0.97°</title><circle cx="288.7" cy="166" r="6"/><text x="298.7" y="171" font-size="14" text-anchor="start">13.8</text></g>
+<g fill="#b64613"><title>6: 11.76 cm / 0.35°</title><circle cx="258.6" cy="190" r="6"/><text x="268.6" y="195" font-size="14" text-anchor="start">11.8</text></g>
+<g fill="#b64613"><title>7: 13.94 cm / 0.77°</title><circle cx="290.2" cy="214" r="6"/><text x="300.2" y="219" font-size="14" text-anchor="start">13.9</text></g>
+<g fill="#b64613"><title>8: 12.91 cm / 0.78°</title><circle cx="275.2" cy="238" r="6"/><text x="285.2" y="243" font-size="14" text-anchor="start">12.9</text></g>
+<g fill="#077660"><title>9: 7.71 cm / 0.23°</title><circle cx="199.8" cy="262" r="6"/><text x="209.8" y="267" font-size="14" text-anchor="start">7.7</text></g>
+</svg>
+<figcaption>Each dot represents one verified camera pair. The shaded region meets the distance target. The two sections are consecutive, not independent trials.</figcaption>
+</figure><div><h4>The remaining error is in position</h4>
+<p>The same street seen in the same direction gave us nine verified camera pairs. The largest angle error was 1.01°, but six distances exceeded 10 cm. We cannot call any of these a confirmed map alignment.</p>
+<p>The landmark method returned no estimate. On the first section it found six matching landmarks with a 14.1 cm residual, but their spread across the narrow axis was only 8 cm. We kept the 40 cm requirement: objects along one line give little leverage to check a pose.</p>
+</div></div>
+<figure class="comparison"><table>
+<caption>Fixed predictions · change only the camera reference</caption>
+<thead><tr><th scope="col">Camera pairs</th><th scope="col">Original RMSE</th><th scope="col">Motion-calibrated RMSE</th><th scope="col">Within both · before → after</th></tr></thead>
+<tbody>
+<tr><th scope="row">Demo · E14 texture vote</th><td>20.42 cm / 5.80°</td><td>28.84 cm / 1.25°</td><td>0/9 → 0/9</td></tr>
+<tr><th scope="row">Street 1 · direct</th><td>11.41 cm / 0.80°</td><td>11.24 cm / 0.82°</td><td>2/4 → 2/4</td></tr>
+<tr><th scope="row">Street 2 · direct</th><td>10.71 cm / 0.75°</td><td>12.25 cm / 0.68°</td><td>1/5 → 1/5</td></tr>
+<tr><th scope="row">Streets pooled · direct</th><td>11.02 cm / 0.77°</td><td>11.82 cm / 0.75°</td><td>3/9 → 3/9</td></tr>
+</tbody></table>
+<figcaption>Both tests apply to the same pair. All returned pairs could be scored. The demo uses a single opposing-view layout from the calibration drives and is not part of the pooled test.</figcaption></figure>
+<p><strong>How much does the reference origin matter?</strong> As a further check, we reused E10’s alternative interpretation of the vehicle poses as LiDAR poses. The very same street predictions scored 3/4 at 10.73 cm and 2/5 at 11.31 cm. The pass count changes, but neither section reaches 10 cm RMSE under any of the three conventions. We did not use laser scans or select the best convention per pair.</p>
+<p><strong>What happened to the earlier 9.34 cm?</strong> That number came from estimating a tilt on the same street. When we fixed the mount from vehicle motion instead, the angle improved relative to the original convention but the distance got worse. We keep the earlier result as a <a href="#dense">sensitivity check</a>, not evidence of sub-10 cm accuracy.</p>
+</div>
+<div class="detail-body">
+<h4>Where were matches lost?</h4>
+<figure class="comparison"><table>
+<caption>118 views per side · opportunities versus actual checks</caption>
+<thead><tr><th scope="col">Encounter</th><th scope="col">Near / also facing alike</th><th scope="col">Such pairs checked</th><th scope="col">Direct fits</th><th scope="col">Bytes · layout / direct</th></tr></thead>
+<tbody>
+<tr><th scope="row">Separate routes</th><td>0 / 0</td><td>0 / 48</td><td>0 / 48</td><td>9,758 / 9,431,262</td></tr>
+<tr><th scope="row">Crossing</th><td>35 / 5</td><td>0 / 48</td><td>0 / 48</td><td>7,944 / 10,827,138</td></tr>
+<tr><th scope="row">Street 1</th><td>82 / 77</td><td>24 / 48</td><td>4 / 48</td><td>9,342 / 9,314,336</td></tr>
+<tr><th scope="row">Street 2</th><td>109 / 109</td><td>25 / 48</td><td>5 / 48</td><td>5,678 / 9,596,644</td></tr>
+</tbody></table>
+<figcaption>Near means a source view had some counterpart within 2 m. The stricter count also requires forward axes within 30°. Those counts describe source views; the next column counts the actual shortlisted pairs meeting both conditions. Neither guarantees visibility.</figcaption></figure>
+<p>At the crossing, the two routes came within 11 cm, yet none of the 48 comparisons paired two nearby cameras facing the same way. On the separate routes the closest cameras were 43.6 m apart. Neither method returned a pose there. One negative control cannot establish a false-positive rate.</p>
+<p>We used the <a href="https://data.kimeramulti.com/">public trajectories</a> to select windows with different types of overlap, not to pick individual frames, rank matches or fit poses. Relative to the first colour timestamp, we paired ACL Jackal with Thoth at 20–60 / 20–60 s and 150–200 / 130–180 s, and Hathor at 210–250 / 180–220 s and 250–290 / 220–260 s. Three of the last section’s source views lack a reference pose. They were unavailable for the opportunity count; none was a verified fit.</p>
+<p><strong>Two alternatives, not a combined system.</strong> The layout arm retained the E13 landmark tests and E14 texture refinement. The direct comparison sent a dictionary of visual features and compact image descriptors, then requested up to 48 RGB-D views. It prioritised mutual nearest neighbours, used each view once and ran the existing verifier (at least 12 inliers, overlap ≥0.25, fit RMSE ≤6.5 cm). A small fit residual does not guarantee a small camera error.</p>
+<p>We charged each method independently, including direct requests and responses. Neither exhausted its allowance. The raw recordings lacked the demo’s visual-inertial poses, so the layout method used wheel speed and IMU rotation. Its local motion errors reached metres on the street. This is a different motion source, not a controlled comparison of the two front ends. The direct method uses no local trajectory.</p>
+<h4>How independent was calibration?</h4>
+<p>The <a href="https://github.com/MIT-SPARK/Kimera-Multi-Data/issues/5">Campus Outdoor team</a> recorded one physical vehicle on separate runs. The <a href="https://data.kimeramulti.com/calibration/">released parameters</a> describe the cameras and IMU. The <a href="https://github.com/MIT-SPARK/Kimera-Multi-Data/issues/6">maintainers warn about rough external calibration</a>. A transform used by a reader is not a surveyed camera pose.</p>
+<p>Instead of picking the tilt that made the maps line up, we compared <em>motion</em> in two coordinate systems. If the vehicle turns, a camera mounted off centre follows a small arc. The same rigid mount must explain those arcs over time. Within each demo drive we compared the camera’s visual-inertial motion with the reference motion over one, three and five sample gaps. A constant world offset cancels out.</p>
+<figure class="comparison"><table>
+<caption>Single-drive calibration · validation on the other demo drive</caption>
+<thead><tr><th scope="col">Train → check</th><th scope="col">Motion pairs</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sparkal 1 → 2</th><td>333</td><td>35.53 cm / 1.53°</td><td>19.70 cm / 1.17°</td></tr>
+<tr><th scope="row">Sparkal 2 → 1</th><td>339</td><td>28.93 cm / 1.09°</td><td>16.79 cm / 0.97°</td></tr>
+</tbody></table>
+<figcaption>Translation and rotation RMSE for overlapping motion intervals. This checks camera motion, not whether two maps align.</figcaption></figure>
+<p>We then averaged stable components across both runs. The correction in camera axes was a rotation vector (−3.15°, +3.13°, 0°) and a 7.47 cm forward offset. Other components stayed nominal. A flat drive does not reliably constrain the vertical lever arm. Timing and local drift can also look like a mount offset, so this is a fixed motion estimate, not physical ground truth.</p>
+<p><strong>Decision.</strong> Keep automatic acceptance unchanged. Test a shortlist that preserves more viewing directions at the crossing. Separately, compare several direct fits using short local motion intervals and an independent camera reference. Keep an unseen route pair and a negative control for the next evaluation.</p>
+<p>Record · <code>object-guided-calibration-20261216</code> · motion fit, input hashes, per-pair errors, coverage and byte counts.</p>
+</div><a class="back-index" href="#ledger">All experiments</a></details>
 <details class="study" id="e14"><summary><b>E14</b><span><strong>Does a tighter surface fit make a safer match?</strong><small>H9, H12, H13 · Same byte limits, stricter checks</small></span><strong>0 of 4 false</strong><span>Colour conflicts caught the moving twins. Kimera crossed 10 cm only under a different camera-mount assumption.</span></summary>
 <div id="dense" class="lab">
 <div class="eyebrow"><i></i> E14 · Dense refinement · Offline replay</div>
@@ -1568,11 +1647,15 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <h2>What would change our minds?</h2>
 <div class="split">
 <div>
-<p class="lead">Next decision: does the street result survive independent calibration?</p>
-<p>Confirm the reference origin and camera mount, then lock the method before testing a new opposing route. Keep the 10 cm and 5° test. Collect complete pose logs in moving twins and check whether changing the lighting causes the colour veto to reject real matches.</p>
-<a class="btn primary" href="#dense">Explore the new evidence</a>
+<p class="lead">Next decision: can several camera matches support one reliable pose?</p>
+<p>The new street fits met the angle limit, but only three met the distance limit. Check the reference independently and combine evidence across short intervals before testing unseen drives at the same byte limit. Collect complete pose logs in moving twins and check whether changing the lighting causes the colour veto to reject real matches.</p>
+<a class="btn primary" href="#calibration">Explore the new evidence</a>
 </div>
 <div class="timeline">
+<article><small>16 Dec 2026 · <strong>v1.15</strong> · E15 / H9, H13, H14 · Measured in replay</small>
+<h3>Street accuracy did not transfer consistently</h3>
+<p>Estimated the camera mount from two demo drives and checked four windows on three other recordings. No layout passed. Of 192 direct checks, 9 verified and 3 met both limits, all on the same pair of drives. We kept the 22,528,921-byte cap for each method per encounter.</p>
+<p>No change to live decisions. <a href="#calibration">See the camera errors and where retrieval failed</a></p></article>
 <article><small>15 Dec 2026 · <strong>v1.14</strong> · E14 / H9, H12, H13 · Measured in replay</small>
 <h3>Separate camera accuracy from place verification</h3>
 <p>Dense fitting increased Kimera error. Upright centres and texture reduced it to 20.42 cm / 5.80°. Inferring mount tilt gave 9.34 cm, rising to 12.75 cm without nearby votes. The colour veto removed two moving twin errors and three Terminal errors, but accepted every exact copy.</p>

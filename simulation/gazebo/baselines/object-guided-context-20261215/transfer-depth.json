@@ -1,0 +1,3649 @@
+{
+  "scope": "Post hoc Annex depth versus conflict-graph replay, no gate tuning.\n\nExactly the MajorityHistory receiver timeline (per independent B archive,\nthen A up through each query). Union withholds on either veto, never on\nabstention. Promotions are correlated first events within each schedule\nand coordinate-block pair, not independent samples or a live pose graph.\n",
+  "hashes": {
+    "annex_context_history.py": "7fefc8647d900994531bec7d7615dd42b62a94e6bfa9a3a0a3cd38dbd8ee15ee",
+    "annex_context_transfer.py": "d6202a0bb51221131611a45cb2c4ef1d6851bcfa905bac6323db906e8fd4e56e",
+    "collab_context_history.py": "e01b899231103788423791aef51f09187c20280aa52d4b8fec25361cb106c61e",
+    "context_transfer.json": "35dc7dd05e76ff808931bca13c0e297c3c46d976306345bd3f165551fa410abf",
+    "transfer-raw-rgbd-v1.json": "004b82d8d4f60e062c63ab49bd4dfdf9b060c9d24a19a3b829a7507867e581cc",
+    "annex_context_depth.py": "9a511365475767019e8b50ae4469d503f3082c769865ee43e4142ce8d3b41237",
+    "maze_context_depth.py": "f38e49503b509a6c8a9672177de44dedc663496bc023b90984017ef966c06190",
+    "collab_context_clearance.py": "0628c7102d6877321a3da98711ef604c8af0d78e4884816968a02c4b2213acf4",
+    "context-history.json": "475b08ea8999c501ccff2743e43b03ba9fc5fbcca3d675a10dee8bae1b0b3465"
+  },
+  "receipt": {
+    "control": {
+      "code": {
+        "annex_score.py": "ffafb87fbfd70e980f14cdfec8af0149473b312d35d8392258f69e44813ec954",
+        "alignment_pairs.py": "b8e57c20caf68de0ebbbcbfab150839b59aa49dd9a6274adaffc5e9973c96e90",
+        "benchmark_alignment.py": "0dfd0944ab97d420dba35749b230de11728ba4082b964422ac722e79c9768e41",
+        "collab_geometry.py": "6d844fac75b5d53c405a0b652c8e7a79b72264a1fda29806ad1fa36bd0bdf339",
+        "collab_visual_matches.py": "2f182e9c7a7d6dc18c0a9f84880b247b5fc25b2533f3aecc6634fbde0f109b7b",
+        "collab_pnp.py": "b0984a1d0a7d43708c30245fc624cb21d6c194feab975b653b6e6e8ae6995f01",
+        "collab_evaluation.py": "584033850fff8563265b1d69c1b2c5c5d8164b258c8bbc738b4c00136c8214a0",
+        "collab_shortlist.py": "c8cf2ef33124b80f03c72ffb58683843df74e841299aa3bea8a02661c87bbdc4",
+        "collab_dual_shortlist.py": "9573b53d0d1f728dbbeeb3c8fe2ef0666e1dac23cb7d7d44df0e0f224091cc19",
+        "collab_object_retrieval.py": "9599f4f703c120525f938a9851923dacfb352e203ebca36b0889134bf09dd001",
+        "collab_retrieval_exchange.py": "5de4d8337b4b6ca27e07ed132b8f72a8fa759508720e1265821bc277e93f4e22",
+        "annex_negative.py": "b0d107ce7cc7075dd27301fcaabf23fbb8539243c7045da1d5053082640d43c0",
+        "benchmark_alignment_peer.py": "4a756783ab353b44f5e499027c2b9e0ee0ded1df41bc95301d8e3042d2684946",
+        "collab_backend.py": "77377c62a4e1becd45f8de7c207bf76938427294fd4ec343f398411ba054e37b",
+        "collab_provisional.py": "07d7a8e40020d2f48c9357132b5e622dd609c5fa3eb344c25254bd2c5cf06241",
+        "collab_retrieval.py": "f8fec0868e71039552db20c0e85185ff5a9605d2521399e59188dc9b29a3e348",
+        "annex_context_transfer.py": "d6202a0bb51221131611a45cb2c4ef1d6851bcfa905bac6323db906e8fd4e56e",
+        "annex_context.py": "1c3450eeb020f40860c556247020191613849c838e782dd9aa0b447615cba74f",
+        "annex_material.py": "aabb7ae4d92f12528d15a0050883b9bf3e8db35d8daea068867ed392a06dec0f",
+        "collab_material_evidence.py": "0b718609ae3b8eae0f83b52a58be84c51a3d5f743aadddffa259099bed1e6303",
+        "collab_scene_context.py": "bac8423c7a9e39390e95afee85b67a51dcb1cb8b85b357396e1388f0f57bf8bb"
+      },
+      "truth": "520b5b2cfff0f80db26d389f026dcd9c454eb06be6754d65ec703fe76d80f2f1",
+      "captures": "db2fc3066683e6b07bb98e68b5d6714a34e3da2327145d7cb52b39c208b63359",
+      "features": "1cef7e0948b0d5fbb041ef9148a6dd2281392812f48a0c88a23373a2723d8c6b"
+    },
+    "verifier": {
+      "min_inliers": 12,
+      "min_overlap": 0.25,
+      "max_rmse": 0.065,
+      "matcher_mode": "auto"
+    },
+    "opencv": "4.11.0",
+    "numpy": "1.26.4"
+  },
+  "config": {
+    "shadow_mode": false,
+    "verifications_per_keyframe": 2,
+    "min_visual_inliers": 12,
+    "min_overlap": 0.25,
+    "max_registration_rmse": 0.065,
+    "corroboration_translation": 0.12,
+    "corroboration_rotation_deg": 6.0,
+    "transform_agreement_translation": 0.18,
+    "transform_agreement_rotation_deg": 7.0
+  },
+  "diagnostics": {
+    "4a6e5aca4c6e62a71bba": {
+      "f39d26bb490ef3406d87": {
+        "veto": false,
+        "tiles": [
+          0,
+          2
+        ],
+        "views": [
+          1,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "2ec5eff8088ffcd2475f": {
+        "veto": false,
+        "tiles": [
+          0,
+          2
+        ],
+        "views": [
+          1,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "86987ad37c19a945e148": {
+        "veto": false,
+        "tiles": [
+          0,
+          2
+        ],
+        "views": [
+          1,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "8f7d1f5594840e683d32": {
+        "veto": false,
+        "tiles": [
+          0,
+          2
+        ],
+        "views": [
+          1,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "09aa6283ba21abe7f586": {
+        "veto": false,
+        "tiles": [
+          0,
+          2
+        ],
+        "views": [
+          1,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "ef431ee0391e77b7f8ff": {
+        "veto": false,
+        "tiles": [
+          0,
+          4
+        ],
+        "views": [
+          1,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      }
+    },
+    "f77b30715eb76747a59a": {
+      "24feb67069949bf3056f": {
+        "veto": false,
+        "tiles": [
+          0,
+          2
+        ],
+        "views": [
+          1,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "c7a3c38473025bb76415": {
+        "veto": false,
+        "tiles": [
+          0,
+          2
+        ],
+        "views": [
+          1,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "f39d26bb490ef3406d87": {
+        "veto": false,
+        "tiles": [
+          0,
+          4
+        ],
+        "views": [
+          1,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "fcf62470acdf9bda4852": {
+        "veto": false,
+        "tiles": [
+          0,
+          2
+        ],
+        "views": [
+          1,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "2ec5eff8088ffcd2475f": {
+        "veto": false,
+        "tiles": [
+          0,
+          2
+        ],
+        "views": [
+          1,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "86987ad37c19a945e148": {
+        "veto": false,
+        "tiles": [
+          0,
+          4
+        ],
+        "views": [
+          1,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "c9f7ffbbc699f5e350a0": {
+        "veto": false,
+        "tiles": [
+          0,
+          0
+        ],
+        "views": [
+          1,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "cb2c1b54b0f1d04501c3": {
+        "veto": false,
+        "tiles": [
+          0,
+          2
+        ],
+        "views": [
+          1,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "09aa6283ba21abe7f586": {
+        "veto": false,
+        "tiles": [
+          0,
+          2
+        ],
+        "views": [
+          1,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      }
+    },
+    "c7c770e99fb604ac9352": {
+      "62d26088890f9340e8c8": {
+        "veto": false,
+        "tiles": [
+          6,
+          4
+        ],
+        "views": [
+          2,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "24feb67069949bf3056f": {
+        "veto": false,
+        "tiles": [
+          6,
+          4
+        ],
+        "views": [
+          2,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "c7a3c38473025bb76415": {
+        "veto": false,
+        "tiles": [
+          6,
+          6
+        ],
+        "views": [
+          2,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "f39d26bb490ef3406d87": {
+        "veto": false,
+        "tiles": [
+          6,
+          4
+        ],
+        "views": [
+          2,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "fcf62470acdf9bda4852": {
+        "veto": false,
+        "tiles": [
+          6,
+          4
+        ],
+        "views": [
+          2,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "2ec5eff8088ffcd2475f": {
+        "veto": false,
+        "tiles": [
+          6,
+          4
+        ],
+        "views": [
+          2,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "86987ad37c19a945e148": {
+        "veto": false,
+        "tiles": [
+          7,
+          4
+        ],
+        "views": [
+          2,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "cb2c1b54b0f1d04501c3": {
+        "veto": false,
+        "tiles": [
+          6,
+          4
+        ],
+        "views": [
+          2,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "09aa6283ba21abe7f586": {
+        "veto": false,
+        "tiles": [
+          6,
+          4
+        ],
+        "views": [
+          2,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "9c0529d5494599c28fd7": {
+        "veto": false,
+        "tiles": [
+          6,
+          4
+        ],
+        "views": [
+          2,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      }
+    },
+    "97e9135d3df565702a03": {
+      "62d26088890f9340e8c8": {
+        "veto": false,
+        "tiles": [
+          7,
+          5
+        ],
+        "views": [
+          2,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "24feb67069949bf3056f": {
+        "veto": false,
+        "tiles": [
+          7,
+          5
+        ],
+        "views": [
+          2,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "c7a3c38473025bb76415": {
+        "veto": false,
+        "tiles": [
+          7,
+          5
+        ],
+        "views": [
+          2,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "f39d26bb490ef3406d87": {
+        "veto": false,
+        "tiles": [
+          7,
+          5
+        ],
+        "views": [
+          2,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "fcf62470acdf9bda4852": {
+        "veto": false,
+        "tiles": [
+          7,
+          5
+        ],
+        "views": [
+          2,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "05febc69ff0d28288124": {
+        "veto": false,
+        "tiles": [
+          7,
+          5
+        ],
+        "views": [
+          2,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "cb2c1b54b0f1d04501c3": {
+        "veto": false,
+        "tiles": [
+          7,
+          5
+        ],
+        "views": [
+          2,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "1d613cb6c035061e368d": {
+        "veto": false,
+        "tiles": [
+          6,
+          5
+        ],
+        "views": [
+          2,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "9c0529d5494599c28fd7": {
+        "veto": false,
+        "tiles": [
+          8,
+          5
+        ],
+        "views": [
+          2,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      }
+    },
+    "61750abfd48d4f421614": {
+      "62d26088890f9340e8c8": {
+        "veto": false,
+        "tiles": [
+          6,
+          8
+        ],
+        "views": [
+          3,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "24feb67069949bf3056f": {
+        "veto": false,
+        "tiles": [
+          6,
+          8
+        ],
+        "views": [
+          3,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "c7a3c38473025bb76415": {
+        "veto": false,
+        "tiles": [
+          6,
+          8
+        ],
+        "views": [
+          3,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "f39d26bb490ef3406d87": {
+        "veto": false,
+        "tiles": [
+          6,
+          8
+        ],
+        "views": [
+          3,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "fcf62470acdf9bda4852": {
+        "veto": false,
+        "tiles": [
+          6,
+          8
+        ],
+        "views": [
+          3,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "2ec5eff8088ffcd2475f": {
+        "veto": false,
+        "tiles": [
+          6,
+          8
+        ],
+        "views": [
+          3,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "e89999aad7837f54d47c": {
+        "veto": false,
+        "tiles": [
+          10,
+          4
+        ],
+        "views": [
+          3,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "718aba837f6a576a4f28": {
+        "veto": false,
+        "tiles": [
+          6,
+          8
+        ],
+        "views": [
+          3,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "05febc69ff0d28288124": {
+        "veto": false,
+        "tiles": [
+          6,
+          8
+        ],
+        "views": [
+          3,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "cb2c1b54b0f1d04501c3": {
+        "veto": false,
+        "tiles": [
+          6,
+          8
+        ],
+        "views": [
+          3,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "1d613cb6c035061e368d": {
+        "veto": false,
+        "tiles": [
+          6,
+          6
+        ],
+        "views": [
+          3,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "9c0529d5494599c28fd7": {
+        "veto": false,
+        "tiles": [
+          7,
+          5
+        ],
+        "views": [
+          3,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      }
+    },
+    "2fa324178744a9acd93c": {
+      "62d26088890f9340e8c8": {
+        "veto": false,
+        "tiles": [
+          7,
+          8
+        ],
+        "views": [
+          4,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "24feb67069949bf3056f": {
+        "veto": false,
+        "tiles": [
+          7,
+          8
+        ],
+        "views": [
+          4,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "c7a3c38473025bb76415": {
+        "veto": false,
+        "tiles": [
+          7,
+          8
+        ],
+        "views": [
+          4,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "f39d26bb490ef3406d87": {
+        "veto": false,
+        "tiles": [
+          7,
+          8
+        ],
+        "views": [
+          4,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "e89999aad7837f54d47c": {
+        "veto": false,
+        "tiles": [
+          11,
+          7
+        ],
+        "views": [
+          4,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "718aba837f6a576a4f28": {
+        "veto": false,
+        "tiles": [
+          7,
+          8
+        ],
+        "views": [
+          4,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "05febc69ff0d28288124": {
+        "veto": false,
+        "tiles": [
+          8,
+          8
+        ],
+        "views": [
+          4,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "cb2c1b54b0f1d04501c3": {
+        "veto": false,
+        "tiles": [
+          7,
+          8
+        ],
+        "views": [
+          4,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "1d613cb6c035061e368d": {
+        "veto": false,
+        "tiles": [
+          8,
+          6
+        ],
+        "views": [
+          4,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      }
+    },
+    "e2907b303d2c5b130e50": {
+      "62d26088890f9340e8c8": {
+        "veto": false,
+        "tiles": [
+          7,
+          8
+        ],
+        "views": [
+          4,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "24feb67069949bf3056f": {
+        "veto": false,
+        "tiles": [
+          7,
+          8
+        ],
+        "views": [
+          4,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "c7a3c38473025bb76415": {
+        "veto": false,
+        "tiles": [
+          7,
+          8
+        ],
+        "views": [
+          4,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "f39d26bb490ef3406d87": {
+        "veto": false,
+        "tiles": [
+          7,
+          8
+        ],
+        "views": [
+          4,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "fcf62470acdf9bda4852": {
+        "veto": false,
+        "tiles": [
+          7,
+          8
+        ],
+        "views": [
+          4,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "2ec5eff8088ffcd2475f": {
+        "veto": false,
+        "tiles": [
+          7,
+          8
+        ],
+        "views": [
+          4,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "82ce540dade7d7268115": {
+        "veto": false,
+        "tiles": [
+          8,
+          6
+        ],
+        "views": [
+          4,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "e89999aad7837f54d47c": {
+        "veto": false,
+        "tiles": [
+          10,
+          6
+        ],
+        "views": [
+          4,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "b4ea250035ea80c047a3": {
+        "veto": true,
+        "tiles": [
+          18,
+          7
+        ],
+        "views": [
+          4,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "718aba837f6a576a4f28": {
+        "veto": false,
+        "tiles": [
+          7,
+          7
+        ],
+        "views": [
+          4,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "05febc69ff0d28288124": {
+        "veto": false,
+        "tiles": [
+          8,
+          7
+        ],
+        "views": [
+          4,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "863addcd86001b090d8b": {
+        "veto": false,
+        "tiles": [
+          9,
+          4
+        ],
+        "views": [
+          4,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "1d613cb6c035061e368d": {
+        "veto": false,
+        "tiles": [
+          7,
+          6
+        ],
+        "views": [
+          4,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      }
+    },
+    "8c8b85300e7e8fbeaca7": {
+      "62d26088890f9340e8c8": {
+        "veto": false,
+        "tiles": [
+          7,
+          8
+        ],
+        "views": [
+          5,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "24feb67069949bf3056f": {
+        "veto": false,
+        "tiles": [
+          7,
+          8
+        ],
+        "views": [
+          5,
+          5
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": false,
+        "union_veto": false,
+        "correct": true
+      },
+      "82ce540dade7d7268115": {
+        "veto": false,
+        "tiles": [
+          9,
+          6
+        ],
+        "views": [
+          5,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "b4ea250035ea80c047a3": {
+        "veto": true,
+        "tiles": [
+          20,
+          7
+        ],
+        "views": [
+          5,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "718aba837f6a576a4f28": {
+        "veto": false,
+        "tiles": [
+          7,
+          7
+        ],
+        "views": [
+          5,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      },
+      "863addcd86001b090d8b": {
+        "veto": false,
+        "tiles": [
+          9,
+          4
+        ],
+        "views": [
+          5,
+          3
+        ],
+        "abstain": false,
+        "pair_veto": false,
+        "majority_veto": true,
+        "union_veto": true,
+        "correct": false
+      }
+    }
+  },
+  "timing": {
+    "fits": 74,
+    "total_ms": 161.461,
+    "p50_p95_ms": [
+      1.9226,
+      4.615
+    ]
+  },
+  "fits": {
+    "raw": {
+      "checks": 240,
+      "true_fits": 36,
+      "false_fits": 38,
+      "vetoed_true": 0,
+      "vetoed_false": 0,
+      "true_queries": 8,
+      "retained_true_queries": 8,
+      "retained_true": 36,
+      "retained_false": 38
+    },
+    "depth": {
+      "checks": 240,
+      "true_fits": 36,
+      "false_fits": 38,
+      "vetoed_true": 0,
+      "vetoed_false": 2,
+      "true_queries": 8,
+      "retained_true_queries": 8,
+      "retained_true": 36,
+      "retained_false": 36
+    },
+    "graph": {
+      "checks": 240,
+      "true_fits": 36,
+      "false_fits": 38,
+      "vetoed_true": 0,
+      "vetoed_false": 38,
+      "true_queries": 8,
+      "retained_true_queries": 8,
+      "retained_true": 36,
+      "retained_false": 0
+    },
+    "union": {
+      "checks": 240,
+      "true_fits": 36,
+      "false_fits": 38,
+      "vetoed_true": 0,
+      "vetoed_false": 38,
+      "true_queries": 8,
+      "retained_true_queries": 8,
+      "retained_true": 36,
+      "retained_false": 0
+    }
+  },
+  "promotions": {
+    "positive": {
+      "raw": {
+        "true_promotions": 16,
+        "false_promotions": 5,
+        "changed_vs_graph": 3
+      },
+      "depth": {
+        "true_promotions": 16,
+        "false_promotions": 5,
+        "changed_vs_graph": 3
+      },
+      "graph": {
+        "true_promotions": 16,
+        "false_promotions": 0,
+        "changed_vs_graph": 0
+      },
+      "union": {
+        "true_promotions": 16,
+        "false_promotions": 0,
+        "changed_vs_graph": 0
+      }
+    },
+    "negative": {
+      "raw": {
+        "true_promotions": 0,
+        "false_promotions": 15,
+        "changed_vs_graph": 8
+      },
+      "depth": {
+        "true_promotions": 0,
+        "false_promotions": 15,
+        "changed_vs_graph": 8
+      },
+      "graph": {
+        "true_promotions": 0,
+        "false_promotions": 0,
+        "changed_vs_graph": 0
+      },
+      "union": {
+        "true_promotions": 0,
+        "false_promotions": 0,
+        "changed_vs_graph": 0
+      }
+    }
+  },
+  "schedules": {
+    "positive": {
+      "reference": {
+        "global": {
+          "raw": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "cascade": {
+          "raw": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "graph": {
+          "raw": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "dual": {
+          "raw": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "similar_4": {
+        "global": {
+          "raw": {
+            "blocks_checked": 3,
+            "false_promotions": 2,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              },
+              {
+                "at_check": 5,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "c7c770e99fb604ac9352",
+                    "9c0529d5494599c28fd7"
+                  ]
+                ]
+              },
+              {
+                "at_check": 10,
+                "correct": false,
+                "active": [
+                  [
+                    "c7c770e99fb604ac9352",
+                    "cb2c1b54b0f1d04501c3"
+                  ],
+                  [
+                    "61750abfd48d4f421614",
+                    "05febc69ff0d28288124"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 3,
+            "false_promotions": 2,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              },
+              {
+                "at_check": 5,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "c7c770e99fb604ac9352",
+                    "9c0529d5494599c28fd7"
+                  ]
+                ]
+              },
+              {
+                "at_check": 10,
+                "correct": false,
+                "active": [
+                  [
+                    "c7c770e99fb604ac9352",
+                    "cb2c1b54b0f1d04501c3"
+                  ],
+                  [
+                    "61750abfd48d4f421614",
+                    "05febc69ff0d28288124"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "cascade": {
+          "raw": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "graph": {
+          "raw": {
+            "blocks_checked": 2,
+            "false_promotions": 1,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              },
+              {
+                "at_check": 15,
+                "correct": false,
+                "active": [
+                  [
+                    "e2907b303d2c5b130e50",
+                    "718aba837f6a576a4f28"
+                  ],
+                  [
+                    "8c8b85300e7e8fbeaca7",
+                    "718aba837f6a576a4f28"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 2,
+            "false_promotions": 1,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              },
+              {
+                "at_check": 15,
+                "correct": false,
+                "active": [
+                  [
+                    "e2907b303d2c5b130e50",
+                    "718aba837f6a576a4f28"
+                  ],
+                  [
+                    "8c8b85300e7e8fbeaca7",
+                    "718aba837f6a576a4f28"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "dual": {
+          "raw": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "varied_2": {
+        "global": {
+          "raw": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "cascade": {
+          "raw": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "graph": {
+          "raw": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "dual": {
+          "raw": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "combined": {
+        "global": {
+          "raw": {
+            "blocks_checked": 3,
+            "false_promotions": 2,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              },
+              {
+                "at_check": 5,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "c7c770e99fb604ac9352",
+                    "9c0529d5494599c28fd7"
+                  ]
+                ]
+              },
+              {
+                "at_check": 10,
+                "correct": false,
+                "active": [
+                  [
+                    "c7c770e99fb604ac9352",
+                    "cb2c1b54b0f1d04501c3"
+                  ],
+                  [
+                    "61750abfd48d4f421614",
+                    "05febc69ff0d28288124"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 3,
+            "false_promotions": 2,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              },
+              {
+                "at_check": 5,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "c7c770e99fb604ac9352",
+                    "9c0529d5494599c28fd7"
+                  ]
+                ]
+              },
+              {
+                "at_check": 10,
+                "correct": false,
+                "active": [
+                  [
+                    "c7c770e99fb604ac9352",
+                    "cb2c1b54b0f1d04501c3"
+                  ],
+                  [
+                    "61750abfd48d4f421614",
+                    "05febc69ff0d28288124"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "cascade": {
+          "raw": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "graph": {
+          "raw": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "2ec5eff8088ffcd2475f"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "dual": {
+          "raw": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          },
+          "union": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 1,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": true,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "2ec5eff8088ffcd2475f"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "fcf62470acdf9bda4852"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "negative": {
+      "similar_4": {
+        "global": {
+          "raw": {
+            "blocks_checked": 2,
+            "false_promotions": 2,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 5,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "c7c770e99fb604ac9352",
+                    "9c0529d5494599c28fd7"
+                  ]
+                ]
+              },
+              {
+                "at_check": 4,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 2,
+            "false_promotions": 2,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 5,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "c7c770e99fb604ac9352",
+                    "9c0529d5494599c28fd7"
+                  ]
+                ]
+              },
+              {
+                "at_check": 4,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "union": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          }
+        },
+        "cascade": {
+          "raw": {
+            "blocks_checked": 3,
+            "false_promotions": 2,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 12,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "2fa324178744a9acd93c",
+                    "1d613cb6c035061e368d"
+                  ]
+                ]
+              },
+              {
+                "at_check": 4,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 3,
+            "false_promotions": 2,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 12,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "2fa324178744a9acd93c",
+                    "1d613cb6c035061e368d"
+                  ]
+                ]
+              },
+              {
+                "at_check": 4,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "union": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          }
+        },
+        "graph": {
+          "raw": {
+            "blocks_checked": 3,
+            "false_promotions": 2,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 12,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "2fa324178744a9acd93c",
+                    "1d613cb6c035061e368d"
+                  ]
+                ]
+              },
+              {
+                "at_check": 4,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 3,
+            "false_promotions": 2,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 12,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "2fa324178744a9acd93c",
+                    "1d613cb6c035061e368d"
+                  ]
+                ]
+              },
+              {
+                "at_check": 4,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "union": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          }
+        },
+        "dual": {
+          "raw": {
+            "blocks_checked": 3,
+            "false_promotions": 2,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 12,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "2fa324178744a9acd93c",
+                    "1d613cb6c035061e368d"
+                  ]
+                ]
+              },
+              {
+                "at_check": 4,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 3,
+            "false_promotions": 2,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 12,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "2fa324178744a9acd93c",
+                    "1d613cb6c035061e368d"
+                  ]
+                ]
+              },
+              {
+                "at_check": 4,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "union": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          }
+        }
+      },
+      "varied_2": {
+        "global": {
+          "raw": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "depth": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "graph": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "union": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          }
+        },
+        "cascade": {
+          "raw": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "depth": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "graph": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "union": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          }
+        },
+        "graph": {
+          "raw": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "depth": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "graph": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "union": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          }
+        },
+        "dual": {
+          "raw": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "depth": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "graph": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "union": {
+            "blocks_checked": 1,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          }
+        }
+      },
+      "combined": {
+        "global": {
+          "raw": {
+            "blocks_checked": 2,
+            "false_promotions": 2,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 5,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "c7c770e99fb604ac9352",
+                    "9c0529d5494599c28fd7"
+                  ]
+                ]
+              },
+              {
+                "at_check": 4,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 2,
+            "false_promotions": 2,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 5,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "c7c770e99fb604ac9352",
+                    "9c0529d5494599c28fd7"
+                  ]
+                ]
+              },
+              {
+                "at_check": 4,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "union": {
+            "blocks_checked": 2,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          }
+        },
+        "cascade": {
+          "raw": {
+            "blocks_checked": 3,
+            "false_promotions": 2,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 12,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "2fa324178744a9acd93c",
+                    "1d613cb6c035061e368d"
+                  ]
+                ]
+              },
+              {
+                "at_check": 4,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 3,
+            "false_promotions": 2,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 12,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "2fa324178744a9acd93c",
+                    "1d613cb6c035061e368d"
+                  ]
+                ]
+              },
+              {
+                "at_check": 4,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "union": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          }
+        },
+        "graph": {
+          "raw": {
+            "blocks_checked": 3,
+            "false_promotions": 1,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 3,
+            "false_promotions": 1,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 3,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "union": {
+            "blocks_checked": 3,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          }
+        },
+        "dual": {
+          "raw": {
+            "blocks_checked": 4,
+            "false_promotions": 2,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 12,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "2fa324178744a9acd93c",
+                    "1d613cb6c035061e368d"
+                  ]
+                ]
+              },
+              {
+                "at_check": 8,
+                "correct": false,
+                "active": [
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "97e9135d3df565702a03",
+                    "05febc69ff0d28288124"
+                  ]
+                ]
+              }
+            ]
+          },
+          "depth": {
+            "blocks_checked": 4,
+            "false_promotions": 2,
+            "true_promotions": 0,
+            "events": [
+              {
+                "at_check": 12,
+                "correct": false,
+                "active": [
+                  [
+                    "4a6e5aca4c6e62a71bba",
+                    "ef431ee0391e77b7f8ff"
+                  ],
+                  [
+                    "2fa324178744a9acd93c",
+                    "1d613cb6c035061e368d"
+                  ]
+                ]
+              },
+              {
+                "at_check": 8,
+                "correct": false,
+                "active": [
+                  [
+                    "f77b30715eb76747a59a",
+                    "09aa6283ba21abe7f586"
+                  ],
+                  [
+                    "97e9135d3df565702a03",
+                    "05febc69ff0d28288124"
+                  ]
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "blocks_checked": 4,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          },
+          "union": {
+            "blocks_checked": 4,
+            "false_promotions": 0,
+            "true_promotions": 0,
+            "events": []
+          }
+        }
+      }
+    }
+  }
+}

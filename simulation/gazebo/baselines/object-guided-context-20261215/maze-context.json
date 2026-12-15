@@ -1,0 +1,285 @@
+{
+  "scope": "Paired transfer of the frozen Annex scene veto to two Nov 30 maze cutoffs.\n\nRun with PAIR_DIR containing <run>.jsonl from alignment_pairs.py, and a fresh\noutput path. This tests geometric fits and verifiable query coverage, NOT\nranked retrieval, link scheduling, pose-graph updates or online consensus.\nA separate diagnostic regrades previously identified possible bad two-check\npromotions; these correlated pairs are not a measured live failure rate.\n",
+  "hashes": {
+    "maze_context.py": "ffc0ccbd584b33ef0409d52fcc26dc794a192dca07054246dbe3e4fc9cb35ecf",
+    "alias-risk.json": "87e237e87e510db7e73ec297159ab471adb6db59aaf4f286c0fde2a0314d5d6a",
+    "20261130-133838-55392.json": "2fff94b16eb13bb0988256529d0eac5d60bd21b360f0c5750c452675638785ae",
+    "20261130-132824-53854.json": "c370e30db803c04ccfb2225ff58450d314e833d95c311a479c764398520da7d9",
+    "alignment_pairs.py": "b8e57c20caf68de0ebbbcbfab150839b59aa49dd9a6274adaffc5e9973c96e90",
+    "benchmark_alignment.py": "0dfd0944ab97d420dba35749b230de11728ba4082b964422ac722e79c9768e41",
+    "annex_score.py": "ffafb87fbfd70e980f14cdfec8af0149473b312d35d8392258f69e44813ec954",
+    "export_retained_maze.py": "d42eb34d610d817d6f9c50879bc7d3c7a8290861a5a5bf3f28a806b5eadcf748",
+    "collab_material_evidence.py": "0b718609ae3b8eae0f83b52a58be84c51a3d5f743aadddffa259099bed1e6303",
+    "collab_scene_context.py": "bac8423c7a9e39390e95afee85b67a51dcb1cb8b85b357396e1388f0f57bf8bb",
+    "collab_evaluation.py": "584033850fff8563265b1d69c1b2c5c5d8164b258c8bbc738b4c00136c8214a0"
+  },
+  "scoring": {
+    "max_translation_m": 0.1,
+    "max_rotation_deg": 5.0,
+    "ray_stride": 12,
+    "depth_tolerance_m": 0.15,
+    "min_directional_fraction": 0.25
+  },
+  "indexes": "zero-based receipt order; [local,remote]",
+  "runs": [
+    {
+      "name": "20261130-133838-55392",
+      "receipt": {
+        "grid": "bc3dfe99245f6bdef2b3bd78042d94178638d7a636414877605c72149b8c3ae6",
+        "cutoff": "078c40ec39a9b3a00bdbb33c276477db554ee4d402be731d9fe706a63302fce1",
+        "truth": "5f0a2afccda4837815e6f345e921624e74c3865690055648d1ed693dec06ef10"
+      },
+      "actual_grid_sha": "bc3dfe99245f6bdef2b3bd78042d94178638d7a636414877605c72149b8c3ae6",
+      "measurements_sha": "0ab8fda6a165968850f195fbce6385194d1c68c23e9b5e51d6ec6e786c3b3f85",
+      "frames": 97,
+      "pairs": 2352,
+      "verification": {
+        "min_inliers": 12,
+        "min_overlap": 0.25,
+        "max_rmse": 0.065,
+        "matcher_mode": "auto"
+      },
+      "summary": {
+        "verified": 115,
+        "correct": 103,
+        "incorrect": 12,
+        "true_queries": 33,
+        "false_queries": 7,
+        "bad_episodes": 13,
+        "arms": {
+          "material": {
+            "removed_correct": 0,
+            "blocked_false": 0,
+            "remaining_true_queries": 33,
+            "lost_true_queries": 0,
+            "remaining_false_queries": 7,
+            "blocked_bad_episodes": 0
+          },
+          "node_veto": {
+            "removed_correct": 0,
+            "blocked_false": 0,
+            "remaining_true_queries": 33,
+            "lost_true_queries": 0,
+            "remaining_false_queries": 7,
+            "blocked_bad_episodes": 0
+          },
+          "veto": {
+            "removed_correct": 0,
+            "blocked_false": 0,
+            "remaining_true_queries": 33,
+            "lost_true_queries": 0,
+            "remaining_false_queries": 7,
+            "blocked_bad_episodes": 0
+          },
+          "material_or_veto": {
+            "removed_correct": 0,
+            "blocked_false": 0,
+            "remaining_true_queries": 33,
+            "lost_true_queries": 0,
+            "remaining_false_queries": 7,
+            "blocked_bad_episodes": 0
+          }
+        }
+      },
+      "context_ms_p50_p95": [
+        3.15,
+        5.64
+      ],
+      "diagnostics": {
+        "correct": {
+          "under_three_tested": 3,
+          "any_conflict": 6,
+          "any_empty": 6,
+          "any_appearance": 0
+        },
+        "incorrect": {
+          "under_three_tested": 12,
+          "any_conflict": 0,
+          "any_empty": 0,
+          "any_appearance": 0
+        }
+      },
+      "changed": []
+    },
+    {
+      "name": "20261130-132824-53854",
+      "receipt": {
+        "grid": "877f0ad8a6a0f3bc9424371509f9c3da3d88c4be573c8b22170dfc5bc0e430fb",
+        "cutoff": "e8af67e64b32f8adfcb6bb2f473669dc8b910b2e985de58decd229f3f26ba381",
+        "truth": "d85cdce57c7398ad2fd0442dbff4f2065effb0355f79f3c04ad3c349b1cba578"
+      },
+      "actual_grid_sha": "877f0ad8a6a0f3bc9424371509f9c3da3d88c4be573c8b22170dfc5bc0e430fb",
+      "measurements_sha": "7621b4affe7e56255557d1dcf33702e3383a5dbd1034b11277b3b706884b0105",
+      "frames": 110,
+      "pairs": 3024,
+      "verification": {
+        "min_inliers": 12,
+        "min_overlap": 0.25,
+        "max_rmse": 0.065,
+        "matcher_mode": "auto"
+      },
+      "summary": {
+        "verified": 106,
+        "correct": 86,
+        "incorrect": 20,
+        "true_queries": 31,
+        "false_queries": 13,
+        "bad_episodes": 8,
+        "arms": {
+          "material": {
+            "removed_correct": 0,
+            "blocked_false": 2,
+            "remaining_true_queries": 31,
+            "lost_true_queries": 0,
+            "remaining_false_queries": 11,
+            "blocked_bad_episodes": 0
+          },
+          "node_veto": {
+            "removed_correct": 0,
+            "blocked_false": 4,
+            "remaining_true_queries": 31,
+            "lost_true_queries": 0,
+            "remaining_false_queries": 11,
+            "blocked_bad_episodes": 0
+          },
+          "veto": {
+            "removed_correct": 0,
+            "blocked_false": 4,
+            "remaining_true_queries": 31,
+            "lost_true_queries": 0,
+            "remaining_false_queries": 11,
+            "blocked_bad_episodes": 0
+          },
+          "material_or_veto": {
+            "removed_correct": 0,
+            "blocked_false": 6,
+            "remaining_true_queries": 31,
+            "lost_true_queries": 0,
+            "remaining_false_queries": 9,
+            "blocked_bad_episodes": 0
+          }
+        }
+      },
+      "context_ms_p50_p95": [
+        2.858,
+        4.776
+      ],
+      "diagnostics": {
+        "correct": {
+          "under_three_tested": 3,
+          "any_conflict": 0,
+          "any_empty": 0,
+          "any_appearance": 0
+        },
+        "incorrect": {
+          "under_three_tested": 8,
+          "any_conflict": 6,
+          "any_empty": 5,
+          "any_appearance": 1
+        }
+      },
+      "changed": [
+        {
+          "pair": [
+            49,
+            12
+          ],
+          "correct": false,
+          "evidence": {
+            "tested": 7,
+            "conflicts": 6,
+            "free": 6,
+            "appearance": 0
+          },
+          "vetoes": [
+            "node_veto",
+            "veto"
+          ]
+        },
+        {
+          "pair": [
+            67,
+            49
+          ],
+          "correct": false,
+          "evidence": {
+            "tested": 8,
+            "conflicts": 7,
+            "free": 7,
+            "appearance": 0
+          },
+          "vetoes": [
+            "node_veto",
+            "veto"
+          ]
+        },
+        {
+          "pair": [
+            76,
+            46
+          ],
+          "correct": false,
+          "evidence": {
+            "tested": 2,
+            "conflicts": 0,
+            "free": 0,
+            "appearance": 0
+          },
+          "vetoes": [
+            "material"
+          ]
+        },
+        {
+          "pair": [
+            78,
+            69
+          ],
+          "correct": false,
+          "evidence": {
+            "tested": 7,
+            "conflicts": 5,
+            "free": 5,
+            "appearance": 0
+          },
+          "vetoes": [
+            "node_veto",
+            "veto"
+          ]
+        },
+        {
+          "pair": [
+            95,
+            49
+          ],
+          "correct": false,
+          "evidence": {
+            "tested": 7,
+            "conflicts": 6,
+            "free": 6,
+            "appearance": 0
+          },
+          "vetoes": [
+            "node_veto",
+            "veto"
+          ]
+        },
+        {
+          "pair": [
+            102,
+            46
+          ],
+          "correct": false,
+          "evidence": {
+            "tested": 4,
+            "conflicts": 1,
+            "free": 0,
+            "appearance": 1
+          },
+          "vetoes": [
+            "material"
+          ]
+        }
+      ]
+    }
+  ]
+}

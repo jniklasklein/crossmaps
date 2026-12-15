@@ -1,0 +1,122 @@
+{
+  "scope": "Paired transfer of the frozen Annex scene veto to two Nov 30 maze cutoffs.\n\nRun with PAIR_DIR containing <run>.jsonl from alignment_pairs.py, and a fresh\noutput path. This tests geometric fits and verifiable query coverage, NOT\nranked retrieval, link scheduling, pose-graph updates or online consensus.\nA separate diagnostic regrades previously identified possible bad two-check\npromotions; these correlated pairs are not a measured live failure rate.\n",
+  "hashes": {
+    "maze_context.py": "ffc0ccbd584b33ef0409d52fcc26dc794a192dca07054246dbe3e4fc9cb35ecf",
+    "alias-risk.json": "87e237e87e510db7e73ec297159ab471adb6db59aaf4f286c0fde2a0314d5d6a",
+    "20261129-135930-25713.json": "07d25c3f56376df863717bb44e47dd300310a34d53009b20daf9471ea35aa671",
+    "alignment_pairs.py": "b8e57c20caf68de0ebbbcbfab150839b59aa49dd9a6274adaffc5e9973c96e90",
+    "benchmark_alignment.py": "0dfd0944ab97d420dba35749b230de11728ba4082b964422ac722e79c9768e41",
+    "annex_score.py": "ffafb87fbfd70e980f14cdfec8af0149473b312d35d8392258f69e44813ec954",
+    "export_retained_maze.py": "d42eb34d610d817d6f9c50879bc7d3c7a8290861a5a5bf3f28a806b5eadcf748",
+    "collab_material_evidence.py": "0b718609ae3b8eae0f83b52a58be84c51a3d5f743aadddffa259099bed1e6303",
+    "collab_scene_context.py": "bac8423c7a9e39390e95afee85b67a51dcb1cb8b85b357396e1388f0f57bf8bb",
+    "collab_evaluation.py": "584033850fff8563265b1d69c1b2c5c5d8164b258c8bbc738b4c00136c8214a0"
+  },
+  "scoring": {
+    "max_translation_m": 0.1,
+    "max_rotation_deg": 5.0,
+    "ray_stride": 12,
+    "depth_tolerance_m": 0.15,
+    "min_directional_fraction": 0.25
+  },
+  "indexes": "zero-based receipt order; [local,remote]",
+  "runs": [
+    {
+      "name": "20261129-135930-25713",
+      "receipt": {
+        "grid": "c2e27b02acb103cb0b3265e3d30ad0e799005f95c8ac8897a108f1cb06c869e3",
+        "cutoff": "a23b7f23ce3d9662b2303ead5c1fc02c068b97e8318f69acdd36ca23b40fd8a8",
+        "truth": "144ad888346661ae1a222e48632f3feedcef6bf4a435acae6536123afbc2621c"
+      },
+      "actual_grid_sha": "c2e27b02acb103cb0b3265e3d30ad0e799005f95c8ac8897a108f1cb06c869e3",
+      "measurements_sha": "bceaf0b50cf006cd655e7c9b54f42f8100736cacafaef827f3ae31ae490ba046",
+      "frames": 106,
+      "pairs": 2809,
+      "verification": {
+        "min_inliers": 12,
+        "min_overlap": 0.25,
+        "max_rmse": 0.065,
+        "matcher_mode": "auto"
+      },
+      "summary": {
+        "verified": 90,
+        "correct": 81,
+        "incorrect": 9,
+        "true_queries": 32,
+        "false_queries": 6,
+        "bad_episodes": null,
+        "arms": {
+          "material": {
+            "removed_correct": 0,
+            "blocked_false": 0,
+            "remaining_true_queries": 32,
+            "lost_true_queries": 0,
+            "remaining_false_queries": 6,
+            "blocked_bad_episodes": null
+          },
+          "node_veto": {
+            "removed_correct": 0,
+            "blocked_false": 1,
+            "remaining_true_queries": 32,
+            "lost_true_queries": 0,
+            "remaining_false_queries": 6,
+            "blocked_bad_episodes": null
+          },
+          "veto": {
+            "removed_correct": 0,
+            "blocked_false": 1,
+            "remaining_true_queries": 32,
+            "lost_true_queries": 0,
+            "remaining_false_queries": 6,
+            "blocked_bad_episodes": null
+          },
+          "material_or_veto": {
+            "removed_correct": 0,
+            "blocked_false": 1,
+            "remaining_true_queries": 32,
+            "lost_true_queries": 0,
+            "remaining_false_queries": 6,
+            "blocked_bad_episodes": null
+          }
+        }
+      },
+      "context_ms_p50_p95": [
+        3.015,
+        5.83
+      ],
+      "diagnostics": {
+        "correct": {
+          "under_three_tested": 0,
+          "any_conflict": 1,
+          "any_empty": 1,
+          "any_appearance": 0
+        },
+        "incorrect": {
+          "under_three_tested": 6,
+          "any_conflict": 5,
+          "any_empty": 5,
+          "any_appearance": 0
+        }
+      },
+      "changed": [
+        {
+          "pair": [
+            86,
+            74
+          ],
+          "correct": false,
+          "evidence": {
+            "tested": 4,
+            "conflicts": 4,
+            "free": 4,
+            "appearance": 0
+          },
+          "vetoes": [
+            "node_veto",
+            "veto"
+          ]
+        }
+      ]
+    }
+  ]
+}

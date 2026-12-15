@@ -1,0 +1,2517 @@
+{
+  "scope": "Causal MajorityHistory sensitivity check on two prior Annex pair replays.\n\nB is an existing archive. Each B coordinate block has its own independent\nhistory, B views first then the A stream. Only views through the current A\nquery are eligible. Withhold on veto only, never on abstention. The checker\nwas developed on maze footage; both Annex pair results were already known.\nSchedule-level promotion counts overlap and are not independent trials.\n",
+  "hashes": {
+    "annex_context_history.py": "7fefc8647d900994531bec7d7615dd42b62a94e6bfa9a3a0a3cd38dbd8ee15ee",
+    "annex_context_transfer.py": "d6202a0bb51221131611a45cb2c4ef1d6851bcfa905bac6323db906e8fd4e56e",
+    "collab_context_history.py": "e01b899231103788423791aef51f09187c20280aa52d4b8fec25361cb106c61e",
+    "context_transfer.json": "35dc7dd05e76ff808931bca13c0e297c3c46d976306345bd3f165551fa410abf",
+    "transfer-raw-rgbd-v1.json": "004b82d8d4f60e062c63ab49bd4dfdf9b060c9d24a19a3b829a7507867e581cc"
+  },
+  "receipt": {
+    "control": {
+      "code": {
+        "annex_score.py": "ffafb87fbfd70e980f14cdfec8af0149473b312d35d8392258f69e44813ec954",
+        "alignment_pairs.py": "b8e57c20caf68de0ebbbcbfab150839b59aa49dd9a6274adaffc5e9973c96e90",
+        "benchmark_alignment.py": "0dfd0944ab97d420dba35749b230de11728ba4082b964422ac722e79c9768e41",
+        "collab_geometry.py": "6d844fac75b5d53c405a0b652c8e7a79b72264a1fda29806ad1fa36bd0bdf339",
+        "collab_visual_matches.py": "2f182e9c7a7d6dc18c0a9f84880b247b5fc25b2533f3aecc6634fbde0f109b7b",
+        "collab_pnp.py": "b0984a1d0a7d43708c30245fc624cb21d6c194feab975b653b6e6e8ae6995f01",
+        "collab_evaluation.py": "584033850fff8563265b1d69c1b2c5c5d8164b258c8bbc738b4c00136c8214a0",
+        "collab_shortlist.py": "c8cf2ef33124b80f03c72ffb58683843df74e841299aa3bea8a02661c87bbdc4",
+        "collab_dual_shortlist.py": "9573b53d0d1f728dbbeeb3c8fe2ef0666e1dac23cb7d7d44df0e0f224091cc19",
+        "collab_object_retrieval.py": "9599f4f703c120525f938a9851923dacfb352e203ebca36b0889134bf09dd001",
+        "collab_retrieval_exchange.py": "5de4d8337b4b6ca27e07ed132b8f72a8fa759508720e1265821bc277e93f4e22",
+        "annex_negative.py": "b0d107ce7cc7075dd27301fcaabf23fbb8539243c7045da1d5053082640d43c0",
+        "benchmark_alignment_peer.py": "4a756783ab353b44f5e499027c2b9e0ee0ded1df41bc95301d8e3042d2684946",
+        "collab_backend.py": "77377c62a4e1becd45f8de7c207bf76938427294fd4ec343f398411ba054e37b",
+        "collab_provisional.py": "07d7a8e40020d2f48c9357132b5e622dd609c5fa3eb344c25254bd2c5cf06241",
+        "collab_retrieval.py": "f8fec0868e71039552db20c0e85185ff5a9605d2521399e59188dc9b29a3e348",
+        "annex_context_transfer.py": "d6202a0bb51221131611a45cb2c4ef1d6851bcfa905bac6323db906e8fd4e56e",
+        "annex_context.py": "1c3450eeb020f40860c556247020191613849c838e782dd9aa0b447615cba74f",
+        "annex_material.py": "aabb7ae4d92f12528d15a0050883b9bf3e8db35d8daea068867ed392a06dec0f",
+        "collab_material_evidence.py": "0b718609ae3b8eae0f83b52a58be84c51a3d5f743aadddffa259099bed1e6303",
+        "collab_scene_context.py": "bac8423c7a9e39390e95afee85b67a51dcb1cb8b85b357396e1388f0f57bf8bb"
+      },
+      "truth": "520b5b2cfff0f80db26d389f026dcd9c454eb06be6754d65ec703fe76d80f2f1",
+      "captures": "db2fc3066683e6b07bb98e68b5d6714a34e3da2327145d7cb52b39c208b63359",
+      "features": "1cef7e0948b0d5fbb041ef9148a6dd2281392812f48a0c88a23373a2723d8c6b"
+    },
+    "verifier": {
+      "min_inliers": 12,
+      "min_overlap": 0.25,
+      "max_rmse": 0.065,
+      "matcher_mode": "auto"
+    },
+    "opencv": "4.11.0",
+    "numpy": "1.26.4"
+  },
+  "config": {
+    "shadow_mode": false,
+    "verifications_per_keyframe": 2,
+    "min_visual_inliers": 12,
+    "min_overlap": 0.25,
+    "max_registration_rmse": 0.065,
+    "corroboration_translation": 0.12,
+    "corroboration_rotation_deg": 6.0,
+    "transform_agreement_translation": 0.18,
+    "transform_agreement_rotation_deg": 7.0
+  },
+  "timing": {
+    "fits": 74,
+    "total_ms": 1215.385,
+    "p50_p95_ms": [
+      8.0387,
+      34.1586
+    ]
+  },
+  "diagnostics": {
+    "4a6e5aca4c6e62a71bba": {
+      "f39d26bb490ef3406d87": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 1,
+        "supported": true,
+        "pair_tested": 47
+      },
+      "2ec5eff8088ffcd2475f": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 1,
+        "supported": true,
+        "pair_tested": 51
+      },
+      "86987ad37c19a945e148": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 48
+      },
+      "8f7d1f5594840e683d32": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 45
+      },
+      "09aa6283ba21abe7f586": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 38
+      },
+      "ef431ee0391e77b7f8ff": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 43
+      }
+    },
+    "f77b30715eb76747a59a": {
+      "24feb67069949bf3056f": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 2,
+        "supported": true,
+        "pair_tested": 50
+      },
+      "c7a3c38473025bb76415": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 2,
+        "supported": true,
+        "pair_tested": 44
+      },
+      "f39d26bb490ef3406d87": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 2,
+        "supported": true,
+        "pair_tested": 49
+      },
+      "fcf62470acdf9bda4852": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 2,
+        "supported": true,
+        "pair_tested": 45
+      },
+      "2ec5eff8088ffcd2475f": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 2,
+        "supported": true,
+        "pair_tested": 50
+      },
+      "86987ad37c19a945e148": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 47
+      },
+      "c9f7ffbbc699f5e350a0": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": false,
+        "pair_tested": 25
+      },
+      "cb2c1b54b0f1d04501c3": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 38
+      },
+      "09aa6283ba21abe7f586": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 38
+      }
+    },
+    "c7c770e99fb604ac9352": {
+      "62d26088890f9340e8c8": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 3,
+        "supported": true,
+        "pair_tested": 50
+      },
+      "24feb67069949bf3056f": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 3,
+        "supported": true,
+        "pair_tested": 47
+      },
+      "c7a3c38473025bb76415": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 3,
+        "supported": true,
+        "pair_tested": 42
+      },
+      "f39d26bb490ef3406d87": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 3,
+        "supported": true,
+        "pair_tested": 47
+      },
+      "fcf62470acdf9bda4852": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 3,
+        "supported": true,
+        "pair_tested": 42
+      },
+      "2ec5eff8088ffcd2475f": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 3,
+        "supported": true,
+        "pair_tested": 44
+      },
+      "86987ad37c19a945e148": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 42
+      },
+      "cb2c1b54b0f1d04501c3": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 34
+      },
+      "09aa6283ba21abe7f586": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 33
+      },
+      "9c0529d5494599c28fd7": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 38
+      }
+    },
+    "97e9135d3df565702a03": {
+      "62d26088890f9340e8c8": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 4,
+        "supported": true,
+        "pair_tested": 54
+      },
+      "24feb67069949bf3056f": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 4,
+        "supported": true,
+        "pair_tested": 56
+      },
+      "c7a3c38473025bb76415": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 4,
+        "supported": true,
+        "pair_tested": 49
+      },
+      "f39d26bb490ef3406d87": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 4,
+        "supported": true,
+        "pair_tested": 55
+      },
+      "fcf62470acdf9bda4852": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 4,
+        "supported": true,
+        "pair_tested": 44
+      },
+      "05febc69ff0d28288124": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 39
+      },
+      "cb2c1b54b0f1d04501c3": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 38
+      },
+      "1d613cb6c035061e368d": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 45
+      },
+      "9c0529d5494599c28fd7": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 44
+      }
+    },
+    "61750abfd48d4f421614": {
+      "62d26088890f9340e8c8": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 60
+      },
+      "24feb67069949bf3056f": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 60
+      },
+      "c7a3c38473025bb76415": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 50
+      },
+      "f39d26bb490ef3406d87": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 55
+      },
+      "fcf62470acdf9bda4852": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 47
+      },
+      "2ec5eff8088ffcd2475f": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 50
+      },
+      "e89999aad7837f54d47c": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 47
+      },
+      "718aba837f6a576a4f28": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 49
+      },
+      "05febc69ff0d28288124": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 44
+      },
+      "cb2c1b54b0f1d04501c3": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 40
+      },
+      "1d613cb6c035061e368d": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 51
+      },
+      "9c0529d5494599c28fd7": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 48
+      }
+    },
+    "2fa324178744a9acd93c": {
+      "62d26088890f9340e8c8": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 60
+      },
+      "24feb67069949bf3056f": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 62
+      },
+      "c7a3c38473025bb76415": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 52
+      },
+      "f39d26bb490ef3406d87": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 51
+      },
+      "e89999aad7837f54d47c": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 48
+      },
+      "718aba837f6a576a4f28": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 47
+      },
+      "05febc69ff0d28288124": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 42
+      },
+      "cb2c1b54b0f1d04501c3": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 39
+      },
+      "1d613cb6c035061e368d": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 48
+      }
+    },
+    "e2907b303d2c5b130e50": {
+      "62d26088890f9340e8c8": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 63
+      },
+      "24feb67069949bf3056f": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 59
+      },
+      "c7a3c38473025bb76415": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 49
+      },
+      "f39d26bb490ef3406d87": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 50
+      },
+      "fcf62470acdf9bda4852": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 43
+      },
+      "2ec5eff8088ffcd2475f": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 49
+      },
+      "82ce540dade7d7268115": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 55
+      },
+      "e89999aad7837f54d47c": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 43
+      },
+      "b4ea250035ea80c047a3": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 53
+      },
+      "718aba837f6a576a4f28": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 50
+      },
+      "05febc69ff0d28288124": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 42
+      },
+      "863addcd86001b090d8b": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 54
+      },
+      "1d613cb6c035061e368d": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 46
+      }
+    },
+    "8c8b85300e7e8fbeaca7": {
+      "62d26088890f9340e8c8": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 56
+      },
+      "24feb67069949bf3056f": {
+        "pair_veto": false,
+        "veto": false,
+        "abstain": false,
+        "extra": 5,
+        "supported": true,
+        "pair_tested": 54
+      },
+      "82ce540dade7d7268115": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 51
+      },
+      "b4ea250035ea80c047a3": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 53
+      },
+      "718aba837f6a576a4f28": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 44
+      },
+      "863addcd86001b090d8b": {
+        "pair_veto": true,
+        "veto": true,
+        "abstain": false,
+        "extra": 0,
+        "supported": true,
+        "pair_tested": 52
+      }
+    }
+  },
+  "pair": {
+    "checks": 240,
+    "true_fits": 36,
+    "false_fits": 38,
+    "vetoed_true": 0,
+    "vetoed_false": 38,
+    "true_queries": 8,
+    "retained_true_queries": 8
+  },
+  "history": {
+    "checks": 240,
+    "true_fits": 36,
+    "false_fits": 38,
+    "vetoed_true": 0,
+    "vetoed_false": 38,
+    "true_queries": 8,
+    "retained_true_queries": 8
+  },
+  "changed": [],
+  "unchanged": 240,
+  "lost_true_fits": 0,
+  "further_false_fits_blocked": 0,
+  "abstentions": 0,
+  "abstained_true": 0,
+  "promotions": {
+    "positive": {
+      "schedules": 16,
+      "changed": 0,
+      "raw": {
+        "true_promotions": 16,
+        "false_promotions": 5
+      },
+      "pair": {
+        "true_promotions": 16,
+        "false_promotions": 0
+      },
+      "history": {
+        "true_promotions": 16,
+        "false_promotions": 0
+      }
+    },
+    "negative": {
+      "schedules": 12,
+      "changed": 0,
+      "raw": {
+        "true_promotions": 0,
+        "false_promotions": 15
+      },
+      "pair": {
+        "true_promotions": 0,
+        "false_promotions": 0
+      },
+      "history": {
+        "true_promotions": 0,
+        "false_promotions": 0
+      }
+    }
+  },
+  "positive": {
+    "reference": {
+      "global": {
+        "checks": 16,
+        "true_fits": 15,
+        "false_fits": 0,
+        "vetoed_true": 0,
+        "vetoed_false": 0,
+        "true_queries": 8,
+        "retained_true_queries": 8,
+        "raw": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "cascade": {
+        "checks": 16,
+        "true_fits": 14,
+        "false_fits": 0,
+        "vetoed_true": 0,
+        "vetoed_false": 0,
+        "true_queries": 8,
+        "retained_true_queries": 8,
+        "raw": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "graph": {
+        "checks": 16,
+        "true_fits": 14,
+        "false_fits": 0,
+        "vetoed_true": 0,
+        "vetoed_false": 0,
+        "true_queries": 8,
+        "retained_true_queries": 8,
+        "raw": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "dual": {
+        "checks": 16,
+        "true_fits": 14,
+        "false_fits": 0,
+        "vetoed_true": 0,
+        "vetoed_false": 0,
+        "true_queries": 8,
+        "retained_true_queries": 8,
+        "raw": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "similar_4": {
+      "global": {
+        "checks": 16,
+        "true_fits": 11,
+        "false_fits": 5,
+        "vetoed_true": 0,
+        "vetoed_false": 5,
+        "true_queries": 7,
+        "retained_true_queries": 7,
+        "raw": {
+          "blocks_checked": 3,
+          "false_promotions": 2,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            },
+            {
+              "at_check": 5,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "ef431ee0391e77b7f8ff"
+                ],
+                [
+                  "c7c770e99fb604ac9352",
+                  "9c0529d5494599c28fd7"
+                ]
+              ]
+            },
+            {
+              "at_check": 10,
+              "correct": false,
+              "active": [
+                [
+                  "c7c770e99fb604ac9352",
+                  "cb2c1b54b0f1d04501c3"
+                ],
+                [
+                  "61750abfd48d4f421614",
+                  "05febc69ff0d28288124"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "cascade": {
+        "checks": 16,
+        "true_fits": 14,
+        "false_fits": 1,
+        "vetoed_true": 0,
+        "vetoed_false": 1,
+        "true_queries": 8,
+        "retained_true_queries": 8,
+        "raw": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "2ec5eff8088ffcd2475f"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "2ec5eff8088ffcd2475f"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "2ec5eff8088ffcd2475f"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "graph": {
+        "checks": 16,
+        "true_fits": 12,
+        "false_fits": 2,
+        "vetoed_true": 0,
+        "vetoed_false": 2,
+        "true_queries": 8,
+        "retained_true_queries": 8,
+        "raw": {
+          "blocks_checked": 2,
+          "false_promotions": 1,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "2ec5eff8088ffcd2475f"
+                ]
+              ]
+            },
+            {
+              "at_check": 15,
+              "correct": false,
+              "active": [
+                [
+                  "e2907b303d2c5b130e50",
+                  "718aba837f6a576a4f28"
+                ],
+                [
+                  "8c8b85300e7e8fbeaca7",
+                  "718aba837f6a576a4f28"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "2ec5eff8088ffcd2475f"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "2ec5eff8088ffcd2475f"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "dual": {
+        "checks": 16,
+        "true_fits": 12,
+        "false_fits": 0,
+        "vetoed_true": 0,
+        "vetoed_false": 0,
+        "true_queries": 8,
+        "retained_true_queries": 8,
+        "raw": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "2ec5eff8088ffcd2475f"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "2ec5eff8088ffcd2475f"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "2ec5eff8088ffcd2475f"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "varied_2": {
+      "global": {
+        "checks": 16,
+        "true_fits": 15,
+        "false_fits": 0,
+        "vetoed_true": 0,
+        "vetoed_false": 0,
+        "true_queries": 8,
+        "retained_true_queries": 8,
+        "raw": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "cascade": {
+        "checks": 16,
+        "true_fits": 12,
+        "false_fits": 0,
+        "vetoed_true": 0,
+        "vetoed_false": 0,
+        "true_queries": 8,
+        "retained_true_queries": 8,
+        "raw": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "graph": {
+        "checks": 16,
+        "true_fits": 12,
+        "false_fits": 0,
+        "vetoed_true": 0,
+        "vetoed_false": 0,
+        "true_queries": 8,
+        "retained_true_queries": 8,
+        "raw": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "dual": {
+        "checks": 16,
+        "true_fits": 12,
+        "false_fits": 0,
+        "vetoed_true": 0,
+        "vetoed_false": 0,
+        "true_queries": 8,
+        "retained_true_queries": 8,
+        "raw": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "combined": {
+      "global": {
+        "checks": 16,
+        "true_fits": 11,
+        "false_fits": 5,
+        "vetoed_true": 0,
+        "vetoed_false": 5,
+        "true_queries": 7,
+        "retained_true_queries": 7,
+        "raw": {
+          "blocks_checked": 3,
+          "false_promotions": 2,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            },
+            {
+              "at_check": 5,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "ef431ee0391e77b7f8ff"
+                ],
+                [
+                  "c7c770e99fb604ac9352",
+                  "9c0529d5494599c28fd7"
+                ]
+              ]
+            },
+            {
+              "at_check": 10,
+              "correct": false,
+              "active": [
+                [
+                  "c7c770e99fb604ac9352",
+                  "cb2c1b54b0f1d04501c3"
+                ],
+                [
+                  "61750abfd48d4f421614",
+                  "05febc69ff0d28288124"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "cascade": {
+        "checks": 16,
+        "true_fits": 14,
+        "false_fits": 1,
+        "vetoed_true": 0,
+        "vetoed_false": 1,
+        "true_queries": 8,
+        "retained_true_queries": 8,
+        "raw": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "2ec5eff8088ffcd2475f"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "2ec5eff8088ffcd2475f"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "2ec5eff8088ffcd2475f"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "graph": {
+        "checks": 16,
+        "true_fits": 13,
+        "false_fits": 1,
+        "vetoed_true": 0,
+        "vetoed_false": 1,
+        "true_queries": 8,
+        "retained_true_queries": 8,
+        "raw": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "2ec5eff8088ffcd2475f"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "2ec5eff8088ffcd2475f"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "2ec5eff8088ffcd2475f"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "dual": {
+        "checks": 16,
+        "true_fits": 13,
+        "false_fits": 0,
+        "vetoed_true": 0,
+        "vetoed_false": 0,
+        "true_queries": 8,
+        "retained_true_queries": 8,
+        "raw": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        },
+        "history": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 1,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": true,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "2ec5eff8088ffcd2475f"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "fcf62470acdf9bda4852"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "negative": {
+    "similar_4": {
+      "global": {
+        "checks": 16,
+        "true_fits": 0,
+        "false_fits": 15,
+        "vetoed_true": 0,
+        "vetoed_false": 15,
+        "true_queries": 0,
+        "retained_true_queries": 0,
+        "raw": {
+          "blocks_checked": 2,
+          "false_promotions": 2,
+          "true_promotions": 0,
+          "events": [
+            {
+              "at_check": 5,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "ef431ee0391e77b7f8ff"
+                ],
+                [
+                  "c7c770e99fb604ac9352",
+                  "9c0529d5494599c28fd7"
+                ]
+              ]
+            },
+            {
+              "at_check": 4,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "09aa6283ba21abe7f586"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "09aa6283ba21abe7f586"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "history": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        }
+      },
+      "cascade": {
+        "checks": 16,
+        "true_fits": 0,
+        "false_fits": 10,
+        "vetoed_true": 0,
+        "vetoed_false": 10,
+        "true_queries": 0,
+        "retained_true_queries": 0,
+        "raw": {
+          "blocks_checked": 3,
+          "false_promotions": 2,
+          "true_promotions": 0,
+          "events": [
+            {
+              "at_check": 12,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "ef431ee0391e77b7f8ff"
+                ],
+                [
+                  "2fa324178744a9acd93c",
+                  "1d613cb6c035061e368d"
+                ]
+              ]
+            },
+            {
+              "at_check": 4,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "09aa6283ba21abe7f586"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "09aa6283ba21abe7f586"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "history": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        }
+      },
+      "graph": {
+        "checks": 16,
+        "true_fits": 0,
+        "false_fits": 10,
+        "vetoed_true": 0,
+        "vetoed_false": 10,
+        "true_queries": 0,
+        "retained_true_queries": 0,
+        "raw": {
+          "blocks_checked": 3,
+          "false_promotions": 2,
+          "true_promotions": 0,
+          "events": [
+            {
+              "at_check": 12,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "ef431ee0391e77b7f8ff"
+                ],
+                [
+                  "2fa324178744a9acd93c",
+                  "1d613cb6c035061e368d"
+                ]
+              ]
+            },
+            {
+              "at_check": 4,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "09aa6283ba21abe7f586"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "09aa6283ba21abe7f586"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "history": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        }
+      },
+      "dual": {
+        "checks": 16,
+        "true_fits": 0,
+        "false_fits": 10,
+        "vetoed_true": 0,
+        "vetoed_false": 10,
+        "true_queries": 0,
+        "retained_true_queries": 0,
+        "raw": {
+          "blocks_checked": 3,
+          "false_promotions": 2,
+          "true_promotions": 0,
+          "events": [
+            {
+              "at_check": 12,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "ef431ee0391e77b7f8ff"
+                ],
+                [
+                  "2fa324178744a9acd93c",
+                  "1d613cb6c035061e368d"
+                ]
+              ]
+            },
+            {
+              "at_check": 4,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "09aa6283ba21abe7f586"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "09aa6283ba21abe7f586"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "history": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        }
+      }
+    },
+    "varied_2": {
+      "global": {
+        "checks": 16,
+        "true_fits": 0,
+        "false_fits": 0,
+        "vetoed_true": 0,
+        "vetoed_false": 0,
+        "true_queries": 0,
+        "retained_true_queries": 0,
+        "raw": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "pair": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "history": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        }
+      },
+      "cascade": {
+        "checks": 16,
+        "true_fits": 0,
+        "false_fits": 0,
+        "vetoed_true": 0,
+        "vetoed_false": 0,
+        "true_queries": 0,
+        "retained_true_queries": 0,
+        "raw": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "pair": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "history": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        }
+      },
+      "graph": {
+        "checks": 16,
+        "true_fits": 0,
+        "false_fits": 0,
+        "vetoed_true": 0,
+        "vetoed_false": 0,
+        "true_queries": 0,
+        "retained_true_queries": 0,
+        "raw": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "pair": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "history": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        }
+      },
+      "dual": {
+        "checks": 16,
+        "true_fits": 0,
+        "false_fits": 0,
+        "vetoed_true": 0,
+        "vetoed_false": 0,
+        "true_queries": 0,
+        "retained_true_queries": 0,
+        "raw": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "pair": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "history": {
+          "blocks_checked": 1,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        }
+      }
+    },
+    "combined": {
+      "global": {
+        "checks": 16,
+        "true_fits": 0,
+        "false_fits": 15,
+        "vetoed_true": 0,
+        "vetoed_false": 15,
+        "true_queries": 0,
+        "retained_true_queries": 0,
+        "raw": {
+          "blocks_checked": 2,
+          "false_promotions": 2,
+          "true_promotions": 0,
+          "events": [
+            {
+              "at_check": 5,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "ef431ee0391e77b7f8ff"
+                ],
+                [
+                  "c7c770e99fb604ac9352",
+                  "9c0529d5494599c28fd7"
+                ]
+              ]
+            },
+            {
+              "at_check": 4,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "09aa6283ba21abe7f586"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "09aa6283ba21abe7f586"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "history": {
+          "blocks_checked": 2,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        }
+      },
+      "cascade": {
+        "checks": 16,
+        "true_fits": 0,
+        "false_fits": 10,
+        "vetoed_true": 0,
+        "vetoed_false": 10,
+        "true_queries": 0,
+        "retained_true_queries": 0,
+        "raw": {
+          "blocks_checked": 3,
+          "false_promotions": 2,
+          "true_promotions": 0,
+          "events": [
+            {
+              "at_check": 12,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "ef431ee0391e77b7f8ff"
+                ],
+                [
+                  "2fa324178744a9acd93c",
+                  "1d613cb6c035061e368d"
+                ]
+              ]
+            },
+            {
+              "at_check": 4,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "09aa6283ba21abe7f586"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "09aa6283ba21abe7f586"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "history": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        }
+      },
+      "graph": {
+        "checks": 16,
+        "true_fits": 0,
+        "false_fits": 7,
+        "vetoed_true": 0,
+        "vetoed_false": 7,
+        "true_queries": 0,
+        "retained_true_queries": 0,
+        "raw": {
+          "blocks_checked": 3,
+          "false_promotions": 1,
+          "true_promotions": 0,
+          "events": [
+            {
+              "at_check": 3,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "09aa6283ba21abe7f586"
+                ],
+                [
+                  "f77b30715eb76747a59a",
+                  "09aa6283ba21abe7f586"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "history": {
+          "blocks_checked": 3,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        }
+      },
+      "dual": {
+        "checks": 16,
+        "true_fits": 0,
+        "false_fits": 7,
+        "vetoed_true": 0,
+        "vetoed_false": 7,
+        "true_queries": 0,
+        "retained_true_queries": 0,
+        "raw": {
+          "blocks_checked": 4,
+          "false_promotions": 2,
+          "true_promotions": 0,
+          "events": [
+            {
+              "at_check": 12,
+              "correct": false,
+              "active": [
+                [
+                  "4a6e5aca4c6e62a71bba",
+                  "ef431ee0391e77b7f8ff"
+                ],
+                [
+                  "2fa324178744a9acd93c",
+                  "1d613cb6c035061e368d"
+                ]
+              ]
+            },
+            {
+              "at_check": 8,
+              "correct": false,
+              "active": [
+                [
+                  "f77b30715eb76747a59a",
+                  "09aa6283ba21abe7f586"
+                ],
+                [
+                  "97e9135d3df565702a03",
+                  "05febc69ff0d28288124"
+                ]
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "blocks_checked": 4,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        },
+        "history": {
+          "blocks_checked": 4,
+          "false_promotions": 0,
+          "true_promotions": 0,
+          "events": []
+        }
+      }
+    }
+  }
+}

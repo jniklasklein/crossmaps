@@ -20,14 +20,14 @@
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow"><i></i> Research plan <span class="revision">v1.3</span></div>
+<div class="eyebrow"><i></i> Research plan <span class="revision">v1.4</span></div>
 <h1>Object-guided<br><em>map alignment</em></h1>
 <p>Can two robots use the objects they remember to find a shared place faster, with less data and fewer false matches?</p>
 <div class="actions">
 <a href="#question" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Read the plan</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#architecture">Architecture</a> · <a href="#boundaries">Decision rules</a> · <a href="#e4">Gazebo results</a></small>
+<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#architecture">Architecture</a> · <a href="#boundaries">Decision rules</a> · <a href="#e2">Room tests</a> · <a href="#e4">Scale tests</a></small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
 <figcaption>Concept illustration · Two viewpoints, three shared landmarks</figcaption></figure>
@@ -86,7 +86,17 @@
 <div class="station"><b>Corroborated</b><strong>Does another view agree?</strong>Compare implied map transforms.<i>Same view → wait</i></div>
 <div class="station end"><b>Confirmed</b><strong>Active constraint</strong>Update the pose graph. Object identity still needs its own evidence.</div>
 </div>
-<p>The Annex ranking experiment stops at the verified pair. A provisional preview is not an active constraint. Shadow mode prevents automatic acceptance.</p>
+<p>The Annex ranking experiment stops at the verified pair. E2 also replays first confirmations. A provisional preview is not an active constraint. Shadow mode prevents automatic acceptance.</p>
+</figure>
+<figure class="pipeline">
+<figcaption><strong>03 · Would the rest of the room fit?</strong>Experimental check between verification and corroboration</figcaption>
+<div class="flow gates">
+<div class="station"><b>Hypothesis</b><strong>Align the two views</strong>Keep the original RGB-D estimate. Each rover retains its own object names.</div>
+<div class="station"><b>Scene graph</b><strong>Look for contradictions</strong>Do several separated objects project into empty space or onto incompatible colours?<i>One moved item is not enough.</i></div>
+<div class="station"><b>History</b><strong>Check the surroundings</strong>Use earlier nearby views. Separately test whether two viewpoints saw a surface where the other rover saw through it.</div>
+<div class="station end"><b>Decision</b><strong>Withhold or continue</strong>A conflict can stop this fit. Otherwise the usual second-view test still applies.</div>
+</div>
+<p>This is a small graph constructed from observed parts, not the final shared graph. Requiring shared IDs here would assume the alignment we are testing. See <a href="#e2">the comparisons</a>.</p>
 </figure>
 <h3>Retrieval decides order, not identity</h3>
 <dl>
@@ -103,6 +113,10 @@
 <dt>Independent pixels</dt><dd>Reserve about 24% of usable depth matches. Reprojection error must be below 1.1% of the destination mean focal length, bounded to 2.5–10 pixels, with &lt; 9 cm 3D error when both depths exist. Require ≥ 12 supporting matches, ≥ 7 each direction, ≥ 4 cells and hull coverage ≥ 1.4% (inner ≥ 0.8%). In the eligible held-out set require ≥ 3 and ≥ 22%, ≥ 2 per direction and ≥ 2 cells per image. Different pixels do not count as a second viewpoint.</dd>
 <dt>Dense vetoes</dt><dd>ICP correction ≤ 15 cm and ≤ 8°. Overlap ≥ 25% in both directions, worst directional RMSE ≤ 6.5 cm. At least 40 measured projections and ≤ 18% free-space conflicts each way. ORB uses the refined ICP fit; fallback features retain the pixel pose and check visible depth.</dd>
 <dt>Optional colour veto</dt><dd>In the separate material replay, compare depth-supported log-colour differences on an 8 × 6 grid. Require ≥ 12 samples per usable tile and ≥ 12 tiles. To veto, two clusters must differ by &gt; 0.48, each with ≥ 5 tiles within 0.14 spanning ≥ 2 rows and columns. Require the conflict in both projection directions. A lack of conflict does not establish a match.</dd>
+<dt>E2 · scene conflicts</dt><dd>Offline only. Compact patches: quality 0.5–1, ≥ 12 samples, 10th–90th percentile diagonal 7–125 cm. Reproject both ways. Test a patch if ≥ 10 samples and ≥ 30% are visible or in measured free space. Conflict at ≥ 55% disagreement. Require <strong>three conflicting nodes</strong> with distinct side and owner keys, all separations ≥ 35 cm and one ≥ 90 cm. Anonymous parts get separate keys. This limits fragmentation; it cannot guarantee three physical objects.</dd>
+<dt>E2 · what disagrees?</dt><dd>Check five rays (centre and ±2 px along each axis). Source depth must agree within 5 cm. At depth z in metres, all target rays must be farther by &gt; 0.06 + 0.012z m for free space. At matching depth, with ≥ 48 bright samples, subtract the median exposure and colour shift; flag log-chroma distance &gt; 0.35 or absolute log-brightness change &gt; 0.55. Occlusion and missing depth are unknown.</dd>
+<dt>E2 · earlier views</dt><dd>Use local poses within 4 m of each camera, available at the time of the check. Compare up to five extra pairs with predicted centres ≤ 2 m apart and viewing directions ≤ 60° apart. Require the triangle <em>and</em> a strict majority of tested patches in one such pair. Never pool isolated conflicts from different pairs.</dd>
+<dt>E2 · depth control</dt><dd>Up to 16 views per side within 6 m, separated by ≥ 40 cm or ≥ 20°. Two source views must place surfaces in free space with &gt; 35 cm clearance across a ±3° window. Withhold at ≥ 18 of 144 tiles in a single target view. The combined test withholds if either this or the scene test fires. These replays have both local archives; no transfer costs are included.</dd>
 <dt>First automatic constraint</dt><dd>With shadow mode off, require two compatible verified pairs from the same sessions. In a common direction their implied map transforms must agree within <strong>18 cm and 7°</strong>. On at least one rover require <strong>≥ 12 cm translation or ≥ 6° rotation</strong>, plus ≥ 0.12 mean absolute change in the brightness-normalized thumbnail. Rejected evidence and conflicts with existing alignment still matter.</dd>
 <dt>Shared identity</dt><dd>Separate downstream test. The generic proposal path requires confirmed geometry, DINO cosine ≥ 0.80, CLIP ≥ 0.50 when available, and at least 25% of points on each side within 12 cm of the other. Further part, witness and corroboration checks apply; specialized evidence paths also exist. These experiments do not score shared IDs.</dd>
 <dt>Scoring only</dt><dd>For an Annex hit, a verified pair must come from the same room and be within <strong>10 cm and 5°</strong> of Gazebo camera truth. The verifier never sees that answer. Its internal residuals measure how well two observations fit, not whether the rooms are the same.</dd>
@@ -151,7 +165,7 @@
 <p class="lead">If two alignments explain the same shelf, another close-up of the shelf may settle nothing. A view through the doorway might show a different arrangement of objects under each explanation.</p>
 <div class="claims">
 <article><b>H1 · Discovery</b><h3>Memory vs a single image</h3><p>Keeping several views per local track should recover useful pairs across viewpoint changes, even with imperfect IDs.</p><a href="#e1">Test against segment votes</a></article>
-<article><b>H2 · Ambiguity</b><h3>Seek a decisive view</h3><p>Spend a check on a view where plausible map alignments predict different visible surfaces, instead of another view that fits both.</p><a href="#e2">Test on look-alike rooms</a></article>
+<article><b>H2 · Ambiguity</b><h3>Test the surroundings</h3><p>Does a plausible shelf match survive its neighbours? Check what the alignment predicts about nearby objects and free space before accepting it.</p><a href="#e2">See the room tests</a></article>
 <article><b>H3 · Communication</b><h3>Request less evidence</h3><p>Sending small updates first may save bytes. Frequent track changes or large descriptors could erase the savings.</p><a href="#e3">Test on restricted links</a></article>
 </div>
 <details><summary>How to test a rival explanation <span>Design proposal</span></summary>
@@ -164,11 +178,11 @@
 <section id="protocol" data-chapter="Experiments" class="tint"><div class="wrap">
 <div class="eyebrow"><i></i> Experiment plan</div>
 <h2>First, locate the bottleneck</h2>
-<p class="lead">In the 17-room Gazebo Annex, object layout helped choose which images to check. It could not prove the robots had met. Removing the one shared room exposed false confirmations in every search method.</p>
-<p>Read the <a href="#e4">paired search results</a>, <a href="#e2">disjoint-room control</a> and <a href="#e3">archive-side search experiment</a>. The three findings below are from earlier development trials.</p>
+<p class="lead">Two views of the same shelf design can agree on the wrong room. In two Gazebo surveys, checking the arrangement and appearance of surrounding parts stopped every such false confirmation in replay. In sparse corridors, earlier depth views supplied evidence that objects alone missed.</p>
+<p>Read the <a href="#e4">paired search results</a>, <a href="#e2">room tests</a> and <a href="#e3">archive-side search experiment</a>. These are offline experiments, not live performance guarantees.</p>
 <div class="claims">
 <article><b>H1 · Correct queries</b><h3>61 → 62 of 64</h3><p>Existing scheduler vs hybrid, two checks per capture. No earlier confirmation. Resetting track IDs every frame left graph top-two recall unchanged.</p></article>
-<article><b>H2 · Separate rooms</b><h3>Copies still fool us</h3><p>A colour check blocked all 12 false fits in painted rooms. In a separate exact-copy stress test, even two views agreed on a pose 18 m away.</p></article>
+<article><b>H2 · Separate rooms</b><h3>48 → 0 wrong</h3><p>Possible wrong room confirmations in repeated Annex searches. All 48 correct ones remained. Different shelf contents were observable; identical rooms remain ambiguous.</p></article>
 <article><b>H3 · Limited link</b><h3>2 → 9 of 15</h3><p>Both peers independently confirmed correctly with compact summaries: selective requests alone vs local rechecks. Three recordings at five rates each. No additional image deliveries in total.</p></article>
 </div>
 <div class="tests">
@@ -193,10 +207,25 @@
 </dl>
 <p><strong>Decision.</strong> Require higher held-out verifiable Recall@2 or faster correct confirmation at matched cost without more false confirmations. Only retain graph context if it improves on object memory alone. Stress split tracks, merged neighbors and missing detections. If segment votes suffice, prefer the simpler method.</p>
 </div></details>
-<details id="e2"><summary><b>E2</b> Can a different view expose a false match? <span>H2 · partial</span></summary>
+<details id="e2"><summary><b>E2</b> Can the surroundings expose a false match? <span>H2 · replay</span></summary>
 <div class="detail-body">
+<p><strong>Keep the candidate, challenge the explanation.</strong> Freeze the search order and RGB-D fits. If the robots really saw the same place, the suggested pose should explain other things in view. A toolbox may move. Three widely separated parts that disagree are harder to explain away. <a href="#boundaries">See the exact tests.</a></p>
+<figure class="comparison"><table>
+<caption>Wrong first confirmations still possible · same candidates and native corroboration rules</caption>
+<thead><tr><th scope="col">Replay</th><th scope="col">Original</th><th scope="col">Scene</th><th scope="col">Depth</th><th scope="col">Both</th><th scope="col">Correct kept, both</th></tr></thead>
+<tbody>
+<tr><th scope="row">Annex · original</th><td>28</td><td>0</td><td>28</td><td>0</td><td>32 / 32</td></tr>
+<tr><th scope="row">Annex · moved toolbox</th><td>20</td><td>0</td><td>20</td><td>0</td><td>16 / 16</td></tr>
+<tr><th scope="row">Maze · three development drives</th><td>24</td><td>3</td><td>2</td><td>0</td><td>3,027 / 3,027</td></tr>
+<tr><th scope="row">Maze · two further drives</th><td>24</td><td>0</td><td>0</td><td>0</td><td>2,911 / 2,911</td></tr>
+</tbody></table><figcaption>Annex counts first activations per isolated room, library and search method. Maze counts compatible two-fit combinations from the same requester, each tested from an empty map. They share images and are not independent runs, observed live errors or additive across protocols.</figcaption></figure>
+<p><strong>What mattered?</strong> On the original 84 views, the pair graph stopped 40/40 wrong fits. Frozen before the new 38-view survey with a 55 cm toolbox move, it stopped 38/38 wrong fits and kept 36/36 correct. Counting three conflicting parts without checking spacing or owners lost all 36 correct fits there. The multi-view depth control caught only 2/78 wrong fits across the surveys. Adding history to the scene check changed no Annex decisions.</p>
+<p><strong>Sparse views need another test.</strong> On three maze drives, the immediate graph caught only 5/41 bad fits. Looking back increased that to 31/41. Three possible wrong confirmations came from the same 9.7 m mistake. The depth control caught 35/41, including that cluster. Together they caught 41/41 without losing any of 270 correct fits. The depth rule was designed after seeing these failures.</p>
+<p><strong>Two further drives, unchanged rules.</strong> The combined check stopped 25/25 wrong fits and retained 225/225 correct. The scene check missed five; depth missed one. Only the second drive contained wrong combinations that could actually confirm. These are additional recordings of the same maze, not new buildings. We have not measured real-time confirmation delay or extra radio traffic.</p>
+<p><strong>Why not wait whenever the view is sparse?</strong> We tried withholding a fit with fewer than three testable parts unless two corresponding landmarks were visible together. The edge required DINO cosine ≥ 0.80, centre error ≤ 20 cm per endpoint, separation ≥ 50 cm and length difference ≤ 18 cm. This looked perfect at confirmation level on the development drives. On the last drive it lost one valid query and 46 good combinations. Prefer observed contradictions over absence of evidence.</p>
+<h3>Earlier controls and open questions</h3>
 <p><strong>Annex · remove the shared room.</strong> Search only eight other rooms with the same shelving and different contents. Whole images, reranking, full graph and split search produced <strong>17, 18, 16 and 19 wrong fits out of 24 checks</strong> each. With eight differently furnished rooms at the same library size, all four produced zero. A wrong fit passed the geometric tests despite being in a different room.</p>
-<p>Replaying each room pair separately through the coordinator, each method could activate two wrong alignments in the shelving-only test. These are possible failures, not simultaneous live merges. Across all positive and negative checks the unchanged colour veto blocked <strong>0/40 wrong and 0/86 correct fits</strong>. A small change of viewpoint can still show the same repeating shelf. Next test: require corroboration from evidence beyond that shelf, for example the doorway relative to another landmark. Measure true matches lost by waiting.</p>
+<p>Before the scene check, each method could activate two wrong alignments in the shelving-only test. Across all positive and negative checks the earlier colour veto blocked <strong>0/40 wrong and 0/86 correct fits</strong>. A small change of viewpoint can still show the same repeating shelf.</p>
 <p><strong>A second view can repeat the same mistake.</strong> In two maze drives, we isolated every pair of successful fits checked by the same requester and tested them from a cold start. Of 122 pairs where both poses were wrong, 21 would have confirmed, including nine reusing one remote image. No mixed pair confirmed (0/1,469). These are possible failures, not their frequency during exchange. In a separate synthetic test, shifting only the reference room by 18 m leaves identical camera inputs. All policies confirmed incorrectly. A benchmark without negative rooms would miss this failure.</p>
 <p><strong>Measured.</strong> The discriminating second check used 344 checks instead of 406 for the hybrid and covered 61 instead of 62 eligible queries. No wrong confirmed loops in either arm. In the clean twin hold the only explanation was wrong, so there were no two rivals to distinguish. The colour veto removed false provisional displays (2/7 updates to 0/7) and rejected 2/32 wrong and 0/189 correct maze measurements. It is not a general alias detector. Recovery from an injected error remains untested.</p>
 <p>Compare highest score, a spatially diverse candidate, and the view most likely to distinguish rival transforms. Hold the candidate pool, verifier, number of hypotheses and confirmation rules fixed. Then test reversible confirmation as its own change. Otherwise we cannot tell whether the gain came from selection or from being more cautious.</p>
@@ -284,11 +313,15 @@
 <h2>What would change our minds?</h2>
 <div class="split">
 <div>
-<p class="lead">Next decision: what makes a second view independent?</p>
-<p>Keep the live scheduler unchanged. Compare another look at the same shelf with a view that includes its surroundings. Include disjoint routes and changed objects. Separately test archive-side search under churn and symmetric traffic, where copying a reusable index might win.</p>
-<a class="btn primary" href="#e4">Review the scale tests</a>
+<p class="lead">Next decision: how much context must cross the radio?</p>
+<p>Keep the live scheduler unchanged. First test on a new building and log which good alignments would be delayed. Compare checking one pair, fetching nearby views on demand and exchanging compact depth summaries. Charge every byte and count missed deadlines.</p>
+<a class="btn primary" href="#e2">Review the room tests</a>
 </div>
 <div class="timeline">
+<article><small>15 Dec 2026 · <strong>v1.4</strong> · E2 / H2 · Scene consistency</small>
+<h3>Challenge the fit before confirming the room</h3>
+<p>After RGB-D, check separated parts for contradictions and earlier views for free space. In two Annex surveys, the scene test alone stopped 48 possible false confirmations. In five maze recordings the combination stopped 48 wrong two-fit combinations and kept all 5,938 correct ones. Three drives informed the rules. A sparse-view waiting policy lost a correct match on further testing.</p>
+<p>Repeated images, correlated checks, no live change. The graph cannot distinguish perfectly identical rooms. <a href="#e2">Results and controls</a> · <code>simulation/gazebo/baselines/object-guided-context-20261215/</code>.</p></article>
 <article><small>15 Dec 2026 · <strong>v1.3</strong> · E2–E4 · Gazebo Annex</small>
 <h3>A good shortlist can still confirm the wrong room</h3>
 <p>At 72 peer views, reranking images by layout reduced wrong fits from 6 to 1 in 24 checks. With no shared room, every method could confirm a lookalike. Searching on the archive rover cut cold-start delays without changing ranks, in a one-way link replay.</p>

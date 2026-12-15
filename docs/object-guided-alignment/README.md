@@ -2,7 +2,7 @@
 
 [Private research plan](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site) · [Self-contained handout](dist/index.html)
 
-The offline edition is v1.3; the private hosted copy has not been refreshed.
+The offline edition is v1.4; the private hosted copy has not been refreshed.
 Send **only** `dist/index.html` to peers who
 do not have access. Double-click the file in a modern browser. It needs no
 server, fonts, telemetry, external assets or packages. Following a reference
@@ -17,7 +17,8 @@ themselves.
 
 This branch starts at `c574c0b`. The first [paired development replays](../../simulation/gazebo/baselines/object-guided-alignment-20261215/README.md),
 [second-view and search-size tests](../../simulation/gazebo/baselines/object-guided-witness-20261215/README.md)
-and [17-room Annex tests](../../simulation/gazebo/baselines/object-guided-annex-20261215/README.md)
+[17-room Annex tests](../../simulation/gazebo/baselines/object-guided-annex-20261215/README.md)
+and [room-context checks](../../simulation/gazebo/baselines/object-guided-context-20261215/README.md)
 use the 15 Dec 2026 working tree, including local changes. Keep the actual baseline,
 inputs, configuration and scorer frozen per experiment. Historical numbers are traceable to reports
 named under Motivation; the interactive object IDs and scores are invented.

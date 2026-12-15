@@ -1,0 +1,148 @@
+{
+  "name": "20261129-135930-25713",
+  "scope": "Nov 29 isolated two-check opportunities after inspecting pair-level results.\n\nThis is a new endpoint on a previously examined drive, not a held-out scene\nor observed failure rate. A promotion survives if both original checks pass\nthe causal guard at their own query times. No witness is re-ranked or retried.\n",
+  "hashes": {
+    "alignment_pairs.py": "b8e57c20caf68de0ebbbcbfab150839b59aa49dd9a6274adaffc5e9973c96e90",
+    "benchmark_alignment.py": "0dfd0944ab97d420dba35749b230de11728ba4082b964422ac722e79c9768e41",
+    "benchmark_alignment_peer.py": "4a756783ab353b44f5e499027c2b9e0ee0ded1df41bc95301d8e3042d2684946",
+    "benchmark_alignment_aliases.py": "4694d40bbc5f54b06f3a479e5826dad2486b56f5750b4718f0a57061f781ebad",
+    "maze_context.py": "ffc0ccbd584b33ef0409d52fcc26dc794a192dca07054246dbe3e4fc9cb35ecf",
+    "collab_geometry.py": "6d844fac75b5d53c405a0b652c8e7a79b72264a1fda29806ad1fa36bd0bdf339",
+    "collab_backend.py": "77377c62a4e1becd45f8de7c207bf76938427294fd4ec343f398411ba054e37b",
+    "collab_alignment_policy.py": "306ea0f1fa0bb186fd89c435267590a9045a9b37368d5dd7668f27834be57982",
+    "collab_witness_search.py": "018362332b0443e07cb2b39e120b9d707b62f4f3d8e65f011732d040cf86a5cb",
+    "20261129-135930-25713.json": "07d25c3f56376df863717bb44e47dd300310a34d53009b20daf9471ea35aa671",
+    "maze_context_history.py": "7244ca91c6e5e6268f5566a578a6b585914a09b051608e5d8cb1045232b93a3c",
+    "annex_score.py": "ffafb87fbfd70e980f14cdfec8af0149473b312d35d8392258f69e44813ec954",
+    "export_retained_maze.py": "d42eb34d610d817d6f9c50879bc7d3c7a8290861a5a5bf3f28a806b5eadcf748",
+    "collab_evaluation.py": "584033850fff8563265b1d69c1b2c5c5d8164b258c8bbc738b4c00136c8214a0",
+    "collab_scene_context.py": "bac8423c7a9e39390e95afee85b67a51dcb1cb8b85b357396e1388f0f57bf8bb",
+    "collab_context_history.py": "e01b899231103788423791aef51f09187c20280aa52d4b8fec25361cb106c61e",
+    "script": "21f4e94b90cd4f4f2e1b8c1a6b7b7536e88df4f98b2b896277a88227a9137cdb",
+    "majority": "5a08c4f34b27eb6ac04a71a99f259aa72d8376b565f3c1a14210dcee66aeff3a"
+  },
+  "ledger_sha": "e01e0ce0cb14de615f15a6d493e3736b14b14c721b3e07c8649b1cb3e1852d89",
+  "scoring": {
+    "max_translation_m": 0.1,
+    "max_rotation_deg": 5.0,
+    "ray_stride": 12,
+    "depth_tolerance_m": 0.15,
+    "min_directional_fraction": 0.25
+  },
+  "receipt": {
+    "grid": "c2e27b02acb103cb0b3265e3d30ad0e799005f95c8ac8897a108f1cb06c869e3",
+    "cutoff": "a23b7f23ce3d9662b2303ead5c1fc02c068b97e8318f69acdd36ca23b40fd8a8",
+    "truth": "144ad888346661ae1a222e48632f3feedcef6bf4a435acae6536123afbc2621c"
+  },
+  "actual_grid_sha": "c2e27b02acb103cb0b3265e3d30ad0e799005f95c8ac8897a108f1cb06c869e3",
+  "measurements_sha": "bceaf0b50cf006cd655e7c9b54f42f8100736cacafaef827f3ae31ae490ba046",
+  "cohort": {
+    "queries": 106,
+    "pairs": 2809,
+    "verified": 90,
+    "correct": 81,
+    "verifiable": 32
+  },
+  "isolated_cases": 2044,
+  "arms": {
+    "raw": {
+      "correct": 81,
+      "incorrect": 9,
+      "removed_correct": 0,
+      "blocked_false": 0,
+      "true_queries": 32,
+      "false_queries": 6,
+      "lost_true_queries": 0,
+      "promotions": {
+        "both_correct": 1027,
+        "both_wrong": 3,
+        "mixed": 0
+      }
+    },
+    "pair": {
+      "correct": 81,
+      "incorrect": 8,
+      "removed_correct": 0,
+      "blocked_false": 1,
+      "true_queries": 32,
+      "false_queries": 6,
+      "lost_true_queries": 0,
+      "promotions": {
+        "both_correct": 1027,
+        "both_wrong": 3,
+        "mixed": 0
+      }
+    },
+    "majority": {
+      "correct": 81,
+      "incorrect": 5,
+      "removed_correct": 0,
+      "blocked_false": 4,
+      "true_queries": 32,
+      "false_queries": 4,
+      "lost_true_queries": 0,
+      "promotions": {
+        "both_correct": 1027,
+        "both_wrong": 3,
+        "mixed": 0
+      }
+    }
+  },
+  "indexes": "zero-based receipt order; [local query, earlier remote]",
+  "aliases": [
+    {
+      "indexes": [
+        [
+          75,
+          10
+        ],
+        [
+          77,
+          12
+        ]
+      ],
+      "correct": [
+        false,
+        false
+      ],
+      "pair_kept": true,
+      "majority_kept": true
+    },
+    {
+      "indexes": [
+        [
+          75,
+          10
+        ],
+        [
+          77,
+          22
+        ]
+      ],
+      "correct": [
+        false,
+        false
+      ],
+      "pair_kept": true,
+      "majority_kept": true
+    },
+    {
+      "indexes": [
+        [
+          77,
+          12
+        ],
+        [
+          77,
+          22
+        ]
+      ],
+      "correct": [
+        false,
+        false
+      ],
+      "pair_kept": true,
+      "majority_kept": true
+    }
+  ]
+}

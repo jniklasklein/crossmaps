@@ -20,14 +20,14 @@
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow"><i></i> Research plan <span class="revision">v1.1</span></div>
+<div class="eyebrow"><i></i> Research plan <span class="revision">v1.2</span></div>
 <h1>Object-guided<br><em>map alignment</em></h1>
 <p>Can two robots use the objects they remember to find a shared place faster, with less data and fewer false matches?</p>
 <div class="actions">
 <a href="#question" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Read the plan</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#protocol">First paired experiments</a></small>
+<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#protocol">Second views and larger searches</a></small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
 <figcaption>Concept illustration · Two viewpoints, three shared landmarks</figcaption></figure>
@@ -96,7 +96,7 @@
 <details><summary>What actually crosses the radio link? <span>Peer protocol</span></summary>
 <div class="detail-body">
 <p>Two independent peer indices in a link simulator, not a radio deployment. Each sends one summary per retained view. The receiver builds the shortlist locally from delivered summaries. The full mapper still runs centrally.</p>
-<div class="exchange"><b>Rover A</b><div><span>Both ways · frame IDs and appearance summaries</span><span>Local shortlist · no extra message</span><span>A → B · request a selected frame</span><span>B → A · lossless RGB-D, intrinsics and local pose</span><span>A → B · fixed-size report charged</span></div><b>Rover B</b></div>
+<div class="exchange"><b>Rover A</b><div><span>Both ways · frame IDs and appearance summaries</span><span>Local shortlist · no extra message</span><span>A → B · request a selected frame</span><span>B → A · lossless RGB-D, intrinsics and local pose</span><span>A · fit the pose, then try another local view against B’s image</span><span>A → B · charge one report per check</span></div><b>Rover B</b></div>
 <p>In the selective version each peer has one outstanding image transfer. A new fetch requires a top-two candidate that ranks the requesting view first in reverse. Cached or pending evidence can be reused. Each peer must independently corroborate a match; the simulated return packet is not counted as confirmation. Two-way reconciliation, track revisions and real radio delays remain open.</p>
 </div></details>
 </div></section>
@@ -120,11 +120,11 @@
 <section id="protocol" data-chapter="Experiments" class="tint"><div class="wrap">
 <div class="eyebrow"><i></i> Experiment plan</div>
 <h2>First, locate the bottleneck</h2>
-<p class="lead">The original scheduler already reached 61 of 64 verifiable queries. A compact graph looks more useful when the radio limits which images arrive. These are development results from two drives through one maze.</p>
+<p class="lead">When the link is slow, a useful second view may already be on the robot. In three maze replays, rechecking a downloaded image against a different local view helped more than requesting another image. These are development results, not independent field trials.</p>
 <div class="claims">
 <article><b>H1 · Correct queries</b><h3>61 → 62 of 64</h3><p>Existing scheduler vs hybrid, two checks per capture. No earlier confirmation. Resetting track IDs every frame left graph top-two recall unchanged.</p></article>
-<article><b>H2 · Separate rooms</b><h3>12 false matches</h3><p>Every possible pair passed geometry. An existing surface-colour check blocked all twelve. Neither version confirmed a false loop in this stationary hold.</p></article>
-<article><b>H3 · Limited link</b><h3>9 → 17 of 64</h3><p>Global vs compact graph, same selective requests, 100 kb/s and 5 MB per drive. At 90 kb/s the graph still found 14 queries but neither drive confirmed.</p></article>
+<article><b>H2 · Separate rooms</b><h3>Copies still fool us</h3><p>A colour check blocked all 12 false fits in painted rooms. In a separate exact-copy stress test, even two views agreed on a pose 18 m away.</p></article>
+<article><b>H3 · Limited link</b><h3>2 → 9 of 15</h3><p>Both peers independently confirmed correctly with compact summaries: selective requests alone vs local rechecks. Three recordings at five rates each. No additional image deliveries in total.</p></article>
 </div>
 <div class="tests">
 <details id="e0"><summary><b>E0</b> Where do valid pairs get lost? <span>Measured · replay</span></summary>
@@ -150,6 +150,7 @@
 </div></details>
 <details id="e2"><summary><b>E2</b> Can a different view expose a false match? <span>H2 · partial</span></summary>
 <div class="detail-body">
+<p><strong>A second view can repeat the same mistake.</strong> In two maze drives, we isolated every pair of successful fits checked by the same requester and tested them from a cold start. Of 122 pairs where both poses were wrong, 21 would have confirmed, including nine reusing one remote image. No mixed pair confirmed (0/1,469). These are possible failures, not their frequency during exchange. In a separate synthetic test, shifting only the reference room by 18 m leaves identical camera inputs. All policies confirmed incorrectly. A benchmark without negative rooms would miss this failure.</p>
 <p><strong>Measured.</strong> The discriminating second check used 344 checks instead of 406 for the hybrid and covered 61 instead of 62 eligible queries. No wrong confirmed loops in either arm. In the clean twin hold the only explanation was wrong, so there were no two rivals to distinguish. The colour veto removed false provisional displays (2/7 updates to 0/7) and rejected 2/32 wrong and 0/189 correct maze measurements. It is not a general alias detector. Recovery from an injected error remains untested.</p>
 <p>Compare highest score, a spatially diverse candidate, and the view most likely to distinguish rival transforms. Hold the candidate pool, verifier, number of hypotheses and confirmation rules fixed. Then test reversible confirmation as its own change. Otherwise we cannot tell whether the gain came from selection or from being more cautious.</p>
 <p>Include repeated furniture, true twin-room negatives, changed paint and signs, moved objects, opposite approaches and routes that never overlap. Separately inject the same wrong initial constraint into each recovery arm and measure time to withdrawal and time to a correct replacement. Keep those interventions out of discovery scores.</p>
@@ -157,14 +158,23 @@
 </div></details>
 <details id="e3"><summary><b>E3</b> Do fewer requests actually save bytes? <span>H3 · simulated link</span></summary>
 <div class="detail-body">
+<p><strong>Try a second local view before buying another image.</strong> After a successful fit, try the same remote image against up to two nearby, visually changed local views. Spend only unused checks from their original quota. Estimate each transform afresh. Count the first confirmation per requesting rover only if every contributing measurement is within 10 cm and 5° of truth.</p>
+<p>Three maze recordings × 80, 90, 100, 110 and 120 kb/s, 5 MB per replay. With compact summaries, at least one peer confirmed correctly in <strong>11 → 15 of 15</strong> cases; both did in <strong>2 → 9</strong>. No incorrect first confirmations here. The cost was 644 → 668 completed checks and 2,205 extra bytes in total, with 120 image deliveries in both arms. With whole-image summaries, one or more peers improved from 6 to 10 cases. The benefit is not specific to objects.</p>
+<p>Predicting depth overlap used 724 checks for the same 24 correct peer confirmations out of 30 as nearby views. Asking for an extra frame sometimes displaced other useful transfers (22/30). It did help in a synthetic studio with moved racks: 8 → 10 of 10 peers. The studio uses colour and gradient patches, not learned features. These correlated replays measure timely local decisions, not consensus or final map accuracy.</p>
 <p><strong>Measured.</strong> At 100 kb/s and two checks, immediate bulk requests found zero correct queries before the deadline. The compact graph uses eight observations and short projected descriptors. Under selective fetching and a 5 MB cap it covered 11/33 and 6/31, versus 9/33 and 0/31 for whole-image retrieval. One peer corroborated correctly on each drive, not both. The result is sensitive to link timing.</p>
 <p>Each run ended ten seconds after its final recorded receipt. Bytes include retransmission and partial packets, but exclude physical radio overhead. This is a fixed-verifier simulation, not real-time deployment. The following comparisons and transfer tests are the full protocol, not all completed.</p>
 <p>Replay two independent peers over the same transport traces. Compare exchanged whole-image descriptors plus requested evidence, the object protocol, and, where feasible, a label-and-distance graph baseline inspired by SGM-SLAM. Name approximations explicitly. The existing central backend is a quality reference, not a free communication baseline.</p>
 <p>Start with unrestricted, 1 Mb/s and 100 kb/s links plus outages and reconnection. Sweep one, two and five geometric checks per new keyframe. Charge backfill, retries and corroboration. Give every arm the same byte ceiling, deadline, drop trace and CPU class. Include cold start, dictionary updates, calibration, headers, requests, responses, constraints and retransmissions in both directions. Report storage and latency separately.</p>
 <p><strong>Decision.</strong> Compare success at equal bytes and bytes at matched success and error. Count failed runs at the same deadline. A smaller descriptor alone is not a win. Test three or more peers and physical radios before claiming scalability or deployment.</p>
 </div></details>
-<details id="e4"><summary><b>E4</b> Does the result transfer? <span>All claims · planned</span></summary>
+<details id="e4"><summary><b>E4</b> Does a larger map help? <span>Search size · pilot</span></summary>
 <div class="detail-body">
+<p><strong>Size and repetition are different.</strong> More places create more competitors, but easy negatives may not change the first two matches. Keep the same correct pairs and increase the number of unrelated views. Separately test a growing number of near copies. The following search tests assume the summaries have arrived; they measure retrieval, not confirmation.</p>
+<div class="exchange"><b>Two ways in</b><div><span>8 strongest whole images</span><span>+ 8 distinct candidates nominated by local appearance</span><span>Compare object layout within these 16</span><span>Score whether the first two include a correct pair</span></div><b>Same limit</b></div>
+<p><strong>Recorded features.</strong> Two maze drives, 64 eligible queries, plus 354 distinct views from five recordings of another layout. Whole-image top-two hits stayed at 59. Full graph search fell from 61 to 59. Reranking 16 images and the split shortlist both reached 60/64 at the largest size. Splitting gained one top-five hit over reranking alone, not another top-two hit.</p>
+<p><strong>Lookalike rooms.</strong> In a rendered studio with 16 queries and 1,040 peer views, the correct view for one query ranked 66th by whole-image appearance. The split shortlist recovered it. First choices: 13/16 whole image, 14/16 image shortlist, 16/16 split and 16/16 full graph. Median search: 0.21, 3.98, 6.47 and 112 ms respectively. The split approach needed 3.91 MB of summaries vs 0.85 MB for image search. It is not a radio saving.</p>
+<p><strong>Follow-up with frozen methods.</strong> We designed the split after inspecting misses, then changed both routes, moved racks and rendered 64 new distractor rooms. Fourteen of 16 queries had a correct counterpart. With 16 peer views, image search led 13 to 12 at two checks. With 1,040, the split led 12 to 7, and wrong-room first choices fell from eight to one. Reranking only the top 16 images found eight at two checks. These are candidate rankings, not accepted alignments.</p>
+<p>This synthetic studio uses colour and gradient patches, not tracked objects or learned embeddings. The next test must vary true overlap, visual repetition and library size independently, with real descriptors and matched summary budgets. No general large-scene advantage established.</p>
 <p>Develop on existing full-maze recordings, including asynchronous revisits. The historical twin rooms are known failures and therefore development data. Lock the protocol, then collect fresh drives in unseen layouts with changed clutter and overlap. Include ordinary layouts and negative controls. Finally repeat on physical rovers with an independently measured reference where available.</p>
 <p>Choose the number of independent drives from development variance and a minimum useful effect before collecting test results. Report paired per-drive differences, per-layout results and uncertainty intervals clustered by layout when there are enough independent layouts. More frames from one drive do not create more environments. Mark underpowered comparisons inconclusive.</p>
 </div></details>
@@ -201,11 +211,15 @@
 <h2>What would change our minds?</h2>
 <div class="split">
 <div>
-<p class="lead">Next decision: can we spend the next transmission on evidence that confirms or disproves a match?</p>
-<p>Keep the current central scheduler and rendezvous refinement. Compare compact layouts with equally small image descriptors and no track memory. Require reliable confirmation across link rates and unseen layouts, not just more top-two hits.</p>
-<a class="btn primary" href="#e3">Review the radio experiment</a>
+<p class="lead">Next decision: when is object context worth its cost?</p>
+<p>Keep the current central scheduler and rendezvous refinement. Carry local image reuse into the next link trial. Test independent object nominations against image-only shortlists in unseen, repetitive layouts. Include disjoint rooms and require safe confirmation, not just a better rank.</p>
+<a class="btn primary" href="#e4">Review the scale tests</a>
 </div>
 <div class="timeline">
+<article><small>15 Dec 2026 · <strong>v1.2</strong> · E2–E4 · Development tests</small>
+<h3>Reuse evidence first. Test repetition separately.</h3>
+<p>H3: adding a second local view turned four misses into correct first confirmations in 15 paired maze and link settings. Both peers confirmed in nine, up from two. H2: identical rooms still defeat corroboration. E4: independent object nominations helped on synthetic lookalikes, but did not beat the image shortlist at two checks with 354 extra recorded views.</p>
+<p>Three recordings, not 15 independent drives. Working tree, settings and receipts: <code>simulation/gazebo/baselines/object-guided-witness-20261215/</code>. No deployment change.</p></article>
 <article><small>15 Dec 2026 · <strong>v1.1</strong> · E0–E3 · Development replay</small>
 <h3>Good shortlists, uneven confirmation</h3>
 <p>Nov 30 maze cutoffs 55392 and 53854; Nov 24 disjoint hold 10174. Two checks and one fixed RGB-D method. H1: hybrid gained one scheduled query across 64 opportunities, not time. H2: no rival in the negative hold. H3: compact selective requests gained eight timely queries over global at 100 kb/s and 5 MB; confirmation failed at 90 kb/s. One layout cannot establish transfer.</p>

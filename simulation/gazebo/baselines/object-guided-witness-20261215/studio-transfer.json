@@ -1,0 +1,385 @@
+{
+  "code": {
+    "benchmark_studio_cascade.py": "a385a29a29fb2dca23e8e21a79c9f7d0ec0f8febc8a11a4762478da6b54c1b3c",
+    "benchmark_studio_growth.py": "512eafadbb1e029312f2c339a0184d2cc053d2d51e37a443594088146942c760",
+    "alignment_studio.py": "85e1cba3301955017af3ed8a34f7f0b58b525eb9ebe7d8aa838c7f3acde00e0e",
+    "benchmark_studio_transfer.py": "8e087bd31130ba89477e85cc0d69137c0f96a07b369b65b9a542b16b507ef8b8",
+    "benchmark_alignment.py": "0dfd0944ab97d420dba35749b230de11728ba4082b964422ac722e79c9768e41",
+    "alignment_pairs.py": "b8e57c20caf68de0ebbbcbfab150839b59aa49dd9a6274adaffc5e9973c96e90",
+    "collab_shortlist.py": "c8cf2ef33124b80f03c72ffb58683843df74e841299aa3bea8a02661c87bbdc4",
+    "collab_dual_shortlist.py": "9573b53d0d1f728dbbeeb3c8fe2ef0666e1dac23cb7d7d44df0e0f224091cc19",
+    "collab_object_retrieval.py": "9599f4f703c120525f938a9851923dacfb352e203ebca36b0889134bf09dd001",
+    "collab_retrieval_exchange.py": "5de4d8337b4b6ca27e07ed132b8f72a8fa759508720e1265821bc277e93f4e22",
+    "collab_geometry.py": "6d844fac75b5d53c405a0b652c8e7a79b72264a1fda29806ad1fa36bd0bdf339",
+    "collab_visual_matches.py": "2f182e9c7a7d6dc18c0a9f84880b247b5fc25b2533f3aecc6634fbde0f109b7b",
+    "collab_pnp.py": "b0984a1d0a7d43708c30245fc624cb21d6c194feab975b653b6e6e8ae6995f01",
+    "collab_evaluation.py": "584033850fff8563265b1d69c1b2c5c5d8164b258c8bbc738b4c00136c8214a0",
+    "denim_fabric_03_diff_1k.jpg": "4a1d34077a5c999f590a31a056be5f70edac19f254b6d970e41942b335788575",
+    "oak_wood_planks_diff_1k.jpg": "f715ed3e4346e94f971ef8dd61221ff6cc774886c20f65381e01e1dc0bb0a634",
+    "white_plaster_02_diff_1k.jpg": "a1ebbe091bd1ae93d2abd5de8d69f9003a8d0ee6532bcf9a87c2492c97051f23",
+    "wood_floor_diff_1k.jpg": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789"
+  },
+  "seed": 20261216,
+  "distractor_seed": 20261215,
+  "rooms": [
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127
+  ],
+  "config": {
+    "min_inliers": 12,
+    "min_overlap": 0.25,
+    "max_rmse": 0.065,
+    "matcher_mode": "auto"
+  },
+  "scoring": {
+    "max_translation_m": 0.1,
+    "max_rotation_deg": 5.0,
+    "ray_stride": 12,
+    "depth_tolerance_m": 0.15,
+    "min_directional_fraction": 0.25
+  },
+  "opencv": "4.11.0",
+  "numpy": "1.26.4",
+  "scope": "Frozen studio reranking follow-up: moved racks, fresh cameras and negatives.\n\nOne correlated in-family stress, not a new environment or an independent\npopulation. Use the same pixel proxies and rank-only accounting as the\ncascade experiment. Neither the movement nor the camera perturbation is\nknown to the receiving indexes. All 256 true-room pairs are judged after\nretrieval. Other rooms are physically disjoint negatives by construction.\n",
+  "limit": 16,
+  "captured_sha256": "18926f94e52f174838145cd3f8cf552412bc503ee6170c56cab3fb8bfbaf09b9",
+  "queries": 16,
+  "eligible": 14,
+  "correct_pairs": 62,
+  "results": [
+    {
+      "extra_rooms": 0,
+      "peer_views": 16,
+      "encoded_sha256": {
+        "global": "68895477b2cac832dec8a37926deb62f82d3e38673c3613f74ed08e4d58a3b78",
+        "graph": "1567c884cae8a43caa73d48398061b5730f3944deaabb9b1d4daed2a33ecd4c9"
+      },
+      "arms": {
+        "global": {
+          "summary_bytes": 13024,
+          "first_search_ms": 0.025,
+          "search_ms_p50_p95": [
+            0.011,
+            0.018
+          ],
+          "best_correct_rank": {
+            "6ec37bc73e3dc1f9abcd": 1,
+            "1b69070e6b51104771db": 8,
+            "2dad41710e98235cac09": 2,
+            "df5ea2c37e6ed13b6168": 2,
+            "4abb1be5d8ef20ad5cc4": 1,
+            "11811fccce9783724368": 1,
+            "c0db0631dc5a7312d4c6": 1,
+            "2f2a083e3921c91e08be": 1,
+            "9f88f04014d1cead171c": 1,
+            "188c3d40fde8dcb85463": 1,
+            "f8da4c0a960c859f9d42": 1,
+            "3d2619c38598c6edc219": 1,
+            "846cf677d9cd3b3324a3": 1,
+            "3e1bbfd119b96b4245a5": 1
+          },
+          "hits": {
+            "1": 11,
+            "2": 13,
+            "5": 13
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "cascade": {
+          "summary_bytes": 60129,
+          "first_search_ms": 3.813,
+          "search_ms_p50_p95": [
+            3.609,
+            4.276
+          ],
+          "best_correct_rank": {
+            "6ec37bc73e3dc1f9abcd": 1,
+            "1b69070e6b51104771db": 2,
+            "2dad41710e98235cac09": 3,
+            "df5ea2c37e6ed13b6168": 1,
+            "4abb1be5d8ef20ad5cc4": 1,
+            "11811fccce9783724368": 1,
+            "c0db0631dc5a7312d4c6": 1,
+            "2f2a083e3921c91e08be": 1,
+            "9f88f04014d1cead171c": 1,
+            "188c3d40fde8dcb85463": 1,
+            "f8da4c0a960c859f9d42": 1,
+            "3d2619c38598c6edc219": 1,
+            "846cf677d9cd3b3324a3": 2,
+            "3e1bbfd119b96b4245a5": 5
+          },
+          "hits": {
+            "1": 10,
+            "2": 12,
+            "5": 14
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "graph": {
+          "summary_bytes": 47105,
+          "first_search_ms": 1.699,
+          "search_ms_p50_p95": [
+            1.684,
+            1.984
+          ],
+          "best_correct_rank": {
+            "6ec37bc73e3dc1f9abcd": 1,
+            "1b69070e6b51104771db": 2,
+            "2dad41710e98235cac09": 3,
+            "df5ea2c37e6ed13b6168": 1,
+            "4abb1be5d8ef20ad5cc4": 1,
+            "11811fccce9783724368": 1,
+            "c0db0631dc5a7312d4c6": 1,
+            "2f2a083e3921c91e08be": 1,
+            "9f88f04014d1cead171c": 1,
+            "188c3d40fde8dcb85463": 1,
+            "f8da4c0a960c859f9d42": 1,
+            "3d2619c38598c6edc219": 1,
+            "846cf677d9cd3b3324a3": 2,
+            "3e1bbfd119b96b4245a5": 5
+          },
+          "hits": {
+            "1": 10,
+            "2": 12,
+            "5": 14
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "dual": {
+          "summary_bytes": 60129,
+          "first_search_ms": 3.906,
+          "search_ms_p50_p95": [
+            3.898,
+            5.897
+          ],
+          "best_correct_rank": {
+            "6ec37bc73e3dc1f9abcd": 1,
+            "1b69070e6b51104771db": 2,
+            "2dad41710e98235cac09": 3,
+            "df5ea2c37e6ed13b6168": 1,
+            "4abb1be5d8ef20ad5cc4": 1,
+            "11811fccce9783724368": 1,
+            "c0db0631dc5a7312d4c6": 1,
+            "2f2a083e3921c91e08be": 1,
+            "9f88f04014d1cead171c": 1,
+            "188c3d40fde8dcb85463": 1,
+            "f8da4c0a960c859f9d42": 1,
+            "3d2619c38598c6edc219": 1,
+            "846cf677d9cd3b3324a3": 2,
+            "3e1bbfd119b96b4245a5": 5
+          },
+          "hits": {
+            "1": 10,
+            "2": 12,
+            "5": 14
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        }
+      },
+      "shortlist_hits": 14,
+      "dual_shortlist_hits": 14
+    },
+    {
+      "extra_rooms": 64,
+      "peer_views": 1040,
+      "encoded_sha256": {
+        "global": "a1a13ff28404563ddb2b8ca88904e9dfed27f0543e2de35936eabf6e5d8657ee",
+        "graph": "295aa07d3e8507c3ddeac7247da13881df66b4af28771d2003f08fbcb3d28173"
+      },
+      "arms": {
+        "global": {
+          "summary_bytes": 846560,
+          "first_search_ms": 0.989,
+          "search_ms_p50_p95": [
+            0.203,
+            0.637
+          ],
+          "best_correct_rank": {
+            "6ec37bc73e3dc1f9abcd": 16,
+            "1b69070e6b51104771db": 399,
+            "2dad41710e98235cac09": 16,
+            "df5ea2c37e6ed13b6168": 29,
+            "4abb1be5d8ef20ad5cc4": 1,
+            "11811fccce9783724368": 1,
+            "c0db0631dc5a7312d4c6": 1,
+            "2f2a083e3921c91e08be": 37,
+            "9f88f04014d1cead171c": 2,
+            "188c3d40fde8dcb85463": 13,
+            "f8da4c0a960c859f9d42": 1,
+            "3d2619c38598c6edc219": 1,
+            "846cf677d9cd3b3324a3": 1,
+            "3e1bbfd119b96b4245a5": 32
+          },
+          "hits": {
+            "1": 6,
+            "2": 7,
+            "5": 7
+          },
+          "wrong_room_top1": 8,
+          "lookalike_top1": 6
+        },
+        "cascade": {
+          "summary_bytes": 3907706,
+          "first_search_ms": 3.983,
+          "search_ms_p50_p95": [
+            3.986,
+            11.534
+          ],
+          "best_correct_rank": {
+            "6ec37bc73e3dc1f9abcd": 1,
+            "1b69070e6b51104771db": null,
+            "2dad41710e98235cac09": 3,
+            "df5ea2c37e6ed13b6168": null,
+            "4abb1be5d8ef20ad5cc4": 1,
+            "11811fccce9783724368": 1,
+            "c0db0631dc5a7312d4c6": 1,
+            "2f2a083e3921c91e08be": null,
+            "9f88f04014d1cead171c": 1,
+            "188c3d40fde8dcb85463": 12,
+            "f8da4c0a960c859f9d42": 1,
+            "3d2619c38598c6edc219": 1,
+            "846cf677d9cd3b3324a3": 1,
+            "3e1bbfd119b96b4245a5": null
+          },
+          "hits": {
+            "1": 8,
+            "2": 8,
+            "5": 9
+          },
+          "wrong_room_top1": 6,
+          "lookalike_top1": 4
+        },
+        "graph": {
+          "summary_bytes": 3061146,
+          "first_search_ms": 124.515,
+          "search_ms_p50_p95": [
+            113.655,
+            128.94
+          ],
+          "best_correct_rank": {
+            "6ec37bc73e3dc1f9abcd": 2,
+            "1b69070e6b51104771db": 2,
+            "2dad41710e98235cac09": 6,
+            "df5ea2c37e6ed13b6168": 1,
+            "4abb1be5d8ef20ad5cc4": 1,
+            "11811fccce9783724368": 1,
+            "c0db0631dc5a7312d4c6": 1,
+            "2f2a083e3921c91e08be": 1,
+            "9f88f04014d1cead171c": 1,
+            "188c3d40fde8dcb85463": 1,
+            "f8da4c0a960c859f9d42": 1,
+            "3d2619c38598c6edc219": 1,
+            "846cf677d9cd3b3324a3": 4,
+            "3e1bbfd119b96b4245a5": 11
+          },
+          "hits": {
+            "1": 9,
+            "2": 11,
+            "5": 12
+          },
+          "wrong_room_top1": 2,
+          "lookalike_top1": 0
+        },
+        "dual": {
+          "summary_bytes": 3907706,
+          "first_search_ms": 7.64,
+          "search_ms_p50_p95": [
+            6.492,
+            7.609
+          ],
+          "best_correct_rank": {
+            "6ec37bc73e3dc1f9abcd": 1,
+            "1b69070e6b51104771db": 2,
+            "2dad41710e98235cac09": 6,
+            "df5ea2c37e6ed13b6168": 1,
+            "4abb1be5d8ef20ad5cc4": 1,
+            "11811fccce9783724368": 1,
+            "c0db0631dc5a7312d4c6": 1,
+            "2f2a083e3921c91e08be": 1,
+            "9f88f04014d1cead171c": 1,
+            "188c3d40fde8dcb85463": 1,
+            "f8da4c0a960c859f9d42": 1,
+            "3d2619c38598c6edc219": 1,
+            "846cf677d9cd3b3324a3": 2,
+            "3e1bbfd119b96b4245a5": 5
+          },
+          "hits": {
+            "1": 10,
+            "2": 12,
+            "5": 13
+          },
+          "wrong_room_top1": 1,
+          "lookalike_top1": 1
+        }
+      },
+      "shortlist_hits": 10,
+      "dual_shortlist_hits": 14
+    }
+  ]
+}

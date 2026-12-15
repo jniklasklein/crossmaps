@@ -1,0 +1,2728 @@
+[
+  {
+    "name": "studio",
+    "code": {
+      "collab_second_view.py": "c5aa3298559b2d77f727e31e2a5266f490eaacfde13b1f92153fc773fe3369e9",
+      "collab_witness_search.py": "018362332b0443e07cb2b39e120b9d707b62f4f3d8e65f011732d040cf86a5cb",
+      "collab_backend.py": "77377c62a4e1becd45f8de7c207bf76938427294fd4ec343f398411ba054e37b",
+      "collab_object_retrieval.py": "9599f4f703c120525f938a9851923dacfb352e203ebca36b0889134bf09dd001",
+      "collab_retrieval_exchange.py": "5de4d8337b4b6ca27e07ed132b8f72a8fa759508720e1265821bc277e93f4e22",
+      "collab_geometry.py": "6d844fac75b5d53c405a0b652c8e7a79b72264a1fda29806ad1fa36bd0bdf339",
+      "alignment_pairs.py": "b8e57c20caf68de0ebbbcbfab150839b59aa49dd9a6274adaffc5e9973c96e90",
+      "benchmark_alignment.py": "0dfd0944ab97d420dba35749b230de11728ba4082b964422ac722e79c9768e41",
+      "benchmark_alignment_second_view.py": "292c7ebf9746de13270f421cd2e0a14d0ae6155ece38ae79f2d780945758a30e",
+      "alignment_studio.py": "85e1cba3301955017af3ed8a34f7f0b58b525eb9ebe7d8aa838c7f3acde00e0e"
+    },
+    "receipt": {
+      "inputs": "57f84b169e295007c8adf4b2b86393c6c9ccfaa8023dbda94414ad3bb4661626",
+      "features": "pixel-hsv-grad-v1"
+    },
+    "cohort": {
+      "queries": 32,
+      "no_peer": 1,
+      "low_overlap_no_hit": 11,
+      "overlap_without_hit": 0,
+      "verifiable": 20,
+      "verifiable_below_proxy": 2,
+      "pairs": 256,
+      "overlap_pairs": 117,
+      "verified": 127,
+      "correct": 122
+    },
+    "verification": {
+      "shadow_mode": false,
+      "verifications_per_keyframe": 2,
+      "min_visual_inliers": 12,
+      "min_overlap": 0.25,
+      "max_registration_rmse": 0.065
+    },
+    "deadline_s": 317.0,
+    "byte_cap": 5000000,
+    "budget": 2,
+    "results": [
+      {
+        "bps": 80000,
+        "mode": "compact",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 220.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 1
+          },
+          "rover_b": {
+            "at_s": 197.615,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2565067,
+        "evidence_bytes": 2524002,
+        "fetched": 8,
+        "scheduled": 29,
+        "checks": 28,
+        "verified": 20,
+        "correct": 19,
+        "forward_hits": 15,
+        "reverse_checks": 0,
+        "any_order_hits": 15,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 80000,
+        "mode": "compact",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 220.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 1
+          },
+          "rover_b": {
+            "at_s": 187.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2565757,
+        "evidence_bytes": 2524002,
+        "fetched": 8,
+        "scheduled": 32,
+        "checks": 31,
+        "verified": 21,
+        "correct": 20,
+        "forward_hits": 15,
+        "reverse_checks": 1,
+        "any_order_hits": 15,
+        "reuse": 3,
+        "requests": 0
+      },
+      {
+        "bps": 80000,
+        "mode": "compact",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 187.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2567367,
+        "evidence_bytes": 2524002,
+        "fetched": 8,
+        "scheduled": 39,
+        "checks": 38,
+        "verified": 23,
+        "correct": 22,
+        "forward_hits": 15,
+        "reverse_checks": 3,
+        "any_order_hits": 15,
+        "reuse": 10,
+        "requests": 0
+      },
+      {
+        "bps": 80000,
+        "mode": "compact",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 167.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2563629,
+        "evidence_bytes": 2520494,
+        "fetched": 8,
+        "scheduled": 40,
+        "checks": 39,
+        "verified": 21,
+        "correct": 20,
+        "forward_hits": 12,
+        "reverse_checks": 4,
+        "any_order_hits": 12,
+        "reuse": 12,
+        "requests": 2
+      },
+      {
+        "bps": 80000,
+        "mode": "global",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 188.974,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 218.075,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2425099,
+        "evidence_bytes": 2391315,
+        "fetched": 8,
+        "scheduled": 24,
+        "checks": 22,
+        "verified": 16,
+        "correct": 15,
+        "forward_hits": 15,
+        "reverse_checks": 0,
+        "any_order_hits": 15,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 80000,
+        "mode": "global",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 188.974,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 218.121,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2425329,
+        "evidence_bytes": 2390855,
+        "fetched": 8,
+        "scheduled": 27,
+        "checks": 25,
+        "verified": 16,
+        "correct": 15,
+        "forward_hits": 15,
+        "reverse_checks": 1,
+        "any_order_hits": 15,
+        "reuse": 3,
+        "requests": 0
+      },
+      {
+        "bps": 80000,
+        "mode": "global",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 188.997,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 218.098,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2426249,
+        "evidence_bytes": 2391085,
+        "fetched": 8,
+        "scheduled": 30,
+        "checks": 28,
+        "verified": 16,
+        "correct": 15,
+        "forward_hits": 15,
+        "reverse_checks": 3,
+        "any_order_hits": 15,
+        "reuse": 6,
+        "requests": 0
+      },
+      {
+        "bps": 80000,
+        "mode": "global",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 195.874,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2391985,
+        "evidence_bytes": 2355454,
+        "fetched": 8,
+        "scheduled": 30,
+        "checks": 29,
+        "verified": 15,
+        "correct": 14,
+        "forward_hits": 12,
+        "reverse_checks": 3,
+        "any_order_hits": 12,
+        "reuse": 8,
+        "requests": 1
+      },
+      {
+        "bps": 90000,
+        "mode": "compact",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 220.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 187.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2861593,
+        "evidence_bytes": 2817004,
+        "fetched": 10,
+        "scheduled": 31,
+        "checks": 31,
+        "verified": 22,
+        "correct": 21,
+        "forward_hits": 16,
+        "reverse_checks": 0,
+        "any_order_hits": 16,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 90000,
+        "mode": "compact",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 167.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2862743,
+        "evidence_bytes": 2817004,
+        "fetched": 10,
+        "scheduled": 36,
+        "checks": 36,
+        "verified": 24,
+        "correct": 23,
+        "forward_hits": 16,
+        "reverse_checks": 1,
+        "any_order_hits": 16,
+        "reuse": 5,
+        "requests": 0
+      },
+      {
+        "bps": 90000,
+        "mode": "compact",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 167.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2864123,
+        "evidence_bytes": 2817004,
+        "fetched": 10,
+        "scheduled": 42,
+        "checks": 42,
+        "verified": 24,
+        "correct": 23,
+        "forward_hits": 16,
+        "reverse_checks": 4,
+        "any_order_hits": 16,
+        "reuse": 11,
+        "requests": 0
+      },
+      {
+        "bps": 90000,
+        "mode": "compact",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 203.345,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2867079,
+        "evidence_bytes": 2820190,
+        "fetched": 10,
+        "scheduled": 41,
+        "checks": 41,
+        "verified": 26,
+        "correct": 25,
+        "forward_hits": 15,
+        "reverse_checks": 3,
+        "any_order_hits": 15,
+        "reuse": 9,
+        "requests": 1
+      },
+      {
+        "bps": 90000,
+        "mode": "global",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.775,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 211.562,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2701458,
+        "evidence_bytes": 2665754,
+        "fetched": 9,
+        "scheduled": 26,
+        "checks": 25,
+        "verified": 17,
+        "correct": 16,
+        "forward_hits": 13,
+        "reverse_checks": 0,
+        "any_order_hits": 13,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 90000,
+        "mode": "global",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.775,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 211.603,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2702148,
+        "evidence_bytes": 2665754,
+        "fetched": 9,
+        "scheduled": 29,
+        "checks": 28,
+        "verified": 17,
+        "correct": 16,
+        "forward_hits": 13,
+        "reverse_checks": 1,
+        "any_order_hits": 13,
+        "reuse": 3,
+        "requests": 0
+      },
+      {
+        "bps": 90000,
+        "mode": "global",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.775,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 211.562,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2702838,
+        "evidence_bytes": 2665754,
+        "fetched": 9,
+        "scheduled": 32,
+        "checks": 31,
+        "verified": 17,
+        "correct": 16,
+        "forward_hits": 13,
+        "reverse_checks": 3,
+        "any_order_hits": 13,
+        "reuse": 6,
+        "requests": 0
+      },
+      {
+        "bps": 90000,
+        "mode": "global",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.775,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 211.562,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2702658,
+        "evidence_bytes": 2666264,
+        "fetched": 9,
+        "scheduled": 29,
+        "checks": 28,
+        "verified": 15,
+        "correct": 14,
+        "forward_hits": 13,
+        "reverse_checks": 3,
+        "any_order_hits": 13,
+        "reuse": 7,
+        "requests": 1
+      },
+      {
+        "bps": 100000,
+        "mode": "compact",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 214.932,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 191.72,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2985453,
+        "evidence_bytes": 2940541,
+        "fetched": 10,
+        "scheduled": 33,
+        "checks": 32,
+        "verified": 22,
+        "correct": 21,
+        "forward_hits": 16,
+        "reverse_checks": 0,
+        "any_order_hits": 16,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 100000,
+        "mode": "compact",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 187.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2986373,
+        "evidence_bytes": 2940541,
+        "fetched": 10,
+        "scheduled": 37,
+        "checks": 36,
+        "verified": 24,
+        "correct": 23,
+        "forward_hits": 16,
+        "reverse_checks": 1,
+        "any_order_hits": 16,
+        "reuse": 4,
+        "requests": 0
+      },
+      {
+        "bps": 100000,
+        "mode": "compact",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 187.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2987523,
+        "evidence_bytes": 2940541,
+        "fetched": 10,
+        "scheduled": 42,
+        "checks": 41,
+        "verified": 24,
+        "correct": 23,
+        "forward_hits": 16,
+        "reverse_checks": 3,
+        "any_order_hits": 16,
+        "reuse": 9,
+        "requests": 0
+      },
+      {
+        "bps": 100000,
+        "mode": "compact",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 195.71,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2867079,
+        "evidence_bytes": 2820190,
+        "fetched": 10,
+        "scheduled": 41,
+        "checks": 41,
+        "verified": 26,
+        "correct": 25,
+        "forward_hits": 15,
+        "reverse_checks": 3,
+        "any_order_hits": 15,
+        "reuse": 10,
+        "requests": 1
+      },
+      {
+        "bps": 100000,
+        "mode": "global",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 183.197,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 207.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2857253,
+        "evidence_bytes": 2821089,
+        "fetched": 10,
+        "scheduled": 27,
+        "checks": 27,
+        "verified": 19,
+        "correct": 18,
+        "forward_hits": 13,
+        "reverse_checks": 0,
+        "any_order_hits": 13,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 100000,
+        "mode": "global",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 183.197,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 206.443,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2858173,
+        "evidence_bytes": 2821089,
+        "fetched": 10,
+        "scheduled": 31,
+        "checks": 31,
+        "verified": 20,
+        "correct": 19,
+        "forward_hits": 14,
+        "reverse_checks": 1,
+        "any_order_hits": 14,
+        "reuse": 4,
+        "requests": 0
+      },
+      {
+        "bps": 100000,
+        "mode": "global",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 183.197,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 206.406,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2858863,
+        "evidence_bytes": 2821089,
+        "fetched": 10,
+        "scheduled": 34,
+        "checks": 34,
+        "verified": 20,
+        "correct": 19,
+        "forward_hits": 14,
+        "reverse_checks": 3,
+        "any_order_hits": 14,
+        "reuse": 7,
+        "requests": 0
+      },
+      {
+        "bps": 100000,
+        "mode": "global",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 183.197,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 206.406,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2858683,
+        "evidence_bytes": 2821599,
+        "fetched": 10,
+        "scheduled": 31,
+        "checks": 31,
+        "verified": 18,
+        "correct": 17,
+        "forward_hits": 14,
+        "reverse_checks": 3,
+        "any_order_hits": 14,
+        "reuse": 8,
+        "requests": 1
+      },
+      {
+        "bps": 110000,
+        "mode": "compact",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 204.384,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 183.299,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2999949,
+        "evidence_bytes": 2955037,
+        "fetched": 10,
+        "scheduled": 33,
+        "checks": 32,
+        "verified": 22,
+        "correct": 21,
+        "forward_hits": 16,
+        "reverse_checks": 0,
+        "any_order_hits": 16,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 110000,
+        "mode": "compact",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 183.299,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 3000409,
+        "evidence_bytes": 2955037,
+        "fetched": 10,
+        "scheduled": 35,
+        "checks": 34,
+        "verified": 23,
+        "correct": 22,
+        "forward_hits": 16,
+        "reverse_checks": 1,
+        "any_order_hits": 16,
+        "reuse": 2,
+        "requests": 0
+      },
+      {
+        "bps": 110000,
+        "mode": "compact",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 183.366,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 3001559,
+        "evidence_bytes": 2955037,
+        "fetched": 10,
+        "scheduled": 40,
+        "checks": 39,
+        "verified": 23,
+        "correct": 22,
+        "forward_hits": 16,
+        "reverse_checks": 3,
+        "any_order_hits": 16,
+        "reuse": 7,
+        "requests": 0
+      },
+      {
+        "bps": 110000,
+        "mode": "compact",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 189.464,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2866849,
+        "evidence_bytes": 2820190,
+        "fetched": 10,
+        "scheduled": 40,
+        "checks": 40,
+        "verified": 26,
+        "correct": 25,
+        "forward_hits": 15,
+        "reverse_checks": 3,
+        "any_order_hits": 15,
+        "reuse": 9,
+        "requests": 1
+      },
+      {
+        "bps": 110000,
+        "mode": "global",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 181.088,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 207.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2857253,
+        "evidence_bytes": 2821089,
+        "fetched": 10,
+        "scheduled": 27,
+        "checks": 27,
+        "verified": 19,
+        "correct": 18,
+        "forward_hits": 13,
+        "reverse_checks": 0,
+        "any_order_hits": 13,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 110000,
+        "mode": "global",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 181.088,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 202.221,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2858173,
+        "evidence_bytes": 2821089,
+        "fetched": 10,
+        "scheduled": 31,
+        "checks": 31,
+        "verified": 20,
+        "correct": 19,
+        "forward_hits": 14,
+        "reverse_checks": 1,
+        "any_order_hits": 14,
+        "reuse": 4,
+        "requests": 0
+      },
+      {
+        "bps": 110000,
+        "mode": "global",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 181.088,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 202.187,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2858863,
+        "evidence_bytes": 2821089,
+        "fetched": 10,
+        "scheduled": 34,
+        "checks": 34,
+        "verified": 20,
+        "correct": 19,
+        "forward_hits": 14,
+        "reverse_checks": 3,
+        "any_order_hits": 14,
+        "reuse": 7,
+        "requests": 0
+      },
+      {
+        "bps": 110000,
+        "mode": "global",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 181.088,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 202.187,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2858683,
+        "evidence_bytes": 2821599,
+        "fetched": 10,
+        "scheduled": 31,
+        "checks": 31,
+        "verified": 18,
+        "correct": 17,
+        "forward_hits": 14,
+        "reverse_checks": 3,
+        "any_order_hits": 14,
+        "reuse": 8,
+        "requests": 1
+      },
+      {
+        "bps": 120000,
+        "mode": "compact",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 178.242,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 3138710,
+        "evidence_bytes": 3096769,
+        "fetched": 10,
+        "scheduled": 34,
+        "checks": 31,
+        "verified": 22,
+        "correct": 21,
+        "forward_hits": 16,
+        "reverse_checks": 0,
+        "any_order_hits": 16,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 120000,
+        "mode": "compact",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 199.221,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 178.242,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 3139170,
+        "evidence_bytes": 3096769,
+        "fetched": 10,
+        "scheduled": 36,
+        "checks": 33,
+        "verified": 23,
+        "correct": 22,
+        "forward_hits": 17,
+        "reverse_checks": 1,
+        "any_order_hits": 17,
+        "reuse": 2,
+        "requests": 0
+      },
+      {
+        "bps": 120000,
+        "mode": "compact",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 199.236,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 1
+          },
+          "rover_b": {
+            "at_s": 178.258,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 3140320,
+        "evidence_bytes": 3096769,
+        "fetched": 10,
+        "scheduled": 41,
+        "checks": 38,
+        "verified": 23,
+        "correct": 22,
+        "forward_hits": 16,
+        "reverse_checks": 3,
+        "any_order_hits": 16,
+        "reuse": 7,
+        "requests": 0
+      },
+      {
+        "bps": 120000,
+        "mode": "compact",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 184.198,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 3147987,
+        "evidence_bytes": 3100545,
+        "fetched": 11,
+        "scheduled": 43,
+        "checks": 43,
+        "verified": 27,
+        "correct": 26,
+        "forward_hits": 16,
+        "reverse_checks": 3,
+        "any_order_hits": 16,
+        "reuse": 7,
+        "requests": 1
+      },
+      {
+        "bps": 120000,
+        "mode": "global",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.385,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 166.038,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 1
+          }
+        },
+        "bytes": 3431178,
+        "evidence_bytes": 3392758,
+        "fetched": 12,
+        "scheduled": 36,
+        "checks": 36,
+        "verified": 26,
+        "correct": 25,
+        "forward_hits": 16,
+        "reverse_checks": 0,
+        "any_order_hits": 16,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 120000,
+        "mode": "global",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.4,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 166.053,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 1
+          }
+        },
+        "bytes": 3432098,
+        "evidence_bytes": 3392758,
+        "fetched": 12,
+        "scheduled": 40,
+        "checks": 40,
+        "verified": 26,
+        "correct": 25,
+        "forward_hits": 16,
+        "reverse_checks": 1,
+        "any_order_hits": 16,
+        "reuse": 4,
+        "requests": 0
+      },
+      {
+        "bps": 120000,
+        "mode": "global",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.415,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 166.069,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 1
+          }
+        },
+        "bytes": 3433018,
+        "evidence_bytes": 3392758,
+        "fetched": 12,
+        "scheduled": 44,
+        "checks": 44,
+        "verified": 27,
+        "correct": 25,
+        "forward_hits": 16,
+        "reverse_checks": 4,
+        "any_order_hits": 16,
+        "reuse": 8,
+        "requests": 0
+      },
+      {
+        "bps": 120000,
+        "mode": "global",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.415,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 166.069,
+            "loops": 2,
+            "all_correct": true,
+            "unique_remote": 2,
+            "unique_local": 1
+          }
+        },
+        "bytes": 3432838,
+        "evidence_bytes": 3393268,
+        "fetched": 12,
+        "scheduled": 41,
+        "checks": 41,
+        "verified": 25,
+        "correct": 23,
+        "forward_hits": 16,
+        "reverse_checks": 4,
+        "any_order_hits": 16,
+        "reuse": 8,
+        "requests": 1
+      }
+    ]
+  },
+  {
+    "name": "alias",
+    "code": {
+      "collab_second_view.py": "c5aa3298559b2d77f727e31e2a5266f490eaacfde13b1f92153fc773fe3369e9",
+      "collab_witness_search.py": "018362332b0443e07cb2b39e120b9d707b62f4f3d8e65f011732d040cf86a5cb",
+      "collab_backend.py": "77377c62a4e1becd45f8de7c207bf76938427294fd4ec343f398411ba054e37b",
+      "collab_object_retrieval.py": "9599f4f703c120525f938a9851923dacfb352e203ebca36b0889134bf09dd001",
+      "collab_retrieval_exchange.py": "5de4d8337b4b6ca27e07ed132b8f72a8fa759508720e1265821bc277e93f4e22",
+      "collab_geometry.py": "6d844fac75b5d53c405a0b652c8e7a79b72264a1fda29806ad1fa36bd0bdf339",
+      "alignment_pairs.py": "b8e57c20caf68de0ebbbcbfab150839b59aa49dd9a6274adaffc5e9973c96e90",
+      "benchmark_alignment.py": "0dfd0944ab97d420dba35749b230de11728ba4082b964422ac722e79c9768e41",
+      "benchmark_alignment_second_view.py": "292c7ebf9746de13270f421cd2e0a14d0ae6155ece38ae79f2d780945758a30e",
+      "alignment_studio.py": "85e1cba3301955017af3ed8a34f7f0b58b525eb9ebe7d8aa838c7f3acde00e0e"
+    },
+    "receipt": {
+      "inputs": "57f84b169e295007c8adf4b2b86393c6c9ccfaa8023dbda94414ad3bb4661626",
+      "features": "pixel-hsv-grad-v1"
+    },
+    "cohort": {
+      "queries": 32,
+      "no_peer": 1,
+      "low_overlap_no_hit": 31,
+      "overlap_without_hit": 0,
+      "verifiable": 0,
+      "verifiable_below_proxy": 0,
+      "pairs": 256,
+      "overlap_pairs": 0,
+      "verified": 127,
+      "correct": 0
+    },
+    "verification": {
+      "shadow_mode": false,
+      "verifications_per_keyframe": 2,
+      "min_visual_inliers": 12,
+      "min_overlap": 0.25,
+      "max_registration_rmse": 0.065
+    },
+    "deadline_s": 317.0,
+    "byte_cap": 5000000,
+    "budget": 2,
+    "results": [
+      {
+        "bps": 80000,
+        "mode": "compact",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 220.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 1
+          },
+          "rover_b": {
+            "at_s": 197.615,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2565067,
+        "evidence_bytes": 2524002,
+        "fetched": 8,
+        "scheduled": 29,
+        "checks": 28,
+        "verified": 20,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 0,
+        "any_order_hits": 0,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 80000,
+        "mode": "compact",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 220.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 1
+          },
+          "rover_b": {
+            "at_s": 187.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2565757,
+        "evidence_bytes": 2524002,
+        "fetched": 8,
+        "scheduled": 32,
+        "checks": 31,
+        "verified": 21,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 1,
+        "any_order_hits": 0,
+        "reuse": 3,
+        "requests": 0
+      },
+      {
+        "bps": 80000,
+        "mode": "compact",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 187.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2567367,
+        "evidence_bytes": 2524002,
+        "fetched": 8,
+        "scheduled": 39,
+        "checks": 38,
+        "verified": 23,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 10,
+        "requests": 0
+      },
+      {
+        "bps": 80000,
+        "mode": "compact",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 167.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2563629,
+        "evidence_bytes": 2520494,
+        "fetched": 8,
+        "scheduled": 40,
+        "checks": 39,
+        "verified": 21,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 4,
+        "any_order_hits": 0,
+        "reuse": 12,
+        "requests": 2
+      },
+      {
+        "bps": 80000,
+        "mode": "global",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 188.974,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 218.075,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2425099,
+        "evidence_bytes": 2391315,
+        "fetched": 8,
+        "scheduled": 24,
+        "checks": 22,
+        "verified": 16,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 0,
+        "any_order_hits": 0,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 80000,
+        "mode": "global",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 188.974,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 218.121,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2425329,
+        "evidence_bytes": 2390855,
+        "fetched": 8,
+        "scheduled": 27,
+        "checks": 25,
+        "verified": 16,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 1,
+        "any_order_hits": 0,
+        "reuse": 3,
+        "requests": 0
+      },
+      {
+        "bps": 80000,
+        "mode": "global",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 188.997,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 218.098,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2426249,
+        "evidence_bytes": 2391085,
+        "fetched": 8,
+        "scheduled": 30,
+        "checks": 28,
+        "verified": 16,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 6,
+        "requests": 0
+      },
+      {
+        "bps": 80000,
+        "mode": "global",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 195.874,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2391985,
+        "evidence_bytes": 2355454,
+        "fetched": 8,
+        "scheduled": 30,
+        "checks": 29,
+        "verified": 15,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 8,
+        "requests": 1
+      },
+      {
+        "bps": 90000,
+        "mode": "compact",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 220.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 187.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2861593,
+        "evidence_bytes": 2817004,
+        "fetched": 10,
+        "scheduled": 31,
+        "checks": 31,
+        "verified": 22,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 0,
+        "any_order_hits": 0,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 90000,
+        "mode": "compact",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 167.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2862743,
+        "evidence_bytes": 2817004,
+        "fetched": 10,
+        "scheduled": 36,
+        "checks": 36,
+        "verified": 24,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 1,
+        "any_order_hits": 0,
+        "reuse": 5,
+        "requests": 0
+      },
+      {
+        "bps": 90000,
+        "mode": "compact",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 167.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2864123,
+        "evidence_bytes": 2817004,
+        "fetched": 10,
+        "scheduled": 42,
+        "checks": 42,
+        "verified": 24,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 4,
+        "any_order_hits": 0,
+        "reuse": 11,
+        "requests": 0
+      },
+      {
+        "bps": 90000,
+        "mode": "compact",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 203.345,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2867079,
+        "evidence_bytes": 2820190,
+        "fetched": 10,
+        "scheduled": 41,
+        "checks": 41,
+        "verified": 26,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 9,
+        "requests": 1
+      },
+      {
+        "bps": 90000,
+        "mode": "global",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.775,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 211.562,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2701458,
+        "evidence_bytes": 2665754,
+        "fetched": 9,
+        "scheduled": 26,
+        "checks": 25,
+        "verified": 17,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 0,
+        "any_order_hits": 0,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 90000,
+        "mode": "global",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.775,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 211.603,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2702148,
+        "evidence_bytes": 2665754,
+        "fetched": 9,
+        "scheduled": 29,
+        "checks": 28,
+        "verified": 17,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 1,
+        "any_order_hits": 0,
+        "reuse": 3,
+        "requests": 0
+      },
+      {
+        "bps": 90000,
+        "mode": "global",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.775,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 211.562,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2702838,
+        "evidence_bytes": 2665754,
+        "fetched": 9,
+        "scheduled": 32,
+        "checks": 31,
+        "verified": 17,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 6,
+        "requests": 0
+      },
+      {
+        "bps": 90000,
+        "mode": "global",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.775,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 211.562,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2702658,
+        "evidence_bytes": 2666264,
+        "fetched": 9,
+        "scheduled": 29,
+        "checks": 28,
+        "verified": 15,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 7,
+        "requests": 1
+      },
+      {
+        "bps": 100000,
+        "mode": "compact",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 214.932,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 191.72,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2985453,
+        "evidence_bytes": 2940541,
+        "fetched": 10,
+        "scheduled": 33,
+        "checks": 32,
+        "verified": 22,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 0,
+        "any_order_hits": 0,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 100000,
+        "mode": "compact",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 187.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2986373,
+        "evidence_bytes": 2940541,
+        "fetched": 10,
+        "scheduled": 37,
+        "checks": 36,
+        "verified": 24,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 1,
+        "any_order_hits": 0,
+        "reuse": 4,
+        "requests": 0
+      },
+      {
+        "bps": 100000,
+        "mode": "compact",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 187.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2987523,
+        "evidence_bytes": 2940541,
+        "fetched": 10,
+        "scheduled": 42,
+        "checks": 41,
+        "verified": 24,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 9,
+        "requests": 0
+      },
+      {
+        "bps": 100000,
+        "mode": "compact",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 195.71,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2867079,
+        "evidence_bytes": 2820190,
+        "fetched": 10,
+        "scheduled": 41,
+        "checks": 41,
+        "verified": 26,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 10,
+        "requests": 1
+      },
+      {
+        "bps": 100000,
+        "mode": "global",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 183.197,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 207.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2857253,
+        "evidence_bytes": 2821089,
+        "fetched": 10,
+        "scheduled": 27,
+        "checks": 27,
+        "verified": 19,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 0,
+        "any_order_hits": 0,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 100000,
+        "mode": "global",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 183.197,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 206.443,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2858173,
+        "evidence_bytes": 2821089,
+        "fetched": 10,
+        "scheduled": 31,
+        "checks": 31,
+        "verified": 20,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 1,
+        "any_order_hits": 0,
+        "reuse": 4,
+        "requests": 0
+      },
+      {
+        "bps": 100000,
+        "mode": "global",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 183.197,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 206.406,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2858863,
+        "evidence_bytes": 2821089,
+        "fetched": 10,
+        "scheduled": 34,
+        "checks": 34,
+        "verified": 20,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 7,
+        "requests": 0
+      },
+      {
+        "bps": 100000,
+        "mode": "global",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 183.197,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 206.406,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2858683,
+        "evidence_bytes": 2821599,
+        "fetched": 10,
+        "scheduled": 31,
+        "checks": 31,
+        "verified": 18,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 8,
+        "requests": 1
+      },
+      {
+        "bps": 110000,
+        "mode": "compact",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 204.384,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 183.299,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2999949,
+        "evidence_bytes": 2955037,
+        "fetched": 10,
+        "scheduled": 33,
+        "checks": 32,
+        "verified": 22,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 0,
+        "any_order_hits": 0,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 110000,
+        "mode": "compact",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 183.299,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 3000409,
+        "evidence_bytes": 2955037,
+        "fetched": 10,
+        "scheduled": 35,
+        "checks": 34,
+        "verified": 23,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 1,
+        "any_order_hits": 0,
+        "reuse": 2,
+        "requests": 0
+      },
+      {
+        "bps": 110000,
+        "mode": "compact",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 183.366,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 3001559,
+        "evidence_bytes": 2955037,
+        "fetched": 10,
+        "scheduled": 40,
+        "checks": 39,
+        "verified": 23,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 7,
+        "requests": 0
+      },
+      {
+        "bps": 110000,
+        "mode": "compact",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 189.464,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2866849,
+        "evidence_bytes": 2820190,
+        "fetched": 10,
+        "scheduled": 40,
+        "checks": 40,
+        "verified": 26,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 9,
+        "requests": 1
+      },
+      {
+        "bps": 110000,
+        "mode": "global",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 181.088,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 207.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2857253,
+        "evidence_bytes": 2821089,
+        "fetched": 10,
+        "scheduled": 27,
+        "checks": 27,
+        "verified": 19,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 0,
+        "any_order_hits": 0,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 110000,
+        "mode": "global",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 181.088,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 202.221,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2858173,
+        "evidence_bytes": 2821089,
+        "fetched": 10,
+        "scheduled": 31,
+        "checks": 31,
+        "verified": 20,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 1,
+        "any_order_hits": 0,
+        "reuse": 4,
+        "requests": 0
+      },
+      {
+        "bps": 110000,
+        "mode": "global",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 181.088,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 202.187,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2858863,
+        "evidence_bytes": 2821089,
+        "fetched": 10,
+        "scheduled": 34,
+        "checks": 34,
+        "verified": 20,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 7,
+        "requests": 0
+      },
+      {
+        "bps": 110000,
+        "mode": "global",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 181.088,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 202.187,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 2858683,
+        "evidence_bytes": 2821599,
+        "fetched": 10,
+        "scheduled": 31,
+        "checks": 31,
+        "verified": 18,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 8,
+        "requests": 1
+      },
+      {
+        "bps": 120000,
+        "mode": "compact",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 178.242,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 3138710,
+        "evidence_bytes": 3096769,
+        "fetched": 10,
+        "scheduled": 34,
+        "checks": 31,
+        "verified": 22,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 0,
+        "any_order_hits": 0,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 120000,
+        "mode": "compact",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 199.221,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 178.242,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 3139170,
+        "evidence_bytes": 3096769,
+        "fetched": 10,
+        "scheduled": 36,
+        "checks": 33,
+        "verified": 23,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 1,
+        "any_order_hits": 0,
+        "reuse": 2,
+        "requests": 0
+      },
+      {
+        "bps": 120000,
+        "mode": "compact",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 199.236,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 1
+          },
+          "rover_b": {
+            "at_s": 178.258,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 3140320,
+        "evidence_bytes": 3096769,
+        "fetched": 10,
+        "scheduled": 41,
+        "checks": 38,
+        "verified": 23,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 7,
+        "requests": 0
+      },
+      {
+        "bps": 120000,
+        "mode": "compact",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 200.0,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 184.198,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 1,
+            "unique_local": 2
+          }
+        },
+        "bytes": 3147987,
+        "evidence_bytes": 3100545,
+        "fetched": 11,
+        "scheduled": 43,
+        "checks": 43,
+        "verified": 27,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 3,
+        "any_order_hits": 0,
+        "reuse": 7,
+        "requests": 1
+      },
+      {
+        "bps": 120000,
+        "mode": "global",
+        "policy": "reciprocal",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.385,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 166.038,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 1
+          }
+        },
+        "bytes": 3431178,
+        "evidence_bytes": 3392758,
+        "fetched": 12,
+        "scheduled": 36,
+        "checks": 36,
+        "verified": 26,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 0,
+        "any_order_hits": 0,
+        "reuse": 0,
+        "requests": 0
+      },
+      {
+        "bps": 120000,
+        "mode": "global",
+        "policy": "adjacent",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.4,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 166.053,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 1
+          }
+        },
+        "bytes": 3432098,
+        "evidence_bytes": 3392758,
+        "fetched": 12,
+        "scheduled": 40,
+        "checks": 40,
+        "verified": 26,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 1,
+        "any_order_hits": 0,
+        "reuse": 4,
+        "requests": 0
+      },
+      {
+        "bps": 120000,
+        "mode": "global",
+        "policy": "reuse",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.415,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 166.069,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 1
+          }
+        },
+        "bytes": 3433018,
+        "evidence_bytes": 3392758,
+        "fetched": 12,
+        "scheduled": 44,
+        "checks": 44,
+        "verified": 27,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 4,
+        "any_order_hits": 0,
+        "reuse": 8,
+        "requests": 0
+      },
+      {
+        "bps": 120000,
+        "mode": "global",
+        "policy": "witness",
+        "peers": {
+          "rover_a": {
+            "at_s": 185.415,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 2
+          },
+          "rover_b": {
+            "at_s": 166.069,
+            "loops": 2,
+            "all_correct": false,
+            "unique_remote": 2,
+            "unique_local": 1
+          }
+        },
+        "bytes": 3432838,
+        "evidence_bytes": 3393268,
+        "fetched": 12,
+        "scheduled": 41,
+        "checks": 41,
+        "verified": 25,
+        "correct": 0,
+        "forward_hits": 0,
+        "reverse_checks": 4,
+        "any_order_hits": 0,
+        "reuse": 8,
+        "requests": 1
+      }
+    ]
+  }
+]

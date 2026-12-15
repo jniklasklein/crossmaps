@@ -1,0 +1,573 @@
+{
+  "code": {
+    "benchmark_studio_growth.py": "512eafadbb1e029312f2c339a0184d2cc053d2d51e37a443594088146942c760",
+    "alignment_studio.py": "85e1cba3301955017af3ed8a34f7f0b58b525eb9ebe7d8aa838c7f3acde00e0e",
+    "collab_object_retrieval.py": "9599f4f703c120525f938a9851923dacfb352e203ebca36b0889134bf09dd001",
+    "collab_retrieval_exchange.py": "5de4d8337b4b6ca27e07ed132b8f72a8fa759508720e1265821bc277e93f4e22",
+    "collab_geometry.py": "6d844fac75b5d53c405a0b652c8e7a79b72264a1fda29806ad1fa36bd0bdf339",
+    "collab_visual_matches.py": "2f182e9c7a7d6dc18c0a9f84880b247b5fc25b2533f3aecc6634fbde0f109b7b",
+    "collab_pnp.py": "b0984a1d0a7d43708c30245fc624cb21d6c194feab975b653b6e6e8ae6995f01",
+    "benchmark_alignment.py": "0dfd0944ab97d420dba35749b230de11728ba4082b964422ac722e79c9768e41",
+    "denim_fabric_03_diff_1k.jpg": "4a1d34077a5c999f590a31a056be5f70edac19f254b6d970e41942b335788575",
+    "oak_wood_planks_diff_1k.jpg": "f715ed3e4346e94f971ef8dd61221ff6cc774886c20f65381e01e1dc0bb0a634",
+    "white_plaster_02_diff_1k.jpg": "a1ebbe091bd1ae93d2abd5de8d69f9003a8d0ee6532bcf9a87c2492c97051f23",
+    "wood_floor_diff_1k.jpg": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789"
+  },
+  "seed": 20261215,
+  "config": {
+    "shadow_mode": false,
+    "verifications_per_keyframe": 2,
+    "min_visual_inliers": 12,
+    "min_overlap": 0.25,
+    "max_registration_rmse": 0.065
+  },
+  "opencv": "4.11.0",
+  "numpy": "1.26.4",
+  "scope": "Synthetic HSV/gradient grid retrieval only. Nested distractor banks, not independent trials.",
+  "captured_sha256": "dad6729f32357c014b2c8c1940c0d5d001a44f57822940c571f2c37eff9d56ce",
+  "queries": 16,
+  "eligible": 16,
+  "correct_pairs": 122,
+  "results": [
+    {
+      "extra_rooms": 0,
+      "peer_views": 16,
+      "arms": {
+        "global": {
+          "summary_bytes": 13024,
+          "build_ms": 0.561,
+          "encoded_sha256": "a80c75c9fda1866d8dc60079c3ada984ca3cc3c723aa03895a163fd2ddea82ce",
+          "search_ms_p50_p95": [
+            0.192,
+            0.317
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "graph": {
+          "summary_bytes": 47111,
+          "build_ms": 19.115,
+          "encoded_sha256": "247444bd868e3900f3cc42ccbbe8f7228b6899783e97905dad9140ffec663585",
+          "search_ms_p50_p95": [
+            2.918,
+            5.065
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "compact": {
+          "summary_bytes": 16779,
+          "build_ms": 17.534,
+          "encoded_sha256": "e0c0ca6fc83f49be85b0fd91189a7567b8eee00aafe6c40ba28717131c6d2743",
+          "search_ms_p50_p95": [
+            0.826,
+            2.296
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        }
+      }
+    },
+    {
+      "extra_rooms": 4,
+      "peer_views": 80,
+      "arms": {
+        "global": {
+          "summary_bytes": 65120,
+          "build_ms": 4.483,
+          "encoded_sha256": "f35270ee40b50278b7b0483836803f8d78441c789a7e86ae117ea36f4fced8cb",
+          "search_ms_p50_p95": [
+            0.317,
+            1.395
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 4
+          },
+          "hits": {
+            "1": 15,
+            "2": 15,
+            "5": 16
+          },
+          "wrong_room_top1": 1,
+          "lookalike_top1": 0
+        },
+        "graph": {
+          "summary_bytes": 235488,
+          "build_ms": 80.089,
+          "encoded_sha256": "c02d8c63f747a1b33754c625b5a64a2cd851d6e9e38bc8908bb388e094df21df",
+          "search_ms_p50_p95": [
+            11.195,
+            16.121
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "compact": {
+          "summary_bytes": 83778,
+          "build_ms": 74.061,
+          "encoded_sha256": "6c88b802c3d55e2cd17db93dbb9f983464a4f595318b08001a181291e6e56a02",
+          "search_ms_p50_p95": [
+            4.422,
+            6.902
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        }
+      }
+    },
+    {
+      "extra_rooms": 16,
+      "peer_views": 272,
+      "arms": {
+        "global": {
+          "summary_bytes": 221408,
+          "build_ms": 11.819,
+          "encoded_sha256": "6386aa5b01e85603dda2eae1f8d9dd2caaf89b629d39be03dae2d7decef36f0a",
+          "search_ms_p50_p95": [
+            1.166,
+            1.844
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 22
+          },
+          "hits": {
+            "1": 15,
+            "2": 15,
+            "5": 15
+          },
+          "wrong_room_top1": 1,
+          "lookalike_top1": 0
+        },
+        "graph": {
+          "summary_bytes": 800536,
+          "build_ms": 253.016,
+          "encoded_sha256": "608a628f3ee245694ab27823c6612f0c16f5746dc5c571484e8ae3f0e024a4f8",
+          "search_ms_p50_p95": [
+            32.78,
+            38.346
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "compact": {
+          "summary_bytes": 284897,
+          "build_ms": 255.04,
+          "encoded_sha256": "d3ebc153eb8f23637783838f27f3165b4edd3bbc486612389c572bdde08fc372",
+          "search_ms_p50_p95": [
+            13.51,
+            17.705
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        }
+      }
+    },
+    {
+      "extra_rooms": 32,
+      "peer_views": 528,
+      "arms": {
+        "global": {
+          "summary_bytes": 429792,
+          "build_ms": 18.285,
+          "encoded_sha256": "246ce71fdfdea58046c975c433b883472a3a38b06d287b505cb83734c15f4f3e",
+          "search_ms_p50_p95": [
+            2.2,
+            2.775
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 33
+          },
+          "hits": {
+            "1": 15,
+            "2": 15,
+            "5": 15
+          },
+          "wrong_room_top1": 1,
+          "lookalike_top1": 0
+        },
+        "graph": {
+          "summary_bytes": 1554025,
+          "build_ms": 475.221,
+          "encoded_sha256": "9b072c08e5c7298611e8352c75aa16c56db11925a07c5f8f1d6f3b8dd3dc3a49",
+          "search_ms_p50_p95": [
+            57.398,
+            69.429
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "compact": {
+          "summary_bytes": 553015,
+          "build_ms": 444.226,
+          "encoded_sha256": "5ea724baf07d338789a5da602bab442d2d87d6d1b77e2b821002d0acf7d458f9",
+          "search_ms_p50_p95": [
+            26.981,
+            31.254
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        }
+      }
+    },
+    {
+      "extra_rooms": 64,
+      "peer_views": 1040,
+      "arms": {
+        "global": {
+          "summary_bytes": 846560,
+          "build_ms": 29.22,
+          "encoded_sha256": "4f4ae701c6e8e010de8d0cfbe5eadf16b5aec5b49fa13e51590b98f3aa565104",
+          "search_ms_p50_p95": [
+            4.314,
+            5.37
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 2,
+            "82d9414c544872037973": 3,
+            "64c41db139acc2725d24": 66
+          },
+          "hits": {
+            "1": 13,
+            "2": 14,
+            "5": 15
+          },
+          "wrong_room_top1": 3,
+          "lookalike_top1": 3
+        },
+        "graph": {
+          "summary_bytes": 3060941,
+          "build_ms": 868.974,
+          "encoded_sha256": "ada3f580c563ff6ebc930afd2d797c01b8a48bb06ce3d66cc9b383ffe4ec6a94",
+          "search_ms_p50_p95": [
+            108.008,
+            119.96
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "compact": {
+          "summary_bytes": 1089356,
+          "build_ms": 795.996,
+          "encoded_sha256": "89fd097fa2baa3d87fb05e2724dbb00559b27088444408e43ae53a903919c100",
+          "search_ms_p50_p95": [
+            49.82,
+            58.19
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 2,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 15,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 1,
+          "lookalike_top1": 1
+        }
+      }
+    }
+  ]
+}

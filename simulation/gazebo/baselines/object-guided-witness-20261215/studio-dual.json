@@ -1,0 +1,759 @@
+{
+  "code": {
+    "benchmark_studio_cascade.py": "a385a29a29fb2dca23e8e21a79c9f7d0ec0f8febc8a11a4762478da6b54c1b3c",
+    "benchmark_studio_growth.py": "512eafadbb1e029312f2c339a0184d2cc053d2d51e37a443594088146942c760",
+    "alignment_studio.py": "85e1cba3301955017af3ed8a34f7f0b58b525eb9ebe7d8aa838c7f3acde00e0e",
+    "benchmark_alignment.py": "0dfd0944ab97d420dba35749b230de11728ba4082b964422ac722e79c9768e41",
+    "alignment_pairs.py": "b8e57c20caf68de0ebbbcbfab150839b59aa49dd9a6274adaffc5e9973c96e90",
+    "collab_shortlist.py": "c8cf2ef33124b80f03c72ffb58683843df74e841299aa3bea8a02661c87bbdc4",
+    "collab_dual_shortlist.py": "9573b53d0d1f728dbbeeb3c8fe2ef0666e1dac23cb7d7d44df0e0f224091cc19",
+    "collab_object_retrieval.py": "9599f4f703c120525f938a9851923dacfb352e203ebca36b0889134bf09dd001",
+    "collab_retrieval_exchange.py": "5de4d8337b4b6ca27e07ed132b8f72a8fa759508720e1265821bc277e93f4e22",
+    "collab_geometry.py": "6d844fac75b5d53c405a0b652c8e7a79b72264a1fda29806ad1fa36bd0bdf339",
+    "collab_visual_matches.py": "2f182e9c7a7d6dc18c0a9f84880b247b5fc25b2533f3aecc6634fbde0f109b7b",
+    "collab_pnp.py": "b0984a1d0a7d43708c30245fc624cb21d6c194feab975b653b6e6e8ae6995f01",
+    "denim_fabric_03_diff_1k.jpg": "4a1d34077a5c999f590a31a056be5f70edac19f254b6d970e41942b335788575",
+    "oak_wood_planks_diff_1k.jpg": "f715ed3e4346e94f971ef8dd61221ff6cc774886c20f65381e01e1dc0bb0a634",
+    "white_plaster_02_diff_1k.jpg": "a1ebbe091bd1ae93d2abd5de8d69f9003a8d0ee6532bcf9a87c2492c97051f23",
+    "wood_floor_diff_1k.jpg": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789"
+  },
+  "seed": 20261215,
+  "config": {
+    "shadow_mode": false,
+    "verifications_per_keyframe": 2,
+    "min_visual_inliers": 12,
+    "min_overlap": 0.25,
+    "max_registration_rmse": 0.065
+  },
+  "opencv": "4.11.0",
+  "numpy": "1.26.4",
+  "scope": "Paired retrieval-only reranking stress on the frozen studio growth recipe.\n\nA sequential revisit of one room, NOT independent positive episodes. Pixel\nHSV/gradient patches are not learned embeddings or tracked objects. All\npeer summaries are available before the first A query. Both cascades are\ncharged for both entire peer summary banks, not just 16 graph packets.\nCascade nominates by image only. Dual reserves half the same 16 slots\nfor independent region nominations, backfilling duplicate candidates.\n",
+  "limit": 16,
+  "accounting": "Peer summary wire bytes needed by each scorer, not RAM or transport. Rank only, including first query; excludes encoding and indexing.",
+  "captured_sha256": "dad6729f32357c014b2c8c1940c0d5d001a44f57822940c571f2c37eff9d56ce",
+  "queries": 16,
+  "eligible": 16,
+  "correct_pairs": 122,
+  "results": [
+    {
+      "extra_rooms": 0,
+      "peer_views": 16,
+      "encoded_sha256": {
+        "global": "a80c75c9fda1866d8dc60079c3ada984ca3cc3c723aa03895a163fd2ddea82ce",
+        "graph": "247444bd868e3900f3cc42ccbbe8f7228b6899783e97905dad9140ffec663585"
+      },
+      "arms": {
+        "global": {
+          "summary_bytes": 13024,
+          "first_search_ms": 0.062,
+          "search_ms_p50_p95": [
+            0.014,
+            0.062
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "cascade": {
+          "summary_bytes": 60135,
+          "first_search_ms": 4.251,
+          "search_ms_p50_p95": [
+            3.999,
+            5.482
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "graph": {
+          "summary_bytes": 47111,
+          "first_search_ms": 2.027,
+          "search_ms_p50_p95": [
+            2.12,
+            2.915
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "dual": {
+          "summary_bytes": 60135,
+          "first_search_ms": 4.559,
+          "search_ms_p50_p95": [
+            4.353,
+            9.144
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        }
+      },
+      "shortlist_hits": 16,
+      "dual_shortlist_hits": 16
+    },
+    {
+      "extra_rooms": 4,
+      "peer_views": 80,
+      "encoded_sha256": {
+        "global": "f35270ee40b50278b7b0483836803f8d78441c789a7e86ae117ea36f4fced8cb",
+        "graph": "c02d8c63f747a1b33754c625b5a64a2cd851d6e9e38bc8908bb388e094df21df"
+      },
+      "arms": {
+        "global": {
+          "summary_bytes": 65120,
+          "first_search_ms": 0.049,
+          "search_ms_p50_p95": [
+            0.021,
+            0.035
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 4
+          },
+          "hits": {
+            "1": 15,
+            "2": 15,
+            "5": 16
+          },
+          "wrong_room_top1": 1,
+          "lookalike_top1": 0
+        },
+        "cascade": {
+          "summary_bytes": 300608,
+          "first_search_ms": 4.169,
+          "search_ms_p50_p95": [
+            3.613,
+            4.075
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "graph": {
+          "summary_bytes": 235488,
+          "first_search_ms": 9.796,
+          "search_ms_p50_p95": [
+            8.344,
+            9.863
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "dual": {
+          "summary_bytes": 300608,
+          "first_search_ms": 4.004,
+          "search_ms_p50_p95": [
+            3.912,
+            4.582
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        }
+      },
+      "shortlist_hits": 16,
+      "dual_shortlist_hits": 16
+    },
+    {
+      "extra_rooms": 16,
+      "peer_views": 272,
+      "encoded_sha256": {
+        "global": "6386aa5b01e85603dda2eae1f8d9dd2caaf89b629d39be03dae2d7decef36f0a",
+        "graph": "608a628f3ee245694ab27823c6612f0c16f5746dc5c571484e8ae3f0e024a4f8"
+      },
+      "arms": {
+        "global": {
+          "summary_bytes": 221408,
+          "first_search_ms": 0.1,
+          "search_ms_p50_p95": [
+            0.055,
+            0.1
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 22
+          },
+          "hits": {
+            "1": 15,
+            "2": 15,
+            "5": 15
+          },
+          "wrong_room_top1": 1,
+          "lookalike_top1": 0
+        },
+        "cascade": {
+          "summary_bytes": 1021944,
+          "first_search_ms": 3.697,
+          "search_ms_p50_p95": [
+            3.669,
+            3.956
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": null
+          },
+          "hits": {
+            "1": 15,
+            "2": 15,
+            "5": 15
+          },
+          "wrong_room_top1": 1,
+          "lookalike_top1": 0
+        },
+        "graph": {
+          "summary_bytes": 800536,
+          "first_search_ms": 29.983,
+          "search_ms_p50_p95": [
+            28.279,
+            29.807
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "dual": {
+          "summary_bytes": 1021944,
+          "first_search_ms": 4.351,
+          "search_ms_p50_p95": [
+            4.263,
+            4.501
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        }
+      },
+      "shortlist_hits": 15,
+      "dual_shortlist_hits": 16
+    },
+    {
+      "extra_rooms": 32,
+      "peer_views": 528,
+      "encoded_sha256": {
+        "global": "246ce71fdfdea58046c975c433b883472a3a38b06d287b505cb83734c15f4f3e",
+        "graph": "9b072c08e5c7298611e8352c75aa16c56db11925a07c5f8f1d6f3b8dd3dc3a49"
+      },
+      "arms": {
+        "global": {
+          "summary_bytes": 429792,
+          "first_search_ms": 0.151,
+          "search_ms_p50_p95": [
+            0.113,
+            0.157
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 33
+          },
+          "hits": {
+            "1": 15,
+            "2": 15,
+            "5": 15
+          },
+          "wrong_room_top1": 1,
+          "lookalike_top1": 0
+        },
+        "cascade": {
+          "summary_bytes": 1983817,
+          "first_search_ms": 3.642,
+          "search_ms_p50_p95": [
+            3.814,
+            12.261
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 2,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": null
+          },
+          "hits": {
+            "1": 14,
+            "2": 15,
+            "5": 15
+          },
+          "wrong_room_top1": 2,
+          "lookalike_top1": 0
+        },
+        "graph": {
+          "summary_bytes": 1554025,
+          "first_search_ms": 57.163,
+          "search_ms_p50_p95": [
+            57.074,
+            61.95
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "dual": {
+          "summary_bytes": 1983817,
+          "first_search_ms": 5.308,
+          "search_ms_p50_p95": [
+            5.018,
+            5.653
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        }
+      },
+      "shortlist_hits": 15,
+      "dual_shortlist_hits": 16
+    },
+    {
+      "extra_rooms": 64,
+      "peer_views": 1040,
+      "encoded_sha256": {
+        "global": "4f4ae701c6e8e010de8d0cfbe5eadf16b5aec5b49fa13e51590b98f3aa565104",
+        "graph": "ada3f580c563ff6ebc930afd2d797c01b8a48bb06ce3d66cc9b383ffe4ec6a94"
+      },
+      "arms": {
+        "global": {
+          "summary_bytes": 846560,
+          "first_search_ms": 0.554,
+          "search_ms_p50_p95": [
+            0.21,
+            0.401
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 2,
+            "82d9414c544872037973": 3,
+            "64c41db139acc2725d24": 66
+          },
+          "hits": {
+            "1": 13,
+            "2": 14,
+            "5": 15
+          },
+          "wrong_room_top1": 3,
+          "lookalike_top1": 3
+        },
+        "cascade": {
+          "summary_bytes": 3907501,
+          "first_search_ms": 4.953,
+          "search_ms_p50_p95": [
+            3.982,
+            5.164
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 2,
+            "64c41db139acc2725d24": null
+          },
+          "hits": {
+            "1": 14,
+            "2": 15,
+            "5": 15
+          },
+          "wrong_room_top1": 2,
+          "lookalike_top1": 2
+        },
+        "graph": {
+          "summary_bytes": 3060941,
+          "first_search_ms": 173.11,
+          "search_ms_p50_p95": [
+            111.984,
+            133.989
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        },
+        "dual": {
+          "summary_bytes": 3907501,
+          "first_search_ms": 11.448,
+          "search_ms_p50_p95": [
+            6.473,
+            8.631
+          ],
+          "best_correct_rank": {
+            "9e6b0644b05f09e0c771": 1,
+            "21551543fedc7390fa08": 1,
+            "27cb249104057338b581": 1,
+            "093249b6c24c6b3c0f17": 1,
+            "b2232017d594a2efe6a4": 1,
+            "1a1aaaeefb6055af81d3": 1,
+            "f4dd32e96047a7eebde8": 1,
+            "47777b133986a8fc4ec9": 1,
+            "f29f4410c1737f69b937": 1,
+            "1c15fbeb34974fe7a98e": 1,
+            "4d2aa82f5c097979de53": 1,
+            "bad8f4e8bab5c2788e88": 1,
+            "58b1c6fe6f2fa9b74eba": 1,
+            "b2404467fac58ffbf011": 1,
+            "82d9414c544872037973": 1,
+            "64c41db139acc2725d24": 1
+          },
+          "hits": {
+            "1": 16,
+            "2": 16,
+            "5": 16
+          },
+          "wrong_room_top1": 0,
+          "lookalike_top1": 0
+        }
+      },
+      "shortlist_hits": 15,
+      "dual_shortlist_hits": 16
+    }
+  ]
+}

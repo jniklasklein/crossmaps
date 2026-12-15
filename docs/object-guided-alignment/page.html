@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrossMaps — Object-guided map alignment</title>
+<meta name="description" content="A research plan for discovering shared places with local object memories, uncertain poses and a limited radio link.">
+<style>/* site-style */</style>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to research plan</a>
+<header><div class="wrap bar">
+<a class="brand" href="#overview" aria-label="CrossMaps home"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 25 19 16 37 25 21 35Z" fill="#99b4ff"/><path d="M3 19 19 10 37 19 21 29Z" fill="#fff"/><path d="M3 17 19 8 37 17 21 27Z" fill="#224ced"/><path d="M3 10 19 1 37 10 21 20Z" fill="#94b7ff" stroke="white" stroke-width="2"/><path d="M19 1 37 10 21 20Z" fill="#3f6bfc"/></svg>CrossMaps</a>
+<nav aria-label="Plan">
+<a href="#overview" aria-current="location">Overview</a><a href="#question">Motivation</a><a href="#method">Method</a><a href="#contribution">Hypotheses</a><a href="#protocol">Experiments</a><a href="#prior">Literature</a><a href="#revisions">Log</a>
+</nav>
+<button id="present" class="btn dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M5 4v12h14V4M12 16v5m-4 0 4-4 4 4"/></svg>Present</button>
+</div></header>
+<main>
+<section id="overview" data-chapter="Overview" class="hero">
+<div class="wrap intro">
+<div class="opening">
+<div class="eyebrow"><i></i> Research plan <span class="revision">v1.0</span></div>
+<h1>Object-guided<br><em>map alignment</em></h1>
+<p>Can two robots use the objects they remember to find a shared place faster, with less data and fewer false matches?</p>
+<div class="actions">
+<a href="#question" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Read the plan</a>
+<button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
+</div>
+<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> Concept &amp; experiment design</small>
+</div>
+<figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
+<figcaption>Concept illustration · Two viewpoints, three shared landmarks</figcaption></figure>
+</div>
+</section>
+<section data-chapter="Motivation" id="question"><div class="wrap">
+<div class="eyebrow"><i></i> Motivation</div>
+<h2>A good match in the wrong room</h2>
+<div class="split">
+<div><p class="lead">Two cameras were <strong>9 metres apart</strong>. The first accepted match put them <strong>3.4 millimetres apart</strong>.</p>
+<p>The rovers were in different rooms built to look alike. A local fit with 29 inliers and a 2.5 cm registration error looked convincing. Once the system committed, it treated all eight correct checks in the shared gallery as contradictions.</p>
+<p>That failure gives us two different jobs: find a pair of views that really can be aligned, and seek evidence that could overturn a plausible mistake.</p>
+<small>Historical simulation · Clean twin rooms, seed 2026 · 24 Nov 2026. A diagnostic case, not an estimate of today's failure rate.</small></div>
+<figure class="twins">
+<svg viewBox="0 0 490 245" role="img" aria-label="Two similar, separate rooms 9 metres apart connect by a gallery. The two rover positions should not be overlaid.">
+<defs><g id="room"><path d="M53 51H8V195H171V51H124" fill="#fff" stroke="#435377" stroke-width="5"/><rect x="26" y="71" width="48" height="26" rx="3" fill="#ffdb9c"/><rect x="128" y="118" width="24" height="59" rx="3" fill="#dae1ee"/><circle cx="125" cy="82" r="13" fill="#85c6a9"/><path d="M80 160L33 71H131Z" fill="currentColor" opacity=".14"/><path d="M77 143l-10 24 10-4 10 4Z" fill="currentColor"/></g></defs>
+<path d="M30 65V12H460V65" stroke="#435377" stroke-width="5" fill="#fff"/>
+<text x="245" y="39">Shared gallery</text>
+<use href="#room" x="22" color="#315bee"/><use href="#room" x="297" color="#ef672a"/>
+<path d="M99 181v45m275-45v45m-275-8h275" stroke="#8995ad" stroke-dasharray="4 3" fill="none"/>
+<rect x="196" y="201" width="82" height="34" fill="#f3f6fc"/><text x="236" y="224">9 m</text>
+</svg>
+<figcaption>Illustrated layout · True separation, not to scale</figcaption>
+</figure>
+</div>
+<details><summary>Did retrieval actually fail? <span>Historical evidence</span></summary>
+<div class="detail-body">
+<p>On a separate ranking check of those clean and noisy drives, both geometry alone and CrossMaps’ multi-cue score put a gallery frame first in <strong>29/29</strong> eligible gallery queries. DINO and CLIP surface scores alone did so in <strong>23/29</strong>. Each query had a gallery counterpart and only 3–4 twin distractors. These are correlated queries, not independent places. A same-room hit does not establish a correct pose or the ability to abstain.</p>
+<p>A later, separate oblique-view experiment recovered a correspondence on the middle pot using observations between keyframes. That bank needed an <em>already confirmed</em> alignment. It motivates testing memory earlier, but proves nothing about discovery or radio savings.</p>
+<p><strong>Provenance in the CrossMaps repository</strong> · under <code>simulation/gazebo/baselines/</code></p>
+<ul><li><code>alias-audit-20261124/README.md</code> · “What actually happened” and “How often did coarse retrieval rank a gallery view first?”; <code>coarse-query-rank.json</code>.</li><li><code>revisable-identities-20261207/WITNESSES.md</code> · “Keep source-owned object observations separately”; <code>witness-storage.json</code>.</li></ul>
+</div></details>
+</div></section>
+<section id="method" data-chapter="Method" class="tint"><div class="wrap">
+<div class="eyebrow"><i></i> Proposed method</div>
+<h2>Use objects to choose views</h2>
+<p class="lead">Each rover remembers which images showed which objects. A possible object match tells us where to look. It never grants a shared ID or a pose.</p>
+<div class="interactive">
+<div class="demo-title"><h3>Which pair should we check?</h3><span class="note">Illustrative inputs · not measured data</span></div>
+<div class="demo-grid">
+<fieldset><legend>Rover A · keyframe 17</legend>
+<label><input type="checkbox" value="plant" checked><span class="symbol plant"></span>Plant <small>A31</small></label>
+<label><input type="checkbox" value="crate" checked><span class="symbol crate"></span>Crate <small>A22</small></label>
+<label><input type="checkbox" value="lamp" checked><span class="symbol lamp"></span>Lamp <small>A15</small></label>
+</fieldset>
+<div class="votes"><h4>Possible matches on B</h4>
+<div data-vote="plant"><span>B19</span> 41, 63</div><div data-vote="crate"><span>B37</span> 63, 88</div><div data-vote="lamp"><span>B42</span> 41, 63, 88</div></div>
+<div class="rank"><h4>Rover B · view votes</h4><div id="ranking"></div></div>
+</div>
+<div class="controls"><label><input id="opposite" type="checkbox"> B63 sees the opposite side</label><button class="reset" id="resetDemo">Reset example</button></div>
+<p class="verdict" id="demoResult" aria-live="polite"></p>
+<small>Toggle what A sees. Each distinct object votes once per candidate view. An opposite-side view gets half weight here to illustrate risk; this is not a proposed threshold. Ties stay unresolved.</small>
+</div>
+<details><summary>What changes in CrossMaps? <span>Current vs proposed</span></summary>
+<div class="detail-body">
+<p><strong>Today.</strong> The central coordinator compares retained keyframes using global appearance, geometry and the strongest DINO and CLIP surface similarities. A scheduler also explores diverse, recent and previously unchecked pairs. Its default immediate budget is two verifications per retained keyframe, plus idle checks. Rich shared-entity association comes after alignment. See <code>crossmaps_dino_experimental/collab_backend.py</code>: <code>_scores</code>, <code>_retrieve</code>, <code>_entity_evidence</code>.</p>
+<p><strong>Proposed.</strong> Build the index separately on each robot <em>before</em> it knows the other robot’s coordinate frame. A keyframe is a retained camera observation. A local track is a revisable guess about which observations belong to one physical object. Use soft alternatives, including single observations. A split or a merge revises the index; it does not erase the source measurements.</p>
+<ol class="steps">
+<li><strong>Remember diverse views.</strong> Store a bounded set of appearance vectors (DINO for visual details, CLIP for meaning), capture IDs, viewing directions, depth support and local pose uncertainty. Start with the same retained frames; test intermediate views separately and charge for them.</li>
+<li><strong>Match groups, not isolated labels.</strong> Look for compatible distances between objects in each local map. Prefer distinctive landmarks seen together. Discount movers, repetitive shelves, floor patches and competing near-ties. Cap votes from fragments of the same region. Do not compare absolute positions across unaligned maps.</li>
+<li><strong>Rank view pairs.</strong> A strong candidate combines independent object votes, consistent layout and likely common visible surfaces. Before a pose guess, compare views relative to the object group. A tentative pose can later predict depth overlap. Preserve a whole-image fallback when tracks are missing.</li>
+<li><strong>Verify independently.</strong> Estimate rotation and translation from the selected RGB and depth observations. An image match, a high score or a graph match alone cannot authorize fusion. Require independent geometric support. Keep the existing verifier and confirmation rules fixed for the first comparisons.</li>
+</ol>
+</div></details>
+<details><summary>What actually crosses the radio link? <span>Peer protocol</span></summary>
+<div class="detail-body">
+<p>Each rover owns its images and local graph. No server, shared clock, compass heading or known initial transform is assumed. The first test uses two independent peers; scaling to more robots is a separate question.</p>
+<div class="exchange"><b>Rover A</b><div><span>Compact query · descriptor, uncertainty, local distances</span><span>Shortlist · track revisions, frame IDs, view summaries</span><span>Request · selected frame IDs and calibration needs</span><span>Evidence · features, depth and calibration, or RGB-D</span></div><b>Rover B</b></div>
+<p>A sends a query; B returns a shortlist. A chooses which evidence to request, checks a pose locally and returns any verified constraint with its source references. Peers cache versioned summaries, send changes rather than full dictionaries and reconcile missing versions after an outage. Discard stale session references. Count all transfers, even a failed request.</p>
+</div></details>
+</div></section>
+<section id="contribution" data-chapter="Hypotheses"><div class="wrap">
+<div class="eyebrow"><i></i> Candidate contribution</div>
+<h2>Which view could prove us wrong?</h2>
+<p class="lead"><strong>Research question.</strong> With no known relative pose and fixed budgets for data and geometric checks, can a graph of uncertain object observations reduce time to the first correct map alignment without increasing false confirmations?</p>
+<p class="lead">If two alignments explain the same shelf, another close-up of the shelf may settle nothing. A view through the doorway might show a different arrangement of objects under each explanation.</p>
+<div class="claims">
+<article><b>H1 · Discovery</b><h3>Memory vs a single image</h3><p>Keeping several views per local track should recover useful pairs across viewpoint changes, even with imperfect IDs.</p><a href="#e1">Test against segment votes</a></article>
+<article><b>H2 · Ambiguity</b><h3>Seek a decisive view</h3><p>Spend a check on a view where plausible map alignments predict different visible surfaces, instead of another view that fits both.</p><a href="#e2">Test on look-alike rooms</a></article>
+<article><b>H3 · Communication</b><h3>Request less evidence</h3><p>Sending small updates first may save bytes. Frequent track changes or large descriptors could erase the savings.</p><a href="#e3">Test on restricted links</a></article>
+</div>
+<details><summary>How to test a rival explanation <span>Design proposal</span></summary>
+<div class="detail-body">
+<p>Retain the two best <em>distinct</em> transform hypotheses and an explicit “no overlap” option. For each archived pair, predict which surfaces should be visible under each transform. Prefer a pair with a good chance of yielding usable depth, high disagreement between predictions, independent support and a low incremental transmission cost. A useful check can disprove a bad alignment even when it does not immediately yield a new one.</p>
+<p>Use depth-tested, visible contradictions, not a missing mask or a moved pot. With no discriminating observation, defer. If both rooms are genuinely indistinguishable, no ranking rule can recover the correct answer from those images. Compare a different part of the route. Keep the local measurements and recheck links affected by a pose revision.</p>
+<p><strong>Novelty to test:</strong> whether uncertain local tracks can guide these discriminating RGB-D requests before alignment under joint communication and verification limits. Object indices, scene graphs, bandwidth budgets and verification scheduling all have precedents. A new combination is not proof of a new capability.</p>
+</div></details>
+</div></section>
+<section id="protocol" data-chapter="Experiments" class="tint"><div class="wrap">
+<div class="eyebrow"><i></i> Experiment plan</div>
+<h2>First, locate the bottleneck</h2>
+<p class="lead">If the right frames already reach the verifier, better ranking alone cannot fix the map. Start with a replay before building a new matcher.</p>
+<div class="tests">
+<details id="e0"><summary><b>E0</b> Where do valid pairs get lost? <span>Next · diagnostic</span></summary>
+<div class="detail-body">
+<p><strong>On small, frozen routes</strong>, run one fixed RGB-D verification mode on every eligible cross-rover pair, using only earlier peer captures for each query. Do not let check order change the feature method. Grade the estimated transform against independent Gazebo camera poses at their respective capture times. A correct pair must pass verification and be within <strong>10 cm and 5°</strong>.</p>
+<p>Use depth and ground-truth visibility offline to distinguish no usable overlap, overlap with no correct verifiable pair, a correct pair ranked too low, a pair skipped by scheduling, and a correct check blocked by confirmation or lost after optimization. Report missing truth separately. Audit wrong acceptances as well as misses.</p>
+<p><strong>Decision.</strong> Compare actual scheduling against an offline upper bound that chooses only available, verifiably correct pairs within the same check budget. Pursue H1 if there is actionable headroom. Otherwise prioritize the stage that failed. The upper bound never feeds live decisions.</p>
+</div></details>
+<details id="e1"><summary><b>E1</b> Which representation finds usable pairs? <span>H1 · planned</span></summary>
+<div class="detail-body">
+<p>Replay identical observations with only the ranking rule changed. Record the ordered list before scheduling, then actual checks and downstream outcomes. Compare the following arms in pairs:</p>
+<dl>
+<dt>Whole image</dt><dd>A compact global descriptor and a strong retrieval baseline such as SALAD. Count inference and payload separately.</dd>
+<dt>Current CrossMaps</dt><dd>Frame-level multi-cue ranking, then the current scheduler as a separate reference. Keep an unmodified end-to-end control.</dd>
+<dt>Segment votes</dt><dd>Match individual image regions back to frames without persistent local IDs. This isolates the value of memory.</dd>
+<dt>Object memory</dt><dd>Pool views by local track, with one vote per distinct landmark in a candidate frame. Disable layout checks.</dd>
+<dt>Object graph</dt><dd>Use the same object inputs and add co-visibility and relative distances. Test a whole-image fallback separately.</dd>
+</dl>
+<p><strong>Decision.</strong> Require higher held-out verifiable Recall@2 or faster correct confirmation at matched cost without more false confirmations. Only retain graph context if it improves on object memory alone. Stress split tracks, merged neighbors and missing detections. If segment votes suffice, prefer the simpler method.</p>
+</div></details>
+<details id="e2"><summary><b>E2</b> Can a different view expose a false match? <span>H2 · planned</span></summary>
+<div class="detail-body">
+<p>Compare highest score, a spatially diverse candidate, and the view most likely to distinguish rival transforms. Hold the candidate pool, verifier, number of hypotheses and confirmation rules fixed. Then test reversible confirmation as its own change. Otherwise we cannot tell whether the gain came from selection or from being more cautious.</p>
+<p>Include repeated furniture, true twin-room negatives, changed paint and signs, moved objects, opposite approaches and routes that never overlap. Separately inject the same wrong initial constraint into each recovery arm and measure time to withdrawal and time to a correct replacement. Keep those interventions out of discovery scores.</p>
+<p><strong>Decision.</strong> Seek fewer runs with a wrong confirmed alignment before or after a meeting, without simply refusing all alignments. Report correct coverage by deadline and time spent wrong. If disagreement cannot be observed, abstention is a valid outcome on negative runs.</p>
+</div></details>
+<details id="e3"><summary><b>E3</b> Do fewer requests actually save bytes? <span>H3 · planned</span></summary>
+<div class="detail-body">
+<p>Replay two independent peers over the same transport traces. Compare exchanged whole-image descriptors plus requested evidence, the object protocol, and, where feasible, a label-and-distance graph baseline inspired by SGM-SLAM. Name approximations explicitly. The existing central backend is a quality reference, not a free communication baseline.</p>
+<p>Start with unrestricted, 1 Mb/s and 100 kb/s links plus outages and reconnection. Sweep one, two and five geometric checks per new keyframe. Charge backfill, retries and corroboration. Give every arm the same byte ceiling, deadline, drop trace and CPU class. Include cold start, dictionary updates, calibration, headers, requests, responses, constraints and retransmissions in both directions. Report storage and latency separately.</p>
+<p><strong>Decision.</strong> Compare success at equal bytes and bytes at matched success and error. Count failed runs at the same deadline. A smaller descriptor alone is not a win. Test three or more peers and physical radios before claiming scalability or deployment.</p>
+</div></details>
+<details id="e4"><summary><b>E4</b> Does the result transfer? <span>All claims · planned</span></summary>
+<div class="detail-body">
+<p>Develop on existing full-maze recordings, including asynchronous revisits. The historical twin rooms are known failures and therefore development data. Lock the protocol, then collect fresh drives in unseen layouts with changed clutter and overlap. Include ordinary layouts and negative controls. Finally repeat on physical rovers with an independently measured reference where available.</p>
+<p>Choose the number of independent drives from development variance and a minimum useful effect before collecting test results. Report paired per-drive differences, per-layout results and uncertainty intervals clustered by layout when there are enough independent layouts. More frames from one drive do not create more environments. Mark underpowered comparisons inconclusive.</p>
+</div></details>
+</div>
+<details id="metrics"><summary>Scorecard and replay rules <span>Open before running E0</span></summary>
+<div class="detail-body">
+<p><strong>Freeze before testing.</strong> Record branch and commit, local diff, input digests, calibration, model versions, retained-frame list, seeds, clock and link traces, wall-time deadline, common byte cap, minimum meaningful gains and tolerated safety margins. Those last parameters are open, not fitted to held-out results.</p>
+<p>Start every arm empty. Use the same images, depth, local estimates and arrival order. Only past track revisions and messages that arrived by decision time are visible. Never query the final optimized graph, route tags, simulator labels or future views. Offset starting times so that simultaneous capture cannot serve as place recognition. Keep the offline opportunity set common; count late arrivals as misses in deployment.</p>
+<dl>
+<dt>Verifiable Recall@K</dt><dd>Queries with a correct verifiable peer among the top K, divided by queries with any such earlier peer. Report K = 1, 2 and 5, plus eligible / all and actual scheduled hits. An empty denominator is unavailable, not zero.</dd>
+<dt>First correct alignment</dt><dd>Elapsed time from the first verifiable opportunity to the first confirmed transform meeting both tolerances. Report fraction reached by a fixed deadline and all timeouts, not only the mean among successful runs.</dd>
+<dt>False confirmation</dt><dd>Runs ever accepting a wrong alignment / all gradeable runs. Split out pre-overlap errors and no-overlap trials. Track withdrawals, time spent wrong and missed positive routes.</dd>
+<dt>Cost and accuracy</dt><dd>Total wire bytes, geometric checks, median and tail processing time, peak memory, pose availability, and translation and rotation error on available poses. Report missing truth and absent poses separately.</dd>
+</dl>
+<p>Report simulator time and wall time separately. For pose quality, compare at matched timestamps, not the two different capture times used to grade a loop measurement. Publish absolute counts, paired differences and failures alongside averages.</p>
+</div></details>
+</div></section>
+<section id="prior" data-chapter="Prior work"><div class="wrap">
+<div class="eyebrow"><i></i> Literature</div>
+<h2>What others already solve</h2>
+<p class="lead">The closest precedent is SGM-SLAM. The research question is whether choosing evidence to resolve ambiguity improves on the alternatives below.</p>
+<div class="papers">
+<article><h3><a href="https://arxiv.org/html/2606.16881v1#S4">SGM-SLAM</a></h3><p>Links objects to keyframes, exchanges object summaries and requests point clouds for registration. Compare against a label-and-distance graph, not just an image baseline. See §§4.2–4.5.</p></article>
+<article><h3><a href="https://arxiv.org/html/2409.18049v1#S3.SS4">Revisit Anything</a></h3><p>Maps segment matches back to reference images and votes for views. E1 tests whether remembering multiple observations per track adds anything to that idea.</p></article>
+<article><h3><a href="https://arxiv.org/abs/2410.08262">ROMAN</a></h3><p>Registers object submaps using shape, semantic and geometric agreement. Our first question concerns which RGB-D views to check, not whether centroids can recover the pose directly.</p></article>
+<article><h3><a href="https://arxiv.org/abs/2406.17249">SlideSLAM</a> &amp; <a href="https://arxiv.org/abs/2304.13487">Hydra-Multi</a></h3><p>Decentralized object-based place recognition and centralized collaborative scene graphs already exist. E3 requires genuine peer-local state, not two feeds to one server.</p></article>
+<article><h3><a href="https://arxiv.org/html/2412.18381v1#S3.SS4">MR-COGraphs</a></h3><p>Exchanges compressed open-vocabulary features and uses compass rotation for merging. Our proposed trials withhold both relative heading and translation.</p></article>
+<article><h3><a href="https://arxiv.org/abs/1907.04904">Resource-aware loop closure</a> &amp; <a href="https://arxiv.org/abs/2205.12402">prioritization</a></h3><p>Joint compute and exchange budgets, and selecting expensive checks, have precedents. E2 isolates the value of predicting disagreement between alternative poses.</p></article>
+<article><h3><a href="https://arxiv.org/abs/2311.15937">SALAD</a></h3><p>A strong whole-image retrieval reference. If a global descriptor finds useful pairs just as reliably with fewer bytes, that is an important result.</p></article>
+</div>
+</div></section>
+<section id="revisions" data-chapter="Decisions" class="tint"><div class="wrap">
+<div class="eyebrow"><i></i> Research log</div>
+<h2>What would change our minds?</h2>
+<div class="split">
+<div>
+<p class="lead">Next decision: audit the frozen routes. How many correct alignments did our two checks leave on the table?</p>
+<p>If the right pair was never observable, revisit sensing. If it was visible but unverifiable, revisit geometry. If it passed but was ignored, test recovery. Only invest in a more complex retrieval graph when the replay shows room for it.</p>
+<a class="btn primary" href="#e0">Review the first experiment</a>
+</div>
+<div class="timeline">
+<article><small>15 Dec 2026 · <strong>v1.0</strong> · Proposal</small>
+<h3>Move object memory before alignment</h3>
+<p>Keep shared IDs downstream. Test local memory for choosing observations, independently from confirmation and transport. No proposed arm has results yet.</p></article>
+<article><small>Open for supervisor review</small>
+<h3>Agree on a useful gain</h3>
+<p>Set the comparison deadline, link budget, practical effect size and false-alignment limit before the held-out study. Decide which unseen environments qualify.</p></article>
+</div>
+</div>
+<details><summary>How this plan stays current</summary><div class="detail-body"><p>With each material change, update the affected hypothesis, diagram or experiment, link the run and record what changed, what stayed fixed, limitations and the resulting decision. Preserve negative results and prior decisions. Update the version and date before redistributing. This is a reviewed research record, not a live dashboard.</p><p>Source: <code>docs/object-guided-alignment/</code> on <code>research/object-guided-alignment</code>. Save offline creates a snapshot of this edition; future revisions appear on the hosted page.</p></div></details>
+</div></section>
+</main>
+<footer><div class="wrap"><b>CrossMaps</b><span>Object-guided map alignment</span><a href="#overview">Back to overview</a></div></footer>
+<div id="deck" hidden><div class="wrap"><button id="prev" class="btn light">Previous</button><span id="counter" aria-live="polite"></span><button id="next" class="btn dark">Next</button></div></div>
+<script>/* site-illustrations */</script>
+<script>/* site-interactions */</script>
+</body>
+</html>

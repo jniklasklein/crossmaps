@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrossMaps — Object-guided map alignment</title>
+<meta name="description" content="A research plan for discovering shared places with local object memories, uncertain poses and a limited radio link.">
+<style>:root{--ink:#121e3a;--blue:#305aea;--p:#43516e;--muted:#586882;--line:#dce3ee;--tint:#f5f8fd;--head:76px;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:1.04rem/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.009em;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#163aa9}
+button{color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+:focus-visible{outline:3px solid #ee8336;outline-offset:4px}
+.skip{position:absolute;top:-150px;background:white;padding:8px;z-index:5}
+.skip:focus{top:0}
+.wrap{width:min(86%,1250px);margin:auto}
+header{background:#ffFFfffa;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
+.bar,.brand,nav,.btn,.actions,.eyebrow,footer .wrap,#deck .wrap{display:flex;align-items:center}
+.bar{height:var(--head);justify-content:space-between;gap:26px}
+.brand{font-size:1.4rem;letter-spacing:-.05em;color:var(--ink);text-decoration:none;font-weight:730;gap:9px}
+nav{height:100%;gap:clamp(16px,2.1vw,36px)}
+nav a{display:flex;align-items:center;height:100%;color:#52607a;font-weight:535;font-size:.94rem;text-decoration:none;position:relative}
+nav a[aria-current]{color:var(--blue)}
+nav a[aria-current]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--blue)}
+.btn{display:inline-flex;justify-content:center;gap:10px;line-height:1.2;font-size:.96rem;font-weight:580;text-decoration:none;min-height:48px;padding:13px 20px;border-radius:10px;transition:box-shadow .16s,background .16s}
+.btn svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dark{color:white;background:#152342;min-height:40px;padding:10px 16px;font-size:.91rem}
+.dark:hover{background:#324362}
+.primary{color:white;background:var(--blue);box-shadow:0 3px 6px #3456aa22}
+.primary:hover{background:#1843d9;color:white}
+.light{color:#243454;border:1px solid #cbd4e4;background:#ffffffd9}
+.light:hover{background:#edf1fa}
+button:disabled{opacity:.55;cursor:default}
+section{padding:clamp(64px,6.1vw,100px) 0;scroll-margin-top:var(--head);border-bottom:1px solid var(--line)}
+.tint{background:var(--tint)}
+h1,h2,h3,h4,p,figure,dl{margin:0}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.1;letter-spacing:-.043em;font-weight:680}
+h1{font-size:clamp(3.55rem,5.55vw,5.45rem);margin:24px 0 23px;letter-spacing:-.065em;line-height:1.015}
+h1 em{color:var(--blue);font-style:normal}
+h2{font-size:clamp(2.15rem,3.55vw,3.3rem);margin:17px 0 27px;letter-spacing:-.052em}
+h3{font-size:1.42rem;line-height:1.23}
+h4,legend{font-size:1.04rem;letter-spacing:-.02em;font-weight:650;line-height:1.45}
+.eyebrow{gap:11px;font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;font-weight:680;color:#2853da}
+.eyebrow i{width:28px;height:2px;background:var(--blue)}
+.revision{letter-spacing:.01em;font-size:.84rem;text-transform:lowercase;line-height:1.6;border-radius:6px;border:1px solid #cfdafa;background:#e8efff;padding:0 7px;font-weight:600}
+p,li,dd{color:var(--p);max-width:76ch;text-wrap:pretty}
+p+p{margin-top:16px}
+strong{font-weight:640;color:var(--ink)}
+.lead{max-width:70ch;font-size:clamp(1.13rem,1.52vw,1.34rem);line-height:1.53;letter-spacing:-.018em}
+small,figcaption,.note{font-size:.875rem;line-height:1.6;color:var(--muted)}
+small{display:block}
+small b{padding:0 5px}
+p+small,.stamp{margin-top:22px}
+.hero{padding:0;background:linear-gradient(112deg,#fafcff 1%,#f3f6fe 62%,#eef3ff);overflow:hidden}
+.intro{display:grid;grid-template-columns:46% 54%;align-items:center}
+.opening{position:relative;z-index:1;padding:clamp(62px,6vw,104px) 0}
+.opening p{max-width:25em;font-size:clamp(1.18rem,1.55vw,1.45rem);line-height:1.5;letter-spacing:-.021em}
+.actions{gap:13px;flex-wrap:wrap;margin-top:32px}
+.image{position:relative;width:116%;margin-left:-5%}
+.image svg{display:block;width:100%;overflow:visible;mask-image:radial-gradient(ellipse 66% 64% at 50% 50%,black 68%,transparent 99%)}
+.image figcaption{text-align:center;font-size:.82rem;position:absolute;bottom:-16px;width:100%}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:7%;align-items:center;margin:32px 0}
+.split .lead{font-size:clamp(1.25rem,1.72vw,1.6rem);line-height:1.4;margin-bottom:18px}
+.twins{padding:7% 7% 4%;background:#f3f6fc;border:1px solid #e1e9f4;border-radius:18px;text-align:center}
+.twins text{font-weight:580;font-size:17px;text-anchor:middle;fill:var(--p)}
+.twins figcaption{margin-top:5px}
+details{border-top:1px solid #ced8e7;scroll-margin-top:calc(var(--head) + 10px)}
+details:last-child{border-bottom:1px solid #ced8e7}
+summary{display:flex;align-items:center;gap:14px;cursor:pointer;font-size:1.13rem;font-weight:590;line-height:1.35;padding:21px 0;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:1.55rem;color:var(--blue);line-height:1;font-weight:400}
+details[open]>summary:after{content:"−"}
+summary span{margin-left:auto;font-size:.88rem;color:var(--muted);font-weight:480;letter-spacing:0}
+summary:hover,summary b{color:var(--blue)}
+.detail-body{padding:6px 0 32px}
+.detail-body p,.detail-body li{max-width:86ch}
+li+li{margin-top:10px}
+code{font: .92em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+dl{max-width:92ch;margin:26px 0;display:grid;grid-template-columns:minmax(170px,26%) 1fr;gap:16px 27px}
+dt{font-weight:640}
+dd{margin:0}
+.tests{margin-top:36px}
+.tests details:last-child{border-bottom:none}
+.claims,.papers{display:grid;grid-template-columns:repeat(3,1fr);margin:40px 0;gap:4%}
+.claims article,.papers article{padding:23px 0 14px;border-top:2px solid #ced9ef}
+.claims article:first-child{border-color:var(--blue)}
+.claims b{font:600 .93rem/1.5 ui-monospace,Menlo,monospace;color:#2c55da}
+.claims h3,.timeline h3{margin:13px 0}
+.claims a{display:inline-block;font-size:1rem;margin-top:18px;font-weight:570}
+.papers{grid-template-columns:1fr 1fr;gap:8px 7%;margin-bottom:0}
+.papers h3{font-size:1.19rem;letter-spacing:-.024em;margin-bottom:10px}
+.papers article{border-width:1px}
+.papers h3 a{color:var(--ink);text-decoration-color:#8ba8ff}
+.papers a:hover{color:var(--blue)}
+.timeline{padding-left:26px;border-left:2px solid #c6d6f5}
+.timeline article{position:relative}
+.timeline article:before{content:"";position:absolute;left:-32px;top:6px;border-radius:100%;width:10px;height:10px;background:var(--blue)}
+.timeline article+article{margin-top:25px}
+.split .btn{margin-top:24px}
+footer .wrap{gap:18px;padding:28px 0;font-size:.92rem;color:var(--muted)}
+footer a{margin-left:auto}
+.interactive{padding:clamp(20px,3vw,42px);margin:38px 0;background:white;box-shadow:0 10px 24px #293e6810;border:1px solid var(--line);border-radius:18px}
+.demo-title,.controls,.demo-grid label,.rank #ranking>div,.votes>div,.controls label{display:flex;align-items:center;gap:14px}
+.demo-title,.controls{justify-content:space-between}
+.demo-grid{display:grid;grid-template-columns:repeat(3,1fr);margin:30px 0 17px;gap:5%}
+fieldset{border:0;min-width:0;padding:0;margin:0}
+legend,h4{padding:0;margin-bottom:12px}
+.demo-grid label,.votes>div,.rank #ranking>div{min-height:44px;font-size:1rem}
+.demo-grid label,.controls label{cursor:pointer;gap:10px}
+.demo-grid label small{margin-left:auto}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
+.off{opacity:.42;text-decoration:line-through}
+.symbol{width:13px;height:13px}
+.plant{background:#29856a;border-radius:20px 2px 20px 2px}
+.crate{background:#c17944}
+.lamp{background:#ffb120;border-radius:50%}
+.votes span{color:var(--blue);font-weight:620}
+#ranking span{flex:1;background:var(--tint);border-radius:9px}
+#ranking i{display:block;background:var(--blue);height:12px;border-radius:9px}
+#ranking b{font-size:.94rem;min-width:2em}
+.controls{border-top:1px solid var(--line);padding:17px 0}
+.reset{color:var(--blue);font-weight:540;font-size:.95rem}
+.verdict{max-width:none;padding:14px;background:#edf3ff;color:#203e93;border-radius:8px;font-weight:550}
+.exchange{display:grid;grid-template-columns:1fr 5fr 1fr;align-items:center;text-align:center;max-width:90ch;margin:30px 0}
+.exchange div{border-inline:2px solid #ced8e7}
+.exchange span{display:block;color:#264fae;font-size:1rem;margin:0 12px 14px;padding:0 14px 6px;border-bottom:1px solid;position:relative}
+.exchange span:nth-child(even){color:#994122}
+.exchange span:after{content:"";position:absolute;bottom:-5px;right:0;width:8px;height:8px;border-top:1px solid;border-right:1px solid;transform:rotate(45deg)}
+.exchange span:nth-child(even):after{left:0;transform:rotate(225deg)}
+#deck{position:fixed;left:0;bottom:0;right:0;padding:12px 0;background:#fff;border-top:1px solid var(--line);z-index:3}
+#deck .wrap{justify-content:space-between;font-size:.95rem;gap:12px;text-align:center}
+#deck .btn{min-height:40px;padding:10px 20px}
+.presenting{padding-bottom:72px}
+.presenting nav,.presenting footer{display:none}
+.presenting main section{min-height:calc(100svh - var(--head) - 72px);display:flex;align-items:center;padding:35px 0}
+.presenting .wrap{max-width:1160px}
+.presenting .opening{padding:18px 0}
+.presenting .interactive{margin:18px 0}
+.presenting .eyebrow{font-size:.86rem}
+.presenting .papers{gap:0 4%;margin-top:20px}
+.presenting .papers article{padding:12px 0}
+@media(max-width:1150px){
+  .wrap{width:91%}
+  nav{gap:16px}
+  nav a{font-size:.89rem}
+  .bar{gap:14px}
+  .opening p{max-width:95%}
+  .image{width:112%;margin-left:-3%}
+  .claims{gap:3%}
+}
+@media(max-width:990px){
+  :root{--head:108px}
+  .bar{height:auto;flex-wrap:wrap;gap:0;padding-top:12px}
+  nav{width:100%;order:3;overflow:auto;gap:24px;scrollbar-width:none;height:54px}
+  nav a{flex-shrink:0}
+  nav a[aria-current]:after{bottom:1px}
+  .intro{grid-template-columns:48% 52%}
+  .image{width:112%}
+  h1{font-size:5.7vw}
+  .btn{font-size:.93rem;padding:11px 15px}
+  .actions{gap:9px}
+  .split{gap:4%}
+  .presenting{--head:65px}
+  .presenting .bar{padding:10px 0}
+}
+@media(max-width:800px){
+  .intro,.split,.claims,.papers{grid-template-columns:1fr;gap:0}
+  .opening{padding:44px 0 0}
+  .opening p{max-width:33em}
+  h1{font-size:clamp(2.6rem,10vw,4.7rem);margin:18px 0}
+  .image{width:min(105%,600px);margin:12px auto 42px;left:-1%}
+  .actions,.stamp{margin-top:20px}
+  .split{margin:24px 0;gap:30px}
+  .claims article{padding:22px 0}
+  .demo-grid{grid-template-columns:1fr 1fr;gap:20px}
+  .rank{grid-column:1/-1}
+  .demo-title,.controls{align-items:flex-start;flex-direction:column;gap:8px}
+  .demo-grid label,.votes>div,.rank #ranking>div{min-height:38px}
+  summary{display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+  summary:has(b){grid-template-columns:auto 1fr auto}
+  summary span{grid-row:2;grid-column:1/-1;margin-left:0}
+  summary:after{grid-column:-2;grid-row:1}
+  dl{grid-template-columns:1fr;gap:6px}
+  dd{margin-bottom:10px}
+  .exchange{grid-template-columns:auto 1fr auto;font-size:.84rem}
+  .exchange span{font-size:.89rem;margin:0 6px 13px;padding:0 2px 6px}
+  .exchange b{writing-mode:vertical-rl}
+  .presenting .image{margin-top:26px}
+}
+@media(max-width:540px){
+  .wrap{width:89%}
+  .brand{font-size:1.2rem;gap:4px}
+  .brand svg{width:30px}
+  .btn{font-size:.88rem;padding:11px 12px;gap:6px;min-height:42px}
+  .actions .btn svg{width:17px}
+  .intro p{font-size:1.1rem}
+  .stamp,.image figcaption{font-size:.8rem}
+  .image{width:110%;left:-5%}
+  .image figcaption{bottom:-21px}
+  .demo-grid{gap:14px}
+  legend,h4{font-size:.95rem;min-height:45px}
+  .rank h4{min-height:20px}
+  .demo-grid label,.votes>div{font-size:.93rem;gap:6px}
+  .demo-grid .symbol,footer span{display:none}
+  #deck .btn{padding:9px 10px}
+  #counter{font-size:.84rem}
+}
+@media print{
+  :root{--head:0}
+  body{font-size:11pt}
+  header,.actions,footer,#deck,.reset{display:none!important}
+  section,.presenting main section{display:block!important;min-height:auto;break-before:page;padding:20px 0}
+  details::details-content{content-visibility:visible}
+  details:not([open])>*:not(summary){display:block!important}
+  summary:after{display:none}
+  figure,article,summary,dl,.interactive{break-inside:avoid}
+  .wrap{width:100%}
+  .image{width:90%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to research plan</a>
+<header><div class="wrap bar">
+<a class="brand" href="#overview" aria-label="CrossMaps home"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 25 19 16 37 25 21 35Z" fill="#99b4ff"/><path d="M3 19 19 10 37 19 21 29Z" fill="#fff"/><path d="M3 17 19 8 37 17 21 27Z" fill="#224ced"/><path d="M3 10 19 1 37 10 21 20Z" fill="#94b7ff" stroke="white" stroke-width="2"/><path d="M19 1 37 10 21 20Z" fill="#3f6bfc"/></svg>CrossMaps</a>
+<nav aria-label="Plan">
+<a href="#overview" aria-current="location">Overview</a><a href="#question">Motivation</a><a href="#method">Method</a><a href="#contribution">Hypotheses</a><a href="#protocol">Experiments</a><a href="#prior">Literature</a><a href="#revisions">Log</a>
+</nav>
+<button id="present" class="btn dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M5 4v12h14V4M12 16v5m-4 0 4-4 4 4"/></svg>Present</button>
+</div></header>
+<main>
+<section id="overview" data-chapter="Overview" class="hero">
+<div class="wrap intro">
+<div class="opening">
+<div class="eyebrow"><i></i> Research plan <span class="revision">v1.0</span></div>
+<h1>Object-guided<br><em>map alignment</em></h1>
+<p>Can two robots use the objects they remember to find a shared place faster, with less data and fewer false matches?</p>
+<div class="actions">
+<a href="#question" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Read the plan</a>
+<button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
+</div>
+<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> Concept &amp; experiment design</small>
+</div>
+<figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
+<figcaption>Concept illustration · Two viewpoints, three shared landmarks</figcaption></figure>
+</div>
+</section>
+<section data-chapter="Motivation" id="question"><div class="wrap">
+<div class="eyebrow"><i></i> Motivation</div>
+<h2>A good match in the wrong room</h2>
+<div class="split">
+<div><p class="lead">Two cameras were <strong>9 metres apart</strong>. The first accepted match put them <strong>3.4 millimetres apart</strong>.</p>
+<p>The rovers were in different rooms built to look alike. A local fit with 29 inliers and a 2.5 cm registration error looked convincing. Once the system committed, it treated all eight correct checks in the shared gallery as contradictions.</p>
+<p>That failure gives us two different jobs: find a pair of views that really can be aligned, and seek evidence that could overturn a plausible mistake.</p>
+<small>Historical simulation · Clean twin rooms, seed 2026 · 24 Nov 2026. A diagnostic case, not an estimate of today's failure rate.</small></div>
+<figure class="twins">
+<svg viewBox="0 0 490 245" role="img" aria-label="Two similar, separate rooms 9 metres apart connect by a gallery. The two rover positions should not be overlaid.">
+<defs><g id="room"><path d="M53 51H8V195H171V51H124" fill="#fff" stroke="#435377" stroke-width="5"/><rect x="26" y="71" width="48" height="26" rx="3" fill="#ffdb9c"/><rect x="128" y="118" width="24" height="59" rx="3" fill="#dae1ee"/><circle cx="125" cy="82" r="13" fill="#85c6a9"/><path d="M80 160L33 71H131Z" fill="currentColor" opacity=".14"/><path d="M77 143l-10 24 10-4 10 4Z" fill="currentColor"/></g></defs>
+<path d="M30 65V12H460V65" stroke="#435377" stroke-width="5" fill="#fff"/>
+<text x="245" y="39">Shared gallery</text>
+<use href="#room" x="22" color="#315bee"/><use href="#room" x="297" color="#ef672a"/>
+<path d="M99 181v45m275-45v45m-275-8h275" stroke="#8995ad" stroke-dasharray="4 3" fill="none"/>
+<rect x="196" y="201" width="82" height="34" fill="#f3f6fc"/><text x="236" y="224">9 m</text>
+</svg>
+<figcaption>Illustrated layout · True separation, not to scale</figcaption>
+</figure>
+</div>
+<details><summary>Did retrieval actually fail? <span>Historical evidence</span></summary>
+<div class="detail-body">
+<p>On a separate ranking check of those clean and noisy drives, both geometry alone and CrossMaps’ multi-cue score put a gallery frame first in <strong>29/29</strong> eligible gallery queries. DINO and CLIP surface scores alone did so in <strong>23/29</strong>. Each query had a gallery counterpart and only 3–4 twin distractors. These are correlated queries, not independent places. A same-room hit does not establish a correct pose or the ability to abstain.</p>
+<p>A later, separate oblique-view experiment recovered a correspondence on the middle pot using observations between keyframes. That bank needed an <em>already confirmed</em> alignment. It motivates testing memory earlier, but proves nothing about discovery or radio savings.</p>
+<p><strong>Provenance in the CrossMaps repository</strong> · under <code>simulation/gazebo/baselines/</code></p>
+<ul><li><code>alias-audit-20261124/README.md</code> · “What actually happened” and “How often did coarse retrieval rank a gallery view first?”; <code>coarse-query-rank.json</code>.</li><li><code>revisable-identities-20261207/WITNESSES.md</code> · “Keep source-owned object observations separately”; <code>witness-storage.json</code>.</li></ul>
+</div></details>
+</div></section>
+<section id="method" data-chapter="Method" class="tint"><div class="wrap">
+<div class="eyebrow"><i></i> Proposed method</div>
+<h2>Use objects to choose views</h2>
+<p class="lead">Each rover remembers which images showed which objects. A possible object match tells us where to look. It never grants a shared ID or a pose.</p>
+<div class="interactive">
+<div class="demo-title"><h3>Which pair should we check?</h3><span class="note">Illustrative inputs · not measured data</span></div>
+<div class="demo-grid">
+<fieldset><legend>Rover A · keyframe 17</legend>
+<label><input type="checkbox" value="plant" checked><span class="symbol plant"></span>Plant <small>A31</small></label>
+<label><input type="checkbox" value="crate" checked><span class="symbol crate"></span>Crate <small>A22</small></label>
+<label><input type="checkbox" value="lamp" checked><span class="symbol lamp"></span>Lamp <small>A15</small></label>
+</fieldset>
+<div class="votes"><h4>Possible matches on B</h4>
+<div data-vote="plant"><span>B19</span> 41, 63</div><div data-vote="crate"><span>B37</span> 63, 88</div><div data-vote="lamp"><span>B42</span> 41, 63, 88</div></div>
+<div class="rank"><h4>Rover B · view votes</h4><div id="ranking"></div></div>
+</div>
+<div class="controls"><label><input id="opposite" type="checkbox"> B63 sees the opposite side</label><button class="reset" id="resetDemo">Reset example</button></div>
+<p class="verdict" id="demoResult" aria-live="polite"></p>
+<small>Toggle what A sees. Each distinct object votes once per candidate view. An opposite-side view gets half weight here to illustrate risk; this is not a proposed threshold. Ties stay unresolved.</small>
+</div>
+<details><summary>What changes in CrossMaps? <span>Current vs proposed</span></summary>
+<div class="detail-body">
+<p><strong>Today.</strong> The central coordinator compares retained keyframes using global appearance, geometry and the strongest DINO and CLIP surface similarities. A scheduler also explores diverse, recent and previously unchecked pairs. Its default immediate budget is two verifications per retained keyframe, plus idle checks. Rich shared-entity association comes after alignment. See <code>crossmaps_dino_experimental/collab_backend.py</code>: <code>_scores</code>, <code>_retrieve</code>, <code>_entity_evidence</code>.</p>
+<p><strong>Proposed.</strong> Build the index separately on each robot <em>before</em> it knows the other robot’s coordinate frame. A keyframe is a retained camera observation. A local track is a revisable guess about which observations belong to one physical object. Use soft alternatives, including single observations. A split or a merge revises the index; it does not erase the source measurements.</p>
+<ol class="steps">
+<li><strong>Remember diverse views.</strong> Store a bounded set of appearance vectors (DINO for visual details, CLIP for meaning), capture IDs, viewing directions, depth support and local pose uncertainty. Start with the same retained frames; test intermediate views separately and charge for them.</li>
+<li><strong>Match groups, not isolated labels.</strong> Look for compatible distances between objects in each local map. Prefer distinctive landmarks seen together. Discount movers, repetitive shelves, floor patches and competing near-ties. Cap votes from fragments of the same region. Do not compare absolute positions across unaligned maps.</li>
+<li><strong>Rank view pairs.</strong> A strong candidate combines independent object votes, consistent layout and likely common visible surfaces. Before a pose guess, compare views relative to the object group. A tentative pose can later predict depth overlap. Preserve a whole-image fallback when tracks are missing.</li>
+<li><strong>Verify independently.</strong> Estimate rotation and translation from the selected RGB and depth observations. An image match, a high score or a graph match alone cannot authorize fusion. Require independent geometric support. Keep the existing verifier and confirmation rules fixed for the first comparisons.</li>
+</ol>
+</div></details>
+<details><summary>What actually crosses the radio link? <span>Peer protocol</span></summary>
+<div class="detail-body">
+<p>Each rover owns its images and local graph. No server, shared clock, compass heading or known initial transform is assumed. The first test uses two independent peers; scaling to more robots is a separate question.</p>
+<div class="exchange"><b>Rover A</b><div><span>Compact query · descriptor, uncertainty, local distances</span><span>Shortlist · track revisions, frame IDs, view summaries</span><span>Request · selected frame IDs and calibration needs</span><span>Evidence · features, depth and calibration, or RGB-D</span></div><b>Rover B</b></div>
+<p>A sends a query; B returns a shortlist. A chooses which evidence to request, checks a pose locally and returns any verified constraint with its source references. Peers cache versioned summaries, send changes rather than full dictionaries and reconcile missing versions after an outage. Discard stale session references. Count all transfers, even a failed request.</p>
+</div></details>
+</div></section>
+<section id="contribution" data-chapter="Hypotheses"><div class="wrap">
+<div class="eyebrow"><i></i> Candidate contribution</div>
+<h2>Which view could prove us wrong?</h2>
+<p class="lead"><strong>Research question.</strong> With no known relative pose and fixed budgets for data and geometric checks, can a graph of uncertain object observations reduce time to the first correct map alignment without increasing false confirmations?</p>
+<p class="lead">If two alignments explain the same shelf, another close-up of the shelf may settle nothing. A view through the doorway might show a different arrangement of objects under each explanation.</p>
+<div class="claims">
+<article><b>H1 · Discovery</b><h3>Memory vs a single image</h3><p>Keeping several views per local track should recover useful pairs across viewpoint changes, even with imperfect IDs.</p><a href="#e1">Test against segment votes</a></article>
+<article><b>H2 · Ambiguity</b><h3>Seek a decisive view</h3><p>Spend a check on a view where plausible map alignments predict different visible surfaces, instead of another view that fits both.</p><a href="#e2">Test on look-alike rooms</a></article>
+<article><b>H3 · Communication</b><h3>Request less evidence</h3><p>Sending small updates first may save bytes. Frequent track changes or large descriptors could erase the savings.</p><a href="#e3">Test on restricted links</a></article>
+</div>
+<details><summary>How to test a rival explanation <span>Design proposal</span></summary>
+<div class="detail-body">
+<p>Retain the two best <em>distinct</em> transform hypotheses and an explicit “no overlap” option. For each archived pair, predict which surfaces should be visible under each transform. Prefer a pair with a good chance of yielding usable depth, high disagreement between predictions, independent support and a low incremental transmission cost. A useful check can disprove a bad alignment even when it does not immediately yield a new one.</p>
+<p>Use depth-tested, visible contradictions, not a missing mask or a moved pot. With no discriminating observation, defer. If both rooms are genuinely indistinguishable, no ranking rule can recover the correct answer from those images. Compare a different part of the route. Keep the local measurements and recheck links affected by a pose revision.</p>
+<p><strong>Novelty to test:</strong> whether uncertain local tracks can guide these discriminating RGB-D requests before alignment under joint communication and verification limits. Object indices, scene graphs, bandwidth budgets and verification scheduling all have precedents. A new combination is not proof of a new capability.</p>
+</div></details>
+</div></section>
+<section id="protocol" data-chapter="Experiments" class="tint"><div class="wrap">
+<div class="eyebrow"><i></i> Experiment plan</div>
+<h2>First, locate the bottleneck</h2>
+<p class="lead">If the right frames already reach the verifier, better ranking alone cannot fix the map. Start with a replay before building a new matcher.</p>
+<div class="tests">
+<details id="e0"><summary><b>E0</b> Where do valid pairs get lost? <span>Next · diagnostic</span></summary>
+<div class="detail-body">
+<p><strong>On small, frozen routes</strong>, run one fixed RGB-D verification mode on every eligible cross-rover pair, using only earlier peer captures for each query. Do not let check order change the feature method. Grade the estimated transform against independent Gazebo camera poses at their respective capture times. A correct pair must pass verification and be within <strong>10 cm and 5°</strong>.</p>
+<p>Use depth and ground-truth visibility offline to distinguish no usable overlap, overlap with no correct verifiable pair, a correct pair ranked too low, a pair skipped by scheduling, and a correct check blocked by confirmation or lost after optimization. Report missing truth separately. Audit wrong acceptances as well as misses.</p>
+<p><strong>Decision.</strong> Compare actual scheduling against an offline upper bound that chooses only available, verifiably correct pairs within the same check budget. Pursue H1 if there is actionable headroom. Otherwise prioritize the stage that failed. The upper bound never feeds live decisions.</p>
+</div></details>
+<details id="e1"><summary><b>E1</b> Which representation finds usable pairs? <span>H1 · planned</span></summary>
+<div class="detail-body">
+<p>Replay identical observations with only the ranking rule changed. Record the ordered list before scheduling, then actual checks and downstream outcomes. Compare the following arms in pairs:</p>
+<dl>
+<dt>Whole image</dt><dd>A compact global descriptor and a strong retrieval baseline such as SALAD. Count inference and payload separately.</dd>
+<dt>Current CrossMaps</dt><dd>Frame-level multi-cue ranking, then the current scheduler as a separate reference. Keep an unmodified end-to-end control.</dd>
+<dt>Segment votes</dt><dd>Match individual image regions back to frames without persistent local IDs. This isolates the value of memory.</dd>
+<dt>Object memory</dt><dd>Pool views by local track, with one vote per distinct landmark in a candidate frame. Disable layout checks.</dd>
+<dt>Object graph</dt><dd>Use the same object inputs and add co-visibility and relative distances. Test a whole-image fallback separately.</dd>
+</dl>
+<p><strong>Decision.</strong> Require higher held-out verifiable Recall@2 or faster correct confirmation at matched cost without more false confirmations. Only retain graph context if it improves on object memory alone. Stress split tracks, merged neighbors and missing detections. If segment votes suffice, prefer the simpler method.</p>
+</div></details>
+<details id="e2"><summary><b>E2</b> Can a different view expose a false match? <span>H2 · planned</span></summary>
+<div class="detail-body">
+<p>Compare highest score, a spatially diverse candidate, and the view most likely to distinguish rival transforms. Hold the candidate pool, verifier, number of hypotheses and confirmation rules fixed. Then test reversible confirmation as its own change. Otherwise we cannot tell whether the gain came from selection or from being more cautious.</p>
+<p>Include repeated furniture, true twin-room negatives, changed paint and signs, moved objects, opposite approaches and routes that never overlap. Separately inject the same wrong initial constraint into each recovery arm and measure time to withdrawal and time to a correct replacement. Keep those interventions out of discovery scores.</p>
+<p><strong>Decision.</strong> Seek fewer runs with a wrong confirmed alignment before or after a meeting, without simply refusing all alignments. Report correct coverage by deadline and time spent wrong. If disagreement cannot be observed, abstention is a valid outcome on negative runs.</p>
+</div></details>
+<details id="e3"><summary><b>E3</b> Do fewer requests actually save bytes? <span>H3 · planned</span></summary>
+<div class="detail-body">
+<p>Replay two independent peers over the same transport traces. Compare exchanged whole-image descriptors plus requested evidence, the object protocol, and, where feasible, a label-and-distance graph baseline inspired by SGM-SLAM. Name approximations explicitly. The existing central backend is a quality reference, not a free communication baseline.</p>
+<p>Start with unrestricted, 1 Mb/s and 100 kb/s links plus outages and reconnection. Sweep one, two and five geometric checks per new keyframe. Charge backfill, retries and corroboration. Give every arm the same byte ceiling, deadline, drop trace and CPU class. Include cold start, dictionary updates, calibration, headers, requests, responses, constraints and retransmissions in both directions. Report storage and latency separately.</p>
+<p><strong>Decision.</strong> Compare success at equal bytes and bytes at matched success and error. Count failed runs at the same deadline. A smaller descriptor alone is not a win. Test three or more peers and physical radios before claiming scalability or deployment.</p>
+</div></details>
+<details id="e4"><summary><b>E4</b> Does the result transfer? <span>All claims · planned</span></summary>
+<div class="detail-body">
+<p>Develop on existing full-maze recordings, including asynchronous revisits. The historical twin rooms are known failures and therefore development data. Lock the protocol, then collect fresh drives in unseen layouts with changed clutter and overlap. Include ordinary layouts and negative controls. Finally repeat on physical rovers with an independently measured reference where available.</p>
+<p>Choose the number of independent drives from development variance and a minimum useful effect before collecting test results. Report paired per-drive differences, per-layout results and uncertainty intervals clustered by layout when there are enough independent layouts. More frames from one drive do not create more environments. Mark underpowered comparisons inconclusive.</p>
+</div></details>
+</div>
+<details id="metrics"><summary>Scorecard and replay rules <span>Open before running E0</span></summary>
+<div class="detail-body">
+<p><strong>Freeze before testing.</strong> Record branch and commit, local diff, input digests, calibration, model versions, retained-frame list, seeds, clock and link traces, wall-time deadline, common byte cap, minimum meaningful gains and tolerated safety margins. Those last parameters are open, not fitted to held-out results.</p>
+<p>Start every arm empty. Use the same images, depth, local estimates and arrival order. Only past track revisions and messages that arrived by decision time are visible. Never query the final optimized graph, route tags, simulator labels or future views. Offset starting times so that simultaneous capture cannot serve as place recognition. Keep the offline opportunity set common; count late arrivals as misses in deployment.</p>
+<dl>
+<dt>Verifiable Recall@K</dt><dd>Queries with a correct verifiable peer among the top K, divided by queries with any such earlier peer. Report K = 1, 2 and 5, plus eligible / all and actual scheduled hits. An empty denominator is unavailable, not zero.</dd>
+<dt>First correct alignment</dt><dd>Elapsed time from the first verifiable opportunity to the first confirmed transform meeting both tolerances. Report fraction reached by a fixed deadline and all timeouts, not only the mean among successful runs.</dd>
+<dt>False confirmation</dt><dd>Runs ever accepting a wrong alignment / all gradeable runs. Split out pre-overlap errors and no-overlap trials. Track withdrawals, time spent wrong and missed positive routes.</dd>
+<dt>Cost and accuracy</dt><dd>Total wire bytes, geometric checks, median and tail processing time, peak memory, pose availability, and translation and rotation error on available poses. Report missing truth and absent poses separately.</dd>
+</dl>
+<p>Report simulator time and wall time separately. For pose quality, compare at matched timestamps, not the two different capture times used to grade a loop measurement. Publish absolute counts, paired differences and failures alongside averages.</p>
+</div></details>
+</div></section>
+<section id="prior" data-chapter="Prior work"><div class="wrap">
+<div class="eyebrow"><i></i> Literature</div>
+<h2>What others already solve</h2>
+<p class="lead">The closest precedent is SGM-SLAM. The research question is whether choosing evidence to resolve ambiguity improves on the alternatives below.</p>
+<div class="papers">
+<article><h3><a href="https://arxiv.org/html/2606.16881v1#S4">SGM-SLAM</a></h3><p>Links objects to keyframes, exchanges object summaries and requests point clouds for registration. Compare against a label-and-distance graph, not just an image baseline. See §§4.2–4.5.</p></article>
+<article><h3><a href="https://arxiv.org/html/2409.18049v1#S3.SS4">Revisit Anything</a></h3><p>Maps segment matches back to reference images and votes for views. E1 tests whether remembering multiple observations per track adds anything to that idea.</p></article>
+<article><h3><a href="https://arxiv.org/abs/2410.08262">ROMAN</a></h3><p>Registers object submaps using shape, semantic and geometric agreement. Our first question concerns which RGB-D views to check, not whether centroids can recover the pose directly.</p></article>
+<article><h3><a href="https://arxiv.org/abs/2406.17249">SlideSLAM</a> &amp; <a href="https://arxiv.org/abs/2304.13487">Hydra-Multi</a></h3><p>Decentralized object-based place recognition and centralized collaborative scene graphs already exist. E3 requires genuine peer-local state, not two feeds to one server.</p></article>
+<article><h3><a href="https://arxiv.org/html/2412.18381v1#S3.SS4">MR-COGraphs</a></h3><p>Exchanges compressed open-vocabulary features and uses compass rotation for merging. Our proposed trials withhold both relative heading and translation.</p></article>
+<article><h3><a href="https://arxiv.org/abs/1907.04904">Resource-aware loop closure</a> &amp; <a href="https://arxiv.org/abs/2205.12402">prioritization</a></h3><p>Joint compute and exchange budgets, and selecting expensive checks, have precedents. E2 isolates the value of predicting disagreement between alternative poses.</p></article>
+<article><h3><a href="https://arxiv.org/abs/2311.15937">SALAD</a></h3><p>A strong whole-image retrieval reference. If a global descriptor finds useful pairs just as reliably with fewer bytes, that is an important result.</p></article>
+</div>
+</div></section>
+<section id="revisions" data-chapter="Decisions" class="tint"><div class="wrap">
+<div class="eyebrow"><i></i> Research log</div>
+<h2>What would change our minds?</h2>
+<div class="split">
+<div>
+<p class="lead">Next decision: audit the frozen routes. How many correct alignments did our two checks leave on the table?</p>
+<p>If the right pair was never observable, revisit sensing. If it was visible but unverifiable, revisit geometry. If it passed but was ignored, test recovery. Only invest in a more complex retrieval graph when the replay shows room for it.</p>
+<a class="btn primary" href="#e0">Review the first experiment</a>
+</div>
+<div class="timeline">
+<article><small>15 Dec 2026 · <strong>v1.0</strong> · Proposal</small>
+<h3>Move object memory before alignment</h3>
+<p>Keep shared IDs downstream. Test local memory for choosing observations, independently from confirmation and transport. No proposed arm has results yet.</p></article>
+<article><small>Open for supervisor review</small>
+<h3>Agree on a useful gain</h3>
+<p>Set the comparison deadline, link budget, practical effect size and false-alignment limit before the held-out study. Decide which unseen environments qualify.</p></article>
+</div>
+</div>
+<details><summary>How this plan stays current</summary><div class="detail-body"><p>With each material change, update the affected hypothesis, diagram or experiment, link the run and record what changed, what stayed fixed, limitations and the resulting decision. Preserve negative results and prior decisions. Update the version and date before redistributing. This is a reviewed research record, not a live dashboard.</p><p>Source: <code>docs/object-guided-alignment/</code> on <code>research/object-guided-alignment</code>. Save offline creates a snapshot of this edition; future revisions appear on the hosted page.</p></div></details>
+</div></section>
+</main>
+<footer><div class="wrap"><b>CrossMaps</b><span>Object-guided map alignment</span><a href="#overview">Back to overview</a></div></footer>
+<div id="deck" hidden><div class="wrap"><button id="prev" class="btn light">Previous</button><span id="counter" aria-live="polite"></span><button id="next" class="btn dark">Next</button></div></div>
+<script>// Explanatory vector model, with coordinates in drawing units (not a measured map).
+function drawStudio(host) {
+  const ink='#29405d', blue='#325af3', orange='#ed692e';
+  const p=(x,y,z=0)=>[380+35*(x-y),117+17.5*(x+y)-36*z];
+  const pt=(...v)=>p(...v).map(a=>+a.toFixed(2)).join(',');
+  const ps=list=>list.map(v=>pt(...v)).join(' ');
+  let out = `<defs>
+    <filter id="studioBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="wood"><stop stop-color="#f8d298"/><stop offset="1" stop-color="#d68c4f"/></linearGradient>
+    <linearGradient id="pot"><stop stop-color="#f5ab70"/><stop offset=".45" stop-color="#e58248"/><stop offset="1" stop-color="#ad4926"/></linearGradient>
+    <linearGradient id="shade"><stop stop-color="#ffebae"/><stop offset=".5" stop-color="#ffca64"/><stop offset="1" stop-color="#f0942e"/></linearGradient>
+    <linearGradient id="floor" x2="0.6" y2="1"><stop stop-color="#dce4f2"/><stop offset=".55" stop-color="#f2f5fb"/><stop offset="1" stop-color="#e6eaf4"/></linearGradient>
+    <linearGradient id="tyre"><stop stop-color="#4c5975"/><stop offset="1" stop-color="#1b2840"/></linearGradient>
+    <linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#afd7fa"/><stop offset="1" stop-color="#f4fbff"/></linearGradient>
+  </defs>`;
+  function poly(points,c,extra=''){out+=`<polygon points="${ps(points)}" fill="${c}" ${extra}/>`}
+  function line(a,b,c,w=1,extra=''){out+=`<polyline points="${ps([a,b])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none" ${extra}/>`}
+  function disk(x,y,z,rx,ry,c,extra=''){let [u,v]=p(x,y,z);out+=`<ellipse cx="${u}" cy="${v}" rx="${rx}" ry="${ry}" fill="${c}" ${extra}/>`}
+  function shadow(x,y,rx,ry){disk(x,y,.01,rx,ry,'#192954','opacity=".21" filter="url(#studioBlur)"')}
+  const wall=['#fff','#e3eaf7','#c2cfe3'],birch=['#ffdda5','#ebb575','#c88145'],steel=['#566781','#34425e','#1c2943'];
+  function box(x,y,z,w,h,d,[top,front,side]) {
+    const a=x+w,b=y+h,t=z+d;
+    out+='<g stroke="#303b5b" stroke-opacity=".14" stroke-width=".8" stroke-linejoin="round">';
+    poly([[x,b,z],[a,b,z],[a,b,t],[x,b,t]],front);
+    poly([[a,y,z],[a,b,z],[a,b,t],[a,y,t]],side);
+    poly([[x,y,t],[a,y,t],[a,b,t],[x,b,t]],top);
+    out+='</g>';
+  }
+  function tube(x,y,z,r,h,c,top){
+    let [u,v]=p(x,y,z);
+    out+=`<path d="M${u-r} ${v-h} h${2*r} v${h} a${r} ${r*.47} 0 0 1 ${-2*r} 0 Z" fill="${c}"/>`;
+    disk(x,y,z+h/36,r,r*.47,top);
+  }
+  // Survey grid, slab and two cutaway walls
+  for(let i=-6;i<17;i++){
+    line([i,-5,-.4],[i,15,-.4],'#dce4f4',.85);
+    line([-5,i,-.4],[15,i,-.4],'#dce4f4',.85);
+  }
+  poly([[0,0,-.8],[10,0,-.8],[10,10,-.8],[0,10,-.8]],'#41588a','filter="url(#studioBlur)" opacity=".18"');
+  box(0,0,-.36,10,10,.36,['url(#floor)','#d1d9e8','#aebfd8']);
+  for(let i=1;i<10;i++){
+    line([0,i],[10,i],'#fff',1.45);line([i,0],[i,10],'#fff',1.45);
+  }
+  box(0,0,0,.24,7.3,2.7,wall);
+  box(.24,0,0,4,.24,2.7,wall);
+  box(5.35,0,0,3.8,.24,2.7,wall);
+  box(4.24,0,2.26,1.11,.24,.44,wall);
+  box(.24,.24,0,.12,7,.16,wall);
+  box(.24,.24,0,4,.09,.16,wall);
+  box(5.35,.24,0,3.8,.09,.16,wall);
+  // Window with blue glass, mullions and sill
+  box(.241,4.52,.83,.04,2.32,1.42,['#fff','#fff','url(#glass)']);
+  for(let y of [4.5,5.64,6.8])box(.28,y,.83,.06,.06,1.42,wall);
+  for(let z of [.83,1.57,2.25])box(.28,4.5,z,.06,2.36,.055,wall);
+  box(.24,4.44,.76,.27,2.48,.1,wall);
+  // Wall print and thin mount
+  box(6.11,.25,.85,1.96,.07,1.46,steel);
+  box(6.15,.33,.89,1.88,.02,1.38,['white','#fff','white']);
+  out+='<g transform="translate('+pt(6.25,.36,2.17)+') skewY(26.565)"><rect width="59" height="42" fill="#ffead2"/><circle cx="40" cy="12" r="8" fill="#ff8546"/><path d="M0 25L16 10L45 42H0" fill="#657fef"/><path d="M0 38L34 20L59 34V42H0" fill="#254584"/></g>';
+  // Shelf with individual volumes
+  shadow(.8,2.6,64,23);
+  box(.34,1.18,0,.08,2.74,2.01,['#fddeab','#d59963','#956038']);
+  const colors=['#4a70bf','#f5e1b5','#df7845','#274371','#aabed3','#769f91'];
+  for(let z of [0,.62,1.24,1.86]){
+    box(.32,1.18,z,.72,2.74,.1,birch);
+    if(z<1.85) for(let j=0;j<13;j++){
+      if(j===8 || (z===0 && j<4)) continue;
+      let y=1.35+j*.18,d=.31+((j*7+Math.round(z*10))%5)*.043;
+      box(.49,y,z+.1,.49,.159,d,['#f9efd6','#6d6774',colors[(j+Math.round(z*10))%6]]);
+      line([.99,y+.023,z+.18],[.99,y+.136,z+.18],'#eef2ee',1.1);
+    }
+  }
+  box(.32,3.86,0,.72,.095,1.96,birch);
+  box(.32,1.17,0,.72,.095,1.96,birch);
+// View cones are hypotheses. The robots need not have been here together.
+  for(const [a,b,c,color] of [[[2.35,7.44],[2.67,1.95],[7.95,4.87],blue],[[7.95,2.7],[5.3,7.6],[2.02,2.6],orange]]){
+    poly([a,b,c],color,'opacity=".12"');
+    for(let end of [b,c])line(a,end,color,1.2,'opacity=".7" stroke-dasharray="6 4"');
+  }
+  function trail(color,path) {
+    out+='<path d="'+path+'" stroke="'+color+'" stroke-width="2.6" stroke-dasharray="6 7" stroke-linecap="round" fill="none"/>';
+  }
+  trail(blue,'M130 343Q75 317 115 289T202 278');
+  trail(orange,'M644 336Q696 307 653 281L564 303');
+  // Individual objects, including a task lamp, wooden crate and a broad-leaf plant
+  const leaf=(x,y)=> {
+    shadow(x,y,31,14);
+    let [u,v]=p(x,y);
+    out+=`<g transform="translate(${u} ${v})">
+      <path d="M-23 -29L-16 0Q0 14 16 0L23 -29Z" fill="url(#pot)"/>
+      <ellipse cy="-29" rx="23" ry="11" fill="#fdba80"/>
+      <ellipse cy="-29" rx="19" ry="8" fill="#754631"/>`;
+    for(let [a,l,w,c] of [[-32,72,13,'#27806e'],[27,67,13,'#2c876d'],[-8,84,12,'#43a688'],[-65,53,11,'#369578'],[58,55,14,'#41ab85'],[-35,44,12,'#65bb88'],[15,48,13,'#5eb582'],[78,35,10,'#37806b']]){
+      out+=`<g transform="translate(0 -29) rotate(${a})"><path d="M0 0 Q-2 -12 0 ${-l*.3} Q${-w*2} ${-l*.7} 0 ${-l} Q${w*2} ${-l*.7} 0 ${-l*.3}" fill="${c}" stroke="#257764" stroke-width="1"/><path d="M0 0 Q-2 -25 0 ${-l*.91}" stroke="#165548" fill="none" stroke-opacity=".45" stroke-width="1.5"/></g>`;
+    }
+    out+='</g>';
+  };
+  const lamp=[5.62,2.8],plant=[3.04,4.63],crate=[5.25,5.04];
+  shadow(...lamp,27,10);
+  tube(...lamp,.02,16,5,'#405171','#7b8faf');
+  tube(...lamp,.15,3.8,66,'#506487','#333f65');
+  out+=`<g transform="translate(${pt(...lamp,1.95)})"><path d="M-30 4L-17 -31Q0 -43 17 -31L30 4Q0 22 -30 4" fill="url(#shade)"/><ellipse cy="4" rx="30" ry="11" fill="#ffe59d"/><ellipse cy="-31" rx="17" ry="6" fill="#ffefc6"/><ellipse cy="3" rx="17" ry="6" fill="#fffbce"/></g>`;
+  leaf(...plant);
+  shadow(...crate,66,21);
+  box(4.41,4.4,.01,1.68,1.28,.97,['#96613c','#99532c','#8d4a2d']);
+  for(let i=0;i<4;i++)box(4.39,4.37+i*.336,.98,1.72,.31,.06,birch);
+  for(let i=0;i<3;i++){
+    box(4.39,5.67,.08+i*.295,1.72,.055,.26,birch);
+    box(6.09,4.37,.08+i*.295,.06,1.35,.26,birch);
+  }
+  for(const x of [4.42,5.96])box(x,5.73,0,.12,.038,1.035,birch);
+  for(const y of [4.42,5.52])box(6.14,y,0,.04,.12,1.035,birch);
+  box(5.03,5.74,.68,.44,.03,.106,steel);
+// Three axles, twin optical sensors and an elevated range scanner.
+  function robot(x,y,tint,palette,flip) {
+    shadow(x,y,58,22);
+    const [u,v]=p(x,y);
+    out+=`<g transform="translate(${u} ${v}) scale(${flip?-1:1} 1) translate(-380 -117)">`;
+    function wheel(wx,wy) {
+      let [a,b]=p(wx,wy,.264);
+      out+=`<g transform="translate(${a} ${b})"><ellipse cx="-8" cy="-4" rx="11" ry="14" transform="rotate(31)" fill="#1e2b43"/><path d="M-18 -3L-2 -18L7 -13L-7 12L-17 7Z" fill="#303e57"/><g transform="skewY(-26.565)"><circle r="11.8" fill="url(#tyre)" stroke="#233046" stroke-width="1.5"/><circle r="6.8" fill="#a5b4ca"/><circle r="4.3" fill="#263859"/><circle r="2" fill="#899ab6"/></g></g>`;
+    }
+    for(let i=-1;i<2;i++)wheel(i*.69,-.45);
+    box(-1,-.54,.32,2,1.08,.24,steel);
+    box(-.97,-.57,.54,1.94,1.14,.21,palette);
+    box(-.89,-.5,.75,1.76,1,.08,['#f9fcff','#d6e0ef','#a9b5cf']);
+    box(-1.06,-.53,.39,.09,1.06,.1,wall);
+    for(let i=-1;i<2;i++)wheel(i*.69,.69);
+    box(-.72,-.34,.83,.66,.68,.15,steel);
+    tube(-.38,0,.98,15,7,'#233047','#d8e3f3');
+    tube(-.38,0,1.16,12,4,tint,'white');
+    box(.32,-.13,.83,.19,.26,.26,steel);
+    box(.26,-.43,1.07,.42,.86,.27,['#899bb9','#3a4966','#15213b']);
+    for(let cy of [-.26,0,.26])disk(.69,cy,1.2,3,3.8,'#93cced');
+    out+='</g>';
+  }
+  robot(2.35,7.44,blue,['#769bff',blue,'#1735a7'],false);
+  robot(7.95,2.7,orange,['#ffc294',orange,'#bf4726'],true);
+  const marks=[[...plant,2.65],[...lamp,2.28],[...crate,1.45]];
+  for(let i=0;i<3;i++){
+    line(marks[i],marks[(i+1)%3],'#354360',1.8,'stroke-dasharray="4 5"');
+    disk(...marks[i],6.3,6.3,'#222e4c','stroke="white" stroke-width="3"');
+  }
+  for(const [x,y,text,c] of [[207,355,'Rover A',blue],[564,373,'Rover B',orange]]){
+    out+=`<g transform="translate(${x} ${y})"><rect x="-52" y="-19" width="104" height="34" rx="17" fill="${c}"/><text y="4" text-anchor="middle" fill="white" font-size="17" font-weight="650">${text}</text></g>`;
+  }
+  host.innerHTML=out;
+}
+drawStudio(document.getElementById('studio'));
+</script>
+<script>(() => {
+  const $ = id=>document.getElementById(id);
+  const chapters = [...document.querySelectorAll('main section')];
+  const nav = [...document.querySelectorAll('nav a')];
+  const deck = $('deck'), control = $('present');
+  const presentLabel = control.innerHTML;
+  let index = 0;
+  // Save a clean, self-contained copy even from inside presentation mode.
+  const source = document.documentElement.cloneNode(true);
+  source.querySelector('#studio').replaceChildren();
+  $('save').onclick = () => {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob(['<!doctype html>\n', source.outerHTML], {type:'text/html;charset=utf-8'}));
+    link.download = 'CrossMaps-research-plan-'+document.querySelector('time').dateTime+'.html';
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  };
+  function track(){
+    if (deck.hidden) {
+      index = chapters.reduce((n,el,i)=>el.getBoundingClientRect().top<=window.innerHeight*.32?i:n,0);
+      if (window.innerHeight+window.scrollY >= document.body.scrollHeight-4) index=chapters.length-1;
+    }
+    nav.forEach((a,i)=>i===index?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+  }
+  function show(n, target){
+    index = Math.max(0, Math.min(n,chapters.length-1));
+    chapters.forEach((c,i)=>c.hidden=!deck.hidden && i!==index);
+    $('prev').disabled = index===0;
+    $('next').textContent = index===chapters.length-1?'Finish':'Next';
+    $('counter').textContent = (index+1)+' / '+chapters.length+' · '+chapters[index].dataset.chapter;
+    if(target?.tagName==='DETAILS')target.open=true;
+    (target||chapters[index]).scrollIntoView({block:'start'});
+    track();
+  }
+  function mode(on){
+    deck.hidden=!on;
+    document.body.classList.toggle('presenting',on);
+    if(on)control.textContent='Exit presentation';
+    else control.innerHTML=presentLabel;
+    show(index);
+  }
+  control.onclick=()=>mode(deck.hidden);
+  $('prev').onclick=()=>show(index-1);
+  $('next').onclick=()=>index===chapters.length-1?mode(false):show(index+1);
+  document.addEventListener('keydown',e=>{
+    if(deck.hidden||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='Escape')mode(false);
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault(); show(index+(e.key==='ArrowRight'?1:-1));
+    }
+  });
+  function go(hash){
+    const target=$(hash.slice(1)), chapter=target?.closest('section');
+    if(chapter)show(chapters.indexOf(chapter),target);
+  }
+  for(const a of document.querySelectorAll('a[href^="#"]')){
+    a.addEventListener('click',e=>{
+      if(!deck.hidden || a.hash===location.hash){
+        e.preventDefault();go(a.hash);
+      }else if($(a.hash.slice(1))?.tagName==='DETAILS')$(a.hash.slice(1)).open=true;
+    });
+  }
+  addEventListener('scroll',track,{passive:true});
+  addEventListener('resize',track);
+  addEventListener('hashchange',()=>go(location.hash));
+  if(location.hash)go(location.hash);else track();
+  // Small deterministic voting example. No imagery or trial data is loaded.
+  const toggles = [...document.querySelectorAll('.interactive input')];
+  function vote(){
+    const available = toggles.filter(x=>x.checked && x.value!=='on').map(x=>x.value);
+    const rows = [...document.querySelectorAll('[data-vote]')];
+    rows.forEach(row=>row.classList.toggle('off',!available.includes(row.dataset.vote)));
+    const rankings = [41,63,88].map(id=>{
+      const votes=rows.filter(row=>available.includes(row.dataset.vote)&&row.lastChild.textContent.includes(String(id))).length;
+      return {id,score:id===63 && $('opposite').checked?votes/2:votes};
+    }).sort((a,b)=>b.score-a.score);
+    $('ranking').innerHTML=rankings.map(({id,score})=>
+      `<div>B${id}<span><i style="width:${100*score/3}%"></i></span><b>${score}</b></div>`).join('');
+    const best=rankings.filter(r=>r.score===rankings[0].score);
+    $('demoResult').textContent= !best[0].score?'No votes. Fall back to whole-image retrieval or wait.':
+      best.length>1?'Tie: '+best.map(r=>'B'+r.id).join(', ')+'. Look for a view that separates these candidates.':
+      'Check A17 with B'+best[0].id+' first. Only the RGB-D check can estimate a pose for this pair.';
+  }
+  toggles.forEach(t=>t.onchange=vote);
+  $('resetDemo').onclick=()=>{toggles.forEach(t=>t.checked=t.defaultChecked);vote()};
+  vote();
+})();
+</script>
+</body>
+</html>

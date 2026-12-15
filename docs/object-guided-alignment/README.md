@@ -1,0 +1,45 @@
+# CrossMaps | Object-guided alignment
+
+[Private research plan](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site) · [Self-contained handout](dist/index.html)
+
+Use the hosted edition for review. Send **only** `dist/index.html` to peers who
+do not have access. Double-click the file in a modern browser. It needs no
+server, fonts, telemetry, external assets or packages. Following a reference
+requires connectivity. **Present** uses seven chapters; navigate with Previous,
+Next or the left/right keys, and Esc to exit. Open a protocol directly with
+`#e0`, `#e1`, `#e2`, `#e3`, `#e4` or `#metrics`. Offline snapshots never update
+themselves.
+
+## Change policy
+
+This branch starts at `c574c0b`. The page describes the 15 Dec 2026 working
+tree and historical reports, not a fully committed or newly evaluated mapper.
+Before E0, freeze the **actual** baseline (including any local modifications),
+inputs, configuration and scorer. Historical numbers are traceable to reports
+named under Motivation; the interactive object IDs and scores are invented.
+No simulator truth may determine an online ranking.
+
+1. Edit `page.html` first. Use the same hypothesis and experiment keys from
+   proposal through decision. Update affected examples in `illustrations.js`
+   or `app.js` and keep any schematic clearly labeled. Avoid duplicating findings
+   in parallel, unversioned documents.
+2. On material revisions bump the overview version, its visible and ISO dates
+   and prepend to `#revisions`. Preserve the history, including null results.
+   For an experiment, use the following template. Do not treat a run as a claim.
+
+   > Date / version · E… / H… · planned, implemented, measured, rejected or adopted
+   > What changed, control and fixed factors · code, input and report references
+   > Cohort and budget · raw counts, misses and unknowns · paired effect and uncertainty
+   > What this supports / does not support · decision and next falsifying test
+
+3. From the repository root run `node docs/object-guided-alignment/build.mjs`.
+   Inspect the updated handout, chapter links, demo cases and the experiment
+   disclosures. Check that the generated file matches a second build. Commit
+   both source and output. No build dependencies other than Node are required.
+4. For a hosted refresh use the Sites workflow for the **existing** project in
+   `.openai/hosting.json`. Open the Site source in an isolated checkout,
+   reconcile any changes there and synchronize only the static page files,
+   builder and manifest. Run `node build.mjs` there and compare the two outputs.
+   Keep the audience private. Do not initialize a nested repository here or
+   publish the CrossMaps workspace. Verify the deployment before calling it
+   current. Branch commits do not automatically deploy the Site.

@@ -234,14 +234,14 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow"><i></i> Research plan <span class="revision">v1.0</span></div>
+<div class="eyebrow"><i></i> Research plan <span class="revision">v1.1</span></div>
 <h1>Object-guided<br><em>map alignment</em></h1>
 <p>Can two robots use the objects they remember to find a shared place faster, with less data and fewer false matches?</p>
 <div class="actions">
 <a href="#question" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Read the plan</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> Concept &amp; experiment design</small>
+<small class="stamp">Updated <time datetime="2026-12-15">15 Dec 2026</time> <b>·</b> <a href="#protocol">First paired experiments</a></small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
 <figcaption>Concept illustration · Two viewpoints, three shared landmarks</figcaption></figure>
@@ -276,7 +276,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 </div></details>
 </div></section>
 <section id="method" data-chapter="Method" class="tint"><div class="wrap">
-<div class="eyebrow"><i></i> Proposed method</div>
+<div class="eyebrow"><i></i> Experimental method</div>
 <h2>Use objects to choose views</h2>
 <p class="lead">Each rover remembers which images showed which objects. A possible object match tells us where to look. It never grants a shared ID or a pose.</p>
 <div class="interactive">
@@ -298,7 +298,8 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <details><summary>What changes in CrossMaps? <span>Current vs proposed</span></summary>
 <div class="detail-body">
 <p><strong>Today.</strong> The central coordinator compares retained keyframes using global appearance, geometry and the strongest DINO and CLIP surface similarities. A scheduler also explores diverse, recent and previously unchecked pairs. Its default immediate budget is two verifications per retained keyframe, plus idle checks. Rich shared-entity association comes after alignment. See <code>crossmaps_dino_experimental/collab_backend.py</code>: <code>_scores</code>, <code>_retrieve</code>, <code>_entity_evidence</code>.</p>
-<p><strong>Proposed.</strong> Build the index separately on each robot <em>before</em> it knows the other robot’s coordinate frame. A keyframe is a retained camera observation. A local track is a revisable guess about which observations belong to one physical object. Use soft alternatives, including single observations. A split or a merge revises the index; it does not erase the source measurements.</p>
+<p><strong>Implemented as an option.</strong> Index each rover’s retained observations <em>before</em> the maps align. Keep up to three distinct appearances per local track, link them to their original frames, and compare up to six one-to-one votes per candidate. The graph version checks distances and relative depth ordering within each view. The hybrid combines its rank with the existing content rank. None of these scores can merge maps. Revising old track ownership and learning uncertainty remain open.</p>
+<p><strong>Design goals beyond this prototype:</strong></p>
 <ol class="steps">
 <li><strong>Remember diverse views.</strong> Store a bounded set of appearance vectors (DINO for visual details, CLIP for meaning), capture IDs, viewing directions, depth support and local pose uncertainty. Start with the same retained frames; test intermediate views separately and charge for them.</li>
 <li><strong>Match groups, not isolated labels.</strong> Look for compatible distances between objects in each local map. Prefer distinctive landmarks seen together. Discount movers, repetitive shelves, floor patches and competing near-ties. Cap votes from fragments of the same region. Do not compare absolute positions across unaligned maps.</li>
@@ -308,9 +309,9 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 </div></details>
 <details><summary>What actually crosses the radio link? <span>Peer protocol</span></summary>
 <div class="detail-body">
-<p>Each rover owns its images and local graph. No server, shared clock, compass heading or known initial transform is assumed. The first test uses two independent peers; scaling to more robots is a separate question.</p>
-<div class="exchange"><b>Rover A</b><div><span>Compact query · descriptor, uncertainty, local distances</span><span>Shortlist · track revisions, frame IDs, view summaries</span><span>Request · selected frame IDs and calibration needs</span><span>Evidence · features, depth and calibration, or RGB-D</span></div><b>Rover B</b></div>
-<p>A sends a query; B returns a shortlist. A chooses which evidence to request, checks a pose locally and returns any verified constraint with its source references. Peers cache versioned summaries, send changes rather than full dictionaries and reconcile missing versions after an outage. Discard stale session references. Count all transfers, even a failed request.</p>
+<p>Two independent peer indices in a link simulator, not a radio deployment. Each sends one summary per retained view. The receiver builds the shortlist locally from delivered summaries. The full mapper still runs centrally.</p>
+<div class="exchange"><b>Rover A</b><div><span>Both ways · frame IDs and appearance summaries</span><span>Local shortlist · no extra message</span><span>A → B · request a selected frame</span><span>B → A · lossless RGB-D, intrinsics and local pose</span><span>A → B · fixed-size report charged</span></div><b>Rover B</b></div>
+<p>In the selective version each peer has one outstanding image transfer. A new fetch requires a top-two candidate that ranks the requesting view first in reverse. Cached or pending evidence can be reused. Each peer must independently corroborate a match; the simulated return packet is not counted as confirmation. Two-way reconciliation, track revisions and real radio delays remain open.</p>
 </div></details>
 </div></section>
 <section id="contribution" data-chapter="Hypotheses"><div class="wrap">
@@ -333,16 +334,24 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <section id="protocol" data-chapter="Experiments" class="tint"><div class="wrap">
 <div class="eyebrow"><i></i> Experiment plan</div>
 <h2>First, locate the bottleneck</h2>
-<p class="lead">If the right frames already reach the verifier, better ranking alone cannot fix the map. Start with a replay before building a new matcher.</p>
+<p class="lead">The original scheduler already reached 61 of 64 verifiable queries. A compact graph looks more useful when the radio limits which images arrive. These are development results from two drives through one maze.</p>
+<div class="claims">
+<article><b>H1 · Correct queries</b><h3>61 → 62 of 64</h3><p>Existing scheduler vs hybrid, two checks per capture. No earlier confirmation. Resetting track IDs every frame left graph top-two recall unchanged.</p></article>
+<article><b>H2 · Separate rooms</b><h3>12 false matches</h3><p>Every possible pair passed geometry. An existing surface-colour check blocked all twelve. Neither version confirmed a false loop in this stationary hold.</p></article>
+<article><b>H3 · Limited link</b><h3>9 → 17 of 64</h3><p>Global vs compact graph, same selective requests, 100 kb/s and 5 MB per drive. At 90 kb/s the graph still found 14 queries but neither drive confirmed.</p></article>
+</div>
 <div class="tests">
-<details id="e0"><summary><b>E0</b> Where do valid pairs get lost? <span>Next · diagnostic</span></summary>
+<details id="e0"><summary><b>E0</b> Where do valid pairs get lost? <span>Measured · replay</span></summary>
 <div class="detail-body">
+<p><strong>Measured.</strong> 207 retained queries: 2 had no peer yet; 120 had low measured overlap and no hit; 21 had at least 25% depth support in both directions but no correct verification; 64 had an earlier correct match. Of 5,376 pairs, 221 passed and 189 met both pose tolerances. Complete camera truth on both drives. The visibility proxy is not proof of no overlap.</p>
 <p><strong>On small, frozen routes</strong>, run one fixed RGB-D verification mode on every eligible cross-rover pair, using only earlier peer captures for each query. Do not let check order change the feature method. Grade the estimated transform against independent Gazebo camera poses at their respective capture times. A correct pair must pass verification and be within <strong>10 cm and 5°</strong>.</p>
 <p>Use depth and ground-truth visibility offline to distinguish no usable overlap, overlap with no correct verifiable pair, a correct pair ranked too low, a pair skipped by scheduling, and a correct check blocked by confirmation or lost after optimization. Report missing truth separately. Audit wrong acceptances as well as misses.</p>
 <p><strong>Decision.</strong> Compare actual scheduling against an offline upper bound that chooses only available, verifiably correct pairs within the same check budget. Pursue H1 if there is actionable headroom. Otherwise prioritize the stage that failed. The upper bound never feeds live decisions.</p>
 </div></details>
-<details id="e1"><summary><b>E1</b> Which representation finds usable pairs? <span>H1 · planned</span></summary>
+<details id="e1"><summary><b>E1</b> Which representation finds usable pairs? <span>H1 · pilot</span></summary>
 <div class="detail-body">
+<p><strong>Measured top-two hits / 64.</strong> Pooled DINO 59; segment votes 59; object memory 59; graph 61; current content 60; hybrid 62. The current scheduler checked correct pairs on 61 queries. Even choosing only correct pairs offline did not beat 11.72 and 15.57 seconds to first correct confirmation from the first verifiable opportunity. This is recorded receipt time, not inference speed.</p>
+<p>With the existing rendezvous refinement, final relative camera errors were about 1.3 and 0.4 cm for both scheduler and hybrid. These are endpoint errors at each camera’s own capture time, not trajectory RMSE. The hybrid exceeded tolerance at 7/75 and 30/81 aligned updates. Native local features may already encode history. Resetting retrieval IDs held graph hits at 61; merging neighbours gave 60; removing about one third of patches gave 56–60. A stronger image baseline and new layouts are still needed.</p>
 <p>Replay identical observations with only the ranking rule changed. Record the ordered list before scheduling, then actual checks and downstream outcomes. Compare the following arms in pairs:</p>
 <dl>
 <dt>Whole image</dt><dd>A compact global descriptor and a strong retrieval baseline such as SALAD. Count inference and payload separately.</dd>
@@ -353,14 +362,17 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 </dl>
 <p><strong>Decision.</strong> Require higher held-out verifiable Recall@2 or faster correct confirmation at matched cost without more false confirmations. Only retain graph context if it improves on object memory alone. Stress split tracks, merged neighbors and missing detections. If segment votes suffice, prefer the simpler method.</p>
 </div></details>
-<details id="e2"><summary><b>E2</b> Can a different view expose a false match? <span>H2 · planned</span></summary>
+<details id="e2"><summary><b>E2</b> Can a different view expose a false match? <span>H2 · partial</span></summary>
 <div class="detail-body">
+<p><strong>Measured.</strong> The discriminating second check used 344 checks instead of 406 for the hybrid and covered 61 instead of 62 eligible queries. No wrong confirmed loops in either arm. In the clean twin hold the only explanation was wrong, so there were no two rivals to distinguish. The colour veto removed false provisional displays (2/7 updates to 0/7) and rejected 2/32 wrong and 0/189 correct maze measurements. It is not a general alias detector. Recovery from an injected error remains untested.</p>
 <p>Compare highest score, a spatially diverse candidate, and the view most likely to distinguish rival transforms. Hold the candidate pool, verifier, number of hypotheses and confirmation rules fixed. Then test reversible confirmation as its own change. Otherwise we cannot tell whether the gain came from selection or from being more cautious.</p>
 <p>Include repeated furniture, true twin-room negatives, changed paint and signs, moved objects, opposite approaches and routes that never overlap. Separately inject the same wrong initial constraint into each recovery arm and measure time to withdrawal and time to a correct replacement. Keep those interventions out of discovery scores.</p>
 <p><strong>Decision.</strong> Seek fewer runs with a wrong confirmed alignment before or after a meeting, without simply refusing all alignments. Report correct coverage by deadline and time spent wrong. If disagreement cannot be observed, abstention is a valid outcome on negative runs.</p>
 </div></details>
-<details id="e3"><summary><b>E3</b> Do fewer requests actually save bytes? <span>H3 · planned</span></summary>
+<details id="e3"><summary><b>E3</b> Do fewer requests actually save bytes? <span>H3 · simulated link</span></summary>
 <div class="detail-body">
+<p><strong>Measured.</strong> At 100 kb/s and two checks, immediate bulk requests found zero correct queries before the deadline. The compact graph uses eight observations and short projected descriptors. Under selective fetching and a 5 MB cap it covered 11/33 and 6/31, versus 9/33 and 0/31 for whole-image retrieval. One peer corroborated correctly on each drive, not both. The result is sensitive to link timing.</p>
+<p>Each run ended ten seconds after its final recorded receipt. Bytes include retransmission and partial packets, but exclude physical radio overhead. This is a fixed-verifier simulation, not real-time deployment. The following comparisons and transfer tests are the full protocol, not all completed.</p>
 <p>Replay two independent peers over the same transport traces. Compare exchanged whole-image descriptors plus requested evidence, the object protocol, and, where feasible, a label-and-distance graph baseline inspired by SGM-SLAM. Name approximations explicitly. The existing central backend is a quality reference, not a free communication baseline.</p>
 <p>Start with unrestricted, 1 Mb/s and 100 kb/s links plus outages and reconnection. Sweep one, two and five geometric checks per new keyframe. Charge backfill, retries and corroboration. Give every arm the same byte ceiling, deadline, drop trace and CPU class. Include cold start, dictionary updates, calibration, headers, requests, responses, constraints and retransmissions in both directions. Report storage and latency separately.</p>
 <p><strong>Decision.</strong> Compare success at equal bytes and bytes at matched success and error. Count failed runs at the same deadline. A smaller descriptor alone is not a win. Test three or more peers and physical radios before claiming scalability or deployment.</p>
@@ -371,7 +383,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <p>Choose the number of independent drives from development variance and a minimum useful effect before collecting test results. Report paired per-drive differences, per-layout results and uncertainty intervals clustered by layout when there are enough independent layouts. More frames from one drive do not create more environments. Mark underpowered comparisons inconclusive.</p>
 </div></details>
 </div>
-<details id="metrics"><summary>Scorecard and replay rules <span>Open before running E0</span></summary>
+<details id="metrics"><summary>Scorecard and replay rules <span>Study protocol</span></summary>
 <div class="detail-body">
 <p><strong>Freeze before testing.</strong> Record branch and commit, local diff, input digests, calibration, model versions, retained-frame list, seeds, clock and link traces, wall-time deadline, common byte cap, minimum meaningful gains and tolerated safety margins. Those last parameters are open, not fitted to held-out results.</p>
 <p>Start every arm empty. Use the same images, depth, local estimates and arrival order. Only past track revisions and messages that arrived by decision time are visible. Never query the final optimized graph, route tags, simulator labels or future views. Offset starting times so that simultaneous capture cannot serve as place recognition. Keep the offline opportunity set common; count late arrivals as misses in deployment.</p>
@@ -403,11 +415,15 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <h2>What would change our minds?</h2>
 <div class="split">
 <div>
-<p class="lead">Next decision: audit the frozen routes. How many correct alignments did our two checks leave on the table?</p>
-<p>If the right pair was never observable, revisit sensing. If it was visible but unverifiable, revisit geometry. If it passed but was ignored, test recovery. Only invest in a more complex retrieval graph when the replay shows room for it.</p>
-<a class="btn primary" href="#e0">Review the first experiment</a>
+<p class="lead">Next decision: can we spend the next transmission on evidence that confirms or disproves a match?</p>
+<p>Keep the current central scheduler and rendezvous refinement. Compare compact layouts with equally small image descriptors and no track memory. Require reliable confirmation across link rates and unseen layouts, not just more top-two hits.</p>
+<a class="btn primary" href="#e3">Review the radio experiment</a>
 </div>
 <div class="timeline">
+<article><small>15 Dec 2026 · <strong>v1.1</strong> · E0–E3 · Development replay</small>
+<h3>Good shortlists, uneven confirmation</h3>
+<p>Nov 30 maze cutoffs 55392 and 53854; Nov 24 disjoint hold 10174. Two checks and one fixed RGB-D method. H1: hybrid gained one scheduled query across 64 opportunities, not time. H2: no rival in the negative hold. H3: compact selective requests gained eight timely queries over global at 100 kb/s and 5 MB; confirmation failed at 90 kb/s. One layout cannot establish transfer.</p>
+<p>Methods and receipts: <code>simulation/gazebo/baselines/object-guided-alignment-20261215/</code> on the research branch.</p></article>
 <article><small>15 Dec 2026 · <strong>v1.0</strong> · Proposal</small>
 <h3>Move object memory before alignment</h3>
 <p>Keep shared IDs downstream. Test local memory for choosing observations, independently from confirmation and transport. No proposed arm has results yet.</p></article>

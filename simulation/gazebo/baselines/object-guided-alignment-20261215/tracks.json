@@ -1,0 +1,699 @@
+{
+  "code": {
+    "benchmark_alignment_tracks.py": "03c289733ad358ea65cf53fd3a0b58c02f134c6522c888b8984bc8392f73d867",
+    "benchmark_alignment.py": "0dfd0944ab97d420dba35749b230de11728ba4082b964422ac722e79c9768e41",
+    "alignment_pairs.py": "b8e57c20caf68de0ebbbcbfab150839b59aa49dd9a6274adaffc5e9973c96e90",
+    "collab_object_retrieval.py": "9599f4f703c120525f938a9851923dacfb352e203ebca36b0889134bf09dd001"
+  },
+  "seeds": [
+    11,
+    23,
+    47
+  ],
+  "runs": [
+    {
+      "run": "20261130-133838-55392",
+      "cutoff": "078c40ec39a9b3a00bdbb33c276477db554ee4d402be731d9fe706a63302fce1",
+      "grid_sha256": "bc3dfe99245f6bdef2b3bd78042d94178638d7a636414877605c72149b8c3ae6",
+      "opportunities": {
+        "queries": 97,
+        "no_peer": 1,
+        "low_overlap_no_hit": 56,
+        "overlap_without_hit": 7,
+        "verifiable": 33,
+        "verifiable_below_proxy": 0,
+        "pairs": 2352,
+        "overlap_pairs": 115,
+        "verified": 115,
+        "correct": 103
+      },
+      "arms": {
+        "clean": {
+          "counts": {
+            "patches": 1610
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 30,
+              "5": 32
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 0
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 30,
+              "5": 32
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 0
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 30,
+              "2": 31,
+              "5": 31
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 0
+          }
+        },
+        "split": {
+          "counts": {
+            "patches": 1610
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 30,
+              "5": 32
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 0
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 30,
+              "5": 32
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 4
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 31,
+              "2": 31,
+              "5": 31
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 6
+          }
+        },
+        "merge": {
+          "counts": {
+            "patches": 1610,
+            "pairs_aliased": 90,
+            "patches_relabelled": 264
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 30,
+              "5": 32
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 0
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 30,
+              "5": 32
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 8
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 31,
+              "2": 31,
+              "5": 31
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 12
+          }
+        },
+        "drop_11": {
+          "counts": {
+            "patches": 1610,
+            "dropped": 545
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 30,
+              "2": 31,
+              "5": 31
+            },
+            "gained_at_2": 1,
+            "lost_at_2": 0,
+            "changed_top1": 49
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 30,
+              "2": 31,
+              "5": 31
+            },
+            "gained_at_2": 1,
+            "lost_at_2": 0,
+            "changed_top1": 50
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 30,
+              "2": 31,
+              "5": 31
+            },
+            "gained_at_2": 1,
+            "lost_at_2": 1,
+            "changed_top1": 52
+          }
+        },
+        "drop_split_11": {
+          "counts": {
+            "patches": 1610,
+            "dropped": 545
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 30,
+              "2": 31,
+              "5": 31
+            },
+            "gained_at_2": 1,
+            "lost_at_2": 0,
+            "changed_top1": 49
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 30,
+              "2": 31,
+              "5": 31
+            },
+            "gained_at_2": 1,
+            "lost_at_2": 0,
+            "changed_top1": 49
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 30,
+              "2": 31,
+              "5": 31
+            },
+            "gained_at_2": 1,
+            "lost_at_2": 1,
+            "changed_top1": 53
+          }
+        },
+        "drop_23": {
+          "counts": {
+            "patches": 1610,
+            "dropped": 554
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 29,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 1,
+            "changed_top1": 47
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 29,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 1,
+            "changed_top1": 46
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 30,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 1,
+            "changed_top1": 52
+          }
+        },
+        "drop_split_23": {
+          "counts": {
+            "patches": 1610,
+            "dropped": 554
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 29,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 1,
+            "changed_top1": 47
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 29,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 1,
+            "changed_top1": 45
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 30,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 1,
+            "changed_top1": 52
+          }
+        },
+        "drop_47": {
+          "counts": {
+            "patches": 1610,
+            "dropped": 511
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 30,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 44
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 30,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 45
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 30,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 1,
+            "changed_top1": 44
+          }
+        },
+        "drop_split_47": {
+          "counts": {
+            "patches": 1610,
+            "dropped": 511
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 30,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 44
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 30,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 43
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 30,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 1,
+            "changed_top1": 44
+          }
+        }
+      }
+    },
+    {
+      "run": "20261130-132824-53854",
+      "cutoff": "e8af67e64b32f8adfcb6bb2f473669dc8b910b2e985de58decd229f3f26ba381",
+      "grid_sha256": "877f0ad8a6a0f3bc9424371509f9c3da3d88c4be573c8b22170dfc5bc0e430fb",
+      "opportunities": {
+        "queries": 110,
+        "no_peer": 1,
+        "low_overlap_no_hit": 64,
+        "overlap_without_hit": 14,
+        "verifiable": 31,
+        "verifiable_below_proxy": 0,
+        "pairs": 3024,
+        "overlap_pairs": 119,
+        "verified": 106,
+        "correct": 86
+      },
+      "arms": {
+        "clean": {
+          "counts": {
+            "patches": 1791
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 27,
+              "2": 29,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 0
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 26,
+              "2": 29,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 0
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 29,
+              "2": 30,
+              "5": 31
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 0
+          }
+        },
+        "split": {
+          "counts": {
+            "patches": 1791
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 27,
+              "2": 29,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 0
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 27,
+              "2": 29,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 6
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 30,
+              "2": 30,
+              "5": 31
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 9
+          }
+        },
+        "merge": {
+          "counts": {
+            "patches": 1791,
+            "pairs_aliased": 103,
+            "patches_relabelled": 318
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 27,
+              "2": 29,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 0,
+            "changed_top1": 0
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 26,
+              "2": 26,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 3,
+            "changed_top1": 23
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 27,
+              "2": 29,
+              "5": 30
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 1,
+            "changed_top1": 34
+          }
+        },
+        "drop_11": {
+          "counts": {
+            "patches": 1791,
+            "dropped": 607
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 25,
+              "2": 27,
+              "5": 28
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 2,
+            "changed_top1": 50
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 25,
+              "2": 27,
+              "5": 28
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 2,
+            "changed_top1": 52
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 25,
+              "2": 29,
+              "5": 31
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 1,
+            "changed_top1": 67
+          }
+        },
+        "drop_split_11": {
+          "counts": {
+            "patches": 1791,
+            "dropped": 607
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 25,
+              "2": 27,
+              "5": 28
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 2,
+            "changed_top1": 50
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 25,
+              "2": 27,
+              "5": 28
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 2,
+            "changed_top1": 51
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 24,
+              "2": 29,
+              "5": 31
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 1,
+            "changed_top1": 67
+          }
+        },
+        "drop_23": {
+          "counts": {
+            "patches": 1791,
+            "dropped": 617
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 25,
+              "2": 26,
+              "5": 28
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 3,
+            "changed_top1": 54
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 25,
+              "2": 26,
+              "5": 28
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 3,
+            "changed_top1": 57
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 25,
+              "2": 26,
+              "5": 28
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 4,
+            "changed_top1": 67
+          }
+        },
+        "drop_split_23": {
+          "counts": {
+            "patches": 1791,
+            "dropped": 617
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 25,
+              "2": 26,
+              "5": 28
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 3,
+            "changed_top1": 54
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 25,
+              "2": 26,
+              "5": 28
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 3,
+            "changed_top1": 55
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 25,
+              "2": 26,
+              "5": 28
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 4,
+            "changed_top1": 68
+          }
+        },
+        "drop_47": {
+          "counts": {
+            "patches": 1791,
+            "dropped": 584
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 25,
+              "2": 27,
+              "5": 28
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 2,
+            "changed_top1": 54
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 25,
+              "2": 26,
+              "5": 28
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 3,
+            "changed_top1": 51
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 24,
+              "2": 28,
+              "5": 28
+            },
+            "gained_at_2": 1,
+            "lost_at_2": 3,
+            "changed_top1": 60
+          }
+        },
+        "drop_split_47": {
+          "counts": {
+            "patches": 1791,
+            "dropped": 584
+          },
+          "segments": {
+            "hits_at_k": {
+              "1": 25,
+              "2": 27,
+              "5": 28
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 2,
+            "changed_top1": 54
+          },
+          "objects": {
+            "hits_at_k": {
+              "1": 25,
+              "2": 26,
+              "5": 28
+            },
+            "gained_at_2": 0,
+            "lost_at_2": 3,
+            "changed_top1": 52
+          },
+          "graph": {
+            "hits_at_k": {
+              "1": 24,
+              "2": 28,
+              "5": 28
+            },
+            "gained_at_2": 1,
+            "lost_at_2": 3,
+            "changed_top1": 62
+          }
+        }
+      }
+    }
+  ]
+}

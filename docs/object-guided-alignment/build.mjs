@@ -24,7 +24,7 @@ assert(chapters.includes('primer') && chapters.length>=8);
 assert.equal((html.match(/aria-controls="maps-demo"/g)||[]).length,4,'Keep both outcomes in the map example');
 assert(html.includes('id="revisions"') && html.includes('id="protocol"'));
 const studies = [...html.matchAll(/<details class="study" id="e(\d+)"([^>]*)>/g)];
-assert(studies.length >= 21, 'Preserve the full E0–E20 record');
+assert(studies.length >= 24, 'Preserve the full E0–E23 record');
 for (const [,number,attrs] of studies) {
   const date = attrs.match(/data-date="(\d{4}-\d{2}-\d{2})"/)?.[1];
   assert(date && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().startsWith(date),

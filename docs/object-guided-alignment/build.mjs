@@ -13,6 +13,15 @@ for (const [,anchor] of html.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(a
 assert(!/(?:<link |<script [^>]*src=|<img )/i.test(html),'Keep the handout self contained');
 assert.equal((html.match(/data-chapter=/g)||[]).length,7);
 assert(html.includes('id="revisions"') && html.includes('id="protocol"'));
+const studies = [...html.matchAll(/<details class="study" id="e(\d+)"([^>]*)>/g)];
+assert(studies.length >= 18, 'Preserve the full E0–E17 record');
+for (const [,number,attrs] of studies) {
+  const date = attrs.match(/data-date="(\d{4}-\d{2}-\d{2})"/)?.[1];
+  assert(date && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().startsWith(date),
+    'Missing or invalid study date for E'+number);
+}
+assert.deepEqual(studies.map(m=>Number(m[1])).sort((a,b)=>a-b), studies.map((_,i)=>i),
+  'Experiment IDs must be unique and consecutive starting at E0');
 for (const [,script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(script);
 mkdirSync(new URL('dist/',root),{recursive:true});
 writeFileSync(new URL('dist/index.html',root),html);

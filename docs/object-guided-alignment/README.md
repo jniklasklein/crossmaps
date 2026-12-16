@@ -2,15 +2,15 @@
 
 [Private research plan](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site) · [Self-contained handout](dist/index.html)
 
-The offline edition is v1.18 (16 Dec 2026). The private hosted edition is v1.17 pending refresh.
+The offline edition is v1.19 (16 Dec 2026). The private hosted edition is v1.17 pending refresh.
 Send **only** `dist/index.html` to peers who
 do not have access. Double-click the file in a modern browser. It needs no
 server, fonts, telemetry, external assets or packages. Following a reference
 requires connectivity. **Present** uses seven chapters; navigate with Previous,
 Next or the left/right keys, and Esc to exit. Open a protocol directly with
-`#e0`, `#e1`, `#e2`, `#e3`, `#e4`, [`#e5`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e5), [`#e6`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e6), [`#e7`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e7), [`#e8`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e8), [`#e9`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e9), [`#e10`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e10), [`#e11`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e11), [`#e12`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e12) or [`#e13`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e13); see `#metrics` for definitions. Use `#architecture` for the
-system, `#match-flow` for the illustrated walkthrough, `#boundaries` for numerical gates,
-`#field-guide` for illustrated definitions, `#tracker` for contributions, `#ledger` for E0–E17 by question,
+`#e0`, `#e1`, `#e2`, `#e3`, `#e4`, [`#e5`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e5), [`#e6`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e6), [`#e7`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e7), [`#e8`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e8), [`#e9`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e9), [`#e10`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e10), [`#e11`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e11), [`#e12`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e12) or [`#e13`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e13); see `#metrics` for definitions. Use `#question` for the three findings, `#architecture` for the
+live system and its experimental scene check, `#match-flow` for the illustrated walkthrough, `#boundaries` for numerical gates,
+`#field-guide` for illustrated definitions, `#tracker` for the contribution, `#hypotheses` for H1–H16, `#ledger` for the experiment record, `#chronological` for study dates or `#questions` for topics,
 `#sparse-lab` for the original replay, `#uncertainty` for E7, `#active` for E8’s bridge and request comparisons, `#playground` for E9’s outdoor stereo replay and `#transfer` for E10’s Aria and Kimera-Multi tests. Jump to `#fallback` for E11’s single-place triangle evidence or `#duo` for E12’s two-agent caches, Kimera-Multi and literature comparison. Use `#submaps` for E13’s multi-view gallery, street alignment and repeated-place controls. Open `#dense` for E14’s surface refinement, moving twins and mount sensitivity. See `#calibration` for E15’s motion calibration and held-out Campus Outdoor tests. See `#paired` for E16’s matched comparisons. Use `#outdoor` for E17’s grid correction and full-drive comparison with published ROMAN results.
 Offline snapshots never update
 themselves.
@@ -33,13 +33,19 @@ This branch starts at `c574c0b`. The first [paired development replays](../../si
 and [dense refinement](../../simulation/gazebo/baselines/object-guided-dense-20261215/README.md)
 use the 15 Dec 2026 working tree, including local changes. [Independent camera calibration and three new drives](../../simulation/gazebo/baselines/object-guided-calibration-20261216/README.md) and [paired outdoor registration and retrieval](../../simulation/gazebo/baselines/object-guided-kimera-paired-20261216/README.md) and the [full-drive Kimera protocol](../../simulation/gazebo/baselines/object-guided-kimera-full-20261216/README.md) use the 16 Dec 2026 working tree. Keep the actual baseline,
 inputs, configuration and scorer frozen per experiment. Historical numbers are traceable to reports
-named under Motivation; the interactive object IDs and scores are invented.
+named under Findings; the interactive object IDs and scores are invented.
 No simulator truth may determine an online ranking.
 
 1. Edit `page.html` first. Use the same hypothesis and experiment keys from
    proposal through decision. Update affected examples in `illustrations.js`
    or `app.js` and keep any schematic clearly labeled. Avoid duplicating findings
-   in parallel, unversioned documents.
+   in parallel, unversioned documents. Keep the main diagram limited to the
+   live workflow. Describe test-specific inputs and variants in the expandable
+   notes. Lead each finding with its outcome, control and implication.
+   Place a new study once, under its question, using the next E number
+   and `data-date="YYYY-MM-DD"` on the study disclosure. Use its original
+   study date; record follow-ups in the revision log. The chronological view
+   uses those same rows and breaks date ties by numeric experiment ID.
 2. On material revisions bump the overview version, its visible and ISO dates
    and prepend to `#revisions`. Preserve the history, including null results.
    For an experiment, use the following template. Do not treat a run as a claim.

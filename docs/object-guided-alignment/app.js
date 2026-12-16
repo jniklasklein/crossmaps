@@ -8,6 +8,13 @@
   // Save a clean, self-contained copy even from inside presentation mode.
   const source = document.documentElement.cloneNode(true);
   source.querySelector('#studio').replaceChildren();
+  const jump=$('jump');
+  jump.replaceChildren(...nav.map(link=>new Option(link.textContent, link.hash)));
+  jump.hidden=false;
+  jump.onchange=()=>{
+    if(location.hash===jump.value)go(jump.value);
+    else location.hash=jump.value;
+  };
   $('save').onclick = () => {
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob(['<!doctype html>\n', source.outerHTML], {type:'text/html;charset=utf-8'}));
@@ -15,12 +22,51 @@
     document.body.append(link); link.click(); link.remove();
     setTimeout(()=>URL.revokeObjectURL(link.href),30000);
   };
+  // Reorder the original studies, not copies: links, expanded rows and replay controls stay live.
+  const ledger = $('studies'), byQuestion = [...ledger.children];
+  const studies = byQuestion.filter(el=>el.matches('.study'));
+  const topics = byQuestion.filter(el=>el.matches('.topic'));
+  const order = $('sort-experiments'), questionHint = $('ledger-info').textContent;
+  const dayFormat = new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'});
+  function organize(chronological){
+    $('questions').setAttribute('aria-pressed',String(!chronological));
+    $('chronological').setAttribute('aria-pressed',String(chronological));
+    $('sort-label').hidden=!chronological;
+    $('topic-links').hidden=chronological;
+    $('ledger-info').textContent=chronological
+      ? 'Grouped by study date, then experiment number. The research log records revisions to earlier tests.'
+      : questionHint;
+    if(!chronological){ ledger.replaceChildren(...byQuestion); return; }
+    const direction=order.value==='newest' ? -1 : 1;
+    const sorted=[...studies].sort((a,b)=>direction*(a.dataset.date.localeCompare(b.dataset.date)
+      || Number(a.id.slice(1))-Number(b.id.slice(1))));
+    const sequence=[];
+    let date;
+    for(const study of sorted){
+      if(date!==study.dataset.date){
+        date=study.dataset.date;
+        const heading=document.createElement('h3');
+        heading.className='study-date';
+        const day=document.createElement('time');
+        day.dateTime=date;
+        day.textContent=dayFormat.format(new Date(date));
+        heading.append(day);
+        sequence.push(heading);
+      }
+      sequence.push(study);
+    }
+    ledger.replaceChildren(...sequence);
+  }
+  $('questions').onclick=()=>organize(false);
+  $('chronological').onclick=()=>organize(true);
+  order.onchange=()=>organize(true);
   function track(){
     if (deck.hidden) {
       index = chapters.reduce((n,el,i)=>el.getBoundingClientRect().top<=window.innerHeight*.32?i:n,0);
       if (window.innerHeight+window.scrollY >= document.body.scrollHeight-4) index=chapters.length-1;
     }
     nav.forEach((a,i)=>i===index?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+    if(jump.selectedIndex!==index)jump.selectedIndex=index;
   }
   function show(n, target){
     index = Math.max(0, Math.min(n,chapters.length-1));
@@ -51,6 +97,12 @@
     }
   });
   function go(hash){
+    if(hash==='#chronological'||hash==='#questions'){
+      organize(hash==='#chronological');
+      hash='#ledger';
+    }else if(topics.some(t=>'#'+t.id===hash) && $('topic-links').hidden){
+      organize(false);
+    }
     const target=$(hash.slice(1)), chapter=target?.closest('section');
     if(chapter)show(chapters.indexOf(chapter),target);
   }

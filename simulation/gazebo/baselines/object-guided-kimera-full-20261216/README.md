@@ -5,6 +5,14 @@ not yet scored. No live setting changed. Predeclare all arms before examining
 full scores. Use the private plan’s [E17 section](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#outdoor)
 for the supervisor summary and the reported reference numbers.
 
+**Scope decision before full scoring (v1.18):** compare our known-pair
+estimates to [published ROMAN Table II](https://arxiv.org/html/2410.08262v2#S6.T2)
+first. Defer the full native replay. Keep the same six drives, thresholds,
+local controls, solver diagnostic and blind tests. The closest reference is
+standard ROMAN (15 m, 40 objects): 52.1 / 15.2 / 18.9% by heading, 28.7%
+mean. ROMAN-L and XL use larger submaps. These are not paired comparisons:
+Kimera-VIO vs wheel+IMU and empty-centre filtering can change the cohort.
+
 ## Why this test
 
 H15: does a shortlist based on local parts/objects improve retrieval over
@@ -77,15 +85,15 @@ combination. These are dependent observations, not independent trials.
    share E16's source JPEG96 / 8 m depth packet. Direction with GT scale is
    labelled oracle; PnP uses measured depth. No communication cap in this
    experiment. No network performance is inferred from serialized sizes.
-4. Two separate ROMAN experiments. First, use the semantic solver on our
+4. Keep only the solver diagnostic in this run. Use the semantic solver on our
    centre-derived surfaces (EfficientSAM, MobileCLIP2-S2 512-D and DINOv2;
-   no refitting). Second, run released FastSAM-x, YOLOv7 filtering, ViT-L/14
+   no refitting). **Deferred:** run released FastSAM-x, YOLOv7 filtering, ViT-L/14
    and ROMAN tracking on all retained 6 Hz captures, then its semantic solver.
    Report paper 0.85–0.95 and tagged-release 0.85–1.0 separately. Registered
    optical RGB-D instead of upstream raw sensor projection, fixed shared
    centres, invalid descriptor exclusions, float32 transport, deterministic
-   solver initialization and odometry differ from publication. This is a
-   rerun under common conditions, not exact replication.
+   solver initialization and odometry differ from publication. The deferred
+   rerun would use common inputs, not exactly replicate the paper.
 5. Blind ranks precede scoring. Top 1/5/10 over all other routes; independently
    two requests per query per peer in each of 30 directed encounters.
    Test whole-image and dual rankings; native RGB-D verification with and
@@ -132,12 +140,14 @@ for n in acl_jackal acl_jackal2 sparkal1 sparkal2 hathor thoth
 do
   python simulation/gazebo/probes/full_extract.py "$BAGS/$n.bag" "$JOB/raw/$n"
 done
-python simulation/gazebo/probes/full_runner.py "$JOB" "$LABELS" "$ROMAN_SOLVER" --mapping "$JOB/profile-native.json"
+python simulation/gazebo/probes/full_runner.py "$JOB" "$LABELS" "$ROMAN_SOLVER"
 ```
 
 The E17 route driver uses one local GPU process at a time. Tagged solver
 CLIPPER 77d5e68 must not share a process with the geometric 0666d38.
-The external JSON for ROMAN has keys `weights` (absolute folder of verified
+
+Only for a separately requested native rerun, append
+`--mapping "$JOB/profile-native.json"`. The external JSON for ROMAN has keys `weights` (absolute folder of verified
 weights, hashes in `full_roman_mapping.py`), `device` (mps), and `env` with
 the following entries: `TORCH_FORCE_WEIGHTS_ONLY_LOAD=1`,
 `YOLO_AUTOINSTALL=false`, `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1`,
@@ -151,7 +161,14 @@ shapely 2.0.7. The earlier smoke data are never input to the full runner.
 
 Each completed stage has its own output digest and state marker. Never
 replace a running stage, bypass an incomplete marker, mix pilot and full
-data, or skip a failed drive. After completion inspect `results/summary.json`
-(before native ROMAN), `results/combined-score.json` (fallback and scene
-checks), and `results/report.json` (all full-drive registration arms).
-Verify all results before copying measured aggregates into this record.
+data, or skip a failed drive. For this run, require `state/summary.json` and
+`state/combined-score.json` to be done. Verify the digests and audit
+`results/score.json`, `results/summary.json` (registration, retrieval)
+and `results/combined-score.json` (refinement and scene checks).
+Use `registration.layout.bins.macro`, `registration.direct.bins.macro`
+and `refined.bins.macro` for the known-pair comparison. Retain the three
+heading counts, misses and unknowns. Keep blind results separate.
+The summary's “before native ROMAN” label is expected. Neither
+`results/complete.json` nor `results/report.json` is required unless
+native replay is explicitly resumed. Verify all results before copying
+measured aggregates into this record.

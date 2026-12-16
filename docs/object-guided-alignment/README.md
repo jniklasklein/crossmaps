@@ -2,7 +2,7 @@
 
 [Private research plan](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site) · [Self-contained handout](dist/index.html)
 
-The offline and private hosted editions are v1.17 (16 Dec 2026).
+The offline edition is v1.18 (16 Dec 2026). The private hosted edition is v1.17 pending refresh.
 Send **only** `dist/index.html` to peers who
 do not have access. Double-click the file in a modern browser. It needs no
 server, fonts, telemetry, external assets or packages. Following a reference
@@ -11,7 +11,7 @@ Next or the left/right keys, and Esc to exit. Open a protocol directly with
 `#e0`, `#e1`, `#e2`, `#e3`, `#e4`, [`#e5`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e5), [`#e6`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e6), [`#e7`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e7), [`#e8`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e8), [`#e9`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e9), [`#e10`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e10), [`#e11`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e11), [`#e12`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e12) or [`#e13`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e13); see `#metrics` for definitions. Use `#architecture` for the
 system, `#match-flow` for the illustrated walkthrough, `#boundaries` for numerical gates,
 `#field-guide` for illustrated definitions, `#tracker` for contributions, `#ledger` for E0–E17 by question,
-`#sparse-lab` for the original replay, `#uncertainty` for E7, `#active` for E8’s bridge and request comparisons, `#playground` for E9’s outdoor stereo replay and `#transfer` for E10’s Aria and Kimera-Multi tests. Jump to `#fallback` for E11’s single-place triangle evidence or `#duo` for E12’s two-agent caches, Kimera-Multi and literature comparison. Use `#submaps` for E13’s multi-view gallery, street alignment and repeated-place controls. Open `#dense` for E14’s surface refinement, moving twins and mount sensitivity. See `#calibration` for E15’s motion calibration and held-out Campus Outdoor tests. See `#paired` for E16’s matched comparisons. Use `#outdoor` for E17’s grid correction and full-drive comparison.
+`#sparse-lab` for the original replay, `#uncertainty` for E7, `#active` for E8’s bridge and request comparisons, `#playground` for E9’s outdoor stereo replay and `#transfer` for E10’s Aria and Kimera-Multi tests. Jump to `#fallback` for E11’s single-place triangle evidence or `#duo` for E12’s two-agent caches, Kimera-Multi and literature comparison. Use `#submaps` for E13’s multi-view gallery, street alignment and repeated-place controls. Open `#dense` for E14’s surface refinement, moving twins and mount sensitivity. See `#calibration` for E15’s motion calibration and held-out Campus Outdoor tests. See `#paired` for E16’s matched comparisons. Use `#outdoor` for E17’s grid correction and full-drive comparison with published ROMAN results.
 Offline snapshots never update
 themselves.
 

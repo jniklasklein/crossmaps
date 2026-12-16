@@ -462,7 +462,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow"><i></i> Research plan <span class="revision">v1.17</span></div>
+<div class="eyebrow"><i></i> Research plan <span class="revision">v1.18</span></div>
 <h1>Object-guided<br><em>map alignment</em></h1>
 <p>Can a team of robots use the objects around a match to recognize the wrong place before merging maps, without exchanging entire maps?</p>
 <div class="actions">
@@ -744,13 +744,13 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <div class="topics"><a href="#field-test">Real data</a><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a><a href="#metrics">Scoring rules</a></div>
 <div class="tests">
 <div class="topic" id="field-test"><b>Real data</b><h3>Which real views can we align?</h3></div>
-<details class="study" id="e17"><summary><b>E17</b><span><strong>Can we align full campus drives?</strong><small>H15, H16 · Kimera-Multi Outdoor</small></span><strong>In progress</strong><span>Corrected the map boundary on the excerpts. Testing CrossMaps and ROMAN on the same six full drives.</span></summary>
+<details class="study" id="e17"><summary><b>E17</b><span><strong>Can we align full campus drives?</strong><small>H15, H16 · Kimera-Multi Outdoor</small></span><strong>In progress</strong><span>Corrected the map boundary on the excerpts. Testing CrossMaps on all six drives against published reference scores.</span></summary>
 <div id="outdoor" class="lab">
 <div class="eyebrow"><i></i> E17 · Six full drives · Benchmark in progress</div>
 <h3>Finding a view is not the same as aligning it</h3>
 <p>When a robot recognizes the right stretch of sidewalk, can it also tell where the other robot was standing and which way it was facing? We separate the search for that view from the geometry needed to align two maps.</p>
-<div class="readouts"><div><span>Full drives requested</span><strong>6</strong></div><div><span>Possible route pairs</span><strong>15</strong></div><div><span>Full-drive comparison</span><strong>Not scored yet</strong></div></div>
-<p><strong>What is running.</strong> The same recordings, motion estimates and evaluation pairs feed CrossMaps and a rerun of <a href="https://github.com/mit-acl/roman/tree/v0.1.3">ROMAN</a>. The published numbers below are reference points. Only the reruns share our inputs. We will not rank the systems by comparing a short excerpt with the whole campus.</p>
+<div class="readouts"><div><span>Full drives extracted</span><strong>6</strong></div><div><span>Possible route pairs</span><strong>15</strong></div><div><span>Full-drive comparison</span><strong>Not scored yet</strong></div></div>
+<p><strong>What is running.</strong> CrossMaps is processing all six drives. We will compare its known-pair pose estimates with <a href="https://arxiv.org/html/2410.08262v2#S6.T2">ROMAN Table II</a>. The paper reports <strong>28.7%</strong> mean success for standard ROMAN, which uses the same 15 m radius and 40-landmark limit. We have deferred the independent ROMAN replay.</p>
 <div class="active-intro"><figure>
 <svg viewBox="0 0 400 277" role="img" aria-labelledby="outdoor-title outdoor-alt" style="font-family:inherit">
 <title id="outdoor-title">Top-five retrieval before and after extending the grid</title>
@@ -770,11 +770,12 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <p>Objects gained 17 queries and lost three. The graph gained 17 and lost none. DINO still found every top-five hit that the graph found, plus nine more. The correction narrows the gap but does not support replacing whole-image search.</p></div></div>
 <p><strong>Why didn’t the better shortlist produce a merge?</strong> Across the 30 ordered drive combinations we requested two checks per query per peer, or 1,320 per ranking strategy. The single-frame RGB-D verifier returned zero valid poses for both DINO and combined retrieval. The scene check therefore had nothing to reject. This result measures neither its effectiveness nor the complete multi-view route.</p>
 <h4>One set of recordings, three different tests</h4>
-<div class="lane"><b>Known pair</b><span>Give each method the same two centres</span><span>Estimate the relative pose</span><span>Score by viewing angle</span></div>
+<div class="lane"><b>Known pair</b><span>Give our estimators the same two centres</span><span>Estimate the relative pose</span><span>Compare by heading with Table II</span></div>
 <div class="lane"><b>Blind search</b><span>Rank views on the five other drives</span><span>Check two per peer</span><span>Count hits and wrong poses</span></div>
 <div class="lane"><b>Combined test</b><span>Try RGB-D, then multi-view landmarks</span><span>Refine supported fits on dense surfaces</span><span>Challenge with scene context</span></div>
 <p><strong>Combined means a new offline test of existing components.</strong> If single-frame verification fails, the fallback uses only a landmark fit that passed all four existing tests. No supported correction? Keep that seed. Context can veto a fit, never create it. We count the first pair of distinct, agreeing observations separately. That is not an active pose-graph constraint or an online SLAM measurement.</p>
 <h4>How to read the paper comparison</h4>
+<p>On the <a href="#paired">earlier excerpts</a>, our multi-view landmarks recovered 6 of 44 eligible poses, with 38 misses and no wrong estimates. The heading-balanced mean was <strong>22.2%</strong>. Only seven pairs faced opposite ways. This is a pilot result, not a full-drive score or a measured gap to ROMAN. We will report both the original and the densely refined estimates, separately from blind search.</p>
 <p>A pair qualifies when the centres are at most 10 m apart and their camera footprints intersect. Success requires <strong>both ≤1 m translation error and ≤5° rotation error</strong>. A missed estimate counts as a failure. The mean gives equal weight to headings 0–60°, 60–120° and 120–180°. The separate PR area measures how well association counts retrieve a nearby submap. It is not top-five recall.</p>
 <figure class="comparison"><table>
 <caption>Published benchmarks · Kimera-Multi Outdoor, ROMAN Table II</caption>
@@ -794,8 +795,8 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 </div>
 <div class="detail-body">
 <h4>What stays different?</h4>
-<p>The <a href="https://arxiv.org/html/2410.08262v2#S6">paper</a> uses Kimera-VIO. Its <a href="https://github.com/mit-acl/roman/blob/a05975e01b954d5a619e179d7df6416ca7a502c6/params/kimera_multi_data/data.yaml">configuration</a> expects separate trajectories. Our <a href="https://data.kimeramulti.com/campus_outdoor_1014_compressed/">six recordings</a> supply wheel speed and inertial readings instead. Both reruns use that common estimate, synchronized colour and registered depth at up to 6 Hz, and the same fixed centres, even when a centre has no landmarks. Neither sees ground truth during search or estimation. This is a paired rerun, not an exact paper replication.</p>
-<p>CrossMaps builds upright tracks from the 6 Hz stream and samples semantic features at submap centres. ROMAN runs FastSAM-x, YOLOv7 filtering, ViT-L/14 and its original tracker on every retained frame. A separate solver-only control gives ROMAN our semantic surfaces instead of its own tracks. On the corrected excerpts that control returned 24 wrong poses and 20 misses in 44 tests. <strong>That is not a result for the full ROMAN system.</strong></p>
+<p>The <a href="https://arxiv.org/html/2410.08262v2#S6">paper</a> uses Kimera-VIO. Its <a href="https://github.com/mit-acl/roman/blob/a05975e01b954d5a619e179d7df6416ca7a502c6/params/kimera_multi_data/data.yaml">configuration</a> expects separate trajectories. Our <a href="https://data.kimeramulti.com/campus_outdoor_1014_compressed/">six recordings</a> supply wheel speed and inertial readings instead. We use that motion estimate, synchronized colour and registered depth at up to 6 Hz, and keep centres even when they have no landmarks. Motion and filtering can change which pairs qualify. Only our local controls share exactly the same pairs. Ground truth is reserved for evaluation.</p>
+<p>CrossMaps builds upright tracks from the 6 Hz stream and samples semantic features at submap centres. A separate control runs the <a href="https://github.com/mit-acl/roman/tree/v0.1.3">ROMAN solver</a> on our surfaces, without its native detector and tracker. On the corrected excerpts that control returned 24 wrong poses and 20 misses in 44 tests. <strong>That is not a result for the full ROMAN system.</strong></p>
 <p>The earlier excerpts mix two supplied visual-inertial trajectories with four wheel-and-IMU prefixes. Four centres lack reference poses and only five route combinations contribute eligible pairs. The 53 retrieval queries share viewpoints, so gains are paired counts rather than independent trials. Neither the paper comparison nor the offline fallback imposes a radio cap.</p>
 <p class="note">Audit: <code>object-guided-kimera-full-20261216</code> · matched inputs, grid correction, decision rules and checksums. The full-drive results will be added after recording and score validation.</p>
 </div><a class="back-index" href="#ledger">All experiments</a></details>
@@ -1775,6 +1776,9 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <a class="btn primary" href="#outdoor">Explore the new evidence</a>
 </div>
 <div class="timeline">
+<article><small>16 Dec 2026 · <strong>v1.18</strong> · E17 / H15, H16 · Protocol decision before scoring</small>
+<h4>Use published ROMAN scores first</h4>
+<p>All six drives are extracted. Defer native ROMAN mapping and registration. Keep CrossMaps inputs, thresholds, controls and scoring unchanged. Compare known-pair results by heading with Table II, not with blind-search counts. Different motion inputs prevent a paired ranking. <a href="#outdoor">See the comparison</a>.</p></article>
 <article><small>16 Dec 2026 · <strong>v1.17</strong> · E17 / H15, H16 · Control measured, full replay started</small>
 <h4>Restore clipped observations before judging retrieval</h4>
 <p>Same 4,076 captures and 132 centres. All 19 empty views lay outside the old grid. Object retrieval gained 17 and lost three top-five hits. Graph retrieval gained 17 without losing one. DINO still found nine more. Neither shortlist led to a verified RGB-D pose. ROMAN on our surfaces is a solver test only.</p>

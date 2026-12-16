@@ -1,7 +1,12 @@
 // Explanatory vector model, with coordinates in drawing units (not a measured map).
 function drawStudio(host) {
   const ink='#29405d', blue='#325af3', orange='#ed692e';
-  const p=(x,y,z=0)=>[380+35*(x-y),117+17.5*(x+y)-36*z];
+  // Rotate each rover on the ground plane, before isometric projection.
+  let heading=0;
+  const p=(x,y,z=0)=>{
+    const c=Math.cos(heading),s=Math.sin(heading), a=c*x-s*y,b=s*x+c*y;
+    return [380+35*(a-b),117+17.5*(a+b)-36*z];
+  };
   const pt=(...v)=>p(...v).map(a=>+a.toFixed(2)).join(',');
   const ps=list=>list.map(v=>pt(...v)).join(' ');
   let out = `<defs>
@@ -115,23 +120,34 @@ function drawStudio(host) {
   function robot(x,y,tint,palette,flip) {
     shadow(x,y,58,22);
     const [u,v]=p(x,y);
+    heading=-.36;
     out+=`<g transform="translate(${u} ${v}) scale(${flip?-1:1} 1) translate(-380 -117)">`;
+    // Each sidewall lies in the chassis X/Z plane. Sweep the tread
+    // along the axle (Y), then draw the nearer rim over it.
     function wheel(wx,wy) {
-      let [a,b]=p(wx,wy,.264);
-      out+=`<g transform="translate(${a} ${b})"><ellipse cx="-8" cy="-4" rx="11" ry="14" transform="rotate(31)" fill="#1e2b43"/><path d="M-18 -3L-2 -18L7 -13L-7 12L-17 7Z" fill="#303e57"/><g transform="skewY(-26.565)"><circle r="11.8" fill="url(#tyre)" stroke="#233046" stroke-width="1.5"/><circle r="6.8" fill="#a5b4ca"/><circle r="4.3" fill="#263859"/><circle r="2" fill="#899ab6"/></g></g>`;
+      const r=.302, width=.243;
+      const [x0,y0]=p(1,0), xx=x0-380, xy=y0-117;
+      for (let n=0;n<=8;n++){
+        const [a,b]=p(wx,wy-width+n*width/8,r);
+        out+=`<g transform="matrix(${xx/36} ${xy/36} 0 1 ${a} ${b})">
+          <circle r="${r*36}" fill="${n===8?'url(#tyre)':n%2?'#314059':'#25344c'}" stroke="#1b2b44" stroke-width=".75"/>`;
+        if(n===8) out+='<circle r="6.9" fill="#b9c9de"/><circle r="4.4" fill="#354565"/><circle r="2.2" fill="#edf4ff"/>';
+        out+='</g>';
+      }
     }
-    for(let i=-1;i<2;i++)wheel(i*.69,-.45);
+    for(let i=-1;i<2;i++)wheel(i*.69,-.47);
     box(-1,-.54,.32,2,1.08,.24,steel);
     box(-.97,-.57,.54,1.94,1.14,.21,palette);
     box(-.89,-.5,.75,1.76,1,.08,['#f9fcff','#d6e0ef','#a9b5cf']);
     box(-1.06,-.53,.39,.09,1.06,.1,wall);
-    for(let i=-1;i<2;i++)wheel(i*.69,.69);
+    for(let i=-1;i<2;i++)wheel(i*.69,.47+.243);
     box(-.72,-.34,.83,.66,.68,.15,steel);
     tube(-.38,0,.98,15,7,'#233047','#d8e3f3');
     tube(-.38,0,1.16,12,4,tint,'white');
     box(.32,-.13,.83,.19,.26,.26,steel);
     box(.26,-.43,1.07,.42,.86,.27,['#899bb9','#3a4966','#15213b']);
     for(let cy of [-.26,0,.26])disk(.69,cy,1.2,3,3.8,'#93cced');
+    heading=0;
     out+='</g>';
   }
   robot(2.35,7.44,blue,['#769bff',blue,'#1735a7'],false);

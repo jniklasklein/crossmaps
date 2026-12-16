@@ -6,8 +6,14 @@ const read = file=>readFileSync(new URL(file,root),'utf8');
 const html = read('page.html')
   .replace('/* site-style */',()=>read('style.css'))
   .replace('/* site-illustrations */',()=>read('illustrations.js'))
-  .replace('/* site-interactions */',()=>read('app.js'));
+  .replace('/* site-interactions */',()=>read('app.js'))
+  .replace('/* site-playthrough */',()=>read('playthrough.js'));
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert(!html.includes('/* site-'), 'Unexpanded handout source');
+for (const part of ['film','transcript','film-seek','film-mode','film-title','film-caption','film-result','screen']) {
+  assert(ids.includes(part),'Missing playthrough element: '+part);
+}
+assert(html.includes(read('playthrough.js')), 'Embed the walkthrough in the portable copy');
 assert.equal(ids.length,new Set(ids).size,'Duplicate anchor');
 for (const [,anchor] of html.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(anchor),anchor);
 assert(!/(?:<link |<script [^>]*src=|<img )/i.test(html),'Keep the handout self contained');

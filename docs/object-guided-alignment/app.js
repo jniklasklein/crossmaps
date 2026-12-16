@@ -46,7 +46,7 @@
       ['Crate',[3,2],'<rect x="-15" y="-11" width="30" height="22" rx="3" fill="#f3bd76" stroke="#774411" stroke-width="2"/><path d="M-11 -7L11 7M-11 7L11 -7" stroke="#985924" stroke-width="2"/>'],
       ['Lamp',[1,3],'<circle r="13" fill="#fadb76" stroke="#97561b" stroke-width="2"/><circle r="5" fill="#fff9cf"/>'],
       ['Plant',[3,4],'<g fill="#51ac88" stroke="#186c52" stroke-width="1.5">'+[0,60,120].map(r=>`<ellipse rx="6" ry="15" transform="rotate(${r})"/>`).join('')+'</g>'],
-      ['Wall',[1,1.5],'<rect x="-15" y="-5" width="30" height="10" rx="1" fill="#8898b4" stroke="#304367" stroke-width="2"/>']
+      ['Stool',[1,1.5],'<rect x="-15" y="-5" width="30" height="10" rx="1" fill="#8898b4" stroke="#304367" stroke-width="2"/>']
     ];
     const map = (o,peer=false)=> shapes.map(([name,point,shape])=>{
       const [x,y]=xy(o,peer?inB(point):point);
@@ -74,10 +74,10 @@
       text(142,293,moved?'A first':'A',blue)+text(390,213,'B',orange)+
       map(centre)+stacked+text(268,25,['','B in A’s coordinates','A checks again','Three conflicts'][step],conflict?red:ink);
     plan.setAttribute('aria-label',[
-      'Two local grids. A sees the crate at (3, 2) and B at (1, 1). The plant, lamp and wall also have different coordinates.',
-      'After a quarter turn and a shift, B’s dashed outlines surround A’s crate, lamp, plant and wall.',
+      'Two local grids. A sees the crate at (3, 2) and B at (1, 1). The plant, lamp and stool also have different coordinates.',
+      'After a quarter turn and a shift, B’s dashed outlines surround A’s crate, lamp, plant and stool.',
       'A moves 1.5 metres to the right. A new line of sight to the crate agrees with the same map alignment.',
-      'Alternative: only the crate overlaps. Crosses mark the lamp, wall and plant that B should see but measures as free space.'
+      'Alternative: only the crate overlaps. Crosses mark the lamp, stool and plant that B should see but measures as free space.'
     ][step]);
     scenes.forEach((s,i)=>s.hidden=step!==i);
     choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(step===i)));

@@ -1,8 +1,8 @@
 # E17 · Six complete Campus Outdoor drives
 
-**Status, 16 Dec 2026:** E16 excerpt correction measured; full-drive run started,
-not yet scored. No live setting changed. Predeclare all arms before examining
-full scores. Use the private plan’s [E17 section](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#outdoor)
+**Status, 16 Dec 2026:** E16 excerpt correction and [six full drives](#full-drive-results--16-dec-2026)
+measured separately. No live setting changed. The protocol and scope below
+were fixed before full scoring. Use the private plan’s [E17 section](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#outdoor)
 for the supervisor summary and the reported reference numbers.
 
 **Scope decision before full scoring (v1.18):** compare our known-pair
@@ -172,3 +172,138 @@ The summary's “before native ROMAN” label is expected. Neither
 `results/complete.json` nor `results/report.json` is required unless
 native replay is explicitly resumed. Verify all results before copying
 measured aggregates into this record.
+
+## Full-drive results · 16 Dec 2026
+
+The gated landmark layout solved **81/522** known pairs with no wrong
+estimates on that subset. Its equal-heading mean was **8.8%**, versus the
+published standard ROMAN reference of **28.7%**. That is a descriptive
+19.9 percentage point difference, not a paired effect: different motion
+inputs and centre filtering can change the test pairs. No native ROMAN
+replay was run here. On blind requests the same layout rescued image
+failures, but also made mistakes.
+
+Across six drives, two sampling bins were empty and five leading frames
+lacked motion support (none trailing). There were 32,835 usable RGB-D
+samples over an estimated 6.32 km, 600 centres and 147,834 cross-drive
+pairs. Five unlabelled centres excluded 2,439 pairs from scoring, not
+retrieval. Of 645 labelled pairs within 10 m, 522 passed the footprint
+test across 14 of 15 unordered route combinations. No heading was exactly
+60° or 120°. Overlapping submaps, shared tracks and reversed requests
+make these dependent counts, not independent trials.
+
+### Known pair · no retrieval
+
+Heading columns count successes, not rates. The mean is the average of
+the three rates. Strict keeps ≤5° but tightens translation to ≤10 cm.
+
+| Estimate | Same /435 | Crossing /52 | Opposite /35 | Mean | Correct | Wrong | Missed | Strict |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Single-frame RGB-D | 10 | 0 | 0 | 0.8% | 10 | 0 | 512 | 4 |
+| Gated layout | 78 | 0 | 3 | 8.8% | 81 | 0 | 441 | 5 |
+| Layout + supported dense correction | 78 | 0 | 3 | 8.8% | 81 | 0 | 441 | 9 |
+| Pre-gate diagnostic | 186 | 6 | 8 | 25.7% | 200 | 65 | 257 | 6 |
+| CLIPPER | 124 | 2 | 5 | 15.5% | 131 | 78 | 313 | 4 |
+| Gravity CLIPPER | 129 | 2 | 5 | 15.9% | 136 | 69 | 317 | 5 |
+| ROMAN solver on our surfaces, paper settings | 19 | 1 | 0 | 2.1% | 20 | 270 | 232 | 1 |
+| Same solver, tagged release | 19 | 1 | 0 | 2.1% | 20 | 256 | 246 | 1 |
+| SuperGlue + measured depth PnP | 58 | 0 | 0 | 4.4% | 58 | 255 | 209 | 8 |
+
+Separate **oracle**: SuperGlue direction with true scale solved 298/435,
+3/52 and 0/35 (24.8% mean; 301 correct, 219 wrong, 2 missed, 37 strict).
+It is not a metric estimate. Only three of the ten correct single-frame
+RGB-D pairs also passed the gated layout. The refined row is layout alone
+with optional correction, not image-first fallback.
+
+**Why so many misses?** Twenty-two centres had no upright tracks. Both
+layout submaps were nonempty in 513 pairs, but **223/522** pairs had fewer
+than five tracks on at least one side. They could not pass the assignment
+gate. Among those 223 there were 19 correct and five wrong raw proposals
+and 199 misses. Across all pairs the gate rejected 119 correct and 65 wrong
+proposals. Removing it also raised outputs on 142,572 labelled pairs at
+least 30 m apart from 93 to 33,996. These are returns, not confirmed links.
+
+**Refinement.** Dense fitting replaced 61 of 209 layout outputs across all
+pairs (93 unsupported, 55 underconstrained), including 47 of the 81 on
+eligible pairs. It gained and lost zero successes at 1 m. At 10 cm it
+gained five and lost one. Across the same 81 successes median errors went
+from 32.9 cm / 0.37° to 34.9 cm / 0.55°. Strict gains do not imply a
+general improvement.
+
+**Association-count PR** used 399 of 595 labelled centres, not the 522
+pose pairs. Gated layout area was 0.211, or 0.186 using only positive
+counts. There were 343 tied maxima, 295 mixing near and far, and 293
+forced zero-count choices. See `place` in the aggregate for every solver.
+
+### Blind search · H15
+
+Of the 600 centres, 355 had at least one eligible peer. Gains and losses
+compare the same queries with DINO. The last column counts shortlists
+containing a correct gated layout; this is availability, not selection.
+
+| Ranker across all five peers | Hits at 1 / 5 / 10 | Gained / lost at 5 | Correct layout in first 5 |
+|---|---:|---:|---:|
+| Whole-image DINO | 222 / 298 / 314 | — | 67 |
+| Segments or objects | 154 / 250 / 274 | 14 / 62 | 59 |
+| Graph | 119 / 223 / 253 | 10 / 85 | 55 |
+| Dual | 120 / 204 / 258 | 7 / 101 | 55 |
+
+H15 is not supported. Unlike the excerpt control, some graph hits were
+unique relative to DINO. They did not offset losses. Keep DINO as the
+reference; these counts do not test a new combined ranking policy.
+
+### Blind checks · H16
+
+Only DINO and dual scheduled checks. Each requested two per query
+**per peer**: 3,000 query–peer cases, 6,000 directed requests, 30 ordered
+drive combinations. The schedule is fixed across stages within a ranker.
+Fit counts include requests outside the known-pair cohort.
+Recovery counts a query–peer case once if at least
+one eligible target was solved; the denominator counts cases where either
+request reached such a target. First support counts only the first two
+distinct, agreeing fits per direction. The last column collapses reverse
+directions that involve the same drives.
+
+| Ranker and cumulative stage | Correct / wrong fits | Recovered | Correct first supports /30 | Unordered drive pairs /15 |
+|---|---:|---:|---:|---:|
+| DINO · image only | 21 / 0 | 21 / 429 | 2 | 2 |
+| + layout on image failure | 139 / 5 | 97 / 429 | 14 | 8 |
+| + optional dense correction | 139 / 5 | 97 / 429 | 9 | 6 |
+| + scene veto | 139 / 4 | 97 / 429 | 9 | 6 |
+| Dual · image only | 21 / 0 | 21 / 305 | 2 | 2 |
+| + layout on image failure | 102 / 8 | 79 / 305 | 12 | 7 |
+| + optional dense correction | 102 / 8 | 79 / 305 | 8 | 5 |
+| + scene veto | 102 / 8 | 79 / 305 | 8 | 5 |
+
+No wrong or unlabelled first supports occurred; remaining directions
+had no support. No returned fits lacked labels. Separately, the original
+single-frame **first-promotion** test gave two correct, zero wrong, zero
+unknown and 28 absent decisions per ranker, with or without context.
+The numerical match to the image-only rows does not turn the offline
+support test into a live promotion.
+
+This sample supports H16 for first support, not for individual fits.
+With DINO the fallback added 118 correct and five wrong fits. Dense
+correction reduced the number of directions with agreement despite
+unchanged fit counts. One wrong DINO fit was vetoed and none for dual;
+neither changed first support. Before changing live policy, test whether
+agreement survives on independent routes and check sensitivity to the
+choice of local map origin. No threshold or live matcher was changed.
+
+### Verify the aggregate
+
+[full-summary.json](full-summary.json) contains aggregate counts and SHA-256
+digests of the ten result files. Heading arrays are same / crossing /
+opposite, rank arrays are top 1 / 5 / 10, and rates are fractions. Use
+the sealed external job, not the excerpt directory. From the repository
+root, with standard Python 3:
+
+```sh
+python3 simulation/gazebo/probes/summarize_full.py "$JOB" --check simulation/gazebo/baselines/object-guided-kimera-full-20261216/full-summary.json
+```
+
+Omit `--check` to print the aggregate. The read-only audit checks the
+21 stage markers against their outputs, report input hashes, pair and
+request order, pose grades and heading counts. It summarizes sealed blind
+scores; it does not rerun inference or regrade raw recordings. Keep the
+job, pair keys, sensor files and reference streams external.

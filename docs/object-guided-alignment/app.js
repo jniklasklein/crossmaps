@@ -96,7 +96,7 @@
     $('sort-label').hidden=!chronological;
     $('topic-links').hidden=chronological;
     $('ledger-info').textContent=chronological
-      ? 'Grouped by study date, then experiment number. The research log records revisions to earlier tests.'
+      ? 'Study date · Experiment number'
       : questionHint;
     if(!chronological){ ledger.replaceChildren(...byQuestion); return; }
     const direction=order.value==='newest' ? -1 : 1;

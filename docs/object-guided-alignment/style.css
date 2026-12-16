@@ -297,6 +297,8 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 .lab{margin-top:54px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,40px)}
 .lab h3{margin:13px 0;font-size:clamp(1.6rem,2.4vw,2.2rem)}
 .lab p{max-width:90ch}
+#rescue .lane{margin-bottom:18px}
+#rescue tr.chosen{background:#e5f6ef;color:#13543e;font-weight:650}
 .selectors{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
 .selectors label{font-size:.92rem;color:var(--p);min-width:0;font-weight:600}
 .selectors select,.wire-controls select{appearance:none;-webkit-appearance:none;padding:11px 33px 11px 12px;border:1px solid #b2c2e1;border-radius:8px;color:#203e93;font:inherit;cursor:pointer;background:#f8faff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23284389' stroke-width='2'/%3E%3C/svg%3E") right 12px center/14px 9px no-repeat}
@@ -386,7 +388,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 }
 
 /* Experiments: question index, expandable study summaries and paired decisions */
-.topic,#active,#e8-notes,#playground,#transfer,#fallback,#duo,#submaps,#dense,#calibration,#paired,#outdoor{scroll-margin-top:calc(var(--head) + 22px)}
+.topic,#active,#e8-notes,#playground,#transfer,#fallback,#duo,#submaps,#dense,#calibration,#paired,#outdoor,#rescue{scroll-margin-top:calc(var(--head) + 22px)}
 .topics{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:24px;font-size:1rem;font-weight:560}
 .topic b,.study>summary>b{font:620 .94rem/1.5 ui-monospace,Menlo,monospace;color:#2954bd}
 .study>summary{display:grid;grid-template-columns:4% 29% 16% 1fr 22px;gap:2%;padding:22px 0;align-items:baseline}

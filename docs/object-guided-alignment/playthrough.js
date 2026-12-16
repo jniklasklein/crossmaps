@@ -23,25 +23,25 @@
       'A keyframe saves colour, depth, time, calibration and pose. Motion or better coverage can justify saving a new one. Nearby keyframes form a submap.',
       'A track can lead back to the images that measured it.'],
     ['Search',live,'Choose which images to test',
-      'The coordinator compares whole images, 3D shape and surface features across the two memories. It normally checks two candidates immediately and can revisit others when idle.',
-      'A high rank buys a check. It cannot confirm an alignment.'],
+      'The coordinator ranks B’s views by image similarity, shape and surface features. It checks two now and revisits others when idle.',
+      'The shortlist decides what to test, not what to merge.'],
     ['Exchange',peer,'What if the link is slow?',
-      'Here is an alternative to central streaming. A sends a compact description; B searches its own archive and replies with promising keyframe IDs.',
+      'A sends a compact description; B searches its own archive and replies with promising keyframe IDs.',
       'The robots do not need shared object names to ask for a view.'],
     ['',peer,'Fetch once, check again',
-      'A requests colour and depth for frame B8. In a separate maze replay, A could reuse a download with another local view instead of fetching a second image.',
-      'Both robots succeeded in 9 of 15 settings instead of 2. Image deliveries stayed at 120.'],
-    ['Verify',live,'Fit the cameras together',
-      'Back at the coordinator, matching pixel details and their depths suggest a rotation and translation. Some pixels stay out of the fit so they can test it afterwards.',
+      'A downloads B8 once, then checks it against several local views.',
+      'Across three maze drives, both robots confirmed correctly in 9/15 settings, up from 2/15. Each arm delivered 120 images.'],
+    ['Verify',live,'Estimate the camera transform',
+      'The coordinator uses matching pixels and depth to estimate rotation and translation. It tests the result on pixels left out of the fit.',
       'The fit must explain enough of both images, including visible depth.'],
     ['',veto,'Challenge a look-alike',
-      'Test a rival frame, B41. The crate fits, but three separated surfaces project into space that B measured as empty. A hidden object would not count.',
-      'Three conflicts can block this fit. Missing depth would be inconclusive.'],
+      'B41 fits the crate but sees empty space where the plant, stool and lamp should be.',
+      'Three separated conflicts block B41. Hidden surfaces don’t count.'],
     ['',veto,'Try the other candidate',
-      'Return to B8. The plant and lamp match their predicted positions. Only the stool has moved, so there is just one conflict.',
-      'No veto means keep testing. It does not mean “same place.”'],
+      'In B8, the plant and lamp line up. Only the stool has moved.',
+      'B8 still needs a second view.'],
     ['Align',live,'Check a changed viewpoint',
-      'Use the camera poses to express each fit as a map alignment. When A moves, the camera fit changes, but the maps should still agree within 18 cm and 7°.',
+      'A moves. The camera transform changes, but the two estimates of the map transform must agree within 18 cm and 7°.',
       'Two compatible fits from distinct views can confirm a link in automatic mode.'],
     ['',live,'Connect the pose graph',
       'Each dot is a camera pose. Solid lines record local motion. The confirmed match adds a constraint between the paths. The optimizer adjusts connected poses together.',
@@ -106,7 +106,7 @@
       many(7,j=>cue(.35+.04*j,.62+.04*j,many(8,k=>dot(600+j*12,175-j*6+k*16,4,green)),-240,0))+
       cue(.53,.8,label(380,365,'Depth + calibration + local pose'));
     if(i===4) return two('Earlier view','New viewpoint',{local:true})+at(45,93,mask)+
-      cue(.1,.45,at(430,93,mask),-385,0)+cue(.47,.67,chip(185,348,'A · part 17')+chip(568,348,'A · part 17'))+
+      cue(.1,.45,at(430,93,mask),-385,0)+cue(.47,.67,chip(185,348,'A · Track 17')+chip(568,348,'A · Track 17'))+
       cue(.62,.85,tick(606,198));
     if(i===5) return label(380,51,'A’s local memory')+
       many(3,j=>cue(.13*j,.13*j+.22,view(35+241*j,86,.676,j*14)+label(139+241*j,256,'Frame '+[12,16,24][j],ink,22)))+

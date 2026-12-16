@@ -21,14 +21,14 @@
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow"><i></i> Research brief <span class="revision">v1.25</span></div>
+<div class="eyebrow"><i></i> Research brief <span class="revision">v1.26</span></div>
 <h1>How robots<br><em>share a map</em></h1>
 <p>Two robots see identical crates. Are they in the same room? We test when the surrounding scene can tell us whether to join their maps.</p>
 <div class="actions">
 <a id="watch" href="#film" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12L6 20Z" fill="currentColor" stroke-linejoin="round"/></svg>Watch the pipeline</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-16">16 Dec 2026</time> <b>·</b> <a href="#travel-scale">Kimera · local motion and map accuracy</a>
+<small class="stamp">Updated <time datetime="2026-12-16">16 Dec 2026</time> <b>·</b> <a href="#causal">Kimera · past-only replay</a>
 </small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
@@ -145,7 +145,8 @@
 </div>
 <p class="identity-note"><strong>Where the idea fails.</strong> When we copied observations exactly and changed only their true positions, the combined colour check accepted <a href="#moving-twins">all six false links</a>. A robot needs a view beyond the repeated area, another independent observation, or the option to wait.</p>
 <p class="field-result"><strong>One more pair of drives.</strong> On <a href="#outdoor">six campus drives</a>, landmarks raised correct first alignments from 2 to 14 of 30 directions. <a href="#rescue">Scene evidence</a> raised that to 17. A <a href="#reverse-views">wider street graph</a> matched four more opposite views, all on one drive pair. Those four did not establish a new link. In <a href="#crosscheck">E20</a>, a separate local texture check raised the count to 21/30 directions and 11 distinct drive pairs. The added landmark test did not change those counts.</p>
-<p class="field-result"><strong>Why the paths still drifted.</strong> The 135 links all passed the pose test. Substituting <a href="#constraint-diagnostic">perfect relative poses</a> barely changed trajectory error: 11.84 → 11.63 m. Keeping the measured links and checking <a href="#travel-scale">travel distance against local surfaces</a> brought it to 2.26 m in an exploratory full-drive replay.</p>
+<p class="field-result"><strong>Why the paths still drifted.</strong> The 135 links all passed the pose test. Substituting <a href="#constraint-diagnostic">perfect relative poses</a> barely changed trajectory error: 11.84 → 11.63 m. Keeping the measured links and checking <a href="#travel-scale">travel distance against local surfaces</a> brought it to 2.26 m using later observations. That is an offline result.</p>
+<p class="field-result"><strong>Using only evidence received so far.</strong> In the <a href="#causal">new six-drive replay</a>, keeping the matches and correcting the trajectory reduced final RMSE from 11.97 to 4.17 m. Relative position error when estimates were issued was still 7.95 m. Correcting the submaps too disconnected one drive.</p>
 <small>Separate replays. E2 counts first decisions across room and search settings, E14 uses overlapping clips from four drives, E3 simulates five network speeds on three drives. Do not pool these counts.</small>
 <details class="origin"><summary>What failed in the original run?<span>9 m apart · before the optimizer</span></summary>
 <div class="detail-body">
@@ -390,9 +391,9 @@
 <article><b>Strongest alternative</b><h3>Compete with strict geometry</h3><p>In the four-rover terminal, both methods eliminated wrong combinations. Scene checks plus support through both other robots kept 137 correct combinations; stricter joint geometry kept 134. We need a comparison on new routes at equal cost.</p><a href="#e5">E5 · Four-rover controls</a></article>
 </div>
 <p class="position"><strong>What the graph added.</strong> In <a href="#crosscheck">E20</a>, a rigid layout found four opposite-view poses that texture missed. The extra confirmed drive pair came from checking texture across separate captures. The new landmark check was unnecessary for that gain.</p>
-<p class="position"><strong>Where the graph helped.</strong> The optimized map found <a href="#constraint-diagnostic">12 additional correct links</a> versus 2 for appearance search at the same 600 checks. Neither connected new drives. The large improvement in path accuracy came from local calibration, not object identity.</p>
+<p class="position"><strong>Where the graph helped.</strong> The optimized map found <a href="#constraint-diagnostic">12 additional correct links</a> versus 2 for appearance search at the same 600 checks. Neither connected new drives. In <a href="#causal">causal replay</a>, 48 of 50 nominal confirmations came from texture and only one from landmark layout. The trajectory gain came from motion correction, not shared IDs.</p>
 <p class="position"><strong>On campus,</strong> nearby images accounted for 40 of 41 <a href="#rescue">recoveries</a>. <a href="#prior">Object indexing and selective exchange</a> have precedents. We still need to show whether persistent IDs improve search or save bandwidth.</p>
-<details id="hypotheses"><summary>Hypothesis tracker<span>H1–H22 · Evidence, limits and next tests</span></summary>
+<details id="hypotheses"><summary>Hypothesis tracker<span>H1–H24 · Evidence, limits and next tests</span></summary>
 <div class="detail-body">
 <div class="record">
 <article><div><b>H1 · Discovery</b><strong>Mixed</strong></div><div><h4>Local track memory improves the shortlist.</h4><p>One extra hit in 64 eligible maze queries. Resetting IDs every frame left graph recall unchanged. The Annex gain reversed with a smaller library.</p></div><div><p><strong>Next test.</strong> Test on an unseen archive with the same images, comparing persistent and reset IDs at equal cost.</p><a href="#e1">E1</a> · <a href="#e4">E4</a></div></article>
@@ -411,6 +412,8 @@
 <article><div><b>H14 · Calibration</b><strong>Not supported</strong></div><div><h4>Does an independently estimated mount make sub-10 cm alignment repeatable?</h4><p>Motion prediction improved across the two calibration drives. On new recordings, 192 attempts yielded nine verified camera fits. Only three met both limits. All came from one route pair.</p></div><div><p><strong>Next test.</strong> Check the mount independently of odometry and test several short-baseline fits together.</p><a href="#calibration">E15 · Campus Outdoor</a></div></article>
 <article><div><b>H15 · Outdoor search</b><strong>Not supported</strong></div><div><h4>Do object shortlists outperform whole images?</h4><p>On all six drives DINO found a top-five match for 298 of 355 queries, versus 250 for objects and 223 for the graph. The graph did add ten DINO misses, unlike the earlier excerpts.</p></div><div><p><strong>Next.</strong> Reserve one slot for complementary evidence and compare at equal total checks.</p><a href="#outdoor">E17 · Full search</a></div></article>
 <article><div><b>H16 · Full drives</b><strong>Mixed</strong></div><div><h4>Can landmarks rescue image failures without false confirmations?</h4><p>With whole-image ranking, correct first decisions rose from 2 to 14 of 30 directions without a wrong first decision. Five individual fits were wrong. Dense correction reduced the 14 to nine.</p></div><div><p><strong>Next.</strong> Compare poses around the observed scene. Test on fresh drives with repeated locations.</p><a href="#outdoor">E17 · Blind verification</a></div></article>
+<article><div><b>H24 · Causal motion</b><strong>Mixed</strong></div><div><h4>Can past measurements improve the map while preserving links?</h4><p>Correction inside every map reduced direct links from eight to four. Changing only trajectory steps kept eight and cut six-drive final error to 4.17 m.</p></div><div><p>Check this separation on untouched drives with a real compute deadline.</p><a href="#causal">E25 · Receipt replay</a></div></article>
+<article><div><b>H23 · Offline rebuild</b><strong>Withdrawn</strong></div><div><h4>Does the full-drive correction survive remapping?</h4><p>We stopped this test. It could not establish live performance.</p></div><div><a href="#e24">E24 · Decision</a></div></article>
 <article><div><b>H22 · Local distance</b><strong>Exploratory</strong></div><div><h4>Can repeated surfaces check wheel travel?</h4><p>On later intervals, first-quarter near-depth calibration cut length RMSE from 5.59 to 1.68 m. The strongest full-drive correction used both directions.</p></div><div><p>Rebuild the submaps and test a frozen version on fresh drives.</p><a href="#travel-scale">E23 · Local check</a></div></article>
 <article><div><b>H21 · Link placement</b><strong>Limited</strong></div><div><h4>Would better links fix drift?</h4><p>Even perfect transforms at 135 sites saved just 21 cm. Pose-guided retrieval found more correct links but mostly reused observations.</p></div><div><p>Retest only after correcting local motion.</p><a href="#constraint-diagnostic">E22 · Diagnostic</a></div></article>
 <article><div><b>H20 · Path quality</b><strong>Mixed</strong></div><div><h4>Does more coverage improve the trajectories?</h4><p>One new direct pair of drives, but 11.81 → 11.84 m across all six.</p></div><div><p>Report local, relative and global error separately.</p><a href="#trajectory">E21 · Baseline</a></div></article>
@@ -442,6 +445,45 @@
 <div id="topic-links" class="topics"><a href="#field-test">Dataset tests</a><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a></div>
 <div class="tests" id="studies">
 <div class="topic" id="field-test"><b>Dataset tests</b><h3>Which results transfer beyond the simulator?</h3></div>
+<details class="study" id="e25" data-date="2026-12-16"><summary><b>E25</b><span><strong>What can the robots know at the time?</strong><small>H24 · Six full drives · Causal replay</small></span><strong>11.97 → 4.17 m</strong><span>Correcting the trajectory kept all six drives connected. Correcting every submap lost one.</span></summary>
+<div id="causal" class="lab">
+<div class="eyebrow">Kimera-Multi Outdoor · Development set</div>
+<h3>A late observation has to wait</h3>
+<p>Imagine the camera exposes at 12:00:00. An IMU reading arrives 10 ms later and the matching depth arrives after 40 ms. The earliest decision is at +40 ms. A surface seen a minute later can change the next estimate, never the one the robot already sent.</p>
+<figure class="pipeline">
+<figcaption><strong>What changes at each arrival?</strong><a href="#travel-scale">Compare the offline test</a></figcaption>
+<div class="flow gates">
+<div class="station"><b>Sensor queue</b><strong>Release a pose</strong>Wait for colour, matching depth, calibration and the inertial and wheel samples that bracket the exposure.</div>
+<div class="station"><b>Local memory</b><strong>Freeze the view</strong>Match corners to earlier views. Use the resulting travel scale on the next step. Save landmarks and texture seen so far.</div>
+<div class="station"><b>Peer search</b><strong>Ask for two views</strong>Rank only images already available on that peer. Fit geometry within the two frozen maps.</div>
+<div class="station end"><b>Shared map</b><strong>Wait for confirmation</strong>Two agreeing fits can connect the maps. Save the current answer before any more data arrives.</div>
+</div></figure>
+<p><strong>Which pipeline?</strong> The outdoor research replay uses a whole-image DINOv2 index, RGB-D, 3D corners and upright landmarks. It tests map alignment, not instance ID tracking. Neither future tracks nor a full-drive list of nearest neighbours is available. The six recordings start together on a simulated clock. We use ROS recording times, but charge no compute or radio delay.</p>
+<div id="causal-results">
+<h3>Better paths, fewer matches</h3>
+<p>Calibrating every local map left <strong>hathor</strong> disconnected. In a follow-up, we kept the uncorrected matches as they arrived and corrected only the motion between map centres. That kept all six drives together and cut final position error by 65%.</p>
+<figure class="comparison"><table>
+<caption>Same 570 snapshots, 5,644 directed requests. Error in metres, lower is better.</caption>
+<thead><tr><th scope="col">Where travel is corrected</th><th scope="col">Drives connected</th><th scope="col">Direct pairs</th><th scope="col">Six-drive final RMSE</th><th scope="col">Current relative RMSE</th></tr></thead>
+<tbody><tr><th scope="row">No correction</th><td>6/6</td><td>8/15</td><td>11.97</td><td>12.44</td></tr>
+<tr><th scope="row">Maps and trajectory</th><td>5/6</td><td>4/15</td><td>Unavailable</td><td>7.73</td></tr>
+<tr class="chosen"><th scope="row">Trajectory only · follow-up</th><td>6/6</td><td>8/15</td><td>4.17</td><td>7.95</td></tr></tbody></table>
+<figcaption>Final: 566 scored map centres, one rigid fit for the group. On the same five connected drives the three errors were 10.97, 4.35 and 3.55 m. The disconnected drive never receives an invented pose.</figcaption></figure>
+<p><strong>What the robot knew then.</strong> At each new centre, compare to the latest peer pose no more than half a second old. Of 2,431 opportunities, the uncorrected and trajectory-only versions produced 702 estimates (684 scored); full correction produced 375 (366 scored). On 364 common scored events, errors were 12.96, 7.75 and 8.21 m respectively. Only 14 of the 684 trajectory-only estimates passed 1 m and 5°.</p>
+<p><strong>Did we make bad joins?</strong> The trajectory-only version reused exactly the 46 nominal factors. All 42 with reference coverage passed, with 0.39 m and 0.83° RMSE. Four were unscored. Seven first decisions were correct, one lacked a reference, and 22 of 30 search directions never confirmed. A later correct decision covered that eighth pair.</p>
+<p><strong>Where matches disappeared.</strong> We requested 251 of 449 eligible pairs. At least one solver found a correct pose for 132 before calibration and 128 after. But 45 of 50 previous two-view proofs now exceeded the 18 cm consistency limit. Three lost a fit; two survived and six new ones passed. The bottleneck was agreement between fits.</p>
+<p><strong>What this supports.</strong> The 4.17 m result is a follow-up on familiar drives, not a held-out score. It uses no future observations to choose matches, but the final map can revise old poses. The earlier <a href="#travel-scale">2.26 m result</a> used whole-drive calibration and a different set of links.</p>
+</div>
+<details class="origin"><summary>Protocol and audit<span>Evidence gates, clocks and scoring</span></summary>
+<p>32,840 paired images at 6 Hz. Five leading images lacked motion coverage. The remaining 32,835 yielded 570 snapshots, starting with the first pose and then moving over 10 m or waiting over 50 s. Both motion arms use the same release times, chosen on the calibrated path.</p>
+<p>284 depth packets arrived out of order. We replayed pairing and waited for missing inputs. Removing later observations reproduced all earlier poses in six halfway tests, all 2,280 local windows and the decisions at three cutoffs. The midpoint refit reproduced 2,804 geometric checks in each arm. The extra 15 requests versus sensor time were all reverse checks at startup.</p>
+<p>Use local evidence within 15 m and the last 50 s, or 30 m and 150 s for the wider landmark graph. Match RootSIFT corners within that pair only. A texture confirmation requires two fits, each within an estimated 10 m, with at least eight inliers or four plus a compatible landmark span of at least 4 m.</p>
+<p>Keep channels separate. Require four different centres and a distinct view on at least one drive (12 cm or 6° plus 0.12 normalized image change). Relative map transforms must agree within 18 cm at all four endpoints and 7° in rotation. Submap fits must use disjoint supporting captures on each drive. Multiple proofs can reuse the same factor; insert each centre pair only once.</p>
+<p>Ground truth scores frozen answers. Both poses in a confirmation must be within 1 m and 5°. A first decision counts once per search direction. A direct drive pair counts once regardless of direction. For final trajectories, fit one rigid transform per connected group without changing scale. Never align disconnected groups separately and call that one map.</p>
+</details>
+</div></details>
+<details class="study" id="e24" data-date="2026-12-16"><summary><b>E24</b><span><strong>Rebuild with the full-drive correction?</strong><small>H23 · Offline design</small></span><strong>Stopped</strong><span>Superseded before scoring. The proposed inputs included later observations.</span></summary>
+<div class="lab"><p>Rebuilding every local map with a single scale fitted to the entire drive would still tell the first pose what the robot saw at the end. We stopped that run and replaced it with <a href="#causal">E25</a>. No E24 measurements entered the new run.</p></div></details>
 <details class="study" id="e23" data-date="2026-12-16"><summary><b>E23</b><span><strong>Can each rover check how far it travelled?</strong><small>H22 · Local calibration · Exploratory</small></span><strong>11.84 → 2.26 m</strong><span>Same 135 cross-robot links. The strongest correction used the entire drive.</span></summary>
 <div id="travel-scale" class="lab">
 <div class="eyebrow">E23 · Kimera Outdoor · Six full drives</div>
@@ -1745,11 +1787,14 @@
 <h2>Decisions and open tests</h2>
 <div class="split">
 <div>
-<p class="lead">Does the distance correction still help when we rebuild the maps?</p>
-<p>Freeze the two-direction check before trying new drives. Rebuild local submaps, repeat blind matching, and compare false joins, path error and cost. Keep a version with the original links fixed.</p>
-<a class="btn primary" href="#travel-scale">Read the motion experiment</a>
+<p class="lead">Can we keep accurate links and reduce drift between them?</p>
+<p>Freeze the trajectory-only version before testing new drives. Compare current position error, time to first correct join and missed connections with realistic radio and compute delays. Keep the 18 cm agreement check fixed.</p>
+<a class="btn primary" href="#causal">Read the receipt-time replay</a>
 </div>
 <details class="archive"><summary>Revision history<span>Decisions since v1.0</span></summary><div class="timeline">
+<article><small>16 Dec 2026 · <strong>v1.26</strong> · E24–E25 / H23–H24 · Receipt time</small>
+<h4>Separate the latest estimate from the final map</h4>
+<p>Stopped the batch rebuild before scoring. Replayed all six drives with <a href="#causal">packet arrival times</a>. The planned correction disconnected one drive. A later trajectory-only test kept eight direct pairs. We still need a held-out test and better position accuracy at release.</p></article>
 <article><small>16 Dec 2026 · <strong>v1.25</strong> · E21–E23 / H20–H22 · Local motion</small>
 <h4>Separate the quality of a link from the shape of the path</h4>
 <p><a href="#trajectory">135 good factors</a> left metre-scale drift. Perfecting the measurements helped little. <a href="#constraint-diagnostic">Repeated-evidence discounts, uncertainty ranking and rival views</a> did not justify adoption. Local distance calibration reduced RMSE, most with <a href="#travel-scale">both viewing directions</a>. Keep it experimental until the whole mapper is tested on new data.</p></article>

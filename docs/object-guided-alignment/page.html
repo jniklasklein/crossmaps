@@ -21,14 +21,14 @@
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow"><i></i> Research brief <span class="revision">v1.23</span></div>
+<div class="eyebrow"><i></i> Research brief <span class="revision">v1.24</span></div>
 <h1>How robots<br><em>share a map</em></h1>
 <p>Two robots see identical crates. Are they in the same room? We test when the surrounding scene can tell us whether to join their maps.</p>
 <div class="actions">
 <a id="watch" href="#film" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12L6 20Z" fill="currentColor" stroke-linejoin="round"/></svg>Watch the pipeline</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-16">16 Dec 2026</time> <b>·</b> <a href="#reverse-views">Kimera · opposite viewpoints</a>
+<small class="stamp">Updated <time datetime="2026-12-16">16 Dec 2026</time> <b>·</b> <a href="#crosscheck">Kimera · coverage and precision</a>
 </small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
@@ -144,7 +144,7 @@
 </article>
 </div>
 <p class="identity-note"><strong>Where the idea fails.</strong> When we copied observations exactly and changed only their true positions, the combined colour check accepted <a href="#moving-twins">all six false links</a>. A robot needs a view beyond the repeated area, another independent observation, or the option to wait.</p>
-<p class="field-result"><strong>More poses, same map links.</strong> On <a href="#outdoor">six campus drives</a>, landmarks raised correct first alignments from 2 to 14 of 30 directions. <a href="#rescue">Scene evidence</a> raised that to 17. A <a href="#reverse-views">wider street graph</a> matched four more opposite views, all on one drive pair. None established a new link.</p>
+<p class="field-result"><strong>One more pair of drives.</strong> On <a href="#outdoor">six campus drives</a>, landmarks raised correct first alignments from 2 to 14 of 30 directions. <a href="#rescue">Scene evidence</a> raised that to 17. A <a href="#reverse-views">wider street graph</a> matched four more opposite views, all on one drive pair. Those four did not establish a new link. In <a href="#crosscheck">E20</a>, a separate local texture check raised the count to 21/30 directions and 11 distinct drive pairs. The added landmark test did not change those counts.</p>
 <small>Separate replays. E2 counts first decisions across room and search settings, E14 uses overlapping clips from four drives, E3 simulates five network speeds on three drives. Do not pool these counts.</small>
 <details class="origin"><summary>What failed in the original run?<span>9 m apart · before the optimizer</span></summary>
 <div class="detail-body">
@@ -308,6 +308,14 @@
 </div>
 <p><a href="#reverse-views">E19</a> compares the spacing of upright objects across a street. Here the graph uses local parts. Shared IDs would assume the alignment we’re testing. <a href="#e2">E2</a> and <a href="#e5">E5</a> check for contradictions. <a href="#rescue">E18</a> asks what evidence could rescue a rejected pose.</p>
 </figure>
+<figure class="pipeline">
+<figcaption><strong>04 · Why can a pose pass but a map stay separate?</strong><a href="#crosscheck">E20 · Offline</a></figcaption>
+<div class="flow gates">
+<div class="station"><b>Propose</b><strong>Fit textured patches</strong>Match 3D corners outside the upright objects.</div>
+<div class="station"><b>Predict</b><strong>Check the objects</strong>With few patches, require an upright pair where the pose predicts it.</div>
+<div class="station"><b>Pose test</b><strong>Widen the search</strong>Try a wider window and finally a rigid layout. Report pose coverage.</div>
+<div class="station end"><b>Separate map test</b><strong>Require fresh views</strong>Only the local window adds a second way to confirm a map. Both votes must use different captures.</div>
+</div></figure>
 <h3>Retrieval decides order, not identity</h3>
 <dl>
 <dt>Live default</dt><dd><code>multicue</code> combines global, geometric and surface evidence. Take the top three per cue, add diversified choices, underchecked submaps and a recent peer view (up to 16 s old). Normally spend two immediate checks in total, then backfill in idle time. The Gazebo profile enables automatic acceptance. The generic default is shadow mode. The replay’s 8 + 8 split is not the default.</dd>
@@ -380,8 +388,9 @@
 <article><b>Where it matters</b><h3>Compare rival places</h3><p>When no other route connected two robots, comparing rival visits using appearance, colour and two independent fits recovered 1,020 of 1,200 true contacts in the terminal replay. On that schedule, 66 extra checks of cached images added no correct decisions.</p><a href="#active">E8 · Sparse meetings</a></article>
 <article><b>Strongest alternative</b><h3>Compete with strict geometry</h3><p>In the four-rover terminal, both methods eliminated wrong combinations. Scene checks plus support through both other robots kept 137 correct combinations; stricter joint geometry kept 134. We need a comparison on new routes at equal cost.</p><a href="#e5">E5 · Four-rover controls</a></article>
 </div>
+<p class="position"><strong>What the graph added.</strong> In <a href="#crosscheck">E20</a>, a rigid layout found four opposite-view poses that texture missed. The extra confirmed drive pair came from checking texture across separate captures. The new landmark check was unnecessary for that gain.</p>
 <p class="position"><strong>On campus,</strong> nearby images accounted for 40 of 41 <a href="#rescue">recoveries</a>. <a href="#prior">Object indexing and selective exchange</a> have precedents. We still need to show whether persistent IDs improve search or save bandwidth.</p>
-<details id="hypotheses"><summary>Hypothesis tracker<span>H1–H18 · Evidence, limits and next tests</span></summary>
+<details id="hypotheses"><summary>Hypothesis tracker<span>H1–H19 · Evidence, limits and next tests</span></summary>
 <div class="detail-body">
 <div class="record">
 <article><div><b>H1 · Discovery</b><strong>Mixed</strong></div><div><h4>Local track memory improves the shortlist.</h4><p>One extra hit in 64 eligible maze queries. Resetting IDs every frame left graph recall unchanged. The Annex gain reversed with a smaller library.</p></div><div><p><strong>Next test.</strong> Test on an unseen archive with the same images, comparing persistent and reset IDs at equal cost.</p><a href="#e1">E1</a> · <a href="#e4">E4</a></div></article>
@@ -400,6 +409,7 @@
 <article><div><b>H14 · Calibration</b><strong>Not supported</strong></div><div><h4>Does an independently estimated mount make sub-10 cm alignment repeatable?</h4><p>Motion prediction improved across the two calibration drives. On new recordings, 192 attempts yielded nine verified camera fits. Only three met both limits. All came from one route pair.</p></div><div><p><strong>Next test.</strong> Check the mount independently of odometry and test several short-baseline fits together.</p><a href="#calibration">E15 · Campus Outdoor</a></div></article>
 <article><div><b>H15 · Outdoor search</b><strong>Not supported</strong></div><div><h4>Do object shortlists outperform whole images?</h4><p>On all six drives DINO found a top-five match for 298 of 355 queries, versus 250 for objects and 223 for the graph. The graph did add ten DINO misses, unlike the earlier excerpts.</p></div><div><p><strong>Next.</strong> Reserve one slot for complementary evidence and compare at equal total checks.</p><a href="#outdoor">E17 · Full search</a></div></article>
 <article><div><b>H16 · Full drives</b><strong>Mixed</strong></div><div><h4>Can landmarks rescue image failures without false confirmations?</h4><p>With whole-image ranking, correct first decisions rose from 2 to 14 of 30 directions without a wrong first decision. Five individual fits were wrong. Dense correction reduced the 14 to nine.</p></div><div><p><strong>Next.</strong> Compare poses around the observed scene. Test on fresh drives with repeated locations.</p><a href="#outdoor">E17 · Blind verification</a></div></article>
+<article><div><b>H19 · Separate evidence</b><strong>Exploratory</strong></div><div><h4>Can landmarks challenge a texture match?</h4><p>Four more reverse poses with a layout fallback. One more drive pair with a separate texture check, even without the new landmark test.</p></div><div><p>Test the same proof at equal cost on fresh drives.</p><a href="#crosscheck">E20 · Two scales</a></div></article>
 <article><div><b>H18 · Opposite views</b><strong>Mixed</strong></div><div><h4>Can street layouts bridge a change of direction?</h4><p>3 → 7 of 35. Positions alone gave the same gain. Width and height helped reject a look-alike. No new drive pair was confirmed.</p></div><div><p>Test disjoint evidence on new routes.</p><a href="#reverse-views">E19 · Reverse views</a></div></article>
 <article><div><b>H17 · Recover poses</b><strong>Exploratory</strong></div><div><h4>Can context rescue a rejected landmark fit?</h4><p>41 of 119 recovered. No new wrong confirmations. DINO views accounted for 40, segmented parts added one. No gain beyond 60°.</p></div><div><p><strong>Next.</strong> Freeze the check. Test unseen repeated places with only past observations.</p><a href="#rescue">E18 · Scene support</a></div></article>
 </div>
@@ -427,6 +437,61 @@
 <div id="topic-links" class="topics"><a href="#field-test">Dataset tests</a><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a></div>
 <div class="tests" id="studies">
 <div class="topic" id="field-test"><b>Dataset tests</b><h3>Which results transfer beyond the simulator?</h3></div>
+<details class="study" id="e20" data-date="2026-12-16"><summary><b>E20</b><span><strong>Which evidence should propose a pose?</strong><small>H19 · Kimera · Six full drives</small></span><strong>10 → 11 drive pairs</strong><span>3D texture found more overlaps. Landmarks helped across opposite views. Pose accuracy barely changed.</span></summary>
+<div id="crosscheck" class="lab">
+<div class="eyebrow">E20 · Kimera-Multi Outdoor · Development replay</div>
+<h3>More places aligned, similar errors</h3>
+<p>When both robots see a long street, a handful of trees can suggest the wrong block. We reversed the test: match small textured patches in 3D first, then check whether the trees land where the other robot saw them.</p>
+<div class="readouts"><div><span>Known pairs · correct</span><strong>137 → 397 / 522</strong></div><div><span>Blind search · drive pairs</span><strong>10 → 11 / 15</strong></div><div><span>Same 132 pairs · RMSE</span><strong>40.6 → 41.9 cm</strong></div></div>
+<p><strong>Two separate tests.</strong> The first supplies overlapping submaps and scores a pose. The second asks whether the robots can find a match and confirm it with different observations. Broad pose proposals never automatically connect maps.</p>
+<h4>Can we connect another pair of drives?</h4>
+<figure class="comparison"><table>
+<caption>Blind search · correct / wrong / no decision across 30 directions</caption>
+<thead><tr><th scope="col">Rule</th><th scope="col">DINO</th><th scope="col">Dual</th><th scope="col">Distinct pairs¹</th></tr></thead>
+<tbody><tr><th scope="row">E19 · reuse guard</th><td>17 / 0 / 13</td><td>16 / 0 / 14</td><td>10</td></tr>
+<tr><th scope="row">Local adaptive check alone</th><td>15 / 0 / 15</td><td>12 / 0 / 18</td><td>8 / 6</td></tr>
+<tr class="chosen"><th scope="row">E19 + local adaptive check</th><td>21 / 0 / 9</td><td>20 / 0 / 10</td><td>11</td></tr>
+<tr><th scope="row">E19 + local texture alone</th><td>21 / 0 / 9</td><td>20 / 0 / 10</td><td>11</td></tr></tbody></table>
+<figcaption>¹ Count A ↔ B once, even if both directions work. DINO and dual found the same new pair: acl_jackal2 ↔ sparkal1. No previous pair was lost. Each ranking used its original 6,000 requests, with more offline computation. No wrong first or later agreements in the combined replay.</figcaption></figure>
+<p><strong>What earned the extra link?</strong> The additional texture check matched the combined result even without landmark support. We cannot credit the graph for that connection.</p>
+<h4>Can we recover a pose if the pair is given?</h4>
+<figure class="comparison"><table>
+<caption>522 overlaps · success requires ≤1 m and ≤5°</caption>
+<thead><tr><th scope="col">Pose proposal</th><th scope="col">Right / wrong / absent</th><th scope="col">0–60°<br>of 435</th><th scope="col">60–120°<br>of 52</th><th scope="col">120–180°<br>of 35</th><th scope="col">Balanced</th><th scope="col">&gt;5 m¹</th></tr></thead>
+<tbody>
+<tr><th scope="row">E19</th><td>137 / 0 / 385</td><td>130</td><td>0</td><td>7</td><td>16.6%</td><td>93</td></tr>
+<tr><th scope="row">15 m · adaptive</th><td>272 / 5 / 245</td><td>264</td><td>8</td><td>0</td><td>25.4%</td><td>0</td></tr>
+<tr><th scope="row">30 m · texture only</th><td>402 / 14 / 106</td><td>369</td><td>27</td><td>6</td><td>51.3%</td><td>24</td></tr>
+<tr><th scope="row">30 m · ≥8 patches</th><td>373 / 4 / 145</td><td>348</td><td>22</td><td>3</td><td>43.6%</td><td>0</td></tr>
+<tr><th scope="row">30 m · adaptive</th><td>395 / 6 / 121</td><td>366</td><td>25</td><td>4</td><td>47.9%</td><td>0</td></tr>
+<tr><th scope="row">15 then 30 m · adaptive</th><td>393 / 8 / 121</td><td>364</td><td>25</td><td>4</td><td>47.7%</td><td>0</td></tr>
+<tr class="chosen"><th scope="row">Add rigid layout on misses</th><td>397 / 8 / 117</td><td>364</td><td>25</td><td>8</td><td>51.5%</td><td>1</td></tr>
+<tr><th scope="row">Ungated texture + layout</th><td>405 / 17 / 100</td><td>368</td><td>27</td><td>10</td><td>55.0%</td><td>38</td></tr>
+</tbody></table>
+<figcaption>Balanced = mean of the three heading success rates. One opposite hit weighs as much as 12.4 similar-heading hits. ¹ Number of proposals with translation error above 5 m across the whole labelled archive, including distant negatives. No confirmation implied.</figcaption></figure>
+<p><strong>Why keep the layout?</strong> On top of adaptive texture, it added four opposite poses, but also one error over 5 m outside the supplied set. Dropping the texture support rule inflated the balanced score to 55.0% at the cost of 38 such errors.</p>
+<p><strong>Published reference.</strong> <a href="https://arxiv.org/html/2410.08262v2#S6.T2">ROMAN Table II</a> reports 28.7% at 15 m, 50.8% at 25 m and 53.6% at 30 m. Our 51.5% uses two radii, wheel + IMU motion and full-drive descriptor search. ROMAN uses Kimera-VIO and different object processing. Similar numbers do not establish parity.</p>
+<details><summary>How precise are the poses?<span>Coverage and error</span></summary>
+<div class="detail-body">
+<p>Of 522 pairs, we returned 405, of which 397 passed: <strong>98.0% precision on known overlaps</strong>, 76.1% success overall. Only 19 met 10 cm / 5°, up from five. This is relative submap error, not trajectory RMSE.</p>
+<figure class="comparison"><table>
+<caption>Include wrong estimates · no error assigned to missing poses</caption>
+<thead><tr><th scope="col">Cohort</th><th scope="col">Median</th><th scope="col">95th percentile</th><th scope="col">Translation RMSE</th><th scope="col">Rotation RMSE</th></tr></thead>
+<tbody><tr><th scope="row">E19 · common 132</th><td>35.9 cm</td><td>64.5 cm</td><td>40.6 cm</td><td>0.78°</td></tr>
+<tr><th scope="row">E20 · common 132</th><td>35.1 cm</td><td>67.3 cm</td><td>41.9 cm</td><td>0.75°</td></tr>
+<tr><th scope="row">E20 · all 405</th><td>40.7 cm</td><td>83.3 cm</td><td>49.5 cm</td><td>1.10°</td></tr></tbody></table>
+<figcaption>Translation improved on 58 of the 132 common estimates. E20 missed five old successes; it did not simply add matches.</figcaption></figure></div></details>
+<details><summary>What did we change?<span>Rules and failed alternatives</span></summary>
+<div class="detail-body">
+<dl>
+<dt>Patch proposal</dt><dd>Match depth-backed RootSIFT corners across two drives. Keep reciprocal matches ≥0.90, outside a 60 cm buffer around upright tracks. Require four spaced inliers, at least two captures on each side, 4 m span, and more than a one-vote lead over competing poses.</dd>
+<dt>Adaptive check</dt><dd>Accept eight or more inliers directly. For four to seven, require two compatible upright tracks at least 4 m apart. Match each within 35 cm of its prediction. Try 15 m, then 30 m. For the supplied-pair test only, try the E19 rigid layout on remaining misses.</dd>
+<dt>Blind confirmation</dt><dd>Keep E19’s guarded decisions. Separately test two local 15 m texture poses, each with estimated horizontal separation ≤10 m. Require four different centres, no reused contributing exposures on either drive, a changed view and agreement within 18 cm at all four centres and 7° in rotation. Take the first complete result; never mix individual votes.</dd>
+<dt>What failed</dt><dd>Starting with an upright layout, then asking other surfaces or texture to support it, recovered 235 poses but made one wrong first decision with DINO and three with dual. Two disjoint graph fits alone still produced a 1.056 m first error. Removing the 10 m range gate from the local adaptive check allowed 12 / 13 wrong agreements on the fixed schedules.</dd>
+<dt>Scope</dt><dd>Exploratory choices on these same drives. Archive access includes later views. No radio, real-time or live SLAM claim. Next: freeze the rules and test new routes and repeated places with only past observations.</dd>
+</dl>
+</div></details>
+</div></details>
 <details class="study" id="e19" data-date="2026-12-16"><summary><b>E19</b><span><strong>Can we match a street in reverse?</strong><small>H18 · Kimera · Six full drives</small></span><strong>3 → 7 of 35</strong><span>Four more poses, all from one drive pair. Repeated tracks explain the apparent gain in confirmed links.</span></summary>
 <div id="reverse-views" class="lab">
 <div class="eyebrow"><i></i> E19 · Kimera-Multi Outdoor · 120–180°</div>
@@ -1600,6 +1665,7 @@
 <div class="papers">
 <article><h3><a href="https://arxiv.org/html/2606.16881v1#S4">SGM-SLAM</a></h3><p>Links objects to keyframes, exchanges object summaries and requests point clouds for registration. Compare against a label-and-distance graph, not just an image baseline. See §§4.2–4.5.</p></article>
 <article><h3><a href="https://arxiv.org/html/2409.18049v1#S3.SS4">Revisit Anything</a></h3><p>Maps segment matches back to reference images and votes for views. E1 tests whether remembering multiple observations per track adds anything to that idea.</p></article>
+<article><h3><a href="https://ieeexplore.ieee.org/document/8460217/">Pairwise consistency</a> &amp; <a href="https://arxiv.org/abs/2504.14440">SG-Reg</a></h3><p>Consistency across measurements and matching graph nodes are established ideas. E20 asks whether two fits based on different observations are enough to trust a join.</p></article>
 <article><h3><a href="https://arxiv.org/abs/2410.08262">ROMAN</a></h3><p>Registers object submaps using shape, semantic and geometric agreement. E13–E19 test landmark layouts separately from image retrieval. We use published scores as references, not paired runs.</p></article>
 <article><h3><a href="https://arxiv.org/abs/2406.17249">SlideSLAM</a> &amp; <a href="https://arxiv.org/abs/2304.13487">Hydra-Multi</a></h3><p>Decentralized object-based place recognition and centralized collaborative scene graphs already exist. E3 simulates separate peer memories, not a deployed distributed system.</p></article>
 <article><h3><a href="https://arxiv.org/html/2412.18381v1#S3.SS4">MR-COGraphs</a></h3><p>Exchanges compressed open-vocabulary features and uses compass rotation for merging. Our proposed trials withhold both relative heading and translation.</p></article>
@@ -1612,11 +1678,14 @@
 <h2>Decisions and open tests</h2>
 <div class="split">
 <div>
-<p class="lead">Can one reverse match lead to an independent second match?</p>
-<p>Keep the edge and rival rules fixed. Test new routes, and ask for evidence outside the first group of landmarks.</p>
-<a class="btn primary" href="#reverse-views">View the reverse test</a>
+<p class="lead">Can we keep the extra coverage on unseen streets?</p>
+<p>Freeze both windows. Measure correct joins, false confirmations, abstentions and bytes on new routes. Keep the texture-only control.</p>
+<a class="btn primary" href="#crosscheck">Read the Kimera comparison</a>
 </div>
 <details class="archive"><summary>Revision history<span>Decisions since v1.0</span></summary><div class="timeline">
+<article><small>16 Dec 2026 · <strong>v1.24</strong> · E20 / H19 · Scene cross-checks</small>
+<h4>Separate pose recovery from map confirmation</h4>
+<p>The graph-first test made false confirmations. A later texture-first test recovered 397/522 supplied poses; translation RMSE on 132 common returns rose 1.3 cm. In a separate blind replay a local check added one drive pair, with no observed false confirmations. The added landmark test did not change that result. Offline only.</p></article>
 <article><small>16 Dec 2026 · <strong>v1.23</strong> · E19 / H18 · Opposite views</small>
 <h4>Count new evidence, not just new frames</h4>
 <p><a href="#reverse-views">Seven of 35 opposite pairs</a> aligned, up from three. The wider graph alone introduced false links. Checking every edge and challenging rival poses removed the errors. Discounting repeated tracks also removed the apparent gain in first confirmations.</p></article>

@@ -2,11 +2,13 @@
 
 [Private research plan](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site) · [Self-contained handout](dist/index.html)
 
-The offline edition is v1.19 (16 Dec 2026). The private hosted edition is v1.17 pending refresh.
+The offline edition is v1.20 (16 Dec 2026). The private hosted edition is v1.17 pending refresh.
 Send **only** `dist/index.html` to peers who
 do not have access. Double-click the file in a modern browser. It needs no
 server, fonts, telemetry, external assets or packages. Following a reference
-requires connectivity. **Present** uses seven chapters; navigate with Previous,
+requires connectivity. Start at `#primer` for the interactive crate example.
+The four views use an illustrative 2D transform, not recorded poses.
+**Present** uses eight chapters; navigate with Previous,
 Next or the left/right keys, and Esc to exit. Open a protocol directly with
 `#e0`, `#e1`, `#e2`, `#e3`, `#e4`, [`#e5`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e5), [`#e6`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e6), [`#e7`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e7), [`#e8`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e8), [`#e9`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e9), [`#e10`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e10), [`#e11`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e11), [`#e12`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e12) or [`#e13`](https://crossmaps-alignment-lab.spunkyloom37.chatgpt.site/#e13); see `#metrics` for definitions. Use `#question` for the three findings, `#architecture` for the
 live system and its experimental scene check, `#match-flow` for the illustrated walkthrough, `#boundaries` for numerical gates,

@@ -22,6 +22,68 @@
     document.body.append(link); link.click(); link.remove();
     setTimeout(()=>URL.revokeObjectURL(link.href),30000);
   };
+  // A deliberately planar example: rotate B a quarter turn, then translate by (4,1).
+  // Both panels and the overlay use the same metre coordinates.
+  const plan = $('map-plan');
+  const scenes = [...document.querySelectorAll('.primer-text article')];
+  const choices = [...document.querySelectorAll('.primer-switch button')];
+  function drawPlan(step) {
+    const separate = step === 0, moved = step === 2, conflict = step === 3;
+    const blue = '#2853d9', orange = '#b94f10', ink = '#243960', red = '#b32537';
+    const a = [52,248], b = [322,248], centre = [152,255];
+    const unit = separate ? 44 : 48;
+    const inA = ([x,y])=>[4-y,1+x];
+    const inB = ([x,y])=>[y-1,4-x];
+    const xy = ([ox,oy],[x,y])=>[ox+x*unit,oy-y*unit];
+    const text = (x,y,t,c=ink)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="middle" font-size="18" font-weight="620">${t}</text>`;
+    const line = ([x,y],[u,v],c,w=2,dash='')=>`<path d="M${x} ${y}L${u} ${v}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash}" stroke-linecap="round"/>`;
+    const grid = o=>Array.from({length:5},(_,i)=>
+      line(xy(o,[i,0]),xy(o,[i,4]),'#cad8ee',1.3)+line(xy(o,[0,i]),xy(o,[4,i]),'#cad8ee',1.3)
+    ).join('');
+    const marker = ([x,y],angle,c)=>`<g transform="translate(${x} ${y}) rotate(${angle})">
+      <path d="M0 -16L12 12 0 7 -12 12Z" fill="${c}" stroke="white" stroke-width="2"/></g>`;
+    const shapes = [
+      ['Crate',[3,2],'<rect x="-15" y="-11" width="30" height="22" rx="3" fill="#f3bd76" stroke="#774411" stroke-width="2"/><path d="M-11 -7L11 7M-11 7L11 -7" stroke="#985924" stroke-width="2"/>'],
+      ['Lamp',[1,3],'<circle r="13" fill="#fadb76" stroke="#97561b" stroke-width="2"/><circle r="5" fill="#fff9cf"/>'],
+      ['Plant',[3,4],'<g fill="#51ac88" stroke="#186c52" stroke-width="1.5">'+[0,60,120].map(r=>`<ellipse rx="6" ry="15" transform="rotate(${r})"/>`).join('')+'</g>'],
+      ['Wall',[1,1.5],'<rect x="-15" y="-5" width="30" height="10" rx="1" fill="#8898b4" stroke="#304367" stroke-width="2"/>']
+    ];
+    const map = (o,peer=false)=> shapes.map(([name,point,shape])=>{
+      const [x,y]=xy(o,peer?inB(point):point);
+      return `<g transform="translate(${x} ${y}) rotate(${peer?90:0})">${shape}</g>`;
+    }).join('');
+    const stacked = shapes.map(([name,point])=>{
+      const [x,y] = xy(centre,inA(inB(point)));
+      const mismatch = conflict && name!=='Crate';
+      return `<circle cx="${x}" cy="${y}" r="22" stroke="${mismatch?red:orange}" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>`+
+        (mismatch ? line([x-9,y-9],[x+9,y+9],red,4)+line([x-9,y+9],[x+9,y-9],red,4) : '')+
+        (point[0]===1 ? text(x-59,y+6,name) : text(x+60,y+6,name));
+    }).join('');
+    const crate = shapes[0][1], start = xy(centre,[0,0]), peer = xy(centre,inA([0,0])), next = xy(centre,[1.5,0]);
+    const sight = (from,o,c)=>line(from,xy(o,crate),c,2,'4 5');
+    plan.innerHTML = separate ?
+      grid(a)+grid(b)+line([270,20],[270,290],'#c6d3e6',1.5)+
+      text(140,32,'A’s map',blue)+text(410,32,'B’s map',orange)+
+      sight(a,a,blue)+line(b,xy(b,inB(crate)),orange,2,'4 5')+
+      map(a)+map(b,true)+marker(a,56,blue)+marker(b,45,orange)+
+      text(66,282,'A (0, 0)',blue)+text(337,282,'B (0, 0)',orange)+
+      text(184,197,'(3, 2)',blue)+text(366,173,'(1, 1)',orange)
+      : grid(centre)+sight(start,centre,blue)+sight(peer,centre,orange)+
+      (moved ? line(start,next,blue,4)+sight(next,centre,blue)+marker(next,37,blue)+text(231,293,'A later',blue) : '')+
+      marker(start,56,blue)+marker(peer,-45,orange)+
+      text(142,293,moved?'A first':'A',blue)+text(390,213,'B',orange)+
+      map(centre)+stacked+text(268,25,['','B in A’s coordinates','A checks again','Three conflicts'][step],conflict?red:ink);
+    plan.setAttribute('aria-label',[
+      'Two local grids. A sees the crate at (3, 2) and B at (1, 1). The plant, lamp and wall also have different coordinates.',
+      'After a quarter turn and a shift, B’s dashed outlines surround A’s crate, lamp, plant and wall.',
+      'A moves 1.5 metres to the right. A new line of sight to the crate agrees with the same map alignment.',
+      'Alternative: only the crate overlaps. Crosses mark the lamp, wall and plant that B should see but measures as free space.'
+    ][step]);
+    scenes.forEach((s,i)=>s.hidden=step!==i);
+    choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(step===i)));
+  }
+  choices.forEach((button,i)=>button.onclick=()=>drawPlan(i));
+  drawPlan(0);
   // Reorder the original studies, not copies: links, expanded rows and replay controls stay live.
   const ledger = $('studies'), byQuestion = [...ledger.children];
   const studies = byQuestion.filter(el=>el.matches('.study'));

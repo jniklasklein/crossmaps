@@ -167,6 +167,13 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 .comparison th,.comparison td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:right}
 .comparison th:first-child{text-align:left}
 .comparison thead{background:#e8efff;color:#244491}
+#exchange .comparison{max-width:100%}
+#exchange .comparison:has(#exchange-body){max-height:38rem}
+#exchange .comparison thead{position:sticky;top:0;z-index:1}
+#exchange-body tr:hover{background:#edf4ff}
+#exchange-body tr:last-child{background:#e5f7f0}
+#exchange-body td{white-space:nowrap}
+#exchange-rate{margin:.5rem 0}
 .comparison caption{text-align:left;font-weight:630;padding:0 0 10px}
 .comparison figcaption{margin-top:9px}
 .hall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:20px 0}
@@ -312,7 +319,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 .street text{font:bold 20px system-ui}
 .selectors{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
 .selectors label{font-size:.92rem;color:var(--p);min-width:0;font-weight:600}
-.selectors select,.wire-controls select{appearance:none;-webkit-appearance:none;padding:11px 33px 11px 12px;border:1px solid #b2c2e1;border-radius:8px;color:#203e93;font:inherit;cursor:pointer;background:#f8faff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23284389' stroke-width='2'/%3E%3C/svg%3E") right 12px center/14px 9px no-repeat}
+#exchange-rate,.selectors select,.wire-controls select{appearance:none;-webkit-appearance:none;padding:11px 33px 11px 12px;border:1px solid #b2c2e1;border-radius:8px;color:#203e93;font:inherit;cursor:pointer;background:#f8faff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23284389' stroke-width='2'/%3E%3C/svg%3E") right 12px center/14px 9px no-repeat}
 .selectors select{display:block;width:100%;margin-top:5px;font-weight:550;text-overflow:ellipsis}
 .chartrow{display:grid;grid-template-columns:24% 72%;gap:4%;align-items:center;margin:32px 0}
 .chartrow figure{text-align:center}
@@ -670,14 +677,14 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow"><i></i> Research brief <span class="revision">v1.26</span></div>
+<div class="eyebrow"><i></i> Research brief <span class="revision">v1.27</span></div>
 <h1>How robots<br><em>share a map</em></h1>
 <p>Two robots see identical crates. Are they in the same room? We test when the surrounding scene can tell us whether to join their maps.</p>
 <div class="actions">
 <a id="watch" href="#film" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12L6 20Z" fill="currentColor" stroke-linejoin="round"/></svg>Watch the pipeline</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-16">16 Dec 2026</time> <b>·</b> <a href="#causal">Kimera · past-only replay</a>
+<small class="stamp">Updated <time datetime="2026-12-17">17 Dec 2026</time> <b>·</b> <a href="#exchange">Kimera · what to send</a>
 </small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
@@ -795,7 +802,8 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <p class="identity-note"><strong>Where the idea fails.</strong> When we copied observations exactly and changed only their true positions, the combined colour check accepted <a href="#moving-twins">all six false links</a>. A robot needs a view beyond the repeated area, another independent observation, or the option to wait.</p>
 <p class="field-result"><strong>One more pair of drives.</strong> On <a href="#outdoor">six campus drives</a>, landmarks raised correct first alignments from 2 to 14 of 30 directions. <a href="#rescue">Scene evidence</a> raised that to 17. A <a href="#reverse-views">wider street graph</a> matched four more opposite views, all on one drive pair. Those four did not establish a new link. In <a href="#crosscheck">E20</a>, a separate local texture check raised the count to 21/30 directions and 11 distinct drive pairs. The added landmark test did not change those counts.</p>
 <p class="field-result"><strong>Why the paths still drifted.</strong> The 135 links all passed the pose test. Substituting <a href="#constraint-diagnostic">perfect relative poses</a> barely changed trajectory error: 11.84 → 11.63 m. Keeping the measured links and checking <a href="#travel-scale">travel distance against local surfaces</a> brought it to 2.26 m using later observations. That is an offline result.</p>
-<p class="field-result"><strong>Using only evidence received so far.</strong> In the <a href="#causal">new six-drive replay</a>, keeping the matches and correcting the trajectory reduced final RMSE from 11.97 to 4.17 m. Relative position error when estimates were issued was still 7.95 m. Correcting the submaps too disconnected one drive.</p>
+<p class="field-result"><strong>Using only evidence received so far.</strong> In the <a href="#causal">six-drive replay</a>, keeping the matches and correcting the trajectory reduced final RMSE from 11.97 to 4.17 m. Relative position error when estimates were issued was still 7.95 m. Correcting the submaps too disconnected one drive.</p>
+<p class="field-result"><strong>More connections, not a more accurate map.</strong> In the <a href="#exchange">peer exchange test</a>, using a second object matcher until the first direct link raised coverage from 8 to 10 of 15 drive pairs. Final error changed from 4.20 to 4.25 m. <a href="#rivals26">Moving twins</a> still fooled a separate simulation test.</p>
 <small>Separate replays. E2 counts first decisions across room and search settings, E14 uses overlapping clips from four drives, E3 simulates five network speeds on three drives. Do not pool these counts.</small>
 <details class="origin"><summary>What failed in the original run?<span>9 m apart · before the optimizer</span></summary>
 <div class="detail-body">
@@ -1023,11 +1031,12 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <li><strong>Verify independently.</strong> Estimate rotation and translation from the selected RGB and depth observations. An image match, a high score or a graph match alone cannot authorize fusion. Require independent geometric support. Keep the existing verifier and confirmation rules fixed for the first comparisons.</li>
 </ol>
 </div></details>
-<details><summary>What actually crosses the radio link? <span>Peer protocol</span></summary>
+<details><summary>What actually crosses the radio link? <span>Peer protocols</span></summary>
 <div class="detail-body">
 <p>Two independent peer indices in a link simulator, not a radio deployment. Each sends one summary per retained view. The receiver builds the shortlist locally from delivered summaries. The full mapper still runs centrally.</p>
 <div class="exchange"><b>Rover A</b><div><span>Both ways · frame IDs and appearance summaries</span><span>Local shortlist · no extra message</span><span>A → B · request a selected frame</span><span>B → A · lossless RGB-D, intrinsics and local pose</span><span>A · fit the pose, then try another local view against B’s image</span><span>A → B · charge one report per check</span></div><b>Rover B</b></div>
 <p>In the selective version each peer has one outstanding image transfer. A new fetch requires a top-two candidate that ranks the requesting view first in reverse. Cached or pending evidence can be reused. Each peer must independently corroborate a match; the simulated return packet is not counted as confirmation. Two-way reconciliation, track revisions and real radio delays remain open.</p>
+<p><a href="#exchange">E26</a> tests a different choice: request local 3D windows rather than full camera images. It charges every recipient for its own copy, including the directory, thumbnail and requests. Verification happens at the receiver. The shared optimizer runs separately.</p>
 </div></details>
 </div></section>
 <section id="contribution" data-chapter="Contribution"><div class="wrap">
@@ -1042,7 +1051,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <p class="position"><strong>What the graph added.</strong> In <a href="#crosscheck">E20</a>, a rigid layout found four opposite-view poses that texture missed. The extra confirmed drive pair came from checking texture across separate captures. The new landmark check was unnecessary for that gain.</p>
 <p class="position"><strong>Where the graph helped.</strong> The optimized map found <a href="#constraint-diagnostic">12 additional correct links</a> versus 2 for appearance search at the same 600 checks. Neither connected new drives. In <a href="#causal">causal replay</a>, 48 of 50 nominal confirmations came from texture and only one from landmark layout. The trajectory gain came from motion correction, not shared IDs.</p>
 <p class="position"><strong>On campus,</strong> nearby images accounted for 40 of 41 <a href="#rescue">recoveries</a>. <a href="#prior">Object indexing and selective exchange</a> have precedents. We still need to show whether persistent IDs improve search or save bandwidth.</p>
-<details id="hypotheses"><summary>Hypothesis tracker<span>H1–H24 · Evidence, limits and next tests</span></summary>
+<details id="hypotheses"><summary>Hypothesis tracker<span>H1–H27 · Evidence, limits and next tests</span></summary>
 <div class="detail-body">
 <div class="record">
 <article><div><b>H1 · Discovery</b><strong>Mixed</strong></div><div><h4>Local track memory improves the shortlist.</h4><p>One extra hit in 64 eligible maze queries. Resetting IDs every frame left graph recall unchanged. The Annex gain reversed with a smaller library.</p></div><div><p><strong>Next test.</strong> Test on an unseen archive with the same images, comparing persistent and reset IDs at equal cost.</p><a href="#e1">E1</a> · <a href="#e4">E4</a></div></article>
@@ -1062,6 +1071,9 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <article><div><b>H15 · Outdoor search</b><strong>Not supported</strong></div><div><h4>Do object shortlists outperform whole images?</h4><p>On all six drives DINO found a top-five match for 298 of 355 queries, versus 250 for objects and 223 for the graph. The graph did add ten DINO misses, unlike the earlier excerpts.</p></div><div><p><strong>Next.</strong> Reserve one slot for complementary evidence and compare at equal total checks.</p><a href="#outdoor">E17 · Full search</a></div></article>
 <article><div><b>H16 · Full drives</b><strong>Mixed</strong></div><div><h4>Can landmarks rescue image failures without false confirmations?</h4><p>With whole-image ranking, correct first decisions rose from 2 to 14 of 30 directions without a wrong first decision. Five individual fits were wrong. Dense correction reduced the 14 to nine.</p></div><div><p><strong>Next.</strong> Compare poses around the observed scene. Test on fresh drives with repeated locations.</p><a href="#outdoor">E17 · Blind verification</a></div></article>
 <article><div><b>H24 · Causal motion</b><strong>Mixed</strong></div><div><h4>Can past measurements improve the map while preserving links?</h4><p>Correction inside every map reduced direct links from eight to four. Changing only trajectory steps kept eight and cut six-drive final error to 4.17 m.</p></div><div><p>Check this separation on untouched drives with a real compute deadline.</p><a href="#causal">E25 · Receipt replay</a></div></article>
+<article><div><b>H25 · Repeatability</b><strong>Mixed</strong></div><div><h4>Can objects recover opposite views?</h4><p>Neither solver recovered any of 29. Check whether each side can observe the same surfaces before changing thresholds. <a href="#matcher26">Matcher control</a></p></div></article>
+<article><div><b>H26 · Selective exchange</b><strong>Exploratory</strong></div><div><h4>When is a second solver worth its cost?</h4><p>Using it until the first direct proof added two pairs at 128 KiB per snapshot. No trajectory gain. Repeat at a new site. <a href="#exchange">Budget sweep</a></p></div></article>
+<article><div><b>H27 · Contradiction memory</b><strong>Mixed</strong></div><div><h4>Does a previous contradiction protect later decisions?</h4><p>Yes in the hall; not when look-alike rooms provide no contradiction. Test a new view outside the repeated region. <a href="#rivals26">Transfer checks</a></p></div></article>
 <article><div><b>H23 · Offline rebuild</b><strong>Withdrawn</strong></div><div><h4>Does the full-drive correction survive remapping?</h4><p>We stopped this test. It could not establish live performance.</p></div><div><a href="#e24">E24 · Decision</a></div></article>
 <article><div><b>H22 · Local distance</b><strong>Exploratory</strong></div><div><h4>Can repeated surfaces check wheel travel?</h4><p>On later intervals, first-quarter near-depth calibration cut length RMSE from 5.59 to 1.68 m. The strongest full-drive correction used both directions.</p></div><div><p>Rebuild the submaps and test a frozen version on fresh drives.</p><a href="#travel-scale">E23 · Local check</a></div></article>
 <article><div><b>H21 · Link placement</b><strong>Limited</strong></div><div><h4>Would better links fix drift?</h4><p>Even perfect transforms at 135 sites saved just 21 cm. Pose-guided retrieval found more correct links but mostly reused observations.</p></div><div><p>Retest only after correcting local motion.</p><a href="#constraint-diagnostic">E22 · Diagnostic</a></div></article>
@@ -1094,6 +1106,57 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <div id="topic-links" class="topics"><a href="#field-test">Dataset tests</a><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a></div>
 <div class="tests" id="studies">
 <div class="topic" id="field-test"><b>Dataset tests</b><h3>Which results transfer beyond the simulator?</h3></div>
+<details class="study" id="e26" data-date="2026-12-17"><summary><b>E26</b><span><strong>Which evidence is worth sending?</strong><small>H25–27 · Controlled registration, traffic and repeated rooms</small></span><strong>8 pairs · 171 MB</strong><span>Windows kept the same eight connections as sending full frames. More confirmations did not always connect more places.</span></summary>
+<div id="exchange" class="lab">
+<div class="eyebrow">Campus Outdoor · 6 drives · 570 snapshots</div>
+<h3>Send a local map before an image</h3>
+<p>The same patch of wall can verify an alignment many times. A single correct match on another street may connect a robot no one else has reached. We therefore count <strong>distinct drive pairs</strong> alongside confirmations, not instead of them.</p>
+<figure class="pipeline">
+<figcaption><strong>One request, from the receiver’s perspective</strong><a href="#causal">Frozen E25 rules</a></figcaption>
+<div class="flow gates">
+<div class="station"><b>Advertise</b><strong>What’s available?</strong>Each robot sends a DINO image vector, local pose and packet sizes. Some tests also send landmarks or short texture codes.</div>
+<div class="station"><b>Predict</b><strong>Where should I look?</strong>Try up to three earlier placements. Which predict nearby surfaces? Do their predictions differ? Keep a place for image search.</div>
+<div class="station"><b>Request</b><strong>Can I afford it?</strong>Spend credit on unseen evidence. If it’s already here, check another local view without downloading it again.</div>
+<div class="station end"><b>Confirm</b><strong>Does it hold up?</strong>Require two independent fits. An earlier placement can suggest a test but cannot count twice as proof.</div>
+</div></figure>
+<h3>Compare the same allowance</h3>
+<p>Each new peer snapshot adds credit for that sender and receiver. Unused credit carries forward. Traffic includes all 30 directions. The budget limits bytes, not seconds on a radio.</p>
+<label for="exchange-rate">Credit per snapshot and recipient </label>
+<select id="exchange-rate"><option value="64">64 KiB</option><option value="128" selected>128 KiB</option><option value="256">256 KiB</option><option value="512">512 KiB</option><option value="open">Unlimited</option></select>
+<figure class="comparison"><table>
+<caption id="exchange-caption" aria-live="polite">Streaming replay · 1 MB = 1,000,000 bytes</caption>
+<thead><tr><th scope="col">Evidence / request policy</th><th scope="col">MB sent</th><th scope="col">Correct pairs / 15</th><th scope="col">Proofs: right / wrong / unknown</th><th scope="col">Largest group / 6</th><th scope="col">Final RMSE</th></tr></thead>
+<tbody id="exchange-body"></tbody></table>
+<figcaption>Both fits must pass 1 m and 5°. A pair needs at least one scored correct proof in either direction. A dash means no common six-drive trajectory. RMSE uses 566 map centres and one rigid fit.</figcaption></figure>
+<p><strong>What to keep.</strong> Without raw RGB-D, the two local windows kept eight direct pairs at 171 MB instead of 1,693 MB uncapped. Final error changed from 4.17 to 4.20 m. Strong texture alone reached the same eight pairs at 3.95 m, but one join came 466 s later. These are replay times, not measured network delays.</p>
+<p><strong>When the second request matters.</strong> At 128 KiB, ranking by earlier poses alone connected five drives. Adding the expected positions of nearby landmarks brought the sixth back. But replacing the second DINO result lost the direct link between <code>acl_jackal</code> and <code>thoth</code>.</p>
+<p><strong>¹ Exploratory.</strong> Keeping the top two and asking for a third only when the map predicted a different view kept all eight links. This took 5,708 checks and 175 MB, versus 8,400 checks and 202 MB for always requesting three. Both had zero scored wrong proofs, with 19 and 17 unknown. No ninth link, and no faster first correct join than using both windows alone.</p>
+<details class="origin"><summary>What is in a request?<span>Rules and costs</span></summary>
+<p>A short window contains 15 m / 50 s of recent 3D texture and upright tracks; the wide one covers 30 m / 150 s of upright tracks. A sketch sends four 16-bit codes per texture point. For forecasting, move the current robot through up to three distinct past placements. Use predicted proximity within 10 m, disagreement and nearby landmarks with compatible size. Reduce the priority of expensive uncached views.</p>
+<p>Keep the <a href="#causal">E25 independence and 18 cm / 7° agreement checks</a>. Count one copy of each requested payload per receiving peer. The receiving peer can reuse it. This models application bytes through verification, not packet loss, contention, distributed optimization or real latency. Pose optimization is centralized.</p>
+</details>
+<h3>Let objects establish a link, then stop asking</h3>
+<p>When both solvers ran throughout, their independent proofs reached 10 drive pairs. One late measurement was 1.02 m off, just outside the limit. It appeared in four proofs. Requiring four matched objects or checking background texture didn’t remove it.</p>
+<p>The last row tests a simpler policy. Run ROMAN registration alongside local texture and near layout until the first direct proof in each direction. Then rely on the local checks. At 128 KiB this kept <strong>all eight original pairs and two new ones</strong>. Nine first decisions passed; one could not be scored until a later proof. Of 56 inserted measurements, 51 passed, none failed and five were unscored.</p>
+<p>Traffic rose from 171 to 196 MB, but cost per connected pair fell from 21.4 to 19.6 MB. On the same 684 scored current positions, relative RMSE rose from 7.97 to 8.13 m. Final RMSE rose from 4.20 to 4.25 m. We designed this policy after seeing the errors. Test it on a new site before adopting it.</p>
+<h3 id="matcher26">What each matcher sees</h3>
+<p>We also tried all 133,524 pairs offline. Of the 449 nearby views with overlapping fields of view, both methods got 116 poses right. CrossMaps alone got 68; ROMAN alone got 48. Neither got the remaining 217.</p>
+<figure class="comparison"><table>
+<caption>Same local tracks and poses · correct at 1 m / 5° · all methods scored 0/29 opposite views</caption>
+<thead><tr><th>Matcher</th><th>Same / 368</th><th>Cross / 52</th><th>Heading mean</th><th>Place PR-AUC</th><th>Mean ms</th></tr></thead>
+<tbody><tr><th scope="row">CrossMaps · wide objects</th><td>12</td><td>0</td><td>1.09%</td><td>0.087</td><td>0.35</td></tr>
+<tr><th scope="row">ROMAN · wide objects</th><td>159</td><td>5</td><td>17.61%</td><td>0.317</td><td>2.54</td></tr>
+<tr><th scope="row">Texture with landmark support</th><td>167</td><td>3</td><td>17.05%</td><td>0.474</td><td>5.91</td></tr>
+<tr><th scope="row">CrossMaps · texture then layouts</th><td>180</td><td>4</td><td>18.87%</td><td>0.494</td><td>6.96</td></tr></tbody></table>
+<figcaption>Each heading group has equal weight. Place recognition uses the released ROMAN sweep. Single CPU thread, 1,000 prebuilt pairs, including abstentions. Times exclude feature extraction; 6.96 ms runs all three checks.</figcaption></figure>
+<p><strong>Texture explains the difference.</strong> The MIT solver is stronger on objects alone. It uses shape and CLIP on our upright tracks. CrossMaps also has 3D texture outside those objects. This test doesn’t use the mapping, odometry or optimizer from the <a href="https://arxiv.org/html/2410.08262v2#S6.T2">ROMAN paper</a>.</p>
+<p>Only four opposite pairs reached the online top two. But even the full gallery failed. Under reference alignment, 22 of 29 opposite pairs had three or more landmarks on each side; none had three reciprocal matches within 35 cm and our size limits. A longer shortlist cannot replace a repeatable observation.</p>
+<h3 id="rivals26">What if no alternative room is visible?</h3>
+<p>In a separate four-rover simulation replay, robots compared completed surveys. At 2 MiB per pair, asking for a second view selected from the predicted overlap recovered 1,756 of 2,760 present contacts versus 1,576 for fixed requests. Neither accepted an absent contact. At 4 MiB the adaptive policy made 40 errors.</p>
+<p>Remembering a measured contradiction for the rest of that visit pair recovered all 2,760 contacts with zero false joins in 1,680 absent cases at 4 MiB. These are repeated cuts and drift draws from <strong>six meeting sites in one recording</strong>. With stronger drift, fixed requests did better: 2,714 versus 2,622.</p>
+<p><strong>The failure case.</strong> When no competing place was available, the adaptive policy with memory accepted all four moving twin-room negatives under the archived motion bounds. Requiring a rival avoided them, but also rejected all 60 genuine isolated meetings in the hall. An unavailable alternative isn’t evidence for either answer.</p>
+<p class="note">E26 · 17 Dec 2026 · Development data. Branch: <code>object-guided-kimera-exchange-20261216</code> · METRICS, ROMAN, STRESS and TRANSFER. Hall uses 10 cm / 5° and end-of-survey comparisons. No hardware run or untouched split.</p>
+</div></details>
 <details class="study" id="e25" data-date="2026-12-16"><summary><b>E25</b><span><strong>What can the robots know at the time?</strong><small>H24 · Six full drives · Causal replay</small></span><strong>11.97 → 4.17 m</strong><span>Correcting the trajectory kept all six drives connected. Correcting every submap lost one.</span></summary>
 <div id="causal" class="lab">
 <div class="eyebrow">Kimera-Multi Outdoor · Development set</div>
@@ -2437,10 +2500,13 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <div class="split">
 <div>
 <p class="lead">Can we keep accurate links and reduce drift between them?</p>
-<p>Freeze the trajectory-only version before testing new drives. Compare current position error, time to first correct join and missed connections with realistic radio and compute delays. Keep the 18 cm agreement check fixed.</p>
-<a class="btn primary" href="#causal">Read the receipt-time replay</a>
+<p>Freeze the <a href="#exchange">first-link policy</a> for unseen drives. Compare it with the same two windows alone. Count missing links, wrong first decisions and traffic per correctly connected pair. Test one-room encounters separately.</p>
+<a class="btn primary" href="#exchange">Compare request policies</a>
 </div>
 <details class="archive"><summary>Revision history<span>Decisions since v1.0</span></summary><div class="timeline">
+<article><small>17 Dec 2026 · <strong>v1.27</strong> · E26 / H25–H27 · Peer evidence</small>
+<h4>Count connected pairs, not repeated proofs</h4>
+<p>The <a href="#matcher26">matched-input test</a> showed complementary errors. Prioritizing a forecast lost one pair. Use the extra solver for the first link only as a candidate for transfer, not a default. <a href="#rivals26">Contradiction memory</a> helped in one hall but failed on moving twins.</p></article>
 <article><small>16 Dec 2026 · <strong>v1.26</strong> · E24–E25 / H23–H24 · Receipt time</small>
 <h4>Separate the latest estimate from the final map</h4>
 <p>Stopped the batch rebuild before scoring. Replayed all six drives with <a href="#causal">packet arrival times</a>. The planned correction disconnected one drive. A later trajectory-only test kept eight direct pairs. We still need a held-out test and better position accuracy at release.</p></article>
@@ -2726,6 +2792,48 @@ drawStudio(document.getElementById('studio'));
   // Save a clean, self-contained copy even from inside presentation mode.
   const source = document.documentElement.cloneNode(true);
   source.querySelector('#studio').replaceChildren();
+  // E26: rows track exchange.json. Rates in display order; no external data request.
+  const budgetCases = [
+    ["Full RGB-D + both windows",[138.24,0,0,0,0,1,null],[293.53,0,0,0,0,1,null],[608.92,1,4,0,0,2,null],[1199.78,5,12,0,9,5,null],[1693.36,8,37,0,13,6,4.174891]],
+    ["DINO + RGB-D only",[137.2,0,0,0,0,1,null],[295.88,0,0,0,0,1,null],[599.96,0,0,0,0,1,null],[1184.1,0,0,0,0,1,null],[1529.53,1,1,0,0,2,null]],
+    ["Strong texture only",[141.59,3,11,0,8,4,null],[169.95,8,26,0,12,6,3.945676],[169.95,8,26,0,12,6,3.945676],[169.95,8,26,0,12,6,3.945676],[169.95,8,26,0,12,6,3.945676]],
+    ["Both windows",[142.04,4,20,0,3,4,null],[171.04,8,36,0,13,6,4.204272],[171.04,8,36,0,13,6,4.204272],[171.04,8,36,0,13,6,4.204272],[171.04,8,36,0,13,6,4.204272]],
+    ["ROMAN · wide",[37.63,6,39,4,9,5,null],[37.63,6,39,4,9,5,null],[37.63,6,39,4,9,5,null],[37.63,6,39,4,9,5,null],[37.63,6,39,4,9,5,null]],
+    ["ROMAN · near",[23.29,3,11,0,0,3,null],[23.29,3,11,0,0,3,null],[23.29,3,11,0,0,3,null],[23.29,3,11,0,0,3,null],[23.29,3,11,0,0,3,null]],
+    ["ROMAN · shape only",[7.67,6,39,2,10,6,4.376196],[7.67,6,39,2,10,6,4.376196],[7.67,6,39,2,10,6,4.376196],[7.67,6,39,2,10,6,4.376196],[7.67,6,39,2,10,6,4.376196]],
+    ["Texture sketch",[153.76,4,18,0,8,4,null],[195.7,6,25,0,12,5,null],[195.7,6,25,0,12,5,null],[195.7,6,25,0,12,5,null],[195.7,6,25,0,12,5,null]],
+    ["Sketch / cost",[137.71,5,17,0,8,5,null],[152.55,5,25,0,12,5,null],[152.55,5,25,0,12,5,null],[152.55,5,25,0,12,5,null],[152.55,5,25,0,12,5,null]],
+    ["Forecast without layout",[137.99,4,21,0,9,4,null],[155.03,6,41,0,17,5,null],[155.03,6,41,0,17,5,null],[155.03,6,41,0,17,5,null],[155.03,6,41,0,17,5,null]],
+    ["Forecast with layout",[138.08,4,25,0,9,4,null],[156.1,7,50,0,16,6,4.371693],[156.1,7,50,0,16,6,4.371693],[156.1,7,50,0,16,6,4.371693],[156.1,7,50,0,16,6,4.371693]],
+    ["Reserve discovery¹",[152.31,4,30,0,13,4,null],[197.92,7,57,0,18,6,4.362787],[198.26,7,57,0,18,6,4.362787],[198.26,7,57,0,18,6,4.362787],[198.26,7,57,0,18,6,4.362787]],
+    ["Reserve, no sketch¹",[143.72,5,43,0,14,5,null],[174.28,7,57,0,18,6,4.362787],[174.28,7,57,0,18,6,4.362787],[174.28,7,57,0,18,6,4.362787],[174.28,7,57,0,18,6,4.362787]],
+    ["Always ask for three¹",[149.02,4,28,0,3,5,null],[202.28,8,62,0,17,6,4.198665],[202.6,8,62,0,17,6,4.198665],[202.6,8,62,0,17,6,4.198665],[202.6,8,62,0,17,6,4.198665]],
+    ["Optional third check¹",[143.26,5,42,0,14,5,null],[175.34,8,67,0,19,6,4.187934],[175.52,8,67,0,19,6,4.187934],[175.52,8,67,0,19,6,4.187934],[175.52,8,67,0,19,6,4.187934]],
+    ["Windows + ROMAN¹",[147.1,6,37,3,10,5,null],[199.7,10,75,4,22,6,4.270551],[201.46,10,75,4,22,6,4.270551],[201.46,10,75,4,22,6,4.270551],[201.46,10,75,4,22,6,4.270551]],
+    ["Require four objects¹",[147.1,6,35,3,10,5,null],[199.7,10,72,4,21,6,4.258129],[201.46,10,72,4,21,6,4.258129],[201.46,10,72,4,21,6,4.258129],[201.46,10,72,4,21,6,4.258129]],
+    ["On abstention¹",[147.1,5,20,1,9,5,null],[199.7,9,37,1,13,6,4.222978],[201.46,9,37,1,13,6,4.222978],[201.46,9,37,1,13,6,4.222978],[201.46,9,37,1,13,6,4.222978]],
+    ["Check background¹",[147.1,6,37,3,10,5,null],[199.7,9,74,4,22,6,4.27059],[201.46,9,74,4,22,6,4.27059],[201.46,9,74,4,22,6,4.27059],[201.46,9,74,4,22,6,4.27059]],
+    ["Until the first link¹",[146.96,6,26,0,11,5,null],[195.7,10,44,0,17,6,4.254614],[196.66,10,44,0,17,6,4.254614],[196.66,10,44,0,17,6,4.254614],[196.66,10,44,0,17,6,4.254614]]
+  ];
+  const rate = $('exchange-rate');
+  function showEvidenceCost(){
+    const body = $('exchange-body');
+    body.replaceChildren();
+    for(const entry of budgetCases){
+      const [mb, pairs, correct, wrong, unknown, group, error] = entry[rate.selectedIndex+1];
+      const tr = body.insertRow(), name = document.createElement('th');
+      name.scope = 'row';
+      name.textContent = entry[0];
+      tr.append(name);
+      for(const field of [mb.toFixed(1), pairs, [correct,wrong,unknown].join(' / '), group,
+                         error == null ? '—' : error.toFixed(2)+' m']){
+        tr.insertCell().textContent = field;
+      }
+    }
+    $('exchange-caption').textContent = rate.selectedOptions[0].textContent+' · total traffic in decimal MB';
+  }
+  rate.addEventListener('change',showEvidenceCost);
+  showEvidenceCost();
   const jump=$('jump');
   jump.replaceChildren(...nav.map(link=>new Option(link.textContent, link.hash)));
   jump.hidden=false;

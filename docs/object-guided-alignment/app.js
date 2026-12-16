@@ -8,6 +8,48 @@
   // Save a clean, self-contained copy even from inside presentation mode.
   const source = document.documentElement.cloneNode(true);
   source.querySelector('#studio').replaceChildren();
+  // E26: rows track exchange.json. Rates in display order; no external data request.
+  const budgetCases = [
+    ["Full RGB-D + both windows",[138.24,0,0,0,0,1,null],[293.53,0,0,0,0,1,null],[608.92,1,4,0,0,2,null],[1199.78,5,12,0,9,5,null],[1693.36,8,37,0,13,6,4.174891]],
+    ["DINO + RGB-D only",[137.2,0,0,0,0,1,null],[295.88,0,0,0,0,1,null],[599.96,0,0,0,0,1,null],[1184.1,0,0,0,0,1,null],[1529.53,1,1,0,0,2,null]],
+    ["Strong texture only",[141.59,3,11,0,8,4,null],[169.95,8,26,0,12,6,3.945676],[169.95,8,26,0,12,6,3.945676],[169.95,8,26,0,12,6,3.945676],[169.95,8,26,0,12,6,3.945676]],
+    ["Both windows",[142.04,4,20,0,3,4,null],[171.04,8,36,0,13,6,4.204272],[171.04,8,36,0,13,6,4.204272],[171.04,8,36,0,13,6,4.204272],[171.04,8,36,0,13,6,4.204272]],
+    ["ROMAN · wide",[37.63,6,39,4,9,5,null],[37.63,6,39,4,9,5,null],[37.63,6,39,4,9,5,null],[37.63,6,39,4,9,5,null],[37.63,6,39,4,9,5,null]],
+    ["ROMAN · near",[23.29,3,11,0,0,3,null],[23.29,3,11,0,0,3,null],[23.29,3,11,0,0,3,null],[23.29,3,11,0,0,3,null],[23.29,3,11,0,0,3,null]],
+    ["ROMAN · shape only",[7.67,6,39,2,10,6,4.376196],[7.67,6,39,2,10,6,4.376196],[7.67,6,39,2,10,6,4.376196],[7.67,6,39,2,10,6,4.376196],[7.67,6,39,2,10,6,4.376196]],
+    ["Texture sketch",[153.76,4,18,0,8,4,null],[195.7,6,25,0,12,5,null],[195.7,6,25,0,12,5,null],[195.7,6,25,0,12,5,null],[195.7,6,25,0,12,5,null]],
+    ["Sketch / cost",[137.71,5,17,0,8,5,null],[152.55,5,25,0,12,5,null],[152.55,5,25,0,12,5,null],[152.55,5,25,0,12,5,null],[152.55,5,25,0,12,5,null]],
+    ["Forecast without layout",[137.99,4,21,0,9,4,null],[155.03,6,41,0,17,5,null],[155.03,6,41,0,17,5,null],[155.03,6,41,0,17,5,null],[155.03,6,41,0,17,5,null]],
+    ["Forecast with layout",[138.08,4,25,0,9,4,null],[156.1,7,50,0,16,6,4.371693],[156.1,7,50,0,16,6,4.371693],[156.1,7,50,0,16,6,4.371693],[156.1,7,50,0,16,6,4.371693]],
+    ["Reserve discovery¹",[152.31,4,30,0,13,4,null],[197.92,7,57,0,18,6,4.362787],[198.26,7,57,0,18,6,4.362787],[198.26,7,57,0,18,6,4.362787],[198.26,7,57,0,18,6,4.362787]],
+    ["Reserve, no sketch¹",[143.72,5,43,0,14,5,null],[174.28,7,57,0,18,6,4.362787],[174.28,7,57,0,18,6,4.362787],[174.28,7,57,0,18,6,4.362787],[174.28,7,57,0,18,6,4.362787]],
+    ["Always ask for three¹",[149.02,4,28,0,3,5,null],[202.28,8,62,0,17,6,4.198665],[202.6,8,62,0,17,6,4.198665],[202.6,8,62,0,17,6,4.198665],[202.6,8,62,0,17,6,4.198665]],
+    ["Optional third check¹",[143.26,5,42,0,14,5,null],[175.34,8,67,0,19,6,4.187934],[175.52,8,67,0,19,6,4.187934],[175.52,8,67,0,19,6,4.187934],[175.52,8,67,0,19,6,4.187934]],
+    ["Windows + ROMAN¹",[147.1,6,37,3,10,5,null],[199.7,10,75,4,22,6,4.270551],[201.46,10,75,4,22,6,4.270551],[201.46,10,75,4,22,6,4.270551],[201.46,10,75,4,22,6,4.270551]],
+    ["Require four objects¹",[147.1,6,35,3,10,5,null],[199.7,10,72,4,21,6,4.258129],[201.46,10,72,4,21,6,4.258129],[201.46,10,72,4,21,6,4.258129],[201.46,10,72,4,21,6,4.258129]],
+    ["On abstention¹",[147.1,5,20,1,9,5,null],[199.7,9,37,1,13,6,4.222978],[201.46,9,37,1,13,6,4.222978],[201.46,9,37,1,13,6,4.222978],[201.46,9,37,1,13,6,4.222978]],
+    ["Check background¹",[147.1,6,37,3,10,5,null],[199.7,9,74,4,22,6,4.27059],[201.46,9,74,4,22,6,4.27059],[201.46,9,74,4,22,6,4.27059],[201.46,9,74,4,22,6,4.27059]],
+    ["Until the first link¹",[146.96,6,26,0,11,5,null],[195.7,10,44,0,17,6,4.254614],[196.66,10,44,0,17,6,4.254614],[196.66,10,44,0,17,6,4.254614],[196.66,10,44,0,17,6,4.254614]]
+  ];
+  const rate = $('exchange-rate');
+  function showEvidenceCost(){
+    const body = $('exchange-body');
+    body.replaceChildren();
+    for(const entry of budgetCases){
+      const [mb, pairs, correct, wrong, unknown, group, error] = entry[rate.selectedIndex+1];
+      const tr = body.insertRow(), name = document.createElement('th');
+      name.scope = 'row';
+      name.textContent = entry[0];
+      tr.append(name);
+      for(const field of [mb.toFixed(1), pairs, [correct,wrong,unknown].join(' / '), group,
+                         error == null ? '—' : error.toFixed(2)+' m']){
+        tr.insertCell().textContent = field;
+      }
+    }
+    $('exchange-caption').textContent = rate.selectedOptions[0].textContent+' · total traffic in decimal MB';
+  }
+  rate.addEventListener('change',showEvidenceCost);
+  showEvidenceCost();
   const jump=$('jump');
   jump.replaceChildren(...nav.map(link=>new Option(link.textContent, link.hash)));
   jump.hidden=false;

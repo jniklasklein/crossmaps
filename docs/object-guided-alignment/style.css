@@ -160,6 +160,13 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 .comparison th,.comparison td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:right}
 .comparison th:first-child{text-align:left}
 .comparison thead{background:#e8efff;color:#244491}
+#exchange .comparison{max-width:100%}
+#exchange .comparison:has(#exchange-body){max-height:38rem}
+#exchange .comparison thead{position:sticky;top:0;z-index:1}
+#exchange-body tr:hover{background:#edf4ff}
+#exchange-body tr:last-child{background:#e5f7f0}
+#exchange-body td{white-space:nowrap}
+#exchange-rate{margin:.5rem 0}
 .comparison caption{text-align:left;font-weight:630;padding:0 0 10px}
 .comparison figcaption{margin-top:9px}
 .hall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:20px 0}
@@ -305,7 +312,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 .street text{font:bold 20px system-ui}
 .selectors{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
 .selectors label{font-size:.92rem;color:var(--p);min-width:0;font-weight:600}
-.selectors select,.wire-controls select{appearance:none;-webkit-appearance:none;padding:11px 33px 11px 12px;border:1px solid #b2c2e1;border-radius:8px;color:#203e93;font:inherit;cursor:pointer;background:#f8faff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23284389' stroke-width='2'/%3E%3C/svg%3E") right 12px center/14px 9px no-repeat}
+#exchange-rate,.selectors select,.wire-controls select{appearance:none;-webkit-appearance:none;padding:11px 33px 11px 12px;border:1px solid #b2c2e1;border-radius:8px;color:#203e93;font:inherit;cursor:pointer;background:#f8faff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23284389' stroke-width='2'/%3E%3C/svg%3E") right 12px center/14px 9px no-repeat}
 .selectors select{display:block;width:100%;margin-top:5px;font-weight:550;text-overflow:ellipsis}
 .chartrow{display:grid;grid-template-columns:24% 72%;gap:4%;align-items:center;margin:32px 0}
 .chartrow figure{text-align:center}

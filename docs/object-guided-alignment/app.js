@@ -39,8 +39,10 @@
     }));
     $('pipeline27').dataset.setting='ABCDER'[i];
   });
-  const panels=[...document.querySelectorAll('#cohorts27 button')];
-  selectOne(panels,i=>panels.forEach((b,j)=>$(b.getAttribute('aria-controls')).hidden=i!==j));
+  for (const id of ['cohorts27','cohorts28']) {
+    const panels=[...$(id).querySelectorAll('button')];
+    selectOne(panels,i=>panels.forEach((b,j)=>$(b.getAttribute('aria-controls')).hidden=i!==j));
+  }
   source.querySelector('#studio').replaceChildren();
   // E26: rows track exchange.json. Rates in display order; no external data request.
   const budgetCases = [

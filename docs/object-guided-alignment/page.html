@@ -21,15 +21,15 @@
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow">Research brief <span class="revision">v1.29</span></div>
+<div class="eyebrow">Research brief <span class="revision">v1.30</span></div>
 <h1>Can objects<br><em>align maps?</em></h1>
 <p>Two robots record the same room from different angles. Can a memory of the objects and their layout tell them which views to compare?</p>
 <div class="actions">
-<a href="#question" class="btn primary">Compare A–E</a>
+<a href="#question" class="btn primary">Compare results</a>
 <a id="watch" href="#film" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12L6 20Z" fill="currentColor" stroke-linejoin="round"/></svg>Watch pipeline</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-17">17 Dec 2026</time> <b>·</b> <a href="#e28">E28 · Indoor benchmark in progress</a>
+<small class="stamp">Updated <time datetime="2026-12-17">17 Dec 2026</time> <b>·</b> <a href="#e28">E28 · Five indoor scenes scored</a>
 </small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
@@ -73,7 +73,7 @@
 </div>
 <div id="explain27" aria-live="polite"></div>
 </div>
-<p class="position"><strong>Fixed in A–E:</strong> arrival order, local poses, up to two views per query per peer, the same RGB-D fit, a second independent view pair and the same pose optimizer. Only the search rule, the scene check or the request timing changes. <a href="#rules27">Decision rules</a></p>
+<p class="position"><strong>Fixed in A–E and R:</strong> arrival order, local poses, up to two views per query per peer, the RGB-D fit, a second agreeing view pair and the pose optimizer. In R only the search index forgets IDs between views. The local mapper still tracks objects. <a href="#rules27">Decision rules</a></p>
 <details class="history27"><summary>Walk through the live mapper and the original crate example<span>Animation and interactive map</span></summary>
 <div id="film" class="movie" role="region" aria-label="Animated CrossMaps walkthrough">
 <div class="film-jumps" role="group" aria-label="Jump to a phase"></div>
@@ -142,8 +142,91 @@
 </details>
 </div></section>
 <section data-chapter="Results" id="question" class="tint"><div class="wrap">
-<div class="eyebrow">02 / Results · E27</div>
-<h2>What did the objects add?</h2>
+<div class="eyebrow">02 / Indoor results · E28</div>
+<h2>Did remembering objects help?</h2>
+<p class="lead">A little. Keeping local IDs in search (E) found 27 matches that resetting IDs (R) missed, but lost 15 others. Only one extra robot pair linked directly. All six settings already connected all five teams without a false confirmation.</p>
+<div id="cohorts28" role="group" aria-label="Select indoor scene"><button type="button" aria-controls="indoor28-0" aria-pressed="true">All scenes</button><button type="button" aria-controls="indoor28-1" aria-pressed="false">Aria 0</button><button type="button" aria-controls="indoor28-2" aria-pressed="false">Aria 1</button><button type="button" aria-controls="indoor28-3" aria-pressed="false">Office-2</button><button type="button" aria-controls="indoor28-4" aria-pressed="false">Apart-0</button><button type="button" aria-controls="indoor28-5" aria-pressed="false">Apart-2</button></div>
+<div class="panel27" id="indoor28-0">
+<h3>One more direct link, nearly the same trajectory error</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="One more direct link, nearly the same map error"><table><thead><tr><th scope="col">Setting</th><th scope="col">Hits / 3564</th><th scope="col">Direct pairs</th><th scope="col">Team cm</th><th scope="col">Agent cm</th><th scope="col">MB</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b> Whole image</th><td>1046</td><td>22 / 24</td><td>4.902</td><td>3.480</td><td>659.08</td></tr>
+<tr><th scope="row"><b>B</b> Objects</th><td>954</td><td>21 / 24</td><td>5.112</td><td>3.529</td><td>716.35</td></tr>
+<tr><th scope="row"><b>C</b> + Layout</th><td>1050</td><td>23 / 24</td><td>4.893</td><td>3.423</td><td>797.18</td></tr>
+<tr><th scope="row"><b>D</b> + Scene check</th><td>1049</td><td>23 / 24</td><td>4.904</td><td>3.426</td><td>1252.00</td></tr>
+<tr><th scope="row"><b>E</b> On demand</th><td>1049</td><td>23 / 24</td><td>4.904</td><td>3.426</td><td>969.35</td></tr>
+<tr><th scope="row"><b>R</b> Reset IDs</th><td>1037</td><td>22 / 24</td><td>4.934</td><td>3.439</td><td>974.20</td></tr></tbody></table></div>
+<p>The layout score added 96 net hits over objects alone. The scene check then discarded three correct fits and no wrong ones. Waiting for geometry before requesting context saved 22.6% over D, but E still used 47.1% more data than A.</p>
+<small>Errors average five scenes equally. Hits, direct pairs and payloads are totals. Each setting checked 7,080 candidate pairs.</small></div>
+<div class="panel27" id="indoor28-1">
+<h3>Aria Room 0 · 3 agents</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="Aria Room 0 · 3 agents"><table><thead><tr><th scope="col">Setting</th><th scope="col">Hits / 150</th><th scope="col">Direct pairs</th><th scope="col">Team cm</th><th scope="col">Agent cm</th><th scope="col">MB</th><th scope="col">Team at (s)</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b> Whole image</th><td>57</td><td>2 / 3</td><td>4.24</td><td>3.22</td><td>37.09</td><td>8.67</td></tr>
+<tr><th scope="row"><b>B</b> Objects</th><td>41</td><td>2 / 3</td><td>4.34</td><td>3.28</td><td>39.55</td><td>8.67</td></tr>
+<tr><th scope="row"><b>C</b> + Layout</th><td>59</td><td>3 / 3</td><td>4.00</td><td>3.17</td><td>43.43</td><td>8.67</td></tr>
+<tr><th scope="row"><b>D</b> + Scene check</th><td>58</td><td>3 / 3</td><td>4.06</td><td>3.19</td><td>60.58</td><td>8.67</td></tr>
+<tr><th scope="row"><b>E</b> On demand</th><td>58</td><td>3 / 3</td><td>4.06</td><td>3.19</td><td>49.61</td><td>8.67</td></tr>
+<tr><th scope="row"><b>R</b> Reset IDs</th><td>55</td><td>3 / 3</td><td>4.11</td><td>3.21</td><td>48.17</td><td>8.67</td></tr></tbody></table></div>
+<p>Layout found the third pair that whole images missed. ID history added three hits over R, with no change in pair coverage. The scene check cost one hit.</p>
+<small>Time is the first connected team via correct links on the replay clock, not computation time.</small></div>
+<div class="panel27" id="indoor28-2">
+<h3>Aria Room 1 · 3 agents</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="Aria Room 1 · 3 agents"><table><thead><tr><th scope="col">Setting</th><th scope="col">Hits / 150</th><th scope="col">Direct pairs</th><th scope="col">Team cm</th><th scope="col">Agent cm</th><th scope="col">MB</th><th scope="col">Team at (s)</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b> Whole image</th><td>123</td><td>3 / 3</td><td>1.78</td><td>1.65</td><td>39.52</td><td>3.33</td></tr>
+<tr><th scope="row"><b>B</b> Objects</th><td>115</td><td>3 / 3</td><td>1.70</td><td>1.60</td><td>51.27</td><td>3.33</td></tr>
+<tr><th scope="row"><b>C</b> + Layout</th><td>119</td><td>3 / 3</td><td>1.73</td><td>1.62</td><td>49.82</td><td>3.33</td></tr>
+<tr><th scope="row"><b>D</b> + Scene check</th><td>119</td><td>3 / 3</td><td>1.73</td><td>1.62</td><td>64.42</td><td>3.33</td></tr>
+<tr><th scope="row"><b>E</b> On demand</th><td>119</td><td>3 / 3</td><td>1.73</td><td>1.62</td><td>62.00</td><td>3.33</td></tr>
+<tr><th scope="row"><b>R</b> Reset IDs</th><td>119</td><td>3 / 3</td><td>1.71</td><td>1.61</td><td>62.14</td><td>3.33</td></tr></tbody></table></div>
+<p>Whole images found the most hits. All six settings linked all three pairs. Reusing IDs changed neither the set of hit queries nor direct coverage.</p>
+<small>Time is the first connected team via correct links on the replay clock, not computation time.</small></div>
+<div class="panel27" id="indoor28-3">
+<h3>Office-2 · 4 agents</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="Office-2 · 4 agents"><table><thead><tr><th scope="col">Setting</th><th scope="col">Hits / 657</th><th scope="col">Direct pairs</th><th scope="col">Team cm</th><th scope="col">Agent cm</th><th scope="col">MB</th><th scope="col">Team at (s)</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b> Whole image</th><td>222</td><td>6 / 6</td><td>2.61</td><td>2.27</td><td>87.96</td><td>0.67</td></tr>
+<tr><th scope="row"><b>B</b> Objects</th><td>189</td><td>5 / 6</td><td>3.56</td><td>2.61</td><td>104.82</td><td>0.67</td></tr>
+<tr><th scope="row"><b>C</b> + Layout</th><td>224</td><td>6 / 6</td><td>2.95</td><td>2.38</td><td>114.32</td><td>0.67</td></tr>
+<tr><th scope="row"><b>D</b> + Scene check</th><td>224</td><td>6 / 6</td><td>2.95</td><td>2.38</td><td>196.58</td><td>0.67</td></tr>
+<tr><th scope="row"><b>E</b> On demand</th><td>224</td><td>6 / 6</td><td>2.95</td><td>2.38</td><td>155.34</td><td>0.67</td></tr>
+<tr><th scope="row"><b>R</b> Reset IDs</th><td>225</td><td>5 / 6</td><td>2.97</td><td>2.41</td><td>155.23</td><td>0.67</td></tr></tbody></table></div>
+<p>Remembering IDs added a direct link between robots C and D at 40.67 s, despite one fewer hit overall. The team was already connected through other robots at 0.67 s. Whole images found all six pairs too.</p>
+<small>Time is the first connected team via correct links on the replay clock, not computation time.</small></div>
+<div class="panel27" id="indoor28-4">
+<h3>Apartment-0 · 4 agents</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="Apartment-0 · 4 agents"><table><thead><tr><th scope="col">Setting</th><th scope="col">Hits / 1173</th><th scope="col">Direct pairs</th><th scope="col">Team cm</th><th scope="col">Agent cm</th><th scope="col">MB</th><th scope="col">Team at (s)</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b> Whole image</th><td>274</td><td>6 / 6</td><td>5.57</td><td>3.97</td><td>244.89</td><td>40.67</td></tr>
+<tr><th scope="row"><b>B</b> Objects</th><td>262</td><td>6 / 6</td><td>5.45</td><td>3.89</td><td>248.42</td><td>41.33</td></tr>
+<tr><th scope="row"><b>C</b> + Layout</th><td>281</td><td>6 / 6</td><td>5.15</td><td>3.73</td><td>276.00</td><td>40.67</td></tr>
+<tr><th scope="row"><b>D</b> + Scene check</th><td>281</td><td>6 / 6</td><td>5.15</td><td>3.73</td><td>437.15</td><td>40.67</td></tr>
+<tr><th scope="row"><b>E</b> On demand</th><td>281</td><td>6 / 6</td><td>5.15</td><td>3.73</td><td>329.57</td><td>40.67</td></tr>
+<tr><th scope="row"><b>R</b> Reset IDs</th><td>280</td><td>6 / 6</td><td>5.20</td><td>3.73</td><td>332.90</td><td>40.67</td></tr></tbody></table></div>
+<p>Layout recovered 19 net hits over objects alone. E gained three queries and lost two against R. The team connected at the same time with or without ID history.</p>
+<small>Time is the first connected team via correct links on the replay clock, not computation time.</small></div>
+<div class="panel27" id="indoor28-5">
+<h3>Apartment-2 · 4 agents</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="Apartment-2 · 4 agents"><table><thead><tr><th scope="col">Setting</th><th scope="col">Hits / 1434</th><th scope="col">Direct pairs</th><th scope="col">Team cm</th><th scope="col">Agent cm</th><th scope="col">MB</th><th scope="col">Team at (s)</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b> Whole image</th><td>370</td><td>5 / 6</td><td>10.31</td><td>6.29</td><td>249.62</td><td>26.00</td></tr>
+<tr><th scope="row"><b>B</b> Objects</th><td>347</td><td>5 / 6</td><td>10.50</td><td>6.26</td><td>272.29</td><td>26.00</td></tr>
+<tr><th scope="row"><b>C</b> + Layout</th><td>367</td><td>5 / 6</td><td>10.63</td><td>6.22</td><td>313.62</td><td>26.00</td></tr>
+<tr><th scope="row"><b>D</b> + Scene check</th><td>367</td><td>5 / 6</td><td>10.63</td><td>6.22</td><td>493.27</td><td>26.00</td></tr>
+<tr><th scope="row"><b>E</b> On demand</th><td>367</td><td>5 / 6</td><td>10.63</td><td>6.22</td><td>372.83</td><td>26.00</td></tr>
+<tr><th scope="row"><b>R</b> Reset IDs</th><td>358</td><td>5 / 6</td><td>10.68</td><td>6.25</td><td>375.75</td><td>26.67</td></tr></tbody></table></div>
+<p>ID history added nine net hits but no direct link between robots A and C. One wrong fit survived the scene check. It never qualified for the optimizer. Whole images gave the lowest team error.</p>
+<small>Time is the first connected team via correct links on the replay clock, not computation time.</small></div>
+<p class="position"><strong>Hit:</strong> a query view found at least one match to that peer within 10 cm and 5°. A direct link needs two agreeing matches. <strong>Team:</strong> trajectory error after one rigid fit for the whole team. <strong>Agent:</strong> average error when each trajectory gets its own fit, which can hide a bad merge. <a href="#e28">Scoring and evidence</a></p>
+<details class="history27" id="papers28"><summary>How far are we from published results?<span>Trajectory RMSE in cm · lower is better</span></summary>
+<div class="panel27"><h3>Tracking accuracy still trails the strongest reported results</h3>
+<p>On the three Replica scenes our average agent errors range from 2.38 to 6.22 cm. The published MAGiC-SLAM figures range from 0.365 to 0.612 cm. These figures describe complete systems, not a comparison of the matching rules.</p>
+<div class="scroll27" tabindex="0" role="region" aria-label="Trajectory reference in centimetres"><table><thead><tr><th scope="col">Method</th><th scope="col">Input</th><th scope="col">Aria 0</th><th scope="col">Aria 1</th><th scope="col">Office-2</th><th scope="col">Apart-0</th><th scope="col">Apart-2</th></tr></thead>
+<tbody><tr><th scope="row">CrossMaps E</th><td>RGB-D</td><td>3.186</td><td>1.617</td><td>2.379</td><td>3.726</td><td>6.222</td></tr>
+<tr><th scope="row">MNE-SLAM</th><td>RGB-D</td><td>1.81</td><td>0.95</td><td>0.508</td><td>0.974</td><td>0.614</td></tr>
+<tr><th scope="row">MAGiC-SLAM</th><td>RGB-D</td><td>1.15</td><td>0.65</td><td>0.395</td><td>0.612</td><td>0.365</td></tr>
+<tr><th scope="row">MAGS-SLAM</th><td>RGB</td><td>0.86</td><td>0.54</td><td>0.354</td><td>0.282</td><td>0.404</td></tr>
+<tr><th scope="row">MAC-Ego3D</th><td>RGB-D</td><td>—</td><td>—</td><td>0.485</td><td>0.594</td><td>0.329</td></tr>
+<tr><th scope="row">Swarm-SLAM</th><td>RGB-D</td><td>6.45</td><td>4.78</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">MultiSlam-DiffPose</th><td>RGB</td><td>1.05</td><td>0.85</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>CrossMaps starts each camera in its own frame and scores every exposure. <a href="https://github.com/VladimirYugay/MAGiC-SLAM/blob/main/src/entities/agent.py#L140-L200">MAGiC-SLAM</a> uses two reference poses at startup and evaluates keyframes. Sampling every fifth frame of our Aria trajectories gives 3.17 and 1.62 cm; sampling alone does not close that gap.</p>
+<small>Published rows: <a href="https://arxiv.org/html/2605.10760v1">MAGS-SLAM, Tables 2 and 7</a>. Table 2 reports agent averages. Table 7 gives one number per scene; the <a href="https://github.com/mags-slam/mags-slam">released materials</a> do not establish an identical fit or aggregation. Dashes mean no value in those tables. No baseline was rerun here.</small></div></details>
+<details class="history27" id="results27"><summary>Earlier tests · maze, identical rooms and Kimera<span>E27 · 14 replays</span></summary>
 <div id="cohorts27" role="group" aria-label="Select recordings"><button type="button" aria-controls="tab27-maze" aria-pressed="true">Maze</button><button type="button" aria-controls="tab27-moving" aria-pressed="false">Moving twins</button><button type="button" aria-controls="tab27-static" aria-pressed="false">Stationary twins</button><button type="button" aria-controls="tab27-transfer" aria-pressed="false">Kimera Outdoor</button></div>
 <div class="panel27" id="tab27-maze">
 <h3>Better shortlists, not more connected maps</h3><p>552 keyframes · 5 runs · 170 queries with at least one correct, available RGB-D fit</p>
@@ -182,6 +265,7 @@
 <tr><th scope="row"><b>E</b> + On demand</th><td>2</td><td>2015</td><td>0</td><td>317.33</td></tr></tbody></table></div>
 <p>Only 178 views supplied a usable object and 53 had two or more. No track appeared twice. Whole images connected one drive pair; object search connected none. Lower traffic here mostly means fewer candidates.</p><small>Hits use the Outdoor tolerance of 1 m and 5°. No exhaustive denominator. The sampled upright clusters use CLIP, not the maze’s local entity histories. This is a transfer check, not a full Kimera or ROMAN comparison.</small></div>
 <p class="position"><strong>Communication:</strong> asking for context only after a fit cut maze traffic by 19.4% versus D. Decisions and poses stayed identical. E still sent more than C. <a href="#e27">Per-run results and scoring</a></p>
+</details>
 <details class="history27"><summary>Why we tested identical rooms<span>Earlier findings and limitations</span></summary>
 <div class="split example-twin">
 <div><p class="lead">Two cameras were <strong>9 metres apart</strong>. The accepted match put them <strong>3.4 millimetres apart</strong>.</p>
@@ -478,21 +562,21 @@
 <section id="contribution" data-chapter="Contribution"><div class="wrap">
 <div class="eyebrow"><i></i> Contribution</div>
 <h2 id="tracker">What we can defend</h2>
-<p class="lead">The strongest result is about where to look. Finding a better pair, proving two rooms are the same and reducing traffic are separate questions.</p>
+<p class="lead">Object layout improved search over isolated objects. Whole images remained a strong baseline. A better shortlist did not consistently produce a better trajectory.</p>
 <div class="claims">
-<article><b>Discovery · supported in the maze</b><h3>Objects found nine more queries</h3><p>Under the same two-view limit, B improved the shortlist and cut pooled position error from 5.86 to 3.21 cm. The change includes object features, indexing and track memory. It does not isolate persistent IDs.</p></article>
-<article><b>Verification · unresolved</b><h3>Layout alone cannot certify a place</h3><p>C added two net hits but one more wrong optimizer constraint than B. The scene check helped in the <a href="#e2">changed Annex</a> but left four wrong first decisions in moving twin rooms. A good fit can repeat in the wrong place.</p></article>
-<article><b>Exchange · measured in bytes</b><h3>Ask for colour after geometry</h3><p>Compared with sending context up front, E saved 32.54 MB on the maze with the same decisions. This is a saving against D, not a radio latency result or a win over sending no context.</p></article>
+<article><b>Discovery · depends on the route</b><h3>Layout recovered lost hits</h3><p>Objects alone gained nine hits in the maze but lost 92 indoors versus whole images. Adding layout recovered 96 net hits indoors. On the new Replica scenes, E and A each linked 17 of 18 pairs directly.</p></article>
+<article><b>Verification · unresolved</b><h3>Zero false links, even without the veto</h3><p>The indoor scene check rejected three correct fits and no wrong ones. On moving twins it let four wrong first decisions through. The benefit in the <a href="#e2">changed Annex</a> has not generalized.</p></article>
+<article><b>Exchange · measured in bytes</b><h3>Ask for context after geometry</h3><p>E saved 22.6% indoors and 19.4% in the maze versus D with identical decisions. Sending no context (C) still cost less. The extra request could matter on a slow link.</p></article>
 </div>
 <p class="position"><strong>Research direction:</strong> use an object’s local observation history to choose the next view that distinguishes rival places. The test is whether that beats simple image search at equal cost. <a href="#prior">Prior work</a> already uses object indices and scene graphs.</p>
 <details id="hypotheses"><summary>Hypothesis tracker<span>H1–H32 · Evidence, limits and next tests</span></summary>
 <div class="detail-body">
 <div class="record">
-<article><div><b>H32 · Persistence</b><strong>Testing</strong></div><div><h4>Does reusing IDs improve alignment beyond the same objects seen once?</h4><p>Compare E and R on identical frames. Only the search index in R treats every local ID as new at the next capture.</p></div><div><p>Report correct matches gained and lost, wrong first decisions, connected teams and team trajectory error.</p><a href="#e28">E28</a></div></article>
-<article><div><b>H28 · Objects</b><strong>Maze only</strong></div><div><h4>Object-guided search improves query coverage.</h4><p>161/170 versus 152/170. The sparse Outdoor sample reversed the gain.</p></div><div><p><strong>Next test.</strong> Keep features fixed and reset track IDs.</p><a href="#e27">E27</a></div></article>
-<article><div><b>H29 · Layout</b><strong>Mixed</strong></div><div><h4>Relative layout improves the map beyond object search.</h4><p>Five queries gained, three lost. Pooled error rose from 3.21 to 3.39 cm.</p></div><div><p><strong>Next test.</strong> Repeat on held-out routes with different layouts.</p><a href="#e27">E27</a></div></article>
-<article><div><b>H30 · Context</b><strong>Not supported</strong></div><div><h4>A pair-local scene test prevents wrong first links.</h4><p>Four wrong first decisions remained on moving twins.</p></div><div><p><strong>Next test.</strong> Request an earlier view that distinguishes competing rooms.</p><a href="#e27">E27</a></div></article>
-<article><div><b>H31 · Exchange</b><strong>Payload only</strong></div><div><h4>Delayed context saves bytes without changing decisions.</h4><p>19.4% less maze traffic. D and E agreed across all 14 inputs.</p></div><div><p><strong>Next test.</strong> Charge the extra request delay on a finite-rate link.</p><a href="#e27">E27</a></div></article>
+<article><div><b>H32 · Persistence</b><strong>Small gain</strong></div><div><h4>Do remembered IDs improve alignment?</h4><p>Keeping ID history added 12 net hits and one direct link over R. Mean team error fell by 0.03 cm. All teams already connected.</p></div><div><p><strong>Next test.</strong> Remove redundant views under a fixed byte budget.</p><a href="#e28">E28</a></div></article>
+<article><div><b>H28 · Objects</b><strong>Mixed</strong></div><div><h4>Object-guided search improves query coverage.</h4><p>B beat A in the maze (161 vs 152), but lost indoors (954 vs 1,046) and outside.</p></div><div><p><strong>Next test.</strong> Predict when object search is worth a request.</p><a href="#results27">E27</a> · <a href="#question">E28</a></div></article>
+<article><div><b>H29 · Layout</b><strong>Mixed</strong></div><div><h4>Relative layout improves the map beyond object search.</h4><p>Maze error rose from 3.21 to 3.39 cm. Indoor mean team error fell from 5.11 to 4.89 cm, with two more direct pairs.</p></div><div><p><strong>Next test.</strong> Control viewpoint overlap.</p><a href="#results27">E27</a> · <a href="#question">E28</a></div></article>
+<article><div><b>H30 · Context</b><strong>Not supported</strong></div><div><h4>A pair-local scene test prevents wrong first links.</h4><p>Four wrong first decisions remained on moving twins. No indoor setting made one.</p></div><div><p><strong>Next test.</strong> Request an earlier view that distinguishes competing rooms.</p><a href="#e27">E27</a></div></article>
+<article><div><b>H31 · Exchange</b><strong>Payload only</strong></div><div><h4>Delayed context saves bytes without changing decisions.</h4><p>19.4% less in the maze and 22.6% less indoors. D and E agreed on all 19 inputs.</p></div><div><p><strong>Next test.</strong> Charge the extra request delay on a finite-rate link.</p><a href="#e27">E27</a></div></article>
 <article><div><b>H1 · Discovery</b><strong>Mixed</strong></div><div><h4>Local track memory improves the shortlist.</h4><p>One extra hit in 64 eligible maze queries. Resetting IDs every frame left graph recall unchanged. The Annex gain reversed with a smaller library.</p></div><div><p><strong>Next test.</strong> Test on an unseen archive with the same images, comparing persistent and reset IDs at equal cost.</p><a href="#e1">E1</a> · <a href="#e4">E4</a></div></article>
 <article><div><b>H2 · Ambiguity</b><strong>Partial support</strong></div><div><h4>A wrong pose can contradict several independent parts.</h4><p>The contradiction test protected the Annex. Repeated counters in the terminal still fooled it. The scene test costs correct combinations under drift.</p></div><div><p><strong>Next test.</strong> Hold geometry fixed. Shuffle part ownership and remove colour separately to see what the graph adds.</p><a href="#e2">E2</a> · <a href="#e6">E6</a></div></article>
 <article><div><b>H3 · Communication</b><strong>Promising in replay</strong></div><div><h4>Local rechecks can recover links without extra image deliveries.</h4><p>Reusing a download helped both peers confirm. Four-rover evidence traffic still missed the deadline on slow links.</p></div><div><p><strong>Next test.</strong> Measure latency and losses on independent workers, including the cost of rejected requests.</p><a href="#e3">E3</a> · <a href="#e5">E5</a></div></article>
@@ -545,15 +629,18 @@
 <div id="topic-links" class="topics"><a href="#controlled">A–E</a><a href="#field-test">Dataset tests</a><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a></div>
 <div class="tests" id="studies">
 <div class="topic" id="controlled"><b>Object-guided alignment</b><h3>Does remembering an object improve the map?</h3></div>
-<details class="study" id="e28" data-date="2026-12-17"><summary><b>E28</b><span><strong>Indoor teams and the ID reset control</strong><small>H32 · AriaMultiagent and ReplicaMultiAgent Plus</small></span><strong>In progress</strong><span>Five scenes, six settings. One frozen pipeline.</span></summary>
+<details class="study" id="e28" data-date="2026-12-17"><summary><b>E28</b><span><strong>Indoor teams and the ID reset control</strong><small>H32 · AriaMultiagent and ReplicaMultiAgent Plus</small></span><strong>23 / 24 pairs</strong><span>With ID history: 27 queries gained, 15 lost. One extra direct link.</span></summary>
 <div class="detail-body">
-<p><strong>E versus R.</strong> The local mapper sees the same sequence in both runs. R forgets which parts belonged to a track across captures, but keeps parts grouped within each view. Everything else, including the bytes used to announce the views, stays the same.</p>
-<p>Every RGB-D frame drives motion estimation. At 1.5 Hz, EfficientSAM, DINOv2 and MobileCLIP build local observations for search. The final optimizer corrects keyframe poses; each intervening frame inherits the last correction. Only the judge reads reference trajectories.</p>
-<p>Report trajectory error with one rigid alignment per agent and with one for the entire connected team. Individual fits can hide a bad merge. No team score if disconnected. <a href="https://arxiv.org/html/2605.10760v1">Published Tables 2 and 7</a> provide context, not identical runs.</p>
+<p><a href="#question">Six settings by scene</a> · <a href="#papers28">Published results</a> · <a href="#rules27">Frozen decision rules</a></p>
+<p><strong>What changed?</strong> R gives each object a fresh search ID in every capture. Local tracking, grouping within a view and announcement packets are identical to E. A different shortlist can change later requests. Only available observations enter the search.</p>
+<p><strong>What we ran.</strong> 24,633 RGB-D frames, 18 agent trajectories, no tracking resets. Both <a href="https://huggingface.co/datasets/voviktyl/AriaMultiagent">Aria rooms</a> were used in earlier experiments (real RGB, rendered depth). The three new <a href="https://mags-slam.github.io/dataset/">ReplicaMultiAgent Plus</a> scenes are the synthetic Table 7 subset, not the entire release. On Replica alone E found 872 hits, A 866 and R 863. Mean team errors were 6.24, 6.16 and 6.28 cm respectively.</p>
+<p><strong>Motion and semantics.</strong> Every exposure drives local motion. At 1.5 Hz, EfficientSAM, DINOv2 and MobileCLIP build local observations for search (1,238 keyframes). The final optimizer corrects keyframe poses; each intervening frame inherits the last correction. Final poses never influence earlier requests. The scorer opened reference trajectories only after all 30 predictions were fixed.</p>
+<p><strong>What counts?</strong> Both camera pairs in a direct link must pass the 10 cm / 5° test. All 38 first directional confirmations in E passed. One of 1,860 retained fits missed tolerance; none of the 1,796 unique camera pairs used by the optimizer did. All pairs were reachable through correct links. A missing direct link need not disconnect the team.</p>
+<p><strong>How to read the tables.</strong> Position error is full-trajectory RMSE after rigid alignment without scaling. Separate fits per agent hide map offsets. One team fit weights every frame equally within each scene. A disconnected team gets no team score. Payloads count cached exchanges per recipient in decimal MB. Queries share views and are not independent trials. We did not test every possible pair, so hits are not recall.</p>
 </div></details>
 <details class="study" id="e27" data-date="2026-12-17"><summary><b>E27</b><span><strong>Can local object graphs guide map alignment?</strong><small>H28–31 · Paired replays of 14 inputs</small></span><strong>152 → 161 → 163</strong><span>Maze queries with a correct fit. The graph found the most. Objects alone gave the lowest pooled trajectory error.</span></summary>
 <div class="detail-body">
-<p><a href="#primer">Compare settings</a> · <a href="#question">Results by environment</a> · <a href="#rules27">Decision rules</a></p>
+<p><a href="#primer">Compare settings</a> · <a href="#results27">Results by environment</a> · <a href="#rules27">Decision rules</a></p>
 <h4>Maze · order within each cell is A / B / C</h4>
 <div class="scroll27" tabindex="0" role="region" aria-label="Results for five maze runs">
 <table><thead><tr><th>Run suffix</th><th>Eligible</th><th>Hits</th><th>Position RMSE (cm)</th></tr></thead>
@@ -1963,11 +2050,14 @@
 <h2>Decisions and open tests</h2>
 <div class="split">
 <div>
-<p class="lead">Does remembering the same object matter?</p>
-<p>Keep the six settings fixed on all five scenes. Count failures as well as improvements. The <a href="#exchange">E26 window transfer test</a> remains open.</p>
-<a class="btn primary" href="#e28">Indoor protocol</a>
+<p class="lead">When is another view worth its cost?</p>
+<p>Keep the image baseline. Test whether a robot can spend the same bytes more effectively by requesting a view that separates two plausible places. Measure wrong first decisions in moving twins and direct links under sparse overlap. The <a href="#exchange">E26 window test</a> remains open.</p>
+<a class="btn primary" href="#question">Indoor results</a>
 </div>
 <details class="archive"><summary>Revision history<span>Decisions since v1.0</span></summary><div class="timeline">
+<article><small>17 Dec 2026 · <strong>v1.30</strong> · E28 / H32</small><h4>Keep whole images as the baseline</h4>
+<p>ID history added one direct link over reset. All six settings connected every team. Scene context saved no false confirmations here. The full method cost 47.1% more than whole images for similar team error.</p>
+<a href="#e28">Frozen indoor test</a></article>
 <article><small>17 Dec 2026 · <strong>v1.29</strong> · E28 / H32</small><h4>Freeze before testing transfer</h4>
 <p>Repeat E27 with a retrieval-only ID reset. Keep the 30 Hz motion stream separate from the 1.5 Hz semantic clock. Score full trajectories and audit disconnected teams. No method selected from the test results.</p></article>
 <article><small>17 Dec 2026 · <strong>v1.28</strong> · E27 / H28–H31 · Object-guided alignment</small>

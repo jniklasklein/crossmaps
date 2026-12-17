@@ -27,6 +27,12 @@ const studies = [...html.matchAll(/<details class="study" id="e(\d+)"([^>]*)>/g)
 assert(studies.length >= 29, 'Preserve the full E0–E28 record');
 assert.equal((html.match(/aria-controls="explain27"/g)||[]).length,6);
 for(const cohort of ['maze','static','moving','transfer']) assert(ids.includes('tab27-'+cohort));
+for (let n=0; n<=5; n++) {
+  const id='indoor28-'+n;
+  assert(ids.includes(id) && html.includes('aria-controls="'+id+'"'));
+  const table=html.split('id="'+id+'"')[1].split('</table>')[0];
+  assert.equal([...table.matchAll(/<th scope="row"><b>([A-ER])<\/b>/g)].map(m=>m[1]).join(''),'ABCDER');
+}
 for (const [,number,attrs] of studies) {
   const date = attrs.match(/data-date="(\d{4}-\d{2}-\d{2})"/)?.[1];
   assert(date && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().startsWith(date),

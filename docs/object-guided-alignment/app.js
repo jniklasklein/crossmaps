@@ -39,7 +39,7 @@
     }));
     $('pipeline27').dataset.setting='ABCDER'[i];
   });
-  for (const id of ['cohorts27','cohorts28','cohorts29']) {
+  for (const id of ['cohorts27','cohorts28','cohorts29','cohorts30']) {
     const panels=[...$(id).querySelectorAll('button')];
     selectOne(panels,i=>panels.forEach((b,j)=>$(b.getAttribute('aria-controls')).hidden=i!==j));
   }

@@ -1,0 +1,3367 @@
+{
+  "code": {
+    "annex_features.py": "7b9f9e382f9f07f9523eca2b6132de0d70f540d2e8de7455d5e2af6a7d5016ca",
+    "aria_adapter.py": "eaa4b09d518d23abeeda3e48a6bd5c7fd385085c5eb363aa3f81865ed5ad95ca",
+    "benchmark_alignment.py": "0dfd0944ab97d420dba35749b230de11728ba4082b964422ac722e79c9768e41",
+    "collab_cached_layout30.py": "ce4bcb0512c8260ccd16ed97c6e66456be31b72a4204bb0ee6078c85521d6429",
+    "collab_config.py": "09e0f21c90e7b6ac526ca19f375860a3ab837d38748496d9b79c5e670762fede",
+    "collab_distributed29.py": "69a54a55c70b15ee56f74d5df8355ee52f04fd381f3e2396facae4314f1d9507",
+    "collab_geometry.py": "6d844fac75b5d53c405a0b652c8e7a79b72264a1fda29806ad1fa36bd0bdf339",
+    "collab_hypotheses29.py": "65c7401686bae8532888dea1d23301bbbd4817e6be696d3d49dd480e415d21a7",
+    "collab_landmarks30.py": "128d371188a5a9563eae4bbfc50ce452c69ceb362061d6e9c4aa2ca14ab29857",
+    "collab_memory29.py": "4a6d48987010e9e198813fd81fa9d52f072e26b5a901c6a3cac8215a022614d1",
+    "collab_object_retrieval.py": "9599f4f703c120525f938a9851923dacfb352e203ebca36b0889134bf09dd001",
+    "collab_perception.py": "8ffbfc97c9df92fad6e65bb1281bac6ee0728b84d6701a5459bdcf445e5e3ee9",
+    "collab_pnp.py": "b0984a1d0a7d43708c30245fc624cb21d6c194feab975b653b6e6e8ae6995f01",
+    "collab_retrieval_exchange.py": "5de4d8337b4b6ca27e07ed132b8f72a8fa759508720e1265821bc277e93f4e22",
+    "collab_scene_context.py": "bac8423c7a9e39390e95afee85b67a51dcb1cb8b85b357396e1388f0f57bf8bb",
+    "collab_scene_pipeline.py": "923a54fadd9fcf84f45876432eb9a74e00332de6ac17d9249e971538bcf548ae",
+    "collab_visual_matches.py": "2f182e9c7a7d6dc18c0a9f84880b247b5fc25b2533f3aecc6634fbde0f109b7b",
+    "collab_witness30.py": "5c021e8221e69a49cf5b2378710ceb0be78cf0fea90f2966b96b1b5d32cf9ae1",
+    "collaborative_gazebo.json": "ec79fde32df31a9af378519a9921018606a397304f53d7f9339cfff3b5fc14f9",
+    "full_fusion.py": "d7ac06f4753881ffe9e433702ba762c319516a4a5998cc08e29140d8896696ad",
+    "graph_cycle20.py": "c2f5a9ae2043638eadfb03401d4be6519d1ef332a5fe7fdd8acb6445b92e494c",
+    "graph_stream25.py": "20e326376aa0f58b3f1f858cf9443bbf8bbac5c2003e90c7c14216787f4bbec5",
+    "graph_trajectory21.py": "12dc3291b523208640b6d1f8d5c66de3ca0a21e02d20af0f50aa3a0b32634ae4",
+    "indoor_arms28.py": "4928afc7c1dcb608616f7118ed1a6088792cfa1df3d6521ffc0a7b3d2519600b",
+    "indoor_features28.py": "edd9095013d747842778a18e74044d50676d9f108b731ec927bd402e9e0ec187",
+    "indoor_motion28.py": "5e2cac0f2305c7e1b0d10c7156a93c4ef82a4fa5ade63e29be8ed4821587fbd1",
+    "indoor_predict28.py": "d9e4fd74c66132d7dfdae47a33c554f2119e157cef963a867c2d3d395a6e4a5b",
+    "landmark_maze30.py": "a0d6208f4a868d07b0b93c7451f27c2765ba996c48d8acccb4d4b18b34095f6c",
+    "landmark_replay30.py": "454a61211e8e45c8bd8297f9706a6d309d1e47b7d59b40461837747298353887",
+    "memory_cache29.py": "2753f12c3a409930bebaa9a55541cdc1ba0fb84793022aa1bbaca7373bb33da0",
+    "memory_replay29.py": "cd8e7973c062baf1278f0b07d177989fce08a31a1cd9f3f3c69db01b220482c3",
+    "replica28.py": "72163408956accc75065cdf846e5e54e061e97ec695a3747d21df07be6e7a806",
+    "s3e_extract.py": "da44fcfa6e7da59074393bbe516b16858ebf6c1d69fc0d20076f195c3fab2533",
+    "s3e_motion.py": "9585b38ca1c8c1f86feba3f2d5c17f5202b9c655dc73529c7b94c923a17b3046",
+    "scene_backend27.py": "e4f9084244b2ae46357f1f6cb1d9632d52805934d68857f6b92c7ab9e6064749",
+    "scene_maze27.py": "58cd1354dafe42aa77f76f6c8e60d96f9582eecce2ceaf763db213e96da4f9ca",
+    "scene_replay27.py": "8c81f2954b102d067ce4fe6899ac83d49ffa6f7544c3bd79dd32c8561ed9bff0"
+  },
+  "cohorts": {
+    "maze": {
+      "arms": {
+        "CL": {
+          "before": {
+            "correct": 181,
+            "unknown": 0,
+            "wrong": 21
+          },
+          "bytes": 68507963,
+          "checks": 938,
+          "connected": 5,
+          "context_tested": 200,
+          "empty": 15,
+          "factors": {
+            "correct": 172,
+            "unknown": 0,
+            "wrong": 13
+          },
+          "first": {
+            "correct": 10,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 5,
+          "hits": 143,
+          "kept": {
+            "correct": 181,
+            "unknown": 0,
+            "wrong": 20
+          },
+          "proofs": {
+            "correct": 612,
+            "unknown": 0,
+            "wrong": 9
+          },
+          "queries": 547,
+          "rmse_m": 0.06768409464319138,
+          "stats": {
+            "cache_hits": 711,
+            "over_budget": 146
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "wire": {
+            "context": 13683845,
+            "directory": 489624,
+            "geometry": 54320559,
+            "requests": 13935
+          },
+          "wrong_links": 2
+        },
+        "G": {
+          "before": {
+            "correct": 181,
+            "unknown": 0,
+            "wrong": 19
+          },
+          "bytes": 68507963,
+          "checks": 938,
+          "connected": 5,
+          "context_tested": 198,
+          "empty": 15,
+          "factors": {
+            "correct": 172,
+            "unknown": 0,
+            "wrong": 11
+          },
+          "first": {
+            "correct": 10,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 5,
+          "hits": 143,
+          "kept": {
+            "correct": 181,
+            "unknown": 0,
+            "wrong": 17
+          },
+          "proofs": {
+            "correct": 589,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "queries": 547,
+          "rmse_m": 0.0640976998560758,
+          "stats": {
+            "cache_hits": 711,
+            "conflicts": 1,
+            "eligible": 100,
+            "over_budget": 146,
+            "placed": 100,
+            "swaps": 8
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "wire": {
+            "context": 13683845,
+            "directory": 489624,
+            "geometry": 54320559,
+            "requests": 13935
+          },
+          "wrong_links": 2
+        },
+        "P": {
+          "before": {
+            "correct": 181,
+            "unknown": 0,
+            "wrong": 19
+          },
+          "bytes": 68507963,
+          "checks": 938,
+          "connected": 5,
+          "context_tested": 198,
+          "empty": 15,
+          "factors": {
+            "correct": 172,
+            "unknown": 0,
+            "wrong": 11
+          },
+          "first": {
+            "correct": 10,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 5,
+          "hits": 143,
+          "kept": {
+            "correct": 181,
+            "unknown": 0,
+            "wrong": 17
+          },
+          "proofs": {
+            "correct": 589,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "queries": 547,
+          "rmse_m": 0.0640976998560758,
+          "stats": {
+            "cache_hits": 711,
+            "conflicts": 1,
+            "eligible": 100,
+            "over_budget": 146,
+            "placed": 100,
+            "swaps": 7
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "wire": {
+            "context": 13683845,
+            "directory": 489624,
+            "geometry": 54320559,
+            "requests": 13935
+          },
+          "wrong_links": 2
+        },
+        "S": {
+          "before": {
+            "correct": 181,
+            "unknown": 0,
+            "wrong": 19
+          },
+          "bytes": 68507963,
+          "checks": 938,
+          "connected": 5,
+          "context_tested": 198,
+          "empty": 15,
+          "factors": {
+            "correct": 162,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 10,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 5,
+          "hits": 140,
+          "kept": {
+            "correct": 178,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "proofs": {
+            "correct": 577,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 547,
+          "rmse_m": 0.02140583496111342,
+          "stats": {
+            "cache_hits": 711,
+            "conflicts": 1,
+            "deferred": 19,
+            "over_budget": 146
+          },
+          "veto": {
+            "correct": 3,
+            "unknown": 0,
+            "wrong": 18
+          },
+          "wire": {
+            "context": 13683845,
+            "directory": 489624,
+            "geometry": 54320559,
+            "requests": 13935
+          },
+          "wrong_links": 0
+        },
+        "U": {
+          "before": {
+            "correct": 266,
+            "unknown": 0,
+            "wrong": 31
+          },
+          "bytes": 124159362,
+          "checks": 1084,
+          "connected": 5,
+          "context_tested": 294,
+          "empty": 0,
+          "factors": {
+            "correct": 263,
+            "unknown": 0,
+            "wrong": 18
+          },
+          "first": {
+            "correct": 10,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 5,
+          "hits": 152,
+          "kept": {
+            "correct": 266,
+            "unknown": 0,
+            "wrong": 30
+          },
+          "proofs": {
+            "correct": 1577,
+            "unknown": 0,
+            "wrong": 19
+          },
+          "queries": 547,
+          "rmse_m": 0.05855484927172833,
+          "stats": {
+            "cache_hits": 688
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "wire": {
+            "context": 28082559,
+            "directory": 489624,
+            "geometry": 95562127,
+            "requests": 25052
+          },
+          "wrong_links": 2
+        },
+        "V": {
+          "before": {
+            "correct": 181,
+            "unknown": 0,
+            "wrong": 21
+          },
+          "bytes": 68507963,
+          "checks": 938,
+          "connected": 5,
+          "context_tested": 200,
+          "empty": 15,
+          "factors": {
+            "correct": 172,
+            "unknown": 0,
+            "wrong": 13
+          },
+          "first": {
+            "correct": 10,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 5,
+          "hits": 143,
+          "kept": {
+            "correct": 181,
+            "unknown": 0,
+            "wrong": 19
+          },
+          "proofs": {
+            "correct": 612,
+            "unknown": 0,
+            "wrong": 9
+          },
+          "queries": 547,
+          "rmse_m": 0.06768409464319138,
+          "stats": {
+            "cache_hits": 711,
+            "conflicts": 1,
+            "over_budget": 146
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "wire": {
+            "context": 13683845,
+            "directory": 489624,
+            "geometry": 54320559,
+            "requests": 13935
+          },
+          "wrong_links": 2
+        },
+        "W": {
+          "before": {
+            "correct": 266,
+            "unknown": 0,
+            "wrong": 31
+          },
+          "bytes": 124159362,
+          "checks": 1084,
+          "connected": 5,
+          "context_tested": 294,
+          "empty": 0,
+          "factors": {
+            "correct": 263,
+            "unknown": 0,
+            "wrong": 18
+          },
+          "first": {
+            "correct": 10,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 5,
+          "hits": 152,
+          "kept": {
+            "correct": 266,
+            "unknown": 0,
+            "wrong": 29
+          },
+          "proofs": {
+            "correct": 1577,
+            "unknown": 0,
+            "wrong": 19
+          },
+          "queries": 547,
+          "rmse_m": 0.05855484927172833,
+          "stats": {
+            "cache_hits": 688,
+            "conflicts": 1
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "wire": {
+            "context": 28082559,
+            "directory": 489624,
+            "geometry": 95562127,
+            "requests": 25052
+          },
+          "wrong_links": 2
+        },
+        "X": {
+          "before": {
+            "correct": 266,
+            "unknown": 0,
+            "wrong": 31
+          },
+          "bytes": 124159362,
+          "checks": 1084,
+          "connected": 5,
+          "context_tested": 294,
+          "empty": 0,
+          "factors": {
+            "correct": 260,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 10,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 5,
+          "hits": 149,
+          "kept": {
+            "correct": 263,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "proofs": {
+            "correct": 1552,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 547,
+          "rmse_m": 0.01675599699212374,
+          "stats": {
+            "cache_hits": 688,
+            "conflicts": 1,
+            "deferred": 31
+          },
+          "veto": {
+            "correct": 3,
+            "unknown": 0,
+            "wrong": 30
+          },
+          "wire": {
+            "context": 28082559,
+            "directory": 489624,
+            "geometry": 95562127,
+            "requests": 25052
+          },
+          "wrong_links": 0
+        }
+      },
+      "changes": {
+        "CL-G": {
+          "both": 143,
+          "gained": 0,
+          "lost": 0
+        },
+        "CL-P": {
+          "both": 143,
+          "gained": 0,
+          "lost": 0
+        },
+        "CL-V": {
+          "both": 143,
+          "gained": 0,
+          "lost": 0
+        },
+        "G-S": {
+          "both": 140,
+          "gained": 0,
+          "lost": 3
+        },
+        "P-G": {
+          "both": 143,
+          "gained": 0,
+          "lost": 0
+        },
+        "U-W": {
+          "both": 152,
+          "gained": 0,
+          "lost": 0
+        },
+        "V-G": {
+          "both": 143,
+          "gained": 0,
+          "lost": 0
+        },
+        "V-P": {
+          "both": 143,
+          "gained": 0,
+          "lost": 0
+        },
+        "W-X": {
+          "both": 149,
+          "gained": 0,
+          "lost": 3
+        }
+      },
+      "frames": 552,
+      "opportunities": 170,
+      "veto_effect": {
+        "CL-V": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "G-S": {
+          "correct": 12,
+          "unknown": 0,
+          "wrong": 7
+        },
+        "U-W": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "W-X": {
+          "correct": 25,
+          "unknown": 0,
+          "wrong": 19
+        }
+      }
+    }
+  },
+  "judge": {
+    "landmark_score30": "d7919706336e8ddc43af8fc595c0845c1ec3ff6e3780e29df464c7bd9946033c",
+    "memory_score29": "65a744504e28d8e467093995b9390fa5b552b1566e39d2c33856d79d15a121ba",
+    "scene_score27": "50594200ecceeb82de1051f7695b7e2056af5e9e171ae752f5b0304787ffac61"
+  },
+  "results": {
+    "20261129-124043-21109": {
+      "arms": {
+        "CL": {
+          "before": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 14054610,
+          "checks": 187,
+          "context_tested": 34,
+          "empty": 3,
+          "factors": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 89.831
+          },
+          "good_links": 1,
+          "hits": 27,
+          "kept": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 151,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 110,
+          "stats": {
+            "cache_hits": 140,
+            "over_budget": 31
+          },
+          "trajectory": {
+            "n": 111,
+            "rmse_m": 0.01499357720373574
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 2647921,
+            "directory": 98457,
+            "geometry": 11305425,
+            "requests": 2807
+          },
+          "wrong_links": 0
+        },
+        "G": {
+          "before": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 14054610,
+          "checks": 187,
+          "context_tested": 34,
+          "empty": 3,
+          "factors": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 89.831
+          },
+          "good_links": 1,
+          "hits": 27,
+          "kept": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 145,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 110,
+          "stats": {
+            "cache_hits": 140,
+            "eligible": 22,
+            "over_budget": 31,
+            "placed": 22,
+            "swaps": 2
+          },
+          "trajectory": {
+            "n": 111,
+            "rmse_m": 0.015094799795511298
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 2647921,
+            "directory": 98457,
+            "geometry": 11305425,
+            "requests": 2807
+          },
+          "wrong_links": 0
+        },
+        "P": {
+          "before": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 14054610,
+          "checks": 187,
+          "context_tested": 34,
+          "empty": 3,
+          "factors": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 89.831
+          },
+          "good_links": 1,
+          "hits": 27,
+          "kept": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 145,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 110,
+          "stats": {
+            "cache_hits": 140,
+            "eligible": 22,
+            "over_budget": 31,
+            "placed": 22,
+            "swaps": 2
+          },
+          "trajectory": {
+            "n": 111,
+            "rmse_m": 0.015094799795511298
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 2647921,
+            "directory": 98457,
+            "geometry": 11305425,
+            "requests": 2807
+          },
+          "wrong_links": 0
+        },
+        "S": {
+          "before": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 14054610,
+          "checks": 187,
+          "context_tested": 34,
+          "empty": 3,
+          "factors": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 89.831
+          },
+          "good_links": 1,
+          "hits": 27,
+          "kept": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 145,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 110,
+          "stats": {
+            "cache_hits": 140,
+            "deferred": 1,
+            "over_budget": 31
+          },
+          "trajectory": {
+            "n": 111,
+            "rmse_m": 0.015094799795511298
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "wire": {
+            "context": 2647921,
+            "directory": 98457,
+            "geometry": 11305425,
+            "requests": 2807
+          },
+          "wrong_links": 0
+        },
+        "U": {
+          "before": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "bytes": 26517720,
+          "checks": 218,
+          "context_tested": 56,
+          "empty": 0,
+          "factors": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.827
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 423,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 110,
+          "stats": {
+            "cache_hits": 135
+          },
+          "trajectory": {
+            "n": 111,
+            "rmse_m": 0.013208221884545563
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 6164000,
+            "directory": 98457,
+            "geometry": 20250028,
+            "requests": 5235
+          },
+          "wrong_links": 0
+        },
+        "V": {
+          "before": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 14054610,
+          "checks": 187,
+          "context_tested": 34,
+          "empty": 3,
+          "factors": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 89.831
+          },
+          "good_links": 1,
+          "hits": 27,
+          "kept": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 151,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 110,
+          "stats": {
+            "cache_hits": 140,
+            "over_budget": 31
+          },
+          "trajectory": {
+            "n": 111,
+            "rmse_m": 0.01499357720373574
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 2647921,
+            "directory": 98457,
+            "geometry": 11305425,
+            "requests": 2807
+          },
+          "wrong_links": 0
+        },
+        "W": {
+          "before": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "bytes": 26517720,
+          "checks": 218,
+          "context_tested": 56,
+          "empty": 0,
+          "factors": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.827
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 423,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 110,
+          "stats": {
+            "cache_hits": 135
+          },
+          "trajectory": {
+            "n": 111,
+            "rmse_m": 0.013208221884545563
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 6164000,
+            "directory": 98457,
+            "geometry": 20250028,
+            "requests": 5235
+          },
+          "wrong_links": 0
+        },
+        "X": {
+          "before": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "bytes": 26517720,
+          "checks": 218,
+          "context_tested": 56,
+          "empty": 0,
+          "factors": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.827
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 423,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 110,
+          "stats": {
+            "cache_hits": 135,
+            "deferred": 3
+          },
+          "trajectory": {
+            "n": 111,
+            "rmse_m": 0.013208221884545563
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "wire": {
+            "context": 6164000,
+            "directory": 98457,
+            "geometry": 20250028,
+            "requests": 5235
+          },
+          "wrong_links": 0
+        }
+      },
+      "audit": {
+        "audit_negative": 2,
+        "audit_positive": 1,
+        "memo": 264,
+        "pairs": 264
+      },
+      "changes": {
+        "CL-G": {
+          "both": 27,
+          "gained": 0,
+          "lost": 0
+        },
+        "CL-P": {
+          "both": 27,
+          "gained": 0,
+          "lost": 0
+        },
+        "CL-V": {
+          "both": 27,
+          "gained": 0,
+          "lost": 0
+        },
+        "G-S": {
+          "both": 27,
+          "gained": 0,
+          "lost": 0
+        },
+        "P-G": {
+          "both": 27,
+          "gained": 0,
+          "lost": 0
+        },
+        "U-W": {
+          "both": 30,
+          "gained": 0,
+          "lost": 0
+        },
+        "V-G": {
+          "both": 27,
+          "gained": 0,
+          "lost": 0
+        },
+        "V-P": {
+          "both": 27,
+          "gained": 0,
+          "lost": 0
+        },
+        "W-X": {
+          "both": 30,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "frames": 111,
+      "opportunities": 32,
+      "predictions": {
+        "CL": "ccf989946ebbe7372dd9cbadac8e425e98448b962a4941e59b2d43976a24b209",
+        "G": "fbf11c67aea2a198edc30a7b2f239bf46a42b96113633b10f9c4bf7901b02ada",
+        "P": "fbf11c67aea2a198edc30a7b2f239bf46a42b96113633b10f9c4bf7901b02ada",
+        "S": "ba87c721bbd3b21732730e8c1373af93b380d72957f9a87687f6a76437268537",
+        "U": "7306e013c46a2372bcbcf8c3089e303d612b83ef662ecc95d75f8821867aa8b1",
+        "V": "82a727a18e8d06083cea4175fe81c8a73a9cb78b31d7b64c6eb2b19d6df722df",
+        "W": "64794210bc28ae9862a9207dfb9ce9633db1203830134a10a21548f50fe05f48",
+        "X": "dfdc7f32bd14ac75733dfb7815673cfe345184e0e85d0c6f4972ec503bb74e80"
+      },
+      "seal": "a70a3b316ad52c971aa09d26bf64fc2166ecb129667d6a76da6fa24fb7d7de84",
+      "truth": "800dd6eb04ff9bc93d88ba9c907afbed9f86f00e5dd184aae7c1e57dfe4d57a9",
+      "veto_effect": {
+        "CL-V": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "G-S": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "U-W": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "W-X": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        }
+      }
+    },
+    "20261129-135930-25713": {
+      "arms": {
+        "CL": {
+          "before": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "bytes": 13190381,
+          "checks": 184,
+          "context_tested": 35,
+          "empty": 3,
+          "factors": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 108.995
+          },
+          "good_links": 1,
+          "hits": 26,
+          "kept": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 158,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 105,
+          "stats": {
+            "cache_hits": 139,
+            "over_budget": 24
+          },
+          "trajectory": {
+            "n": 106,
+            "rmse_m": 0.019346678873860216
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 2484705,
+            "directory": 94022,
+            "geometry": 10608987,
+            "requests": 2667
+          },
+          "wrong_links": 0
+        },
+        "G": {
+          "before": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "bytes": 13190381,
+          "checks": 184,
+          "context_tested": 35,
+          "empty": 3,
+          "factors": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 108.995
+          },
+          "good_links": 1,
+          "hits": 26,
+          "kept": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 144,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 105,
+          "stats": {
+            "cache_hits": 139,
+            "eligible": 19,
+            "over_budget": 24,
+            "placed": 19,
+            "swaps": 2
+          },
+          "trajectory": {
+            "n": 106,
+            "rmse_m": 0.020617256633386923
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 2484705,
+            "directory": 94022,
+            "geometry": 10608987,
+            "requests": 2667
+          },
+          "wrong_links": 0
+        },
+        "P": {
+          "before": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "bytes": 13190381,
+          "checks": 184,
+          "context_tested": 35,
+          "empty": 3,
+          "factors": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 108.995
+          },
+          "good_links": 1,
+          "hits": 26,
+          "kept": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 144,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 105,
+          "stats": {
+            "cache_hits": 139,
+            "eligible": 19,
+            "over_budget": 24,
+            "placed": 19,
+            "swaps": 2
+          },
+          "trajectory": {
+            "n": 106,
+            "rmse_m": 0.020617256633386923
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 2484705,
+            "directory": 94022,
+            "geometry": 10608987,
+            "requests": 2667
+          },
+          "wrong_links": 0
+        },
+        "S": {
+          "before": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "bytes": 13190381,
+          "checks": 184,
+          "context_tested": 35,
+          "empty": 3,
+          "factors": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 108.995
+          },
+          "good_links": 1,
+          "hits": 26,
+          "kept": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 144,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 105,
+          "stats": {
+            "cache_hits": 139,
+            "deferred": 2,
+            "over_budget": 24
+          },
+          "trajectory": {
+            "n": 106,
+            "rmse_m": 0.020617256633386923
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "wire": {
+            "context": 2484705,
+            "directory": 94022,
+            "geometry": 10608987,
+            "requests": 2667
+          },
+          "wrong_links": 0
+        },
+        "U": {
+          "before": {
+            "correct": 46,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 22353239,
+          "checks": 208,
+          "context_tested": 47,
+          "empty": 0,
+          "factors": {
+            "correct": 46,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 90.204
+          },
+          "good_links": 1,
+          "hits": 27,
+          "kept": {
+            "correct": 46,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 337,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 105,
+          "stats": {
+            "cache_hits": 134
+          },
+          "trajectory": {
+            "n": 106,
+            "rmse_m": 0.018771581221258635
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 4662341,
+            "directory": 94022,
+            "geometry": 17592386,
+            "requests": 4490
+          },
+          "wrong_links": 0
+        },
+        "V": {
+          "before": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "bytes": 13190381,
+          "checks": 184,
+          "context_tested": 35,
+          "empty": 3,
+          "factors": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 108.995
+          },
+          "good_links": 1,
+          "hits": 26,
+          "kept": {
+            "correct": 33,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 158,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 105,
+          "stats": {
+            "cache_hits": 139,
+            "over_budget": 24
+          },
+          "trajectory": {
+            "n": 106,
+            "rmse_m": 0.019346678873860216
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 2484705,
+            "directory": 94022,
+            "geometry": 10608987,
+            "requests": 2667
+          },
+          "wrong_links": 0
+        },
+        "W": {
+          "before": {
+            "correct": 46,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 22353239,
+          "checks": 208,
+          "context_tested": 47,
+          "empty": 0,
+          "factors": {
+            "correct": 46,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 90.204
+          },
+          "good_links": 1,
+          "hits": 27,
+          "kept": {
+            "correct": 46,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 337,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 105,
+          "stats": {
+            "cache_hits": 134
+          },
+          "trajectory": {
+            "n": 106,
+            "rmse_m": 0.018771581221258635
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 4662341,
+            "directory": 94022,
+            "geometry": 17592386,
+            "requests": 4490
+          },
+          "wrong_links": 0
+        },
+        "X": {
+          "before": {
+            "correct": 46,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 22353239,
+          "checks": 208,
+          "context_tested": 47,
+          "empty": 0,
+          "factors": {
+            "correct": 46,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 90.204
+          },
+          "good_links": 1,
+          "hits": 27,
+          "kept": {
+            "correct": 46,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 337,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 105,
+          "stats": {
+            "cache_hits": 134,
+            "deferred": 1
+          },
+          "trajectory": {
+            "n": 106,
+            "rmse_m": 0.018771581221258635
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "wire": {
+            "context": 4662341,
+            "directory": 94022,
+            "geometry": 17592386,
+            "requests": 4490
+          },
+          "wrong_links": 0
+        }
+      },
+      "audit": {
+        "audit_negative": 2,
+        "audit_positive": 1,
+        "memo": 254,
+        "pairs": 254
+      },
+      "changes": {
+        "CL-G": {
+          "both": 26,
+          "gained": 0,
+          "lost": 0
+        },
+        "CL-P": {
+          "both": 26,
+          "gained": 0,
+          "lost": 0
+        },
+        "CL-V": {
+          "both": 26,
+          "gained": 0,
+          "lost": 0
+        },
+        "G-S": {
+          "both": 26,
+          "gained": 0,
+          "lost": 0
+        },
+        "P-G": {
+          "both": 26,
+          "gained": 0,
+          "lost": 0
+        },
+        "U-W": {
+          "both": 27,
+          "gained": 0,
+          "lost": 0
+        },
+        "V-G": {
+          "both": 26,
+          "gained": 0,
+          "lost": 0
+        },
+        "V-P": {
+          "both": 26,
+          "gained": 0,
+          "lost": 0
+        },
+        "W-X": {
+          "both": 27,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "frames": 106,
+      "opportunities": 32,
+      "predictions": {
+        "CL": "59417230c67e90c71e65a453c851054886443336ef39f583579033dce46dd5f7",
+        "G": "5e6a4fead428598a24643197245f3994f25ffb48c6aa098ba2c8b4bc0b376677",
+        "P": "5e6a4fead428598a24643197245f3994f25ffb48c6aa098ba2c8b4bc0b376677",
+        "S": "36914e3af5a094cd6fdb5d2a48c318fc1f758951c814665fb240deaeb45f5847",
+        "U": "6f8bd542221c8aab97b874421db571611936fb7348ab5b456aba50b577fac4a5",
+        "V": "99726d8f04c2cd4e6267f639975a2f0204f7f27d2dcac991d68760daa8df023f",
+        "W": "1d55b3d678b8665a766cf280cea03d3fddfd387fb29bf69ed534863c3ca5736c",
+        "X": "32711c69f14e739daff318a533e31dfdfeae20e61cba4c295d09f55f7750d9ab"
+      },
+      "seal": "6831ff2dec55ebb14fcc172b152bc246f23e5e1b751592829ce3cd9cd7f80e68",
+      "truth": "144ad888346661ae1a222e48632f3feedcef6bf4a435acae6536123afbc2621c",
+      "veto_effect": {
+        "CL-V": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "G-S": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "U-W": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "W-X": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        }
+      }
+    },
+    "20261130-112831-46640": {
+      "arms": {
+        "CL": {
+          "before": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "bytes": 15866779,
+          "checks": 228,
+          "context_tested": 60,
+          "empty": 3,
+          "factors": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.051
+          },
+          "good_links": 1,
+          "hits": 38,
+          "kept": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 178,
+            "unknown": 0,
+            "wrong": 4
+          },
+          "queries": 127,
+          "stats": {
+            "cache_hits": 175,
+            "over_budget": 24
+          },
+          "trajectory": {
+            "n": 128,
+            "rmse_m": 0.07264356546393162
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 3087587,
+            "directory": 113536,
+            "geometry": 12662383,
+            "requests": 3273
+          },
+          "wrong_links": 1
+        },
+        "G": {
+          "before": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "bytes": 15866779,
+          "checks": 228,
+          "context_tested": 58,
+          "empty": 3,
+          "factors": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 4
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.051
+          },
+          "good_links": 1,
+          "hits": 38,
+          "kept": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 178,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "queries": 127,
+          "stats": {
+            "cache_hits": 175,
+            "eligible": 24,
+            "over_budget": 24,
+            "placed": 24,
+            "swaps": 2
+          },
+          "trajectory": {
+            "n": 128,
+            "rmse_m": 0.05607190747495148
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 3087587,
+            "directory": 113536,
+            "geometry": 12662383,
+            "requests": 3273
+          },
+          "wrong_links": 1
+        },
+        "P": {
+          "before": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "bytes": 15866779,
+          "checks": 228,
+          "context_tested": 58,
+          "empty": 3,
+          "factors": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 4
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.051
+          },
+          "good_links": 1,
+          "hits": 38,
+          "kept": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 178,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "queries": 127,
+          "stats": {
+            "cache_hits": 175,
+            "eligible": 24,
+            "over_budget": 24,
+            "placed": 24,
+            "swaps": 2
+          },
+          "trajectory": {
+            "n": 128,
+            "rmse_m": 0.05607190747495148
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 3087587,
+            "directory": 113536,
+            "geometry": 12662383,
+            "requests": 3273
+          },
+          "wrong_links": 1
+        },
+        "S": {
+          "before": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "bytes": 15866779,
+          "checks": 228,
+          "context_tested": 58,
+          "empty": 3,
+          "factors": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.051
+          },
+          "good_links": 1,
+          "hits": 38,
+          "kept": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 178,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 127,
+          "stats": {
+            "cache_hits": 175,
+            "deferred": 5,
+            "over_budget": 24
+          },
+          "trajectory": {
+            "n": 128,
+            "rmse_m": 0.020073413131825577
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 5
+          },
+          "wire": {
+            "context": 3087587,
+            "directory": 113536,
+            "geometry": 12662383,
+            "requests": 3273
+          },
+          "wrong_links": 0
+        },
+        "U": {
+          "before": {
+            "correct": 64,
+            "unknown": 0,
+            "wrong": 12
+          },
+          "bytes": 28548515,
+          "checks": 252,
+          "context_tested": 74,
+          "empty": 0,
+          "factors": {
+            "correct": 64,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.051
+          },
+          "good_links": 1,
+          "hits": 36,
+          "kept": {
+            "correct": 64,
+            "unknown": 0,
+            "wrong": 12
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 333,
+            "unknown": 0,
+            "wrong": 13
+          },
+          "queries": 127,
+          "stats": {
+            "cache_hits": 160
+          },
+          "trajectory": {
+            "n": 128,
+            "rmse_m": 0.09182244846855055
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 6387187,
+            "directory": 113536,
+            "geometry": 22041904,
+            "requests": 5888
+          },
+          "wrong_links": 1
+        },
+        "V": {
+          "before": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "bytes": 15866779,
+          "checks": 228,
+          "context_tested": 60,
+          "empty": 3,
+          "factors": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.051
+          },
+          "good_links": 1,
+          "hits": 38,
+          "kept": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 178,
+            "unknown": 0,
+            "wrong": 4
+          },
+          "queries": 127,
+          "stats": {
+            "cache_hits": 175,
+            "over_budget": 24
+          },
+          "trajectory": {
+            "n": 128,
+            "rmse_m": 0.07264356546393162
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 3087587,
+            "directory": 113536,
+            "geometry": 12662383,
+            "requests": 3273
+          },
+          "wrong_links": 1
+        },
+        "W": {
+          "before": {
+            "correct": 64,
+            "unknown": 0,
+            "wrong": 12
+          },
+          "bytes": 28548515,
+          "checks": 252,
+          "context_tested": 74,
+          "empty": 0,
+          "factors": {
+            "correct": 64,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.051
+          },
+          "good_links": 1,
+          "hits": 36,
+          "kept": {
+            "correct": 64,
+            "unknown": 0,
+            "wrong": 12
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 333,
+            "unknown": 0,
+            "wrong": 13
+          },
+          "queries": 127,
+          "stats": {
+            "cache_hits": 160
+          },
+          "trajectory": {
+            "n": 128,
+            "rmse_m": 0.09182244846855055
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 6387187,
+            "directory": 113536,
+            "geometry": 22041904,
+            "requests": 5888
+          },
+          "wrong_links": 1
+        },
+        "X": {
+          "before": {
+            "correct": 64,
+            "unknown": 0,
+            "wrong": 12
+          },
+          "bytes": 28548515,
+          "checks": 252,
+          "context_tested": 74,
+          "empty": 0,
+          "factors": {
+            "correct": 64,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.051
+          },
+          "good_links": 1,
+          "hits": 36,
+          "kept": {
+            "correct": 64,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 333,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 127,
+          "stats": {
+            "cache_hits": 160,
+            "deferred": 11
+          },
+          "trajectory": {
+            "n": 128,
+            "rmse_m": 0.018253408481608287
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 11
+          },
+          "wire": {
+            "context": 6387187,
+            "directory": 113536,
+            "geometry": 22041904,
+            "requests": 5888
+          },
+          "wrong_links": 0
+        }
+      },
+      "audit": {
+        "audit_negative": 4,
+        "audit_positive": 1,
+        "memo": 320,
+        "pairs": 320
+      },
+      "changes": {
+        "CL-G": {
+          "both": 38,
+          "gained": 0,
+          "lost": 0
+        },
+        "CL-P": {
+          "both": 38,
+          "gained": 0,
+          "lost": 0
+        },
+        "CL-V": {
+          "both": 38,
+          "gained": 0,
+          "lost": 0
+        },
+        "G-S": {
+          "both": 38,
+          "gained": 0,
+          "lost": 0
+        },
+        "P-G": {
+          "both": 38,
+          "gained": 0,
+          "lost": 0
+        },
+        "U-W": {
+          "both": 36,
+          "gained": 0,
+          "lost": 0
+        },
+        "V-G": {
+          "both": 38,
+          "gained": 0,
+          "lost": 0
+        },
+        "V-P": {
+          "both": 38,
+          "gained": 0,
+          "lost": 0
+        },
+        "W-X": {
+          "both": 36,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "frames": 128,
+      "opportunities": 42,
+      "predictions": {
+        "CL": "a8d60229238c6c6af55043fb4cb25f9e0cfa86d21ea731f91f1e689f47b0f5c6",
+        "G": "af66e3b83fc4c582f3f02db8dc69878668a90cc087d8d4d739e8e49f3938891b",
+        "P": "af66e3b83fc4c582f3f02db8dc69878668a90cc087d8d4d739e8e49f3938891b",
+        "S": "68eba59ccad43feecaf9ac881f9612249bb3caec6f29d3d3e0c15685263d4032",
+        "U": "fabbbdbf327f87354ed865ce2b25b1606b0368ac8dca41cf308cb7ecb95e2dbc",
+        "V": "480dc8b5bac2fdc33aec67cddc10f32b7fee93fc47cfef82aef3d3af6d1795cd",
+        "W": "87b743c12d8b3dfe18f952813c49193ca1c569cb20e0b905c45a39ff532e2c29",
+        "X": "956d24069f0489c03c438eb41d780093722d96303672cddefcc06d7d626e9447"
+      },
+      "seal": "052a37bdd4d6888b91b1f5181c7b18f4105038f2a6a3a4306ccc1dda4ab43b93",
+      "truth": "fd5aea87d7def64d36d1821682d69aa3e553a9f0e0cac3d7de335bd274362c51",
+      "veto_effect": {
+        "CL-V": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "G-S": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 2
+        },
+        "U-W": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "W-X": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 13
+        }
+      }
+    },
+    "20261130-132824-53854": {
+      "arms": {
+        "CL": {
+          "before": {
+            "correct": 27,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "bytes": 13565887,
+          "checks": 180,
+          "context_tested": 30,
+          "empty": 3,
+          "factors": {
+            "correct": 27,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 119.607
+          },
+          "good_links": 1,
+          "hits": 24,
+          "kept": {
+            "correct": 27,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 47,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 109,
+          "stats": {
+            "cache_hits": 136,
+            "over_budget": 36
+          },
+          "trajectory": {
+            "n": 110,
+            "rmse_m": 0.019926660924065243
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "wire": {
+            "context": 2836726,
+            "directory": 97570,
+            "geometry": 10628833,
+            "requests": 2758
+          },
+          "wrong_links": 0
+        },
+        "G": {
+          "before": {
+            "correct": 27,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "bytes": 13565887,
+          "checks": 180,
+          "context_tested": 30,
+          "empty": 3,
+          "factors": {
+            "correct": 27,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 119.607
+          },
+          "good_links": 1,
+          "hits": 24,
+          "kept": {
+            "correct": 27,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 47,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 109,
+          "stats": {
+            "cache_hits": 136,
+            "conflicts": 1,
+            "eligible": 14,
+            "over_budget": 36,
+            "placed": 14,
+            "swaps": 1
+          },
+          "trajectory": {
+            "n": 110,
+            "rmse_m": 0.019926660924065243
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "wire": {
+            "context": 2836726,
+            "directory": 97570,
+            "geometry": 10628833,
+            "requests": 2758
+          },
+          "wrong_links": 0
+        },
+        "P": {
+          "before": {
+            "correct": 27,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "bytes": 13565887,
+          "checks": 180,
+          "context_tested": 30,
+          "empty": 3,
+          "factors": {
+            "correct": 27,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 119.607
+          },
+          "good_links": 1,
+          "hits": 24,
+          "kept": {
+            "correct": 27,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 47,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 109,
+          "stats": {
+            "cache_hits": 136,
+            "conflicts": 1,
+            "eligible": 14,
+            "over_budget": 36,
+            "placed": 14
+          },
+          "trajectory": {
+            "n": 110,
+            "rmse_m": 0.019926660924065243
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "wire": {
+            "context": 2836726,
+            "directory": 97570,
+            "geometry": 10628833,
+            "requests": 2758
+          },
+          "wrong_links": 0
+        },
+        "S": {
+          "before": {
+            "correct": 27,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "bytes": 13565887,
+          "checks": 180,
+          "context_tested": 30,
+          "empty": 3,
+          "factors": {
+            "correct": 17,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 119.607
+          },
+          "good_links": 1,
+          "hits": 21,
+          "kept": {
+            "correct": 24,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 35,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 109,
+          "stats": {
+            "cache_hits": 136,
+            "conflicts": 1,
+            "deferred": 4,
+            "over_budget": 36
+          },
+          "trajectory": {
+            "n": 110,
+            "rmse_m": 0.026855307589904367
+          },
+          "veto": {
+            "correct": 3,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "wire": {
+            "context": 2836726,
+            "directory": 97570,
+            "geometry": 10628833,
+            "requests": 2758
+          },
+          "wrong_links": 0
+        },
+        "U": {
+          "before": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "bytes": 25930597,
+          "checks": 216,
+          "context_tested": 56,
+          "empty": 0,
+          "factors": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 91.056
+          },
+          "good_links": 1,
+          "hits": 29,
+          "kept": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 215,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 109,
+          "stats": {
+            "cache_hits": 134
+          },
+          "trajectory": {
+            "n": 110,
+            "rmse_m": 0.017007897944321632
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "wire": {
+            "context": 5869847,
+            "directory": 97570,
+            "geometry": 19957946,
+            "requests": 5234
+          },
+          "wrong_links": 0
+        },
+        "V": {
+          "before": {
+            "correct": 27,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "bytes": 13565887,
+          "checks": 180,
+          "context_tested": 30,
+          "empty": 3,
+          "factors": {
+            "correct": 27,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 119.607
+          },
+          "good_links": 1,
+          "hits": 24,
+          "kept": {
+            "correct": 27,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 47,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 109,
+          "stats": {
+            "cache_hits": 136,
+            "conflicts": 1,
+            "over_budget": 36
+          },
+          "trajectory": {
+            "n": 110,
+            "rmse_m": 0.019926660924065243
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "wire": {
+            "context": 2836726,
+            "directory": 97570,
+            "geometry": 10628833,
+            "requests": 2758
+          },
+          "wrong_links": 0
+        },
+        "W": {
+          "before": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "bytes": 25930597,
+          "checks": 216,
+          "context_tested": 56,
+          "empty": 0,
+          "factors": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 91.056
+          },
+          "good_links": 1,
+          "hits": 29,
+          "kept": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 5
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 215,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 109,
+          "stats": {
+            "cache_hits": 134,
+            "conflicts": 1
+          },
+          "trajectory": {
+            "n": 110,
+            "rmse_m": 0.017007897944321632
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "wire": {
+            "context": 5869847,
+            "directory": 97570,
+            "geometry": 19957946,
+            "requests": 5234
+          },
+          "wrong_links": 0
+        },
+        "X": {
+          "before": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "bytes": 25930597,
+          "checks": 216,
+          "context_tested": 56,
+          "empty": 0,
+          "factors": {
+            "correct": 46,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 91.056
+          },
+          "good_links": 1,
+          "hits": 26,
+          "kept": {
+            "correct": 46,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 190,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 109,
+          "stats": {
+            "cache_hits": 134,
+            "conflicts": 1,
+            "deferred": 8
+          },
+          "trajectory": {
+            "n": 110,
+            "rmse_m": 0.01703326133682706
+          },
+          "veto": {
+            "correct": 3,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "wire": {
+            "context": 5869847,
+            "directory": 97570,
+            "geometry": 19957946,
+            "requests": 5234
+          },
+          "wrong_links": 0
+        }
+      },
+      "audit": {
+        "audit_negative": 3,
+        "audit_positive": 2,
+        "memo": 272,
+        "pairs": 272
+      },
+      "changes": {
+        "CL-G": {
+          "both": 24,
+          "gained": 0,
+          "lost": 0
+        },
+        "CL-P": {
+          "both": 24,
+          "gained": 0,
+          "lost": 0
+        },
+        "CL-V": {
+          "both": 24,
+          "gained": 0,
+          "lost": 0
+        },
+        "G-S": {
+          "both": 21,
+          "gained": 0,
+          "lost": 3
+        },
+        "P-G": {
+          "both": 24,
+          "gained": 0,
+          "lost": 0
+        },
+        "U-W": {
+          "both": 29,
+          "gained": 0,
+          "lost": 0
+        },
+        "V-G": {
+          "both": 24,
+          "gained": 0,
+          "lost": 0
+        },
+        "V-P": {
+          "both": 24,
+          "gained": 0,
+          "lost": 0
+        },
+        "W-X": {
+          "both": 26,
+          "gained": 0,
+          "lost": 3
+        }
+      },
+      "frames": 110,
+      "opportunities": 31,
+      "predictions": {
+        "CL": "ddbaac0d56af0f90c6e7dce7188155a640463331114dfe817b4f45568979c9ed",
+        "G": "0b70b48b4537b65b14291e6c7c1b895e189087b6ce6e7bf0ef04ce2b0ef7b07b",
+        "P": "e1bd0adb58d4f1f0beaaaae489733031b37e241f04c721318cf2049c0c657712",
+        "S": "6360e8cbf6cbc8a0af01bcdcb198917790ab3d88eae8ab72e6a375482ec7bb1b",
+        "U": "3e49ef3ad543971c0457cf7b74f6a7e1da0c007c265db9dabbf20f3e28a3434a",
+        "V": "e152de8b20a80ca832782d123e80b6c34677cb8ac28ff06a78f1c4bcdc826df6",
+        "W": "eb6967cf0631c648af1c91068a765ec57ad45802b85b20aa1006bb1986b94f5c",
+        "X": "cc6f0e41205618439defc533b59a811000906f92340830cd451d261d28911ca7"
+      },
+      "seal": "f6e1f3a45141a44e7997582a3e5fb8f9b8fb60fe4f9eb0853d6f661c9b9da4ad",
+      "truth": "d85cdce57c7398ad2fd0442dbff4f2065effb0355f79f3c04ad3c349b1cba578",
+      "veto_effect": {
+        "CL-V": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "G-S": {
+          "correct": 12,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "U-W": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "W-X": {
+          "correct": 25,
+          "unknown": 0,
+          "wrong": 0
+        }
+      }
+    },
+    "20261130-133838-55392": {
+      "arms": {
+        "CL": {
+          "before": {
+            "correct": 35,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "bytes": 11830306,
+          "checks": 159,
+          "context_tested": 41,
+          "empty": 3,
+          "factors": {
+            "correct": 26,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 102.356
+          },
+          "good_links": 1,
+          "hits": 28,
+          "kept": {
+            "correct": 35,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 78,
+            "unknown": 0,
+            "wrong": 5
+          },
+          "queries": 96,
+          "stats": {
+            "cache_hits": 121,
+            "over_budget": 31
+          },
+          "trajectory": {
+            "n": 97,
+            "rmse_m": 0.13412617343005476
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 2626906,
+            "directory": 86039,
+            "geometry": 9114931,
+            "requests": 2430
+          },
+          "wrong_links": 1
+        },
+        "G": {
+          "before": {
+            "correct": 35,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "bytes": 11830306,
+          "checks": 159,
+          "context_tested": 41,
+          "empty": 3,
+          "factors": {
+            "correct": 26,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 102.356
+          },
+          "good_links": 1,
+          "hits": 28,
+          "kept": {
+            "correct": 35,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 75,
+            "unknown": 0,
+            "wrong": 5
+          },
+          "queries": 96,
+          "stats": {
+            "cache_hits": 121,
+            "eligible": 21,
+            "over_budget": 31,
+            "placed": 21,
+            "swaps": 1
+          },
+          "trajectory": {
+            "n": 97,
+            "rmse_m": 0.13437268098335062
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 2626906,
+            "directory": 86039,
+            "geometry": 9114931,
+            "requests": 2430
+          },
+          "wrong_links": 1
+        },
+        "P": {
+          "before": {
+            "correct": 35,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "bytes": 11830306,
+          "checks": 159,
+          "context_tested": 41,
+          "empty": 3,
+          "factors": {
+            "correct": 26,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 102.356
+          },
+          "good_links": 1,
+          "hits": 28,
+          "kept": {
+            "correct": 35,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 75,
+            "unknown": 0,
+            "wrong": 5
+          },
+          "queries": 96,
+          "stats": {
+            "cache_hits": 121,
+            "eligible": 21,
+            "over_budget": 31,
+            "placed": 21,
+            "swaps": 1
+          },
+          "trajectory": {
+            "n": 97,
+            "rmse_m": 0.13437268098335062
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 2626906,
+            "directory": 86039,
+            "geometry": 9114931,
+            "requests": 2430
+          },
+          "wrong_links": 1
+        },
+        "S": {
+          "before": {
+            "correct": 35,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "bytes": 11830306,
+          "checks": 159,
+          "context_tested": 41,
+          "empty": 3,
+          "factors": {
+            "correct": 26,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 102.356
+          },
+          "good_links": 1,
+          "hits": 28,
+          "kept": {
+            "correct": 35,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 75,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 96,
+          "stats": {
+            "cache_hits": 121,
+            "deferred": 7,
+            "over_budget": 31
+          },
+          "trajectory": {
+            "n": 97,
+            "rmse_m": 0.023080576588317633
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "wire": {
+            "context": 2626906,
+            "directory": 86039,
+            "geometry": 9114931,
+            "requests": 2430
+          },
+          "wrong_links": 0
+        },
+        "U": {
+          "before": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "bytes": 20809291,
+          "checks": 190,
+          "context_tested": 61,
+          "empty": 0,
+          "factors": {
+            "correct": 51,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 80.472
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 269,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "queries": 96,
+          "stats": {
+            "cache_hits": 125
+          },
+          "trajectory": {
+            "n": 97,
+            "rmse_m": 0.08644621465547042
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 4999184,
+            "directory": 86039,
+            "geometry": 15719863,
+            "requests": 4205
+          },
+          "wrong_links": 1
+        },
+        "V": {
+          "before": {
+            "correct": 35,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "bytes": 11830306,
+          "checks": 159,
+          "context_tested": 41,
+          "empty": 3,
+          "factors": {
+            "correct": 26,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 102.356
+          },
+          "good_links": 1,
+          "hits": 28,
+          "kept": {
+            "correct": 35,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 78,
+            "unknown": 0,
+            "wrong": 5
+          },
+          "queries": 96,
+          "stats": {
+            "cache_hits": 121,
+            "over_budget": 31
+          },
+          "trajectory": {
+            "n": 97,
+            "rmse_m": 0.13412617343005476
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 2626906,
+            "directory": 86039,
+            "geometry": 9114931,
+            "requests": 2430
+          },
+          "wrong_links": 1
+        },
+        "W": {
+          "before": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "bytes": 20809291,
+          "checks": 190,
+          "context_tested": 61,
+          "empty": 0,
+          "factors": {
+            "correct": 51,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 80.472
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 269,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "queries": 96,
+          "stats": {
+            "cache_hits": 125
+          },
+          "trajectory": {
+            "n": 97,
+            "rmse_m": 0.08644621465547042
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 4999184,
+            "directory": 86039,
+            "geometry": 15719863,
+            "requests": 4205
+          },
+          "wrong_links": 1
+        },
+        "X": {
+          "before": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "bytes": 20809291,
+          "checks": 190,
+          "context_tested": 61,
+          "empty": 0,
+          "factors": {
+            "correct": 51,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 80.472
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 269,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "queries": 96,
+          "stats": {
+            "cache_hits": 125,
+            "deferred": 8
+          },
+          "trajectory": {
+            "n": 97,
+            "rmse_m": 0.015631969154183807
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "wire": {
+            "context": 4999184,
+            "directory": 86039,
+            "geometry": 15719863,
+            "requests": 4205
+          },
+          "wrong_links": 0
+        }
+      },
+      "audit": {
+        "audit_negative": 2,
+        "audit_positive": 3,
+        "memo": 236,
+        "pairs": 236
+      },
+      "changes": {
+        "CL-G": {
+          "both": 28,
+          "gained": 0,
+          "lost": 0
+        },
+        "CL-P": {
+          "both": 28,
+          "gained": 0,
+          "lost": 0
+        },
+        "CL-V": {
+          "both": 28,
+          "gained": 0,
+          "lost": 0
+        },
+        "G-S": {
+          "both": 28,
+          "gained": 0,
+          "lost": 0
+        },
+        "P-G": {
+          "both": 28,
+          "gained": 0,
+          "lost": 0
+        },
+        "U-W": {
+          "both": 30,
+          "gained": 0,
+          "lost": 0
+        },
+        "V-G": {
+          "both": 28,
+          "gained": 0,
+          "lost": 0
+        },
+        "V-P": {
+          "both": 28,
+          "gained": 0,
+          "lost": 0
+        },
+        "W-X": {
+          "both": 30,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "frames": 97,
+      "opportunities": 33,
+      "predictions": {
+        "CL": "226a59112ee73324589e82d19ff6893c5c4351854578757c91ccef369390e478",
+        "G": "765bd1744fa2f26627897ccdcdf0cc30373d28547e73918b4676d32cb7fc9c93",
+        "P": "765bd1744fa2f26627897ccdcdf0cc30373d28547e73918b4676d32cb7fc9c93",
+        "S": "9cec4f55e54e3cc3979a798c9f58304318a00f5111cec7c1ef4c0396f01f17f2",
+        "U": "eb80b49143b947c0ad9734127561afa2c3fae197b9ec4f85a79d9215a67c1b08",
+        "V": "25a965db551d04dd31d62ebb013744d0ac79e3f6d261382f38f68555867e38c8",
+        "W": "1274bbb9d8ee9098763d47e588535852c650078a81e630c869f4044081c5afa2",
+        "X": "bd1ff27e2fd496bd6317799a3aa4647611cea25bc52923c15fc3d2e5c67d62ea"
+      },
+      "seal": "63eb04f573039af583f4e49340d3fb0e9081876d414e3e536ff960fc7e9a541c",
+      "truth": "5f0a2afccda4837815e6f345e921624e74c3865690055648d1ed693dec06ef10",
+      "veto_effect": {
+        "CL-V": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "G-S": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 5
+        },
+        "U-W": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "W-X": {
+          "correct": 0,
+          "unknown": 0,
+          "wrong": 6
+        }
+      }
+    }
+  }
+}

@@ -21,7 +21,7 @@
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow">Research brief <span class="revision">v1.31</span></div>
+<div class="eyebrow">Research brief <span class="revision">v1.32</span></div>
 <h1>Can objects<br><em>align maps?</em></h1>
 <p>Two robots record the same room from different angles. Can a memory of the objects and their layout tell them which views to compare?</p>
 <div class="actions">
@@ -29,7 +29,7 @@
 <a id="watch" href="#film" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12L6 20Z" fill="currentColor" stroke-linejoin="round"/></svg>Watch pipeline</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-17">17 Dec 2026</time> <b>·</b> <a href="#e29">E29 · Choosing a second view</a>
+<small class="stamp">Updated <time datetime="2026-12-17">17 Dec 2026</time> <b>·</b> <a href="#e30">E30 · Testing a match</a>
 </small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
@@ -40,6 +40,39 @@
 <div class="eyebrow">01 / The experiment</div>
 <h2>Use objects to find views.<br>Use geometry to align maps.</h2>
 <p class="lead">Each robot keeps its own object IDs. A crate points back to the camera views that captured it. A similar crate on the other robot’s map gives us a place to look, even before we know how the maps fit together.</p>
+<div id="landmarks30" class="panel27">
+<div class="eyebrow">E30 · Evidence from stored views</div>
+<h3>When should two views count as the same place?</h3>
+<p>Both robots have already exchanged some camera views. The experiment changes which stored view they compare and which matches they trust. No extra images travel over the network.</p>
+<div class="path29">
+<div>
+<svg viewBox="0 0 280 130" aria-hidden="true">
+<path d="M37 94L97 94L65 37ZM178 94L238 94L206 37Z" stroke="#264bbf" stroke-width="2" fill="#e1e9ff"/>
+<g fill="#128568"><circle cx="65" cy="37" r="13"/><circle cx="206" cy="37" r="13"/></g>
+<path d="M24 84h26v20H24zM165 84h26v20h-26z" fill="#ce7821"/>
+<g fill="#164ad2"><circle cx="97" cy="94" r="10"/><circle cx="238" cy="94" r="10"/></g>
+<path d="M91 39h88M119 94h33" stroke="#128568" stroke-dasharray="4 4" stroke-width="2"/>
+</svg><h4>Predict overlap</h4>
+<p>Use earlier camera fits to predict which surfaces should line up. Compare the shapes of visible parts and how far apart the objects are. Each object gets one vote.</p>
+</div>
+<div>
+<svg viewBox="0 0 280 130" aria-hidden="true">
+<path d="M20 20h103v89H20zM157 20h103v89H157z" fill="#e2ebff"/>
+<path d="M20 37h103v40H20z" fill="#128568"/><path d="M157 37h103v40H157z" fill="#bd5c14"/>
+<path d="M53 88v-28h38v28zM190 88v-28h38v28z" fill="#233963"/>
+<path d="M134 52l12 12m0-12l-12 12" stroke="#a63530" stroke-width="3"/>
+</svg><h4>Reject a contradiction</h4>
+<p>The crates fit, but the wall behind them has a different stripe. Check that depth agrees and the colour or pattern conflict persists when projecting in both directions.</p>
+</div>
+<div>
+<svg viewBox="0 0 280 130" aria-hidden="true">
+<path d="M23 18H257V111H23Z" fill="#e2ebff"/><path d="M23 81H257V111H23Z" fill="#bdcde8"/>
+<path d="M23 81H257" stroke="#264bbf" stroke-width="2"/>
+<circle cx="140" cy="53" r="21" fill="white"/><path d="M135 43v20m10-20v20" stroke="#264bbf" stroke-width="5"/>
+</svg><h4>Wait if the view is generic</h4>
+<p>Two rooms can share a wall and a floor. A match supported almost entirely by two planes may be accurate but still tell us little about which room we are in.</p>
+</div></div></div>
+<details class="history27" id="earlier29"><summary>How the object directory works<span>E29 · Distributed memory and competing layouts</span></summary>
 <div id="memory29" class="panel27">
 <div class="eyebrow">E29 · The second request</div>
 <h3>Two robots, two chances to find overlap</h3>
@@ -78,6 +111,7 @@
 <h4>3 · Ask for a useful view</h4>
 <p>Look where the two corners differ. Prefer a low-cost view showing that difference. Only two independent geometric matches can connect the maps.</p>
 </div></div></div>
+</details>
 <details class="history27" id="variants28"><summary>Earlier search strategies<span>E27–28 · A–E and ID reset</span></summary>
 <div id="pipeline27">
 <div class="steps27" aria-label="Select a replay setting" role="group">
@@ -182,8 +216,61 @@
 </details>
 </div></section>
 <section data-chapter="Results" id="question" class="tint"><div class="wrap">
-<div class="eyebrow">02 / Choosing a second view · E29</div>
-<h2>How much does the graph add?</h2>
+<div class="eyebrow">02 / Same views, same traffic · E30</div>
+<h2>Which matches should we trust?</h2>
+<p class="lead">With the same downloads, pose and depth found 835 correct indoor matches. Object layout found 834, versus 819 for image reuse alone. None connected another pair. The bigger gain came from withholding ambiguous matches: maze error fell from 6.77 to 2.14 cm.</p>
+<div id="cohorts30" role="group" aria-label="Compare evidence tests"><button type="button" aria-controls="policy30-indoor" aria-pressed="true">Indoor teams</button><button type="button" aria-controls="policy30-twins" aria-pressed="false">Moving twins</button><button type="button" aria-controls="policy30-maze" aria-pressed="false">Maze</button><button type="button" aria-controls="policy30-scenes" aria-pressed="false">By scene</button></div>
+<div class="panel27" id="policy30-indoor"><h3>More hits, same pairs</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="Indoor views on a fixed cache"><table><thead><tr><th scope="col">Policy</th><th scope="col">Hits / 3,564</th><th scope="col">Pairs / 24</th><th scope="col">Team RMSE (cm)</th></tr></thead>
+<tbody><tr><th scope="row"><b>CL</b>Cache only</th><td>819</td><td>23</td><td>4.966</td></tr>
+<tr><th scope="row"><b>V</b>Check colour and pattern</th><td>819</td><td>23</td><td>4.967</td></tr>
+<tr><th scope="row"><b>P</b>Rank by pose and depth + check</th><td>835</td><td>23</td><td>5.031</td></tr>
+<tr><th scope="row"><b>G</b>Add object layout</th><td>834</td><td>23</td><td>5.047</td></tr>
+<tr><th scope="row"><b>S</b>Defer ambiguous views</th><td>809</td><td>23</td><td>5.110</td></tr>
+<tr><th scope="row"><b>R</b>Allow prior support</th><td>813</td><td>23</td><td>5.105</td></tr></tbody></table></div>
+<p>Pose and depth found 18 new hits and lost two. Adding object layout gained another five but lost six. All methods connected all five teams without a false link. Each used 5,503 checks and exactly 376,929,273 bytes.</p>
+<p>A hit is a query to one peer with at least one match within 10 cm and 5°. A direct link needs independent agreement. Team error fits one reference frame to the full team and averages the five scene errors equally.</p></div>
+<div class="panel27" id="policy30-twins" hidden><h3>Rejecting a wrong match is not recognizing a room</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="Negative controls in motion"><table><thead><tr><th scope="col">Policy</th><th scope="col">Clips with false links / 4</th><th scope="col">Wrong proofs</th><th scope="col">Unscored proofs</th><th scope="col">Checks</th><th scope="col">MB</th></tr></thead>
+<tbody><tr><th scope="row"><b>CL</b>Cache only</th><td>1</td><td>1</td><td>0</td><td>27</td><td>3.86</td></tr>
+<tr><th scope="row"><b>V</b>Check colour and pattern</th><td>0</td><td>0</td><td>0</td><td>27</td><td>3.86</td></tr>
+<tr><th scope="row"><b>P</b>Rank by pose and depth + check</th><td>0</td><td>0</td><td>0</td><td>27</td><td>3.86</td></tr>
+<tr><th scope="row"><b>G</b>Add object layout</th><td>0</td><td>0</td><td>0</td><td>27</td><td>3.86</td></tr>
+<tr><th scope="row"><b>S</b>Defer ambiguous views</th><td>0</td><td>0</td><td>0</td><td>27</td><td>3.86</td></tr>
+<tr><th scope="row"><b>R</b>Allow prior support</th><td>0</td><td>0</td><td>0</td><td>27</td><td>3.86</td></tr>
+<tr><th scope="row"><b>U</b>No cap · two images</th><td>4</td><td>15</td><td>10</td><td>74</td><td>13.01</td></tr>
+<tr><th scope="row"><b>W</b>No cap · check</th><td>1</td><td>4</td><td>10</td><td>74</td><td>13.01</td></tr>
+<tr><th scope="row"><b>X</b>No cap · defer</th><td>0</td><td>0</td><td>0</td><td>74</td><td>13.01</td></tr>
+<tr><th scope="row"><b>Y</b>No cap · allow prior</th><td>0</td><td>0</td><td>0</td><td>74</td><td>13.01</td></tr></tbody></table></div>
+<p>The four clips show different rooms. A colour or pattern conflict stopped the one false link under the cap. Without the cap, that check missed four later false confirmations in one clip. Waiting for more distinctive geometry prevented all confirmations.</p>
+<p>A proof combines two agreeing measurements. Proofs can share images. For some, the reference cannot establish correctness. The four stationary controls produced no baseline confirmations. These clips informed the rules, so we still need unseen rooms.</p></div>
+<div class="panel27" id="policy30-maze" hidden><h3>The first link was right. Later matches bent the map.</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="Positive maze drives"><table><thead><tr><th scope="col">Policy</th><th scope="col">Hits / 170</th><th scope="col">Wrong factors</th><th scope="col">Camera RMSE (cm)</th></tr></thead>
+<tbody><tr><th scope="row"><b>CL</b>Cache only</th><td>143</td><td>13</td><td>6.77</td></tr>
+<tr><th scope="row"><b>V</b>Check colour and pattern</th><td>143</td><td>13</td><td>6.77</td></tr>
+<tr><th scope="row"><b>P</b>Rank by pose and depth + check</th><td>143</td><td>11</td><td>6.41</td></tr>
+<tr><th scope="row"><b>G</b>Add object layout</th><td>143</td><td>11</td><td>6.41</td></tr>
+<tr><th scope="row"><b>S</b>Defer ambiguous views</th><td>140</td><td>0</td><td>2.14</td></tr>
+<tr><th scope="row"><b>R</b>Allow prior support</th><td>140</td><td>0</td><td>2.14</td></tr></tbody></table></div>
+<p>All five drives connected at the same time as before. All ten first decisions were correct. Deferring ambiguous matches kept 13 bad measurements out of the optimizer at the cost of three hits. Two drives account for the improvement; the other three got slightly worse.</p>
+<p>938 checks · 68,507,963 bytes each. Error pools the 552 retained camera poses. Of 547 queries, 170 had a matchable view under the maze reference test. Compare within this table only.</p></div>
+<div class="panel27" id="policy30-scenes" hidden><h3>Where the gains came from</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="Useful matches by scene"><table><thead><tr><th scope="col">Scene · hits</th><th scope="col">CL</th><th scope="col">V</th><th scope="col">P</th><th scope="col">G</th><th scope="col">S</th><th scope="col">R</th></tr></thead>
+<tbody><tr><th scope="row">Aria 0</th><td>53</td><td>53</td><td>52</td><td>50</td><td>43</td><td>43</td></tr>
+<tr><th scope="row">Aria 1</th><td>108</td><td>108</td><td>109</td><td>109</td><td>92</td><td>95</td></tr>
+<tr><th scope="row">Office-2</th><td>165</td><td>165</td><td>166</td><td>166</td><td>166</td><td>166</td></tr>
+<tr><th scope="row">Apart-0</th><td>222</td><td>222</td><td>230</td><td>231</td><td>230</td><td>231</td></tr>
+<tr><th scope="row">Apart-2</th><td>271</td><td>271</td><td>278</td><td>278</td><td>278</td><td>278</td></tr></tbody></table></div>
+<p>CL reuses images. V checks spatial appearance. P adds pose and depth to search. G adds the graph. S defers weak geometry. R allows an established alignment to support a new view. Aria accounts for 24 of the 25 hits lost from G to S.</p>
+<div class="scroll27" tabindex="0" role="region" aria-label="Maze trajectory error by drive"><table><thead><tr><th scope="col">Drive · cm</th><th scope="col">CL</th><th scope="col">V</th><th scope="col">P</th><th scope="col">G</th><th scope="col">S</th><th scope="col">R</th></tr></thead>
+<tbody><tr><th scope="row">21109</th><td>1.50</td><td>1.50</td><td>1.51</td><td>1.51</td><td>1.51</td><td>1.51</td></tr>
+<tr><th scope="row">25713</th><td>1.93</td><td>1.93</td><td>2.06</td><td>2.06</td><td>2.06</td><td>2.06</td></tr>
+<tr><th scope="row">46640</th><td>7.26</td><td>7.26</td><td>5.61</td><td>5.61</td><td>2.01</td><td>2.01</td></tr>
+<tr><th scope="row">53854</th><td>1.99</td><td>1.99</td><td>1.99</td><td>1.99</td><td>2.69</td><td>2.69</td></tr>
+<tr><th scope="row">55392</th><td>13.41</td><td>13.41</td><td>13.44</td><td>13.44</td><td>2.31</td><td>2.31</td></tr></tbody></table></div>
+<p>Each row is one replay. The maze table shows retained-camera error in centimetres, not hit counts.</p></div>
+<p class="note">Recorded replay · <a href="#e30">Rules and limitations</a> · <a href="#landmarks30">Illustrated checks</a></p>
+<details class="history27" id="results29"><summary>Choosing a second view<span>E29 · Distributed memory and image reuse</span></summary>
 <p class="lead">With limited bandwidth, ordinary image search linked 21 of 24 robot pairs. A graph-guided second request linked 23. So did simply reusing a downloaded image. The graph found 25 more matches than reuse alone, with no improvement in average trajectory error.</p>
 <div id="cohorts29" role="group" aria-label="Select scene for second-view results"><button type="button" aria-controls="indoor29-0" aria-pressed="true">All scenes</button><button type="button" aria-controls="indoor29-1" aria-pressed="false">Aria 0</button><button type="button" aria-controls="indoor29-2" aria-pressed="false">Aria 1</button><button type="button" aria-controls="indoor29-3" aria-pressed="false">Office-2</button><button type="button" aria-controls="indoor29-4" aria-pressed="false">Apart-0</button><button type="button" aria-controls="indoor29-5" aria-pressed="false">Apart-2</button></div>
 <div class="panel27" id="indoor29-0"><h3>Five scenes · 320 more hits under the cap</h3>
@@ -253,6 +340,7 @@
 <p>Under the cap, adaptive search gained 126 hits and lost 15 compared with image search. Without a cap, it gained 6 and lost 6.</p>
 <small>Time to connect all robots with correct links: A 26.0 s · H 26.0 s · Q 26.0 s · AL 26.0 s · HL 26.0 s · QL 26.0 s · CL 26.0 s on the replay clock. ¹ Extra control: use the best already downloaded alternative image, if available. No graph.</small></div>
 <p class="position"><strong>Hit:</strong> a query found at least one match to that peer within 10 cm and 5°. <strong>Pairs:</strong> robot pairs with two independent, agreeing matches. <strong>Team:</strong> trajectory RMSE after fitting the team as a whole. No incorrect indoor links. All uncapped methods still made false confirmations in the <a href="#e29">moving twin rooms</a>.</p>
+</details>
 <details class="history27" id="results28"><summary>Did remembering objects help?<span>E28 · ID reset, six policies and published comparisons</span></summary>
 <p class="lead">A little. Keeping local IDs in search (E) found 27 matches that resetting IDs (R) missed, but lost 15 others. Only one extra robot pair linked directly. All six settings already connected all five teams without a false confirmation.</p>
 <div id="cohorts28" role="group" aria-label="Select indoor scene"><button type="button" aria-controls="indoor28-0" aria-pressed="true">All scenes</button><button type="button" aria-controls="indoor28-1" aria-pressed="false">Aria 0</button><button type="button" aria-controls="indoor28-2" aria-pressed="false">Aria 1</button><button type="button" aria-controls="indoor28-3" aria-pressed="false">Office-2</button><button type="button" aria-controls="indoor28-4" aria-pressed="false">Apart-0</button><button type="button" aria-controls="indoor28-5" aria-pressed="false">Apart-2</button></div>
@@ -673,16 +761,20 @@
 <section id="contribution" data-chapter="Contribution"><div class="wrap">
 <div class="eyebrow"><i></i> Contribution</div>
 <h2 id="tracker">What we can defend</h2>
-<p class="lead">Memory helps most when robots must choose which images to download. We still need to show that remembering the objects beats remembering the images.</p>
+<p class="lead">Stored views let us test a proposed alignment without another download. Two different questions matter: does the geometry fit, and could another room fit just as well?</p>
 <div class="claims">
-<article><b>Discovery · measured</b><h3>Layout finds different views</h3><p>Keeping the best image and using layout for the second choice added 34 net hits over two images. The graph’s own top pose met our accuracy target just 215 times in 3,541 attempts. Geometry still decides.</p></article>
-<article><b>Verification · unresolved</b><h3>Lookalike rooms still win</h3><p>The check helped in the <a href="#e2">changed Annex</a>. It did not prevent false links in any moving twin-room clip with unrestricted exchange. Under a cap, the graph made no decision there.</p></article>
-<article><b>Exchange · strong control</b><h3>Reuse explains most of the gain</h3><p>Under the cap, adaptive search found 320 more hits than ordinary image search. Simple cache reuse recovered a net 295. It used fewer bytes and reached the same 23 pairs.</p></article>
+<article><b>Discovery · mixed</b><h3>Depth explains the extra hits</h3><p>Compared with reusing images, object layout found 15 more indoor hits. Pose and depth alone found 16 more. We have no evidence here of a gain specific to the graph.</p></article>
+<article><b>Verification · development clips</b><h3>Look behind the object</h3><p>Colour and pattern conflicts caught the capped twin-room failure. With more views, one false link remained until we also withheld matches explained almost entirely by two planes.</p></article>
+<article><b>Optimization · trade-off</b><h3>Protect an existing link</h3><p>Deferral removed the wrong maze measurements. It also discarded 25 correct indoor hits. Prior support recovered four, with no new robot pair.</p></article>
 </div>
-<p class="position"><strong>Research direction:</strong> identify when a graph can resolve an ambiguous image match at the same communication cost. <a href="#prior">Prior work</a> already uses object indices and scene graphs.</p>
-<details id="hypotheses"><summary>Hypothesis tracker<span>H1–H35 · Evidence, limits and next tests</span></summary>
+<p class="position"><strong>Research direction:</strong> use object layout to seek evidence that distinguishes rival places. Test it against pose and depth alone, with an identical cache. <a href="#prior">Prior work</a></p>
+<details id="hypotheses"><summary>Hypothesis tracker<span>H1–H39 · Evidence, limits and next tests</span></summary>
 <div class="detail-body">
 <div class="record">
+<article><div><b>H39 · Prior alignment</b><strong>Partial recovery</strong></div><div><h4>Can independent views rescue plain walls?</h4><p>Earlier proofs restored ten fits but only four distinct indoor hits. No capped maze hit returned.</p></div><div><p><strong>Next test.</strong> Measure errors when the existing alignment drifts.</p><a href="#e30">E30</a></div></article>
+<article><div><b>H38 · Deferral</b><strong>Mixed</strong></div><div><h4>Can we suppress weak repeated geometry?</h4><p>Zero confirmations in four moving negatives, even uncapped. The maze improved but Aria lost 24 hits.</p></div><div><p><strong>Next test.</strong> Test real overlap after a lookalike start.</p><a href="#e30">E30</a></div></article>
+<article><div><b>H37 · Appearance</b><strong>Partial</strong></div><div><h4>Does a conflict outside a matched part matter?</h4><p>The one capped false link disappeared. Without a cap, four false proofs still survived.</p></div><div><p><strong>Next test.</strong> Try lighting and furniture changes.</p><a href="#e30">E30</a></div></article>
+<article><div><b>H36 · Landmark geometry</b><strong>No added gain</strong></div><div><h4>Does object geometry beat pose and depth?</h4><p>Five different hits gained, six lost, no extra pair. Neither improved average indoor trajectory accuracy over cache reuse.</p></div><div><p><strong>Next test.</strong> Seek discriminating evidence before a confident fit.</p><a href="#e30">E30</a></div></article>
 <article><div><b>H35 · Limited exchange</b><strong>More direct links</strong></div><div><h4>Can we connect more pairs on equal credit?</h4><p>Adaptive requests raised coverage from 21 to 23 of 24 pairs. The cache-only control reached 23. All five teams already connected with image search.</p></div><div><p><strong>Next test.</strong> Repeat with finite caches and delayed delivery.</p><a href="#e29">E29</a></div></article>
 <article><div><b>H34 · Active requests</b><strong>Mixed</strong></div><div><h4>Does choosing a distinguishing view help?</h4><p>Without a cap, Q gained 12 hits and lost 16 versus passive layout, using 23.1% fewer bytes. It still made four wrong first decisions on moving twins.</p></div><div><p><strong>Next test.</strong> Hold cache price and viewpoint diversity fixed. Toggle only the contrast term.</p><a href="#e29">E29</a></div></article>
 <article><div><b>H33 · Hybrid retrieval</b><strong>Small gain</strong></div><div><h4>Keep the image anchor, change only its companion?</h4><p>Layout gained 52 hits and lost 18 versus two images. It added one direct link and cost 7.0% more. A graph guess alone was within 10 cm and 5° in 215 of 3541 first choices.</p></div><div><p><strong>Next test.</strong> Test on unseen trajectories with fewer encounters.</p><a href="#e29">E29</a></div></article>
@@ -730,7 +822,7 @@
 <section id="protocol" data-chapter="Experiments" class="tint"><div class="wrap">
 <div class="eyebrow">Experiment archive</div>
 <h2 id="ledger">Evidence and earlier decisions</h2>
-<p class="lead">E29 holds the first view fixed and changes how robots spend their second request. E28 tested ID history. E27 established the comparison. Each study links to a <a href="#hypotheses">hypothesis</a>.</p>
+<p class="lead">E30 changes the match checks without changing the downloads. E29 tested how to spend a second request. E28 tested ID history. Each study links to a <a href="#hypotheses">hypothesis</a>.</p>
 <div class="ledger-controls">
 <div class="view-switch" role="group" aria-label="Organize experiments">
 <button id="questions" type="button" aria-controls="studies" aria-pressed="true">By question</button>
@@ -743,9 +835,17 @@
 <div id="topic-links" class="topics"><a href="#controlled">Object memory</a><a href="#field-test">Dataset tests</a><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a></div>
 <div class="tests" id="studies">
 <div class="topic" id="controlled"><b>Object-guided alignment</b><h3>Does remembering an object improve the map?</h3></div>
+<details class="study" id="e30" data-date="2026-12-17"><summary><b>E30</b><span><strong>Can object surfaces beat reusing images?</strong><small>H36–39 · Fixed traffic, new checks</small></span><strong>834 vs 819</strong><span>Pose and depth found 835 hits. Withholding ambiguous views protected the maze but cost valid indoor matches.</span></summary>
+<div class="detail-body">
+<p><a href="#question">Four comparisons</a> · <a href="#landmarks30">Illustrated checks</a> · <a href="#e29">Earlier baseline</a></p>
+<p><strong>Fixed traffic.</strong> Replay from empty caches. Each recipient earns 128 KiB per announced keyframe. The first request stays fixed. Replace the second choice only when both alternatives already have depth, colour and context in the cache. Match balances, purchases and checks at each step. No extra graph messages, no limit on local retention. This measures application bytes, not runtime.</p>
+<p><strong>Ranking.</strong> Use up to 32 earlier measurements, grouping camera predictions within 30 cm and 12°. A tie between incompatible placements leaves the original choice intact. Score up to 12 stored alternatives by image similarity, depth overlap (weight 0.22) and forward direction (0.05). G adds surface agreement (0.22): one vote per object, with more weight when distances to other objects agree within a 12 cm scale. Only measured camera fits can join maps.</p>
+<p><strong>Safeguards.</strong> Test at least 128 depth-consistent samples in each direction. V rejects a colour conflict spanning 90 cm or more, or incompatible high-contrast patterns, if both projections agree. S also withholds one-way pattern conflicts and matches where two planes explain ≥92% of samples within 3.5 cm both ways.</p>
+<p><strong>Follow-up.</strong> R admits a new planar fit only if two independent earlier measurements from an existing proof each predict it within 7.5 cm and 3°. A conflict always blocks it. No deferred match can establish the first alignment. This recovered four hits over S. Without a cap, the equivalent rule Y recovered six indoor hits over X (1,027 vs 1,021) and three maze hits (152 vs 149).</p>
+<p><strong>Decision.</strong> Keep pose and depth as a control. Test the checks on unseen rooms before changing live acceptance. These negative clips informed the design. Zero decisions there tells us nothing about reconnecting after the robots leave the rooms.</p></div></details>
 <details class="study" id="e29" data-date="2026-12-17"><summary><b>E29</b><span><strong>How should a robot spend its second request?</strong><small>H33–35 · Distributed object memory</small></span><strong>23 / 24 pairs</strong><span>Adaptive search and simple cache reuse tied on direct links. Moving twins still fooled every uncapped method.</span></summary>
 <div class="detail-body">
-<p><a href="#question">Results by scene</a> · <a href="#memory29">How memory works</a> · <a href="#results28">Previous indoor comparison</a></p>
+<p><a href="#results29">Results by scene</a> · <a href="#memory29">How memory works</a> · <a href="#results28">Previous indoor comparison</a></p>
 <p><strong>One first choice.</strong> Search peer images by whole-view DINO similarity. A tries the next closest image. H uses landmarks from nearby views to predict overlap. Q also uses the first paid fit if it passed the scene check, weighs differences between plausible layouts, and discounts expensive or redundant views. No new robot motion.</p>
 <p><strong>Building the memory.</strong> Each agent advertises up to 24 measured parts per capture (quality ≥0.30), with a local owner, centre and size. It sends a feature only for a new or improved prototype. Each object gets one position vote per capture, a median over its last 24 and up to three appearance prototypes. Unstable positions and repeated lookalikes count less. Floors and walls are not alignment landmarks.</p>
 <p><strong>Testing placements.</strong> Within 3 m of query objects, try up to three counterparts per landmark (cosine ≥0.55). Compare triangles with corners at least 20 cm apart in both maps. Keep up to three distinct rigid placements. Ask about differences supported by observations, never a missing object alone. A predicted placement cannot join maps.</p>
@@ -2180,11 +2280,14 @@
 <h2>Decisions and open tests</h2>
 <div class="split">
 <div>
-<p class="lead">When does the graph beat reuse?</p>
-<p>Keep the cached-image baseline. Enforce the same cache and number of checks. Test whether choosing views that separate rival layouts avoids a wrong link in a repeated room without losing a real one. Repeat on new physical routes.</p>
-<a class="btn primary" href="#question">Indoor results</a>
+<p class="lead">Can robots tell the rooms apart and still reconnect?</p>
+<p>Freeze these checks. Start in unseen lookalike rooms, then enter a real shared space. Count wrong confirmations before overlap, time to the first correct link afterward and every wrong measurement used later.</p>
+<a class="btn primary" href="#question">Compare the checks</a>
 </div>
 <details class="archive"><summary>Revision history<span>Decisions since v1.0</span></summary><div class="timeline">
+<article><small>17 Dec 2026 · <strong>v1.32</strong> · E30 / H36–H39</small><h4>Separate retrieval gains from verification gains</h4>
+<p>Depth matched or exceeded the graph on indoor search. Spatial conflicts and deferral removed twin-room confirmations, but abstention cost real matches. Retain the controls and keep the new rules experimental.</p>
+<a href="#e30">Equal-traffic experiment</a></article>
 <article><small>17 Dec 2026 · <strong>v1.31</strong> · E29 / H33–H35</small><h4>Keep a cache-only baseline</h4>
 <p>The graph added 25 hits over reusing images under the cap, with no extra direct link. It lost ground on Aria. Keep the scene graph as a view selector, not a source of confirmed poses.</p>
 <a href="#e29">Second-view experiment</a></article>

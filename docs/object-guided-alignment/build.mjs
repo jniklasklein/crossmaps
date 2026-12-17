@@ -24,9 +24,18 @@ assert(chapters.includes('primer') && chapters.length>=8);
 assert.equal((html.match(/aria-controls="maps-demo"/g)||[]).length,4,'Keep both outcomes in the map example');
 assert(html.includes('id="revisions"') && html.includes('id="protocol"'));
 const studies = [...html.matchAll(/<details class="study" id="e(\d+)"([^>]*)>/g)];
-assert(studies.length >= 30, 'Preserve the full E0–E29 record');
+assert(studies.length >= 31, 'Preserve the full E0–E30 record');
 assert.equal((html.match(/aria-controls="explain27"/g)||[]).length,6);
 for(const cohort of ['maze','static','moving','transfer']) assert(ids.includes('tab27-'+cohort));
+for (const tab of ['indoor','twins','maze','scenes']) {
+  const panel = 'policy30-'+tab;
+  assert(ids.includes(panel) && html.includes('aria-controls="'+panel+'"'));
+  if (tab==='scenes') continue;
+  const rows=html.split('id="'+panel+'"')[1].split('</table>')[0];
+  const policies=['CL','V','P','G','S','R'];
+  if (tab==='twins') policies.push('U','W','X','Y');
+  assert.deepEqual([...rows.matchAll(/<th scope="row"><b>([A-Z]+)<\/b>/g)].map(m=>m[1]),policies);
+}
 for (let n=0; n<=5; n++) {
   const cohort='indoor29-'+n;
   assert(ids.includes(cohort) && html.includes('aria-controls="'+cohort+'"'));

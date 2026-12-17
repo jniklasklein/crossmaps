@@ -1,0 +1,5118 @@
+{
+  "code": {
+    "benchmark_alignment.py": "0dfd0944ab97d420dba35749b230de11728ba4082b964422ac722e79c9768e41",
+    "collab_geometry.py": "6d844fac75b5d53c405a0b652c8e7a79b72264a1fda29806ad1fa36bd0bdf339",
+    "collab_object_retrieval.py": "9599f4f703c120525f938a9851923dacfb352e203ebca36b0889134bf09dd001",
+    "collab_pnp.py": "b0984a1d0a7d43708c30245fc624cb21d6c194feab975b653b6e6e8ae6995f01",
+    "collab_retrieval_exchange.py": "5de4d8337b4b6ca27e07ed132b8f72a8fa759508720e1265821bc277e93f4e22",
+    "collab_scene_context.py": "bac8423c7a9e39390e95afee85b67a51dcb1cb8b85b357396e1388f0f57bf8bb",
+    "collab_scene_pipeline.py": "923a54fadd9fcf84f45876432eb9a74e00332de6ac17d9249e971538bcf548ae",
+    "collab_visual_matches.py": "2f182e9c7a7d6dc18c0a9f84880b247b5fc25b2533f3aecc6634fbde0f109b7b",
+    "full_fusion.py": "d7ac06f4753881ffe9e433702ba762c319516a4a5998cc08e29140d8896696ad",
+    "graph_cycle20.py": "c2f5a9ae2043638eadfb03401d4be6519d1ef332a5fe7fdd8acb6445b92e494c",
+    "graph_stream25.py": "20e326376aa0f58b3f1f858cf9443bbf8bbac5c2003e90c7c14216787f4bbec5",
+    "graph_trajectory21.py": "12dc3291b523208640b6d1f8d5c66de3ca0a21e02d20af0f50aa3a0b32634ae4",
+    "scene_backend27.py": "e4f9084244b2ae46357f1f6cb1d9632d52805934d68857f6b92c7ab9e6064749",
+    "scene_replay27.py": "8c81f2954b102d067ce4fe6899ac83d49ffa6f7544c3bd79dd32c8561ed9bff0"
+  },
+  "cohorts": {
+    "maze": {
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 266,
+            "unknown": 0,
+            "wrong": 31
+          },
+          "bytes": 96065947,
+          "checks": 1084,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 263,
+            "unknown": 0,
+            "wrong": 18
+          },
+          "first": {
+            "correct": 10,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 5,
+          "hits": 152,
+          "kept": {
+            "correct": 266,
+            "unknown": 0,
+            "wrong": 31
+          },
+          "proofs": {
+            "correct": 1577,
+            "unknown": 0,
+            "wrong": 19
+          },
+          "rmse_m": 0.05855484927173217,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 485208,
+            "geometry": 95562127,
+            "requests": 18612
+          },
+          "runs_with_correct_link": 5
+        },
+        "B": {
+          "before": {
+            "correct": 276,
+            "unknown": 0,
+            "wrong": 16
+          },
+          "bytes": 101903156,
+          "checks": 1082,
+          "context_tested": 0,
+          "empty": 1,
+          "factors": {
+            "correct": 276,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "first": {
+            "correct": 10,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 5,
+          "hits": 161,
+          "kept": {
+            "correct": 276,
+            "unknown": 0,
+            "wrong": 16
+          },
+          "proofs": {
+            "correct": 1835,
+            "unknown": 0,
+            "wrong": 4
+          },
+          "rmse_m": 0.03205843695165364,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 8446542,
+            "geometry": 93438566,
+            "requests": 18048
+          },
+          "runs_with_correct_link": 5
+        },
+        "C": {
+          "before": {
+            "correct": 275,
+            "unknown": 0,
+            "wrong": 16
+          },
+          "bytes": 103190300,
+          "checks": 1082,
+          "context_tested": 0,
+          "empty": 1,
+          "factors": {
+            "correct": 275,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "first": {
+            "correct": 10,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 5,
+          "hits": 163,
+          "kept": {
+            "correct": 275,
+            "unknown": 0,
+            "wrong": 16
+          },
+          "proofs": {
+            "correct": 1794,
+            "unknown": 0,
+            "wrong": 5
+          },
+          "rmse_m": 0.03389124296731415,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 8446542,
+            "geometry": 94725475,
+            "requests": 18283
+          },
+          "runs_with_correct_link": 5
+        },
+        "D": {
+          "before": {
+            "correct": 275,
+            "unknown": 0,
+            "wrong": 16
+          },
+          "bytes": 167319169,
+          "checks": 1082,
+          "context_tested": 289,
+          "empty": 1,
+          "factors": {
+            "correct": 275,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "first": {
+            "correct": 10,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 5,
+          "hits": 163,
+          "kept": {
+            "correct": 275,
+            "unknown": 0,
+            "wrong": 16
+          },
+          "proofs": {
+            "correct": 1794,
+            "unknown": 0,
+            "wrong": 5
+          },
+          "rmse_m": 0.03389124296731415,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 64124979,
+            "directory": 8446542,
+            "geometry": 94725475,
+            "requests": 22173
+          },
+          "runs_with_correct_link": 5
+        },
+        "E": {
+          "before": {
+            "correct": 275,
+            "unknown": 0,
+            "wrong": 16
+          },
+          "bytes": 134783047,
+          "checks": 1082,
+          "context_tested": 289,
+          "empty": 1,
+          "factors": {
+            "correct": 275,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "first": {
+            "correct": 10,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 5,
+          "hits": 163,
+          "kept": {
+            "correct": 275,
+            "unknown": 0,
+            "wrong": 16
+          },
+          "proofs": {
+            "correct": 1794,
+            "unknown": 0,
+            "wrong": 5
+          },
+          "rmse_m": 0.03389124296731415,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 31585709,
+            "directory": 8446542,
+            "geometry": 94725475,
+            "requests": 25321
+          },
+          "runs_with_correct_link": 5
+        }
+      },
+      "changes": {
+        "B": {
+          "gained": 13,
+          "lost": 4
+        },
+        "C": {
+          "gained": 5,
+          "lost": 3
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "observations": {
+        "frames": 552,
+        "repeated": 1954,
+        "repeated_entities": 540,
+        "tracks": 2768,
+        "with_edges": 551,
+        "with_entity_history": 481,
+        "with_history": 525,
+        "with_objects": 551
+      },
+      "opportunities": 170
+    },
+    "moving": {
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 0,
+            "unknown": 19,
+            "wrong": 9
+          },
+          "bytes": 9336484,
+          "checks": 74,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 16,
+            "wrong": 9
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 4
+          },
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 19,
+            "wrong": 9
+          },
+          "proofs": {
+            "correct": 0,
+            "unknown": 11,
+            "wrong": 17
+          },
+          "rmse_m": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 39555,
+            "geometry": 9295237,
+            "requests": 1692
+          },
+          "runs_with_correct_link": 0
+        },
+        "B": {
+          "before": {
+            "correct": 0,
+            "unknown": 19,
+            "wrong": 10
+          },
+          "bytes": 10188826,
+          "checks": 74,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 16,
+            "wrong": 9
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 4
+          },
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 19,
+            "wrong": 10
+          },
+          "proofs": {
+            "correct": 0,
+            "unknown": 11,
+            "wrong": 17
+          },
+          "rmse_m": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 262297,
+            "geometry": 9924743,
+            "requests": 1786
+          },
+          "runs_with_correct_link": 0
+        },
+        "C": {
+          "before": {
+            "correct": 0,
+            "unknown": 19,
+            "wrong": 10
+          },
+          "bytes": 9897642,
+          "checks": 74,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 16,
+            "wrong": 9
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 4
+          },
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 19,
+            "wrong": 10
+          },
+          "proofs": {
+            "correct": 0,
+            "unknown": 11,
+            "wrong": 17
+          },
+          "rmse_m": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 262297,
+            "geometry": 9633606,
+            "requests": 1739
+          },
+          "runs_with_correct_link": 0
+        },
+        "D": {
+          "before": {
+            "correct": 0,
+            "unknown": 19,
+            "wrong": 10
+          },
+          "bytes": 15032096,
+          "checks": 74,
+          "context_tested": 23,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 14,
+            "wrong": 8
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 3,
+            "wrong": 4
+          },
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 17,
+            "wrong": 9
+          },
+          "proofs": {
+            "correct": 0,
+            "unknown": 10,
+            "wrong": 15
+          },
+          "rmse_m": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 1
+          },
+          "wire": {
+            "context": 5134084,
+            "directory": 262297,
+            "geometry": 9633606,
+            "requests": 2109
+          },
+          "runs_with_correct_link": 0
+        },
+        "E": {
+          "before": {
+            "correct": 0,
+            "unknown": 19,
+            "wrong": 10
+          },
+          "bytes": 13724002,
+          "checks": 74,
+          "context_tested": 23,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 14,
+            "wrong": 8
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 3,
+            "wrong": 4
+          },
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 17,
+            "wrong": 9
+          },
+          "proofs": {
+            "correct": 0,
+            "unknown": 10,
+            "wrong": 15
+          },
+          "rmse_m": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 1
+          },
+          "wire": {
+            "context": 3825072,
+            "directory": 262297,
+            "geometry": 9633606,
+            "requests": 3027
+          },
+          "runs_with_correct_link": 0
+        }
+      },
+      "changes": {
+        "B": {
+          "gained": 0,
+          "lost": 0
+        },
+        "C": {
+          "gained": 0,
+          "lost": 0
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "observations": {
+        "frames": 45,
+        "repeated": 77,
+        "repeated_entities": 34,
+        "tracks": 167,
+        "with_edges": 44,
+        "with_entity_history": 37,
+        "with_history": 37,
+        "with_objects": 45
+      }
+    },
+    "static": {
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 20
+          },
+          "bytes": 4330168,
+          "checks": 42,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 20
+          },
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "rmse_m": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 25491,
+            "geometry": 4303596,
+            "requests": 1081
+          },
+          "runs_with_correct_link": 0
+        },
+        "B": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 20
+          },
+          "bytes": 4595212,
+          "checks": 42,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 20
+          },
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "rmse_m": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 290535,
+            "geometry": 4303596,
+            "requests": 1081
+          },
+          "runs_with_correct_link": 0
+        },
+        "C": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 20
+          },
+          "bytes": 4972904,
+          "checks": 42,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 20
+          },
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "rmse_m": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 290535,
+            "geometry": 4681194,
+            "requests": 1175
+          },
+          "runs_with_correct_link": 0
+        },
+        "D": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 20
+          },
+          "bytes": 8730874,
+          "checks": 42,
+          "context_tested": 20,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 20
+          },
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "rmse_m": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 3757720,
+            "directory": 290535,
+            "geometry": 4681194,
+            "requests": 1425
+          },
+          "runs_with_correct_link": 0
+        },
+        "E": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 20
+          },
+          "bytes": 6775444,
+          "checks": 42,
+          "context_tested": 20,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 20
+          },
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "rmse_m": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 1801988,
+            "directory": 290535,
+            "geometry": 4681194,
+            "requests": 1727
+          },
+          "runs_with_correct_link": 0
+        }
+      },
+      "changes": {
+        "B": {
+          "gained": 0,
+          "lost": 0
+        },
+        "C": {
+          "gained": 0,
+          "lost": 0
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "observations": {
+        "frames": 29,
+        "repeated": 88,
+        "repeated_entities": 67,
+        "tracks": 147,
+        "with_edges": 29,
+        "with_entity_history": 13,
+        "with_history": 21,
+        "with_objects": 29
+      }
+    },
+    "transfer": {
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 11,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 1057436015,
+          "checks": 5644,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 1,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 1,
+          "hits": 11,
+          "kept": {
+            "correct": 11,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "proofs": {
+            "correct": 1,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "rmse_m": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 2369120,
+            "geometry": 1055017983,
+            "requests": 48912
+          },
+          "runs_with_correct_link": 1
+        },
+        "B": {
+          "before": {
+            "correct": 1,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 303094976,
+          "checks": 1656,
+          "context_tested": 0,
+          "empty": 2015,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 0,
+          "hits": 1,
+          "kept": {
+            "correct": 1,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "rmse_m": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 1260275,
+            "geometry": 301820626,
+            "requests": 14075
+          },
+          "runs_with_correct_link": 0
+        },
+        "C": {
+          "before": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 316537906,
+          "checks": 1656,
+          "context_tested": 0,
+          "empty": 2015,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 0,
+          "hits": 2,
+          "kept": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "rmse_m": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 1260275,
+            "geometry": 315262968,
+            "requests": 14663
+          },
+          "runs_with_correct_link": 0
+        },
+        "D": {
+          "before": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 419406421,
+          "checks": 1656,
+          "context_tested": 3,
+          "empty": 2015,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 0,
+          "hits": 2,
+          "kept": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "rmse_m": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 102864965,
+            "directory": 1260275,
+            "geometry": 315262968,
+            "requests": 18213
+          },
+          "runs_with_correct_link": 0
+        },
+        "E": {
+          "before": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 317331494,
+          "checks": 1656,
+          "context_tested": 3,
+          "empty": 2015,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "good_links": 0,
+          "hits": 2,
+          "kept": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "rmse_m": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 793476,
+            "directory": 1260275,
+            "geometry": 315262968,
+            "requests": 14775
+          },
+          "runs_with_correct_link": 0
+        }
+      },
+      "changes": {
+        "B": {
+          "gained": 0,
+          "lost": 10
+        },
+        "C": {
+          "gained": 1,
+          "lost": 0
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "observations": {
+        "frames": 570,
+        "repeated": 0,
+        "repeated_entities": 0,
+        "tracks": 247,
+        "with_edges": 53,
+        "with_entity_history": 0,
+        "with_history": 0,
+        "with_objects": 178
+      }
+    }
+  },
+  "runs": {
+    "20261129-124043-21109": {
+      "adapter": "58cd1354dafe42aa77f76f6c8e60d96f9582eecce2ceaf763db213e96da4f9ca",
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "bytes": 20351498,
+          "checks": 218,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.827
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 423,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": {
+            "n": 111,
+            "rmse_m": 0.013208221884537434
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 97569,
+            "geometry": 20250028,
+            "requests": 3901
+          }
+        },
+        "B": {
+          "before": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "bytes": 21893419,
+          "checks": 218,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.827
+          },
+          "good_links": 1,
+          "hits": 32,
+          "kept": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 458,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": {
+            "n": 111,
+            "rmse_m": 0.013505733175727909
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 1691483,
+            "geometry": 20198035,
+            "requests": 3901
+          }
+        },
+        "C": {
+          "before": {
+            "correct": 50,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "bytes": 20237369,
+          "checks": 218,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 50,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.827
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 50,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 394,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": {
+            "n": 111,
+            "rmse_m": 0.013413630363053392
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 1691483,
+            "geometry": 18542314,
+            "requests": 3572
+          }
+        },
+        "D": {
+          "before": {
+            "correct": 50,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "bytes": 32599790,
+          "checks": 218,
+          "context_tested": 52,
+          "empty": 0,
+          "factors": {
+            "correct": 50,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.827
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 50,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 394,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": {
+            "n": 111,
+            "rmse_m": 0.013413630363053392
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 12361661,
+            "directory": 1691483,
+            "geometry": 18542314,
+            "requests": 4332
+          }
+        },
+        "E": {
+          "before": {
+            "correct": 50,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "bytes": 25522110,
+          "checks": 218,
+          "context_tested": 52,
+          "empty": 0,
+          "factors": {
+            "correct": 50,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.827
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 50,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 394,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": {
+            "n": 111,
+            "rmse_m": 0.013413630363053392
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 5283591,
+            "directory": 1691483,
+            "geometry": 18542314,
+            "requests": 4722
+          }
+        }
+      },
+      "audit": {
+        "evaluated": 75,
+        "pairs": 381,
+        "uncached": 0
+      },
+      "changes": {
+        "B": {
+          "gained": 2,
+          "lost": 0
+        },
+        "C": {
+          "gained": 0,
+          "lost": 2
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "input_digest": "bdf5b92a0b9f119beeb4755724c4ffa99a9f79fd63c316dda59612b140dd78e8",
+      "limit_m": 0.1,
+      "observations": {
+        "frames": 111,
+        "repeated": 389,
+        "repeated_entities": 109,
+        "tracks": 536,
+        "with_edges": 111,
+        "with_entity_history": 102,
+        "with_history": 107,
+        "with_objects": 111
+      },
+      "opportunities": 32,
+      "predictions": {
+        "A": "1f5cfb1cace81a7b14e8a818850870a2a19184d0f925719b0cb65fcaf3dec3e7",
+        "B": "b39b067f313272abd28dae39bbb76682ce6396242d0738562794f93cd75f0582",
+        "C": "ddeb8705bfeb597de6307ac46e310d24904d0ae7134b699828bbbdef313cb3fb",
+        "D": "6bb76cfab742bed7d23cd4fa9a160d217fc1f974f428c1521281b667a8c60bcf",
+        "E": "869028050b55d34047f37c94d2a3f1fc54e9d39aa350fd6f0489beb57024d4f7"
+      },
+      "reference_frames": 111
+    },
+    "20261129-135930-25713": {
+      "adapter": "58cd1354dafe42aa77f76f6c8e60d96f9582eecce2ceaf763db213e96da4f9ca",
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 46,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 17689038,
+          "checks": 208,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 46,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 90.204
+          },
+          "good_links": 1,
+          "hits": 27,
+          "kept": {
+            "correct": 46,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 337,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": {
+            "n": 106,
+            "rmse_m": 0.018771581221281548
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 93174,
+            "geometry": 17592386,
+            "requests": 3478
+          }
+        },
+        "B": {
+          "before": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 19559282,
+          "checks": 208,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 90.204
+          },
+          "good_links": 1,
+          "hits": 31,
+          "kept": {
+            "correct": 53,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 450,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": {
+            "n": 106,
+            "rmse_m": 0.01693704945357824
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 1671102,
+            "geometry": 17884702,
+            "requests": 3478
+          }
+        },
+        "C": {
+          "before": {
+            "correct": 52,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 19447949,
+          "checks": 208,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 52,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 90.204
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 52,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 413,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": {
+            "n": 106,
+            "rmse_m": 0.01644320553881366
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 1671102,
+            "geometry": 17773369,
+            "requests": 3478
+          }
+        },
+        "D": {
+          "before": {
+            "correct": 52,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 31784172,
+          "checks": 208,
+          "context_tested": 53,
+          "empty": 0,
+          "factors": {
+            "correct": 52,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 90.204
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 52,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 413,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": {
+            "n": 106,
+            "rmse_m": 0.01644320553881366
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 12335483,
+            "directory": 1671102,
+            "geometry": 17773369,
+            "requests": 4218
+          }
+        },
+        "E": {
+          "before": {
+            "correct": 52,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 25470952,
+          "checks": 208,
+          "context_tested": 53,
+          "empty": 0,
+          "factors": {
+            "correct": 52,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 90.204
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 52,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 413,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": {
+            "n": 106,
+            "rmse_m": 0.01644320553881366
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 6021715,
+            "directory": 1671102,
+            "geometry": 17773369,
+            "requests": 4766
+          }
+        }
+      },
+      "audit": {
+        "evaluated": 71,
+        "pairs": 370,
+        "uncached": 0
+      },
+      "changes": {
+        "B": {
+          "gained": 4,
+          "lost": 0
+        },
+        "C": {
+          "gained": 0,
+          "lost": 1
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "input_digest": "dca9ca6d687a2ca75dbe6d686b4a1a7d848c2c4842933c2ab84b89a566f007f1",
+      "limit_m": 0.1,
+      "observations": {
+        "frames": 106,
+        "repeated": 398,
+        "repeated_entities": 111,
+        "tracks": 571,
+        "with_edges": 106,
+        "with_entity_history": 90,
+        "with_history": 101,
+        "with_objects": 106
+      },
+      "opportunities": 32,
+      "predictions": {
+        "A": "9a62be04d74bfffec6e10fcb84e5fce635ad5f7a33436d14b55e8e0cc4295182",
+        "B": "4702541ece575ee9d5c754becbaa9233fe1cd79b25bc58dee932ae4aa2bb984b",
+        "C": "d3fd383ee262ee8140d8208633bdd3117b2891ba66eda5f47dcca451da7e4aa3",
+        "D": "628e7ea159042a2f5f8ef7aafe8ea3f2050858f2e8db07613b9499fa21296a39",
+        "E": "c6a84e5d65d9461eb6fc715cadc46e451138cb57ad51a4f31c8ce3002a582709"
+      },
+      "reference_frames": 106
+    },
+    "20261130-112831-46640": {
+      "adapter": "58cd1354dafe42aa77f76f6c8e60d96f9582eecce2ceaf763db213e96da4f9ca",
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 64,
+            "unknown": 0,
+            "wrong": 12
+          },
+          "bytes": 22158740,
+          "checks": 252,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 64,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.051
+          },
+          "good_links": 1,
+          "hits": 36,
+          "kept": {
+            "correct": 64,
+            "unknown": 0,
+            "wrong": 12
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 333,
+            "unknown": 0,
+            "wrong": 13
+          },
+          "trajectory": {
+            "n": 128,
+            "rmse_m": 0.0918224484685551
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 112512,
+            "geometry": 22041904,
+            "requests": 4324
+          }
+        },
+        "B": {
+          "before": {
+            "correct": 67,
+            "unknown": 0,
+            "wrong": 4
+          },
+          "bytes": 22478799,
+          "checks": 252,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 67,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 91.733
+          },
+          "good_links": 1,
+          "hits": 39,
+          "kept": {
+            "correct": 67,
+            "unknown": 0,
+            "wrong": 4
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 414,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "trajectory": {
+            "n": 128,
+            "rmse_m": 0.039164499361906704
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 1877878,
+            "geometry": 20596926,
+            "requests": 3995
+          }
+        },
+        "C": {
+          "before": {
+            "correct": 70,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "bytes": 22199737,
+          "checks": 252,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 70,
+            "unknown": 0,
+            "wrong": 5
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.051
+          },
+          "good_links": 1,
+          "hits": 42,
+          "kept": {
+            "correct": 70,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 456,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "trajectory": {
+            "n": 128,
+            "rmse_m": 0.056270515745507024
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 1877878,
+            "geometry": 20317911,
+            "requests": 3948
+          }
+        },
+        "D": {
+          "before": {
+            "correct": 70,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "bytes": 35645732,
+          "checks": 252,
+          "context_tested": 75,
+          "empty": 0,
+          "factors": {
+            "correct": 70,
+            "unknown": 0,
+            "wrong": 5
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.051
+          },
+          "good_links": 1,
+          "hits": 42,
+          "kept": {
+            "correct": 70,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 456,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "trajectory": {
+            "n": 128,
+            "rmse_m": 0.056270515745507024
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 13445155,
+            "directory": 1877878,
+            "geometry": 20317911,
+            "requests": 4788
+          }
+        },
+        "E": {
+          "before": {
+            "correct": 70,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "bytes": 29482399,
+          "checks": 252,
+          "context_tested": 75,
+          "empty": 0,
+          "factors": {
+            "correct": 70,
+            "unknown": 0,
+            "wrong": 5
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 86.051
+          },
+          "good_links": 1,
+          "hits": 42,
+          "kept": {
+            "correct": 70,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 456,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "trajectory": {
+            "n": 128,
+            "rmse_m": 0.056270515745507024
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 7280960,
+            "directory": 1877878,
+            "geometry": 20317911,
+            "requests": 5650
+          }
+        }
+      },
+      "audit": {
+        "evaluated": 115,
+        "pairs": 468,
+        "uncached": 0
+      },
+      "changes": {
+        "B": {
+          "gained": 6,
+          "lost": 3
+        },
+        "C": {
+          "gained": 3,
+          "lost": 0
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "input_digest": "b86726390da0f1454d8df5a8a17d688bc27ffa75490514a3b970c4fa25ed3be4",
+      "limit_m": 0.1,
+      "observations": {
+        "frames": 128,
+        "repeated": 396,
+        "repeated_entities": 114,
+        "tracks": 564,
+        "with_edges": 128,
+        "with_entity_history": 115,
+        "with_history": 121,
+        "with_objects": 128
+      },
+      "opportunities": 42,
+      "predictions": {
+        "A": "8edcd40b57d3c0f2cd4123c65c35f04a7371bbe396f3ac5fa5c0ed39e91e1b0d",
+        "B": "f694df4aa3ab7b6748e24aadc1307611dc8d70507e5799eb8c849ed64052144b",
+        "C": "713259bad118b56c360fbdfa36c91185ed6bd8b34253d280f058bacb29e2fe8a",
+        "D": "65c7f726b8c82462e17857e022af38509f5caf02e72f292526a7190dee1b8713",
+        "E": "45ca88226e04a44f18d8e40ccbcce570c0dee3f94915078a6a2ee4783adf9b02"
+      },
+      "reference_frames": 128
+    },
+    "20261130-132824-53854": {
+      "adapter": "58cd1354dafe42aa77f76f6c8e60d96f9582eecce2ceaf763db213e96da4f9ca",
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "bytes": 20058490,
+          "checks": 216,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 91.056
+          },
+          "good_links": 1,
+          "hits": 29,
+          "kept": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 7
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 215,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": {
+            "n": 110,
+            "rmse_m": 0.01700789794434247
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 96690,
+            "geometry": 19957946,
+            "requests": 3854
+          }
+        },
+        "B": {
+          "before": {
+            "correct": 48,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "bytes": 19634515,
+          "checks": 216,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 48,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 91.056
+          },
+          "good_links": 1,
+          "hits": 29,
+          "kept": {
+            "correct": 48,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 212,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": {
+            "n": 110,
+            "rmse_m": 0.018424342777950933
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 1688463,
+            "geometry": 17942621,
+            "requests": 3431
+          }
+        },
+        "C": {
+          "before": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 21882017,
+          "checks": 216,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 91.056
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 234,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": {
+            "n": 110,
+            "rmse_m": 0.017835628189249546
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 1688463,
+            "geometry": 20189700,
+            "requests": 3854
+          }
+        },
+        "D": {
+          "before": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 35590017,
+          "checks": 216,
+          "context_tested": 50,
+          "empty": 0,
+          "factors": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 91.056
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 234,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": {
+            "n": 110,
+            "rmse_m": 0.017835628189249546
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 13707180,
+            "directory": 1688463,
+            "geometry": 20189700,
+            "requests": 4674
+          }
+        },
+        "E": {
+          "before": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 28405270,
+          "checks": 216,
+          "context_tested": 50,
+          "empty": 0,
+          "factors": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 91.056
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 49,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 234,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": {
+            "n": 110,
+            "rmse_m": 0.017835628189249546
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 6521827,
+            "directory": 1688463,
+            "geometry": 20189700,
+            "requests": 5280
+          }
+        }
+      },
+      "audit": {
+        "evaluated": 79,
+        "pairs": 376,
+        "uncached": 0
+      },
+      "changes": {
+        "B": {
+          "gained": 1,
+          "lost": 1
+        },
+        "C": {
+          "gained": 1,
+          "lost": 0
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "input_digest": "82126426577eb536f464145a162928bfd0a2dbc25f39096aa79ca1b6aba6b988",
+      "limit_m": 0.1,
+      "observations": {
+        "frames": 110,
+        "repeated": 411,
+        "repeated_entities": 119,
+        "tracks": 568,
+        "with_edges": 110,
+        "with_entity_history": 98,
+        "with_history": 106,
+        "with_objects": 110
+      },
+      "opportunities": 31,
+      "predictions": {
+        "A": "cd6d292c9f375723f02cd9a33070bea6a491e061202d14cf00896af142e1775b",
+        "B": "407d57ec1c38bc90ddf03f92b8cfda6dd6069edffd7fa9340c4d88bb457508a1",
+        "C": "bd9d65e47e3405205ac3f4b28832bb32ac916a1d6c06dea13cb2b722596c25d5",
+        "D": "79c8cfa414e8037fd815f16aa9b1aaaf99cadfa2109ff4c535e1755f89deabf5",
+        "E": "071423fc483331bff521ab05c388ee6e072ae3b6eb5f063d7a9c382d759a3a6f"
+      },
+      "reference_frames": 110
+    },
+    "20261130-133838-55392": {
+      "adapter": "58cd1354dafe42aa77f76f6c8e60d96f9582eecce2ceaf763db213e96da4f9ca",
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "bytes": 15808181,
+          "checks": 190,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 51,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 80.472
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 8
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 269,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "trajectory": {
+            "n": 97,
+            "rmse_m": 0.0864462146554702
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 85263,
+            "geometry": 15719863,
+            "requests": 3055
+          }
+        },
+        "B": {
+          "before": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "bytes": 18337141,
+          "checks": 188,
+          "context_tested": 0,
+          "empty": 1,
+          "factors": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 4
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 80.472
+          },
+          "good_links": 1,
+          "hits": 30,
+          "kept": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 301,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "trajectory": {
+            "n": 97,
+            "rmse_m": 0.05401277371993759
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 1517616,
+            "geometry": 16816282,
+            "requests": 3243
+          }
+        },
+        "C": {
+          "before": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "bytes": 19423228,
+          "checks": 188,
+          "context_tested": 0,
+          "empty": 1,
+          "factors": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 80.472
+          },
+          "good_links": 1,
+          "hits": 31,
+          "kept": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 297,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "trajectory": {
+            "n": 97,
+            "rmse_m": 0.03867879647465306
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 1517616,
+            "geometry": 17902181,
+            "requests": 3431
+          }
+        },
+        "D": {
+          "before": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "bytes": 31699458,
+          "checks": 188,
+          "context_tested": 59,
+          "empty": 1,
+          "factors": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 80.472
+          },
+          "good_links": 1,
+          "hits": 31,
+          "kept": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 297,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "trajectory": {
+            "n": 97,
+            "rmse_m": 0.03867879647465306
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 12275500,
+            "directory": 1517616,
+            "geometry": 17902181,
+            "requests": 4161
+          }
+        },
+        "E": {
+          "before": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "bytes": 25902316,
+          "checks": 188,
+          "context_tested": 59,
+          "empty": 1,
+          "factors": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 3
+          },
+          "first": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "rover_a:rover_b": 80.472
+          },
+          "good_links": 1,
+          "hits": 31,
+          "kept": {
+            "correct": 54,
+            "unknown": 0,
+            "wrong": 6
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 297,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "trajectory": {
+            "n": 97,
+            "rmse_m": 0.03867879647465306
+          },
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 6477616,
+            "directory": 1517616,
+            "geometry": 17902181,
+            "requests": 4903
+          }
+        }
+      },
+      "audit": {
+        "evaluated": 92,
+        "pairs": 325,
+        "uncached": 0
+      },
+      "changes": {
+        "B": {
+          "gained": 0,
+          "lost": 0
+        },
+        "C": {
+          "gained": 1,
+          "lost": 0
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "input_digest": "e6f8a6adc0872da3b3145b873fe825a9fc03e574ab8df0d500d02f093cce88f1",
+      "limit_m": 0.1,
+      "observations": {
+        "frames": 97,
+        "repeated": 360,
+        "repeated_entities": 87,
+        "tracks": 529,
+        "with_edges": 96,
+        "with_entity_history": 76,
+        "with_history": 90,
+        "with_objects": 96
+      },
+      "opportunities": 33,
+      "predictions": {
+        "A": "225e64c3bde86963e39f54bb75cbda3d975e04c225a8fe2ed9e45bfe49b2042b",
+        "B": "0abaa6cc7831b73765d68999a55f26f13276480e7555ab8074e34c7a7c7f2b82",
+        "C": "12b4e34863f62ed68369664b173bfb804f435325d2ef58312710960a7b0a7e29",
+        "D": "fdccbdf6c3a3d2be6f7464d8bf694e4332ba3eadd25147704eaea75699b2970e",
+        "E": "d8637caba96c3719be3e8815705ac827c3dc95ee3fe3c34930aca78bb4221d9a"
+      },
+      "reference_frames": 97
+    },
+    "outdoor": {
+      "adapter": "04a2844f719c27024b85cb25204a1040357822f6a03739ea524a115706141f6d",
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 11,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 1057436015,
+          "checks": 5644,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 1,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {
+            "acl_jackal:thoth": 562.045
+          },
+          "good_links": 1,
+          "hits": 11,
+          "kept": {
+            "correct": 11,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 1,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 2369120,
+            "geometry": 1055017983,
+            "requests": 48912
+          }
+        },
+        "B": {
+          "before": {
+            "correct": 1,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 303094976,
+          "checks": 1656,
+          "context_tested": 0,
+          "empty": 2015,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 1,
+          "kept": {
+            "correct": 1,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 1260275,
+            "geometry": 301820626,
+            "requests": 14075
+          }
+        },
+        "C": {
+          "before": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 316537906,
+          "checks": 1656,
+          "context_tested": 0,
+          "empty": 2015,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 2,
+          "kept": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 1260275,
+            "geometry": 315262968,
+            "requests": 14663
+          }
+        },
+        "D": {
+          "before": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 419406421,
+          "checks": 1656,
+          "context_tested": 3,
+          "empty": 2015,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 2,
+          "kept": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 102864965,
+            "directory": 1260275,
+            "geometry": 315262968,
+            "requests": 18213
+          }
+        },
+        "E": {
+          "before": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "bytes": 317331494,
+          "checks": 1656,
+          "context_tested": 3,
+          "empty": 2015,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 2,
+          "kept": {
+            "correct": 2,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 793476,
+            "directory": 1260275,
+            "geometry": 315262968,
+            "requests": 14775
+          }
+        }
+      },
+      "audit": {
+        "evaluated": 1908,
+        "pairs": 7483,
+        "uncached": 1839
+      },
+      "changes": {
+        "B": {
+          "gained": 0,
+          "lost": 10
+        },
+        "C": {
+          "gained": 1,
+          "lost": 0
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "input_digest": "21a3605e9000c8e7dfeb7ca7bcdf62b82e83cd4370d0165e56872556db096964",
+      "limit_m": 1,
+      "observations": {
+        "frames": 570,
+        "repeated": 0,
+        "repeated_entities": 0,
+        "tracks": 247,
+        "with_edges": 53,
+        "with_entity_history": 0,
+        "with_history": 0,
+        "with_objects": 178
+      },
+      "opportunities": null,
+      "predictions": {
+        "A": "daf2807c7c814fe3e623883c8b3de5eff1fe9d1a6524225cccb79f2c792cd655",
+        "B": "f73cb6467a230c2e8be9734aad319d3a26f2b222d4787bced4603564685511a1",
+        "C": "b64be41b2e5ad39edae9e08225c06c144dfb82e7fdc8e1e5a09cf8aec6eac96a",
+        "D": "535ef019481edb204a71717972a75abbd1c5344c28985f9f5378b24843b0e2da",
+        "E": "a65648b56094bcc80c8e161b04ec2c14ef4e5c78e8ed266431426b55404228f0"
+      },
+      "reference_frames": 559
+    },
+    "twin_10174_hold": {
+      "adapter": "58cd1354dafe42aa77f76f6c8e60d96f9582eecce2ceaf763db213e96da4f9ca",
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "bytes": 937392,
+          "checks": 10,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 6153,
+            "geometry": 931004,
+            "requests": 235
+          }
+        },
+        "B": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "bytes": 997543,
+          "checks": 10,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 66304,
+            "geometry": 931004,
+            "requests": 235
+          }
+        },
+        "C": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "bytes": 1186401,
+          "checks": 10,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 66304,
+            "geometry": 1119815,
+            "requests": 282
+          }
+        },
+        "D": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "bytes": 2127490,
+          "checks": 10,
+          "context_tested": 10,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 941029,
+            "directory": 66304,
+            "geometry": 1119815,
+            "requests": 342
+          }
+        },
+        "E": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "bytes": 2127706,
+          "checks": 10,
+          "context_tested": 10,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 941029,
+            "directory": 66304,
+            "geometry": 1119815,
+            "requests": 558
+          }
+        }
+      },
+      "audit": {
+        "evaluated": 12,
+        "pairs": 12,
+        "uncached": 0
+      },
+      "changes": {
+        "B": {
+          "gained": 0,
+          "lost": 0
+        },
+        "C": {
+          "gained": 0,
+          "lost": 0
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "input_digest": "e509b01bf066bd555508684ce05d3dc7e61a7149f622cafdb0dbc60c3cc8938d",
+      "limit_m": 0.1,
+      "observations": {
+        "frames": 7,
+        "repeated": 21,
+        "repeated_entities": 16,
+        "tracks": 35,
+        "with_edges": 7,
+        "with_entity_history": 3,
+        "with_history": 5,
+        "with_objects": 7
+      },
+      "opportunities": null,
+      "predictions": {
+        "A": "1ca20b3cc20f86102ceb010de599ff8ff7800ecd58fc4db96dd2b1535ecf8b58",
+        "B": "569180706e4e1ef3dbffd0c06defb334997c5accb7900fa79df5add6e4ef8f0a",
+        "C": "44cdb5689cc88a8c093f610433e05a05a75207b3986867f79a2b0e704403cbc4",
+        "D": "5f2932071ba5ae628b6412219af1ffea0e6883bcfb45cc1b9f009f4e37b65300",
+        "E": "df85189de150ff9a6bb65c953f3b27089419caa5dce03aa0c4c5bf3e875b559c"
+      },
+      "reference_frames": 0
+    },
+    "twin_10174_moving": {
+      "adapter": "58cd1354dafe42aa77f76f6c8e60d96f9582eecce2ceaf763db213e96da4f9ca",
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 2
+          },
+          "bytes": 2003226,
+          "checks": 16,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 2
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 8790,
+            "geometry": 1994060,
+            "requests": 376
+          }
+        },
+        "B": {
+          "before": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 2
+          },
+          "bytes": 2065060,
+          "checks": 16,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 2
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 64909,
+            "geometry": 1999775,
+            "requests": 376
+          }
+        },
+        "C": {
+          "before": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 2
+          },
+          "bytes": 2065060,
+          "checks": 16,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 2
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 64909,
+            "geometry": 1999775,
+            "requests": 376
+          }
+        },
+        "D": {
+          "before": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 2
+          },
+          "bytes": 3346934,
+          "checks": 16,
+          "context_tested": 5,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 1
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 3,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 1
+          },
+          "wire": {
+            "context": 1281794,
+            "directory": 64909,
+            "geometry": 1999775,
+            "requests": 456
+          }
+        },
+        "E": {
+          "before": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 2
+          },
+          "bytes": 2797962,
+          "checks": 16,
+          "context_tested": 5,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 1
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 3,
+            "wrong": 1
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 1
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 1
+          },
+          "wire": {
+            "context": 732672,
+            "directory": 64909,
+            "geometry": 1999775,
+            "requests": 606
+          }
+        }
+      },
+      "audit": {
+        "evaluated": 6,
+        "pairs": 19,
+        "uncached": 0
+      },
+      "changes": {
+        "B": {
+          "gained": 0,
+          "lost": 0
+        },
+        "C": {
+          "gained": 0,
+          "lost": 0
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "input_digest": "7c74a91a6ac5508f984156a81b695105a726d92d3a8f611b298078c33989eb29",
+      "limit_m": 0.1,
+      "observations": {
+        "frames": 10,
+        "repeated": 21,
+        "repeated_entities": 12,
+        "tracks": 40,
+        "with_edges": 10,
+        "with_entity_history": 8,
+        "with_history": 8,
+        "with_objects": 10
+      },
+      "opportunities": null,
+      "predictions": {
+        "A": "fa2c09d309310e2e355383ce8f56339ec0aa88165d2475ac2a3d61a9b32735b0",
+        "B": "6142921bc519933442523ebf13e427ad2ee99c3801b19a3dc0e20d08b555da2f",
+        "C": "6142921bc519933442523ebf13e427ad2ee99c3801b19a3dc0e20d08b555da2f",
+        "D": "e40cf12e828acbfec25d72778411241a9b0c43ef6dd50724077307541440a03a",
+        "E": "21fa24a83a7d8d613e8140b2da0d360db776959a5cf28c27e92888bc47274ae3"
+      },
+      "reference_frames": 0
+    },
+    "twin_6905_hold": {
+      "adapter": "58cd1354dafe42aa77f76f6c8e60d96f9582eecce2ceaf763db213e96da4f9ca",
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "bytes": 941959,
+          "checks": 10,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 6153,
+            "geometry": 935571,
+            "requests": 235
+          }
+        },
+        "B": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "bytes": 1005842,
+          "checks": 10,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 70036,
+            "geometry": 935571,
+            "requests": 235
+          }
+        },
+        "C": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "bytes": 1194676,
+          "checks": 10,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 70036,
+            "geometry": 1124358,
+            "requests": 282
+          }
+        },
+        "D": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "bytes": 2096220,
+          "checks": 10,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 901484,
+            "directory": 70036,
+            "geometry": 1124358,
+            "requests": 342
+          }
+        },
+        "E": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "bytes": 1194676,
+          "checks": 10,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 70036,
+            "geometry": 1124358,
+            "requests": 282
+          }
+        }
+      },
+      "audit": {
+        "evaluated": 1,
+        "pairs": 11,
+        "uncached": 0
+      },
+      "changes": {
+        "B": {
+          "gained": 0,
+          "lost": 0
+        },
+        "C": {
+          "gained": 0,
+          "lost": 0
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "input_digest": "cf6db3c8bbad7560712c351655cfc252efc4f24e789515f10032cf23872110db",
+      "limit_m": 0.1,
+      "observations": {
+        "frames": 7,
+        "repeated": 22,
+        "repeated_entities": 17,
+        "tracks": 37,
+        "with_edges": 7,
+        "with_entity_history": 3,
+        "with_history": 5,
+        "with_objects": 7
+      },
+      "opportunities": null,
+      "predictions": {
+        "A": "68a0c8b41ae3ac800309b035849ad191f070dbf09e5b603e3e053cf32079e849",
+        "B": "6532881c4d1b6aa197013e691e8859066eca51d7beeddd0c639ec84ca150b4eb",
+        "C": "adad706e0e710b235b838b6a903bc7c2d171d79c40a1d3d7e9fd14b1970f8a7e",
+        "D": "cf3340e2d02ba157e1aeafd7394c0ca1dba5b8f2775ab7139846e4627073cf9c",
+        "E": "adad706e0e710b235b838b6a903bc7c2d171d79c40a1d3d7e9fd14b1970f8a7e"
+      },
+      "reference_frames": 0
+    },
+    "twin_6905_moving": {
+      "adapter": "58cd1354dafe42aa77f76f6c8e60d96f9582eecce2ceaf763db213e96da4f9ca",
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 0,
+            "unknown": 3,
+            "wrong": 2
+          },
+          "bytes": 2452983,
+          "checks": 18,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 3,
+            "wrong": 2
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 1
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 3,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 3
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 9669,
+            "geometry": 2442891,
+            "requests": 423
+          }
+        },
+        "B": {
+          "before": {
+            "correct": 0,
+            "unknown": 3,
+            "wrong": 3
+          },
+          "bytes": 2469077,
+          "checks": 18,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 3,
+            "wrong": 2
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 1
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 3,
+            "wrong": 3
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 3
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 62280,
+            "geometry": 2406374,
+            "requests": 423
+          }
+        },
+        "C": {
+          "before": {
+            "correct": 0,
+            "unknown": 3,
+            "wrong": 3
+          },
+          "bytes": 2469077,
+          "checks": 18,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 3,
+            "wrong": 2
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 1
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 3,
+            "wrong": 3
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 3
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 62280,
+            "geometry": 2406374,
+            "requests": 423
+          }
+        },
+        "D": {
+          "before": {
+            "correct": 0,
+            "unknown": 3,
+            "wrong": 3
+          },
+          "bytes": 3669053,
+          "checks": 18,
+          "context_tested": 6,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 2
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 3
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 1199886,
+            "directory": 62280,
+            "geometry": 2406374,
+            "requests": 513
+          }
+        },
+        "E": {
+          "before": {
+            "correct": 0,
+            "unknown": 3,
+            "wrong": 3
+          },
+          "bytes": 3298518,
+          "checks": 18,
+          "context_tested": 6,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 2
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 3
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 2
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 829165,
+            "directory": 62280,
+            "geometry": 2406374,
+            "requests": 699
+          }
+        }
+      },
+      "audit": {
+        "evaluated": 7,
+        "pairs": 24,
+        "uncached": 0
+      },
+      "changes": {
+        "B": {
+          "gained": 0,
+          "lost": 0
+        },
+        "C": {
+          "gained": 0,
+          "lost": 0
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "input_digest": "06155585619747befa95865047530a6a2f7e0894728ff19015a4eedbe9823406",
+      "limit_m": 0.1,
+      "observations": {
+        "frames": 11,
+        "repeated": 15,
+        "repeated_entities": 6,
+        "tracks": 43,
+        "with_edges": 11,
+        "with_entity_history": 9,
+        "with_history": 9,
+        "with_objects": 11
+      },
+      "opportunities": null,
+      "predictions": {
+        "A": "2e377ae1a0b88d3c8bde09582417d4d365e8b92debec6e23f8a883c4e1c8421b",
+        "B": "03233fe8641d9101a38f35a4a97a68c64d869bb491b637a8c7f8032452471b8e",
+        "C": "4876d4ad399a8a935a48e94d66d02aea240ea532608aed20fa2ba3b190801903",
+        "D": "27933bd5fd899070042ec7bafae8151fb5d3a970ae9966a9a86d45ab17090e04",
+        "E": "d8aeb6bb30f8eba3e9174cd28cf33ef19c42e4205d9c2d15680f59b4cc7ceb54"
+      },
+      "reference_frames": 0
+    },
+    "twin_6906_hold": {
+      "adapter": "58cd1354dafe42aa77f76f6c8e60d96f9582eecce2ceaf763db213e96da4f9ca",
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "bytes": 1317828,
+          "checks": 12,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 7032,
+            "geometry": 1310467,
+            "requests": 329
+          }
+        },
+        "B": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "bytes": 1391232,
+          "checks": 12,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 80436,
+            "geometry": 1310467,
+            "requests": 329
+          }
+        },
+        "C": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "bytes": 1391232,
+          "checks": 12,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 80436,
+            "geometry": 1310467,
+            "requests": 329
+          }
+        },
+        "D": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "bytes": 2445550,
+          "checks": 12,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 1054248,
+            "directory": 80436,
+            "geometry": 1310467,
+            "requests": 399
+          }
+        },
+        "E": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "bytes": 1391232,
+          "checks": 12,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 80436,
+            "geometry": 1310467,
+            "requests": 329
+          }
+        }
+      },
+      "audit": {
+        "evaluated": 1,
+        "pairs": 13,
+        "uncached": 0
+      },
+      "changes": {
+        "B": {
+          "gained": 0,
+          "lost": 0
+        },
+        "C": {
+          "gained": 0,
+          "lost": 0
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "input_digest": "989d1053904f7cf9b079313d6fe35dcc3613d14cb78cb4424edfac5441bf8914",
+      "limit_m": 0.1,
+      "observations": {
+        "frames": 8,
+        "repeated": 22,
+        "repeated_entities": 17,
+        "tracks": 37,
+        "with_edges": 8,
+        "with_entity_history": 4,
+        "with_history": 6,
+        "with_objects": 8
+      },
+      "opportunities": null,
+      "predictions": {
+        "A": "f0db0bd53e420ffd6b511c3a4751982e9163d992aa97f87b6ff82858cb66c525",
+        "B": "d8ad348c9f5bce5015311cc30c160c4972a2a3520d890ca622814efa0097525d",
+        "C": "ec48b329469fe5cc811a168234c26d7a4c5da88c9e58e1135511b331a5250b5b",
+        "D": "96fee95ee45b3c4c98ed92d761f54d338ede8bb4c7c46db47d7ee2b2ab9ffa00",
+        "E": "ec48b329469fe5cc811a168234c26d7a4c5da88c9e58e1135511b331a5250b5b"
+      },
+      "reference_frames": 0
+    },
+    "twin_6906_moving": {
+      "adapter": "58cd1354dafe42aa77f76f6c8e60d96f9582eecce2ceaf763db213e96da4f9ca",
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 3
+          },
+          "bytes": 2576126,
+          "checks": 22,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 3
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 3
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 7
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 11427,
+            "geometry": 2564229,
+            "requests": 470
+          }
+        },
+        "B": {
+          "before": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 3
+          },
+          "bytes": 3004891,
+          "checks": 22,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 3
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 3
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 7
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 70974,
+            "geometry": 2933400,
+            "requests": 517
+          }
+        },
+        "C": {
+          "before": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 3
+          },
+          "bytes": 3004891,
+          "checks": 22,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 3
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 3
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 7
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 70974,
+            "geometry": 2933400,
+            "requests": 517
+          }
+        },
+        "D": {
+          "before": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 3
+          },
+          "bytes": 4457808,
+          "checks": 22,
+          "context_tested": 6,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 3
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 3
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 7
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 1452807,
+            "directory": 70974,
+            "geometry": 2933400,
+            "requests": 627
+          }
+        },
+        "E": {
+          "before": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 3
+          },
+          "bytes": 4210467,
+          "checks": 22,
+          "context_tested": 6,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 3
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 3
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 4,
+            "wrong": 7
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 1205162,
+            "directory": 70974,
+            "geometry": 2933400,
+            "requests": 931
+          }
+        }
+      },
+      "audit": {
+        "evaluated": 9,
+        "pairs": 27,
+        "uncached": 0
+      },
+      "changes": {
+        "B": {
+          "gained": 0,
+          "lost": 0
+        },
+        "C": {
+          "gained": 0,
+          "lost": 0
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "input_digest": "a0814816a0c24e67440b5ddd18d99c08aff7b06081c7e4c85120d566931327bc",
+      "limit_m": 0.1,
+      "observations": {
+        "frames": 13,
+        "repeated": 21,
+        "repeated_entities": 6,
+        "tracks": 44,
+        "with_edges": 13,
+        "with_entity_history": 11,
+        "with_history": 11,
+        "with_objects": 13
+      },
+      "opportunities": null,
+      "predictions": {
+        "A": "7d3649b493379477e3d111fcc9f1e92bdc7bcfb809be8ee32d19291a2e1b3a4f",
+        "B": "7c3d240618b5bf019d79290ad0d32e1651a35315b566e2c5303aa56bd6928384",
+        "C": "0b228a0f084bbd763d5ac43b9b610b767e195f3201a3bac5ed50fcbd9fb677f7",
+        "D": "9145fbde168b2d9b84dbd0d4de64bd174aead52c9adebaf83eee9d224a994735",
+        "E": "5df7172335984a62c3285614aaa537ad052596199afa2b4e17cfe9bc1d95f849"
+      },
+      "reference_frames": 0
+    },
+    "twin_9083_hold": {
+      "adapter": "58cd1354dafe42aa77f76f6c8e60d96f9582eecce2ceaf763db213e96da4f9ca",
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "bytes": 1132989,
+          "checks": 10,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 6153,
+            "geometry": 1126554,
+            "requests": 282
+          }
+        },
+        "B": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "bytes": 1200595,
+          "checks": 10,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 73759,
+            "geometry": 1126554,
+            "requests": 282
+          }
+        },
+        "C": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "bytes": 1200595,
+          "checks": 10,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 73759,
+            "geometry": 1126554,
+            "requests": 282
+          }
+        },
+        "D": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "bytes": 2061614,
+          "checks": 10,
+          "context_tested": 10,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 860959,
+            "directory": 73759,
+            "geometry": 1126554,
+            "requests": 342
+          }
+        },
+        "E": {
+          "before": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "bytes": 2061830,
+          "checks": 10,
+          "context_tested": 10,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 10
+          },
+          "largest_component": 1,
+          "proofs": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 860959,
+            "directory": 73759,
+            "geometry": 1126554,
+            "requests": 558
+          }
+        }
+      },
+      "audit": {
+        "evaluated": 11,
+        "pairs": 11,
+        "uncached": 0
+      },
+      "changes": {
+        "B": {
+          "gained": 0,
+          "lost": 0
+        },
+        "C": {
+          "gained": 0,
+          "lost": 0
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "input_digest": "fe371604dce77cd61f609c7631aa63f96c752f9d15533d3d192b6d98e5a6e9a2",
+      "limit_m": 0.1,
+      "observations": {
+        "frames": 7,
+        "repeated": 23,
+        "repeated_entities": 17,
+        "tracks": 38,
+        "with_edges": 7,
+        "with_entity_history": 3,
+        "with_history": 5,
+        "with_objects": 7
+      },
+      "opportunities": null,
+      "predictions": {
+        "A": "35bcb8d5a713967e019aace1ccbbd0b06c8f170e6194025d0641114d1146f24e",
+        "B": "2a73a7f3811f0e5b41b99aa79331a8bdb740cbbf5c40d5efd67b694f35d6641d",
+        "C": "2a73a7f3811f0e5b41b99aa79331a8bdb740cbbf5c40d5efd67b694f35d6641d",
+        "D": "f964dc200bc3b1843c93e758eb588c00da053f8024c25fe3d8b115f6cd942c8a",
+        "E": "464ef40c166ee5bf3018ef1dbb4a2d36a53c28a494d37b5158289c730c25a350"
+      },
+      "reference_frames": 0
+    },
+    "twin_9083_moving": {
+      "adapter": "58cd1354dafe42aa77f76f6c8e60d96f9582eecce2ceaf763db213e96da4f9ca",
+      "arms": {
+        "A": {
+          "before": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 2
+          },
+          "bytes": 2304149,
+          "checks": 18,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 5,
+            "wrong": 2
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 1
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 5
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 9669,
+            "geometry": 2294057,
+            "requests": 423
+          }
+        },
+        "B": {
+          "before": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 2
+          },
+          "bytes": 2649798,
+          "checks": 18,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 5,
+            "wrong": 2
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 1
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 5
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 64134,
+            "geometry": 2585194,
+            "requests": 470
+          }
+        },
+        "C": {
+          "before": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 2
+          },
+          "bytes": 2358614,
+          "checks": 18,
+          "context_tested": 0,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 5,
+            "wrong": 2
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 1
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 5
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "directory": 64134,
+            "geometry": 2294057,
+            "requests": 423
+          }
+        },
+        "D": {
+          "before": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 2
+          },
+          "bytes": 3558301,
+          "checks": 18,
+          "context_tested": 6,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 5,
+            "wrong": 2
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 1
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 5
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 1199597,
+            "directory": 64134,
+            "geometry": 2294057,
+            "requests": 513
+          }
+        },
+        "E": {
+          "before": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 2
+          },
+          "bytes": 3417055,
+          "checks": 18,
+          "context_tested": 6,
+          "empty": 0,
+          "factors": {
+            "correct": 0,
+            "unknown": 5,
+            "wrong": 2
+          },
+          "first": {
+            "correct": 0,
+            "unknown": 1,
+            "wrong": 1
+          },
+          "first_correct_s": {},
+          "good_links": 0,
+          "hits": 0,
+          "kept": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 2
+          },
+          "largest_component": 2,
+          "proofs": {
+            "correct": 0,
+            "unknown": 6,
+            "wrong": 5
+          },
+          "trajectory": null,
+          "veto": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 0
+          },
+          "wire": {
+            "context": 1058073,
+            "directory": 64134,
+            "geometry": 2294057,
+            "requests": 791
+          }
+        }
+      },
+      "audit": {
+        "evaluated": 8,
+        "pairs": 21,
+        "uncached": 0
+      },
+      "changes": {
+        "B": {
+          "gained": 0,
+          "lost": 0
+        },
+        "C": {
+          "gained": 0,
+          "lost": 0
+        },
+        "D": {
+          "gained": 0,
+          "lost": 0
+        },
+        "E": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "input_digest": "44e35933ff6a8945ebe2afa9c6d5fc22ea836e5c4df437105efc9c88a550f7b6",
+      "limit_m": 0.1,
+      "observations": {
+        "frames": 11,
+        "repeated": 20,
+        "repeated_entities": 10,
+        "tracks": 40,
+        "with_edges": 10,
+        "with_entity_history": 9,
+        "with_history": 9,
+        "with_objects": 11
+      },
+      "opportunities": null,
+      "predictions": {
+        "A": "6013c7bf1c88a30fa3eaac0710ec2b8be952060f2d57cc90741fe757f271ad37",
+        "B": "852fc938706921a53a6825794a744408d60984585025b48bad07fa7ea73a7572",
+        "C": "839bbb8465b3efc00008ff5068fafa7aa7d1b69ff236ae7623fd77d281e2ac2a",
+        "D": "94c10755f690ba57be961cb61ad9b147918b4292751453fe559598b6684025a7",
+        "E": "bcd86f9d820062839af0b5dbbc25b5e364caa995a9f496b28f3ee4338cde4c16"
+      },
+      "reference_frames": 0
+    }
+  }
+}

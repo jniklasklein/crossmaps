@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CrossMaps — Object-guided map alignment</title>
-<meta name="description" content="When can scene context stop two robots from aligning the wrong maps? CrossMaps experiments, evidence and decision rules.">
+<meta name="description" content="Do local object graphs help robots align their maps? Compare five controlled CrossMaps replays from candidate search to trajectory error and communication cost.">
 <style>/* site-style */</style>
 </head>
 <body>
@@ -12,7 +12,7 @@
 <header><div class="wrap bar">
 <a class="brand" href="#overview" aria-label="CrossMaps home"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 25 19 16 37 25 21 35Z" fill="#99b4ff"/><path d="M3 19 19 10 37 19 21 29Z" fill="#fff"/><path d="M3 17 19 8 37 17 21 27Z" fill="#224ced"/><path d="M3 10 19 1 37 10 21 20Z" fill="#94b7ff" stroke="white" stroke-width="2"/><path d="M19 1 37 10 21 20Z" fill="#3f6bfc"/></svg>CrossMaps</a>
 <nav aria-label="Plan">
-<a href="#overview" aria-current="location">Overview</a><a href="#primer">How it works</a><a href="#question">Findings</a><a href="#method">Architecture</a><a href="#contribution">Contribution</a><a href="#protocol">Experiments</a><a href="#prior">Literature</a><a href="#revisions">Log</a>
+<a href="#overview" aria-current="location">Overview</a><a href="#primer">Pipeline</a><a href="#question">Results</a><a href="#method">System</a><a href="#contribution">Claims</a><a href="#protocol">Archive</a><a href="#prior">Literature</a><a href="#revisions">Log</a>
 </nav>
 <select id="jump" aria-label="Go to section" hidden></select>
 <button id="present" class="btn dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M5 4v12h14V4M12 16v5m-4 0 4-4 4 4"/></svg>Present</button>
@@ -21,23 +21,59 @@
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow"><i></i> Research brief <span class="revision">v1.27</span></div>
-<h1>How robots<br><em>share a map</em></h1>
-<p>Two robots see identical crates. Are they in the same room? We test when the surrounding scene can tell us whether to join their maps.</p>
+<div class="eyebrow">Research brief <span class="revision">v1.28</span></div>
+<h1>Can objects<br><em>align maps?</em></h1>
+<p>Two robots record the same room from different angles. Can a memory of the objects and their layout tell them which views to compare?</p>
 <div class="actions">
-<a id="watch" href="#film" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12L6 20Z" fill="currentColor" stroke-linejoin="round"/></svg>Watch the pipeline</a>
+<a href="#question" class="btn primary">Compare A–E</a>
+<a id="watch" href="#film" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12L6 20Z" fill="currentColor" stroke-linejoin="round"/></svg>Watch pipeline</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-17">17 Dec 2026</time> <b>·</b> <a href="#exchange">Kimera · what to send</a>
+<small class="stamp">Updated <time datetime="2026-12-17">17 Dec 2026</time> <b>·</b> <a href="#e27">E27 · 14 replays, five settings</a>
 </small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
 <figcaption>Schematic · Two local views of the same three objects</figcaption></figure>
 </div>
 </section>
-<section id="primer" data-chapter="How it works"><div class="wrap">
-<div class="eyebrow"><i></i> How it works</div>
-<h2>From camera pixels to a shared map</h2>
+<section id="primer" data-chapter="Pipeline"><div class="wrap">
+<div class="eyebrow">01 / The experiment</div>
+<h2>Use objects to find views.<br>Use geometry to align maps.</h2>
+<p class="lead">Each robot keeps its own object IDs. A crate points back to the camera views that captured it. A similar crate on the other robot’s map gives us a place to look, even before we know how the maps fit together.</p>
+<div id="pipeline27">
+<div class="steps27" aria-label="Select a replay setting" role="group">
+<button type="button" aria-controls="explain27" aria-pressed="false"><b>A</b>Whole image</button>
+<button type="button" aria-controls="explain27" aria-pressed="false"><b>B</b>Objects</button>
+<button type="button" aria-controls="explain27" aria-pressed="true"><b>C</b>Layout</button>
+<button type="button" aria-controls="explain27" aria-pressed="false"><b>D</b>Scene check</button>
+<button type="button" aria-controls="explain27" aria-pressed="false"><b>E</b>On demand</button>
+</div>
+<div class="diagram27" aria-hidden="true">
+<svg viewBox="0 0 310 152">
+<g fill="#e1e9ff" stroke="#4261ac" stroke-width="1.5"><rect x="26" y="12" width="72" height="50" rx="5"/><rect x="26" y="88" width="72" height="50" rx="5"/></g>
+<path d="M37 50v-22h26v22zm20 76v-22h26v22z" fill="#d68540"/>
+<path d="M99 37L193 71M99 112L193 71M193 71L248 22M193 71L260 123M260 123L248 22" fill="none" stroke="#7092ff" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="193" cy="71" r="13" fill="#d68540"/><path d="M248 10l13 22h-26z" fill="#178468"/><rect x="250" y="113" width="20" height="20" fill="#305aea"/>
+<text x="110" y="24">K3</text><text x="110" y="137">K7</text><text x="173" y="103">Crate</text>
+</svg>
+<svg viewBox="0 0 310 152">
+<g fill="#edf2ff" stroke="#bacbf8"><rect x="12" y="48" width="66" height="51" rx="4"/><rect x="198" y="10" width="96" height="37" rx="4"/><rect x="198" y="58" width="96" height="37" rx="4"/><rect x="198" y="106" width="96" height="37" rx="4" fill="none"/></g>
+<path d="M79 73Q130 73 197 29M79 73L197 76" stroke="#305aea" stroke-width="2.5" fill="none"/>
+<g fill="#d68540"><circle cx="35" cy="75" r="10"/><circle cx="226" cy="29" r="10"/><circle cx="266" cy="76" r="10"/></g>
+<path d="M59 60l9 18H50zM264 18l9 18h-18zM224 67l9 18h-18z" fill="#178468"/>
+<text x="14" y="34">Query</text><text x="104" y="105">Top 2</text><text x="215" y="129" opacity=".6">Unused</text>
+</svg>
+<svg viewBox="0 0 310 152">
+<path d="M30 120L60 100L46 60L82 26L120 42M185 103L213 125L277 92L260 45L227 22" stroke-width="3" stroke="#305aea" fill="none"/>
+<path d="M60 100L213 125M82 26L227 22" stroke="#178468" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="30" cy="120" r="5" stroke="#305aea" stroke-width="2" fill="white"/><circle cx="60" cy="100" r="5" stroke="#305aea" stroke-width="2" fill="white"/><circle cx="46" cy="60" r="5" stroke="#305aea" stroke-width="2" fill="white"/><circle cx="82" cy="26" r="5" stroke="#305aea" stroke-width="2" fill="white"/><circle cx="120" cy="42" r="5" stroke="#305aea" stroke-width="2" fill="white"/><circle cx="185" cy="103" r="5" stroke="#305aea" stroke-width="2" fill="white"/><circle cx="213" cy="125" r="5" stroke="#305aea" stroke-width="2" fill="white"/><circle cx="277" cy="92" r="5" stroke="#305aea" stroke-width="2" fill="white"/><circle cx="260" cy="45" r="5" stroke="#305aea" stroke-width="2" fill="white"/><circle cx="227" cy="22" r="5" stroke="#305aea" stroke-width="2" fill="white"/>
+<text x="97" y="77">Two agreeing fits</text>
+</svg>
+</div>
+<div id="explain27" aria-live="polite"></div>
+</div>
+<p class="position"><strong>Fixed in A–E:</strong> arrival order, local poses, up to two views per query per peer, the same RGB-D fit, a second independent view pair and the same pose optimizer. Only the search rule, the scene check or the request timing changes. <a href="#rules27">Decision rules</a></p>
+<details class="history27"><summary>Walk through the live mapper and the original crate example<span>Animation and interactive map</span></summary>
 <div id="film" class="movie" role="region" aria-label="Animated CrossMaps walkthrough">
 <div class="film-jumps" role="group" aria-label="Jump to a phase"></div>
 <div class="film-view">
@@ -102,10 +138,50 @@
 <p>Each point here represents a camera pose. Connections describe measured motion or a confirmed match between robots. Each connection is a <strong>constraint</strong>. The optimizer adjusts the camera poses to satisfy these measurements as closely as possible, since noisy estimates rarely agree exactly.</p></div>
 </div>
 <p class="identity-note"><strong>One map can still have two names for the crate.</strong> To give A’s crate and B’s crate a shared ID, CrossMaps separately checks their 3D overlap and appearance after alignment. It keeps both local records.</p>
+</details>
 </div></section>
-<section data-chapter="Findings" id="question" class="tint"><div class="wrap">
-<div class="eyebrow"><i></i> Findings</div>
-<h2>When a good fit puts the robots in the wrong room</h2>
+<section data-chapter="Results" id="question" class="tint"><div class="wrap">
+<div class="eyebrow">02 / Results · E27</div>
+<h2>What did the objects add?</h2>
+<div id="cohorts27" role="group" aria-label="Select recordings"><button type="button" aria-controls="tab27-maze" aria-pressed="true">Maze</button><button type="button" aria-controls="tab27-moving" aria-pressed="false">Moving twins</button><button type="button" aria-controls="tab27-static" aria-pressed="false">Stationary twins</button><button type="button" aria-controls="tab27-transfer" aria-pressed="false">Kimera Outdoor</button></div>
+<div class="panel27" id="tab27-maze">
+<h3>Better shortlists, not more connected maps</h3><p>552 keyframes · 5 runs · 170 queries with at least one correct, available RGB-D fit</p>
+<div class="scroll27" tabindex="0" role="region" aria-label="Maze results"><table><thead><tr><th>Setting</th><th>Hits / 170</th><th>Wrong factors</th><th>Position RMSE</th><th>Traffic (MB)</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b> Whole image</th><td>152</td><td>18</td><td>5.86 cm</td><td>96.07</td></tr>
+<tr><th scope="row"><b>B</b> Objects</th><td>161</td><td>7</td><td>3.21 cm</td><td>101.90</td></tr>
+<tr><th scope="row"><b>C</b> + Layout</th><td>163</td><td>8</td><td>3.39 cm</td><td>103.19</td></tr>
+<tr><th scope="row"><b>D</b> + Scene check</th><td>163</td><td>8</td><td>3.39 cm</td><td>167.32</td></tr>
+<tr><th scope="row"><b>E</b> + On demand</th><td>163</td><td>8</td><td>3.39 cm</td><td>134.78</td></tr></tbody></table></div>
+<p>Object search gained 13 queries and lost 4 versus whole images. Layout gained another 5 and lost 3. All five settings connected every run, with ten correct first decisions across ten directions. The scene check removed none of the 16 wrong fits in C.</p><small>A hit means at least one retained fit within 10 cm and 5°. A factor is a unique camera pair used by the optimizer. RMSE pools camera positions after one rigid alignment per team run.</small></div>
+<div class="panel27" id="tab27-moving" hidden>
+<h3>The scene check still accepts the wrong room</h3><p>4 moving clips · 45 frames · 8 possible first decisions</p>
+<div class="scroll27" tabindex="0" role="region" aria-label="Moving twins results"><table><thead><tr><th>Setting</th><th>Wrong first</th><th>Unresolved first</th><th>No decision</th><th>Traffic (MB)</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b> Whole image</th><td>4</td><td>4</td><td>0</td><td>9.34</td></tr>
+<tr><th scope="row"><b>B</b> Objects</th><td>4</td><td>4</td><td>0</td><td>10.19</td></tr>
+<tr><th scope="row"><b>C</b> + Layout</th><td>4</td><td>4</td><td>0</td><td>9.90</td></tr>
+<tr><th scope="row"><b>D</b> + Scene check</th><td>4</td><td>3</td><td>1</td><td>15.03</td></tr>
+<tr><th scope="row"><b>E</b> + On demand</th><td>4</td><td>3</td><td>1</td><td>13.72</td></tr></tbody></table></div>
+<p>The scene check vetoed one demonstrably wrong fit and two unresolved fits. It left all four demonstrably wrong first decisions intact. One direction stopped confirming altogether.</p><small>The clips lack complete truth. Motion bounds can disprove a fit, not certify it. Unresolved means an alignment was accepted but could not be scored conclusively.</small></div>
+<div class="panel27" id="tab27-static" hidden>
+<h3>A second view blocks the false matches here</h3><p>4 stationary clips · 29 frames · 8 possible first decisions</p>
+<div class="scroll27" tabindex="0" role="region" aria-label="Stationary twins results"><table><thead><tr><th>Setting</th><th>Wrong fits kept</th><th>Wrong first</th><th>No decision</th><th>Traffic (MB)</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b> Whole image</th><td>20</td><td>0</td><td>8</td><td>4.33</td></tr>
+<tr><th scope="row"><b>B</b> Objects</th><td>20</td><td>0</td><td>8</td><td>4.60</td></tr>
+<tr><th scope="row"><b>C</b> + Layout</th><td>20</td><td>0</td><td>8</td><td>4.97</td></tr>
+<tr><th scope="row"><b>D</b> + Scene check</th><td>20</td><td>0</td><td>8</td><td>8.73</td></tr>
+<tr><th scope="row"><b>E</b> + On demand</th><td>20</td><td>0</td><td>8</td><td>6.78</td></tr></tbody></table></div>
+<p>All five settings abstained. C, D and E kept 20 wrong single-pair fits each. None had the independent viewpoint change needed to confirm a map link.</p><small>These are stationary starts from the same four recordings as the moving clips. The result does not establish that the scene check recognized the wrong room.</small></div>
+<div class="panel27" id="tab27-transfer" hidden>
+<h3>Sparse objects leave the search empty</h3><p>6 drives · 570 sampled views · 559 reference poses</p>
+<div class="scroll27" tabindex="0" role="region" aria-label="Kimera Outdoor results"><table><thead><tr><th>Setting</th><th>Hit queries</th><th>Empty lists</th><th>Correct pairs</th><th>Traffic (MB)</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b> Whole image</th><td>11</td><td>0</td><td>1</td><td>1057.44</td></tr>
+<tr><th scope="row"><b>B</b> Objects</th><td>1</td><td>2015</td><td>0</td><td>303.09</td></tr>
+<tr><th scope="row"><b>C</b> + Layout</th><td>2</td><td>2015</td><td>0</td><td>316.54</td></tr>
+<tr><th scope="row"><b>D</b> + Scene check</th><td>2</td><td>2015</td><td>0</td><td>419.41</td></tr>
+<tr><th scope="row"><b>E</b> + On demand</th><td>2</td><td>2015</td><td>0</td><td>317.33</td></tr></tbody></table></div>
+<p>Only 178 views supplied a usable object and 53 had two or more. No track appeared twice. Whole images connected one drive pair; object search connected none. Lower traffic here mostly means fewer candidates.</p><small>Hits use the Outdoor tolerance of 1 m and 5°. No exhaustive denominator. The sampled upright clusters use CLIP, not the maze’s local entity histories. This is a transfer check, not a full Kimera or ROMAN comparison.</small></div>
+<p class="position"><strong>Communication:</strong> asking for context only after a fit cut maze traffic by 19.4% versus D. Decisions and poses stayed identical. E still sent more than C. <a href="#e27">Per-run results and scoring</a></p>
+<details class="history27"><summary>Why we tested identical rooms<span>Earlier findings and limitations</span></summary>
 <div class="split example-twin">
 <div><p class="lead">Two cameras were <strong>9 metres apart</strong>. The accepted match put them <strong>3.4 millimetres apart</strong>.</p>
 <p>The simulated rooms had the same layout. A turn of about 29° barely moved one camera, and the second view repeated the mistake. All eight correct checks at the first shared gallery then conflicted with the accepted alignment.</p>
@@ -160,11 +236,25 @@
 <ul><li><code>alias-audit-20261124/README.md</code> · “What actually happened” and “How often did coarse retrieval rank a gallery view first?”; <code>coarse-query-rank.json</code>.</li><li><code>revisable-identities-20261207/WITNESSES.md</code> · “Keep source-owned object observations separately”; <code>witness-storage.json</code>.</li></ul>
 </div></details>
 </div></details>
+</details>
 </div></section>
 <section id="method" data-chapter="Architecture"><div class="wrap">
-<div class="eyebrow"><i></i> System architecture</div>
-<h2 id="architecture">How the live coordinator builds a shared map</h2>
-<p class="lead">Each robot estimates its own motion. One computer processes both streams of colour and depth (RGB-D), keeps a separate memory for each robot and tests links between them.</p>
+<div class="eyebrow">03 / Implementation</div>
+<h2 id="architecture">What makes a map link?</h2>
+<p class="lead">Object similarity can nominate a camera pair. It cannot confirm one. Every setting has to pass the same two geometric tests.</p>
+<details id="rules27" open><summary>E27 · Decision rules<span>Offline replay</span></summary>
+<div class="detail-body">
+<h4>1. Search the views already received</h4>
+<p>A ranks whole frames by DINO. B–E store up to 24 surface observations per view (quality ≥ 0.30), using local entity IDs or segment IDs. Where both features exist, DINO and CLIP contribute 80:20 with cosine floors of 0.55 and 0.75. Direct appearance contributes 60%, track prototypes 40%. Up to six one-to-one votes count. C–E also compare distances between parts and their relative ranges. Empty slots stay empty.</p>
+<h4>2. Fit a rigid camera transform</h4>
+<p>Match image features with measured depth. Require at least 12 inliers, overlap ≥ 25% and fit RMSE ≤ 6.5 cm, plus the native geometric checks. Use only a peer’s received grayscale, depth, camera calibration and local pose for this step.</p>
+<h4>3. Challenge the fit in D and E</h4>
+<p>Project compact parts both ways. Test a part only with at least 10 samples and 30% coverage. Flag it if at least 55% of observed samples conflict in free space or colour. Reject the fit only for three distinct sources of conflict spaced at least 35 cm apart with a span of at least 90 cm. Occlusion is not a contradiction. This check uses these two views alone.</p>
+<h4>4. Confirm with a second view pair</h4>
+<p>Four different captures in one query direction. At least one robot must change viewpoint by 12 cm or 6° with a normalized image change of at least 0.12. The two estimates must agree within 18 cm and 7° at both ends. Fit one trajectory per connected team using local motion and the confirmed camera pairs. That final solution never feeds back into the search.</p>
+</div></details>
+<details class="history27"><summary>How the live coordinator differs<span>Existing system and earlier prototypes</span></summary>
+<p class="lead">The deployed coordinator processes both robots centrally. E27 compares five replay settings on saved data; it did not replace the live mapper. The diagrams and thresholds below describe the earlier implementations.</p>
 <figure class="route">
 <figcaption><strong>Live coordinator</strong> <span>Two RGB-D streams, one central process</span></figcaption>
 <ol class="track">
@@ -382,22 +472,25 @@
 <p>In the selective version each peer has one outstanding image transfer. A new fetch requires a top-two candidate that ranks the requesting view first in reverse. Cached or pending evidence can be reused. Each peer must independently corroborate a match; the simulated return packet is not counted as confirmation. Two-way reconciliation, track revisions and real radio delays remain open.</p>
 <p><a href="#exchange">E26</a> tests a different choice: request local 3D windows rather than full camera images. It charges every recipient for its own copy, including the directory, thumbnail and requests. Verification happens at the receiver. The shared optimizer runs separately.</p>
 </div></details>
+</details>
 </div></section>
 <section id="contribution" data-chapter="Contribution"><div class="wrap">
 <div class="eyebrow"><i></i> Contribution</div>
-<h2 id="tracker">When to trust a match</h2>
-<p class="lead">Can the rest of the scene rule out a bad fit or rescue a good one?</p>
+<h2 id="tracker">What we can defend</h2>
+<p class="lead">The strongest result is about where to look. Finding a better pair, proving two rooms are the same and reducing traffic are separate questions.</p>
 <div class="claims">
-<article><b>What helped</b><h3>Check separated surfaces</h3><p>In the changed Annex, counting conflicting fragments alone rejected all 36 correct fits. Checking that the conflicts came from distinct, separated parts kept all 36 and stopped all 38 wrong fits.</p><a href="#e2">E2 · Moved toolbox</a></article>
-<article><b>Where it matters</b><h3>Compare rival places</h3><p>When no other route connected two robots, comparing rival visits using appearance, colour and two independent fits recovered 1,020 of 1,200 true contacts in the terminal replay. On that schedule, 66 extra checks of cached images added no correct decisions.</p><a href="#active">E8 · Sparse meetings</a></article>
-<article><b>Strongest alternative</b><h3>Compete with strict geometry</h3><p>In the four-rover terminal, both methods eliminated wrong combinations. Scene checks plus support through both other robots kept 137 correct combinations; stricter joint geometry kept 134. We need a comparison on new routes at equal cost.</p><a href="#e5">E5 · Four-rover controls</a></article>
+<article><b>Discovery · supported in the maze</b><h3>Objects found nine more queries</h3><p>Under the same two-view limit, B improved the shortlist and cut pooled position error from 5.86 to 3.21 cm. The change includes object features, indexing and track memory. It does not isolate persistent IDs.</p></article>
+<article><b>Verification · unresolved</b><h3>Layout alone cannot certify a place</h3><p>C added two net hits but one more wrong optimizer constraint than B. The scene check helped in the <a href="#e2">changed Annex</a> but left four wrong first decisions in moving twin rooms. A good fit can repeat in the wrong place.</p></article>
+<article><b>Exchange · measured in bytes</b><h3>Ask for colour after geometry</h3><p>Compared with sending context up front, E saved 32.54 MB on the maze with the same decisions. This is a saving against D, not a radio latency result or a win over sending no context.</p></article>
 </div>
-<p class="position"><strong>What the graph added.</strong> In <a href="#crosscheck">E20</a>, a rigid layout found four opposite-view poses that texture missed. The extra confirmed drive pair came from checking texture across separate captures. The new landmark check was unnecessary for that gain.</p>
-<p class="position"><strong>Where the graph helped.</strong> The optimized map found <a href="#constraint-diagnostic">12 additional correct links</a> versus 2 for appearance search at the same 600 checks. Neither connected new drives. In <a href="#causal">causal replay</a>, 48 of 50 nominal confirmations came from texture and only one from landmark layout. The trajectory gain came from motion correction, not shared IDs.</p>
-<p class="position"><strong>On campus,</strong> nearby images accounted for 40 of 41 <a href="#rescue">recoveries</a>. <a href="#prior">Object indexing and selective exchange</a> have precedents. We still need to show whether persistent IDs improve search or save bandwidth.</p>
-<details id="hypotheses"><summary>Hypothesis tracker<span>H1–H27 · Evidence, limits and next tests</span></summary>
+<p class="position"><strong>Research direction:</strong> use an object’s local observation history to choose the next view that distinguishes rival places. The test is whether that beats simple image search at equal cost. <a href="#prior">Prior work</a> already uses object indices and scene graphs.</p>
+<details id="hypotheses"><summary>Hypothesis tracker<span>H1–H31 · Evidence, limits and next tests</span></summary>
 <div class="detail-body">
 <div class="record">
+<article><div><b>H28 · Objects</b><strong>Maze only</strong></div><div><h4>Object-guided search improves query coverage.</h4><p>161/170 versus 152/170. The sparse Outdoor sample reversed the gain.</p></div><div><p><strong>Next test.</strong> Keep features fixed and reset track IDs.</p><a href="#e27">E27</a></div></article>
+<article><div><b>H29 · Layout</b><strong>Mixed</strong></div><div><h4>Relative layout improves the map beyond object search.</h4><p>Five queries gained, three lost. Pooled error rose from 3.21 to 3.39 cm.</p></div><div><p><strong>Next test.</strong> Repeat on held-out routes with different layouts.</p><a href="#e27">E27</a></div></article>
+<article><div><b>H30 · Context</b><strong>Not supported</strong></div><div><h4>A pair-local scene test prevents wrong first links.</h4><p>Four wrong first decisions remained on moving twins.</p></div><div><p><strong>Next test.</strong> Request an earlier view that distinguishes competing rooms.</p><a href="#e27">E27</a></div></article>
+<article><div><b>H31 · Exchange</b><strong>Payload only</strong></div><div><h4>Delayed context saves bytes without changing decisions.</h4><p>19.4% less maze traffic. D and E agreed across all 14 inputs.</p></div><div><p><strong>Next test.</strong> Charge the extra request delay on a finite-rate link.</p><a href="#e27">E27</a></div></article>
 <article><div><b>H1 · Discovery</b><strong>Mixed</strong></div><div><h4>Local track memory improves the shortlist.</h4><p>One extra hit in 64 eligible maze queries. Resetting IDs every frame left graph recall unchanged. The Annex gain reversed with a smaller library.</p></div><div><p><strong>Next test.</strong> Test on an unseen archive with the same images, comparing persistent and reset IDs at equal cost.</p><a href="#e1">E1</a> · <a href="#e4">E4</a></div></article>
 <article><div><b>H2 · Ambiguity</b><strong>Partial support</strong></div><div><h4>A wrong pose can contradict several independent parts.</h4><p>The contradiction test protected the Annex. Repeated counters in the terminal still fooled it. The scene test costs correct combinations under drift.</p></div><div><p><strong>Next test.</strong> Hold geometry fixed. Shuffle part ownership and remove colour separately to see what the graph adds.</p><a href="#e2">E2</a> · <a href="#e6">E6</a></div></article>
 <article><div><b>H3 · Communication</b><strong>Promising in replay</strong></div><div><h4>Local rechecks can recover links without extra image deliveries.</h4><p>Reusing a download helped both peers confirm. Four-rover evidence traffic still missed the deadline on slow links.</p></div><div><p><strong>Next test.</strong> Measure latency and losses on independent workers, including the cost of rejected requests.</p><a href="#e3">E3</a> · <a href="#e5">E5</a></div></article>
@@ -435,9 +528,9 @@
 </div></details>
 </div></section>
 <section id="protocol" data-chapter="Experiments" class="tint"><div class="wrap">
-<div class="eyebrow"><i></i> Experiments</div>
-<h2 id="ledger">Experiment record</h2>
-<p class="lead">E = experiment · H = <a href="#hypotheses">hypothesis</a></p>
+<div class="eyebrow">Experiment archive</div>
+<h2 id="ledger">Evidence and earlier decisions</h2>
+<p class="lead">Start with E27 for the controlled comparison. E0–E26 document the ideas that led to it. Each study links to a <a href="#hypotheses">hypothesis</a>.</p>
 <div class="ledger-controls">
 <div class="view-switch" role="group" aria-label="Organize experiments">
 <button id="questions" type="button" aria-controls="studies" aria-pressed="true">By question</button>
@@ -447,8 +540,27 @@
 <a href="#metrics">Scoring rules</a>
 </div>
 <p class="note" id="ledger-info" aria-live="polite">Open an experiment for its controls, counts and limitations.</p>
-<div id="topic-links" class="topics"><a href="#field-test">Dataset tests</a><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a></div>
+<div id="topic-links" class="topics"><a href="#controlled">A–E</a><a href="#field-test">Dataset tests</a><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a></div>
 <div class="tests" id="studies">
+<div class="topic" id="controlled"><b>Current experiment</b><h3>One alignment pipeline, five settings</h3></div>
+<details class="study" id="e27" data-date="2026-12-17"><summary><b>E27</b><span><strong>Can local object graphs guide map alignment?</strong><small>H28–31 · Paired replays of 14 inputs</small></span><strong>152 → 161 → 163</strong><span>Maze queries with a correct fit. The graph found the most. Objects alone gave the lowest pooled trajectory error.</span></summary>
+<div class="detail-body">
+<p><a href="#primer">Compare settings</a> · <a href="#question">Results by environment</a> · <a href="#rules27">Decision rules</a></p>
+<h4>Maze · order within each cell is A / B / C</h4>
+<div class="scroll27" tabindex="0" role="region" aria-label="Results for five maze runs">
+<table><thead><tr><th>Run suffix</th><th>Eligible</th><th>Hits</th><th>Position RMSE (cm)</th></tr></thead>
+<tbody><tr><th scope="row">21109</th><td>32</td><td>30 / 32 / 30</td><td>1.32 / 1.35 / 1.34</td></tr>
+<tr><th scope="row">25713</th><td>32</td><td>27 / 31 / 30</td><td>1.88 / 1.69 / 1.64</td></tr>
+<tr><th scope="row">46640</th><td>42</td><td>36 / 39 / 42</td><td>9.18 / 3.92 / 5.63</td></tr>
+<tr><th scope="row">53854</th><td>31</td><td>29 / 29 / 30</td><td>1.70 / 1.84 / 1.78</td></tr>
+<tr><th scope="row">55392</th><td>33</td><td>30 / 30 / 31</td><td>8.64 / 5.40 / 3.87</td></tr></tbody></table></div>
+<p>D and E reproduced C’s maze hits and poses. All five settings agreed on time to first correct link except B in run 46640, which was 5.68 seconds later on the replay clock. No setting increased the number of maze teams connected.</p>
+<h4>How to read this test</h4>
+<p>The denominator comes from checking all available cross-robot views for the same query. At least one fit had to pass the verifier and be correct. This is coverage of verifiable queries, not recall over all physical overlaps. The 170 queries are correlated observations from five runs. The first decision is counted once per direction. The final optimizer also receives later corroborated pairs, including wrong ones.</p>
+<p>The twin clips start with empty memory. As in <a href="#moving-twins">E14</a>, only fit errors outside conservative motion bounds count as demonstrably wrong. The Outdoor control uses sampled local clusters. It has neither the maze’s object histories nor an exhaustive set of verifiable queries.</p>
+<p>Repeatability: two passes agreed on all nonempty shortlists, transforms, confirmations, final trajectories and traffic. The second pass omits empty rows for peers not yet seen. Shortlists matched when each recording was truncated at three earlier points. Requests and replies are charged per recipient, with caching. The link model has no delay, loss or optimization traffic.</p>
+<p>Aggregate: <code>object-guided-scene-20261217/scores.json</code> in the baseline directory. Earlier tests below used other settings and are not extra rows in this comparison.</p>
+</div></details>
 <div class="topic" id="field-test"><b>Dataset tests</b><h3>Which results transfer beyond the simulator?</h3></div>
 <details class="study" id="e26" data-date="2026-12-17"><summary><b>E26</b><span><strong>Which evidence is worth sending?</strong><small>H25–27 · Controlled registration, traffic and repeated rooms</small></span><strong>8 pairs · 171 MB</strong><span>Windows kept the same eight connections as sending full frames. More confirmations did not always connect more places.</span></summary>
 <div id="exchange" class="lab">
@@ -1843,11 +1955,15 @@
 <h2>Decisions and open tests</h2>
 <div class="split">
 <div>
-<p class="lead">Can we keep accurate links and reduce drift between them?</p>
-<p>Freeze the <a href="#exchange">first-link policy</a> for unseen drives. Compare it with the same two windows alone. Count missing links, wrong first decisions and traffic per correctly connected pair. Test one-room encounters separately.</p>
-<a class="btn primary" href="#exchange">Compare request policies</a>
+<p class="lead">Does remembering the same object matter?</p>
+<p>Next test: keep detections, features, verifier and search budget fixed. Reset IDs at every frame versus carrying them forward. Use held-out routes with repeated objects. The <a href="#exchange">E26 window transfer test</a> remains open.</p>
+<a class="btn primary" href="#question">Review the evidence</a>
 </div>
 <details class="archive"><summary>Revision history<span>Decisions since v1.0</span></summary><div class="timeline">
+<article><small>17 Dec 2026 · <strong>v1.28</strong> · E27 / H28–H31 · Object-guided alignment</small>
+<h4>Separate search from proof</h4>
+<p>One controlled replay replaces comparisons across unrelated variants. Object search improved maze coverage. Layout added two net hits but no trajectory gain over B. Pair-local context failed on moving twins. Delay context to save payload, not to improve decisions. Outdoor track persistence remains untested. Keep the live system unchanged.</p>
+<a href="#e27">Controlled comparison</a></article>
 <article><small>17 Dec 2026 · <strong>v1.27</strong> · E26 / H25–H27 · Peer evidence</small>
 <h4>Count connected pairs, not repeated proofs</h4>
 <p>The <a href="#matcher26">matched-input test</a> showed complementary errors. Prioritizing a forecast lost one pair. Use the extra solver for the first link only as a candidate for transfer, not a default. <a href="#rivals26">Contradiction memory</a> helped in one hall but failed on moving twins.</p></article>

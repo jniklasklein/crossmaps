@@ -7,6 +7,40 @@
   let index = 0;
   // Save a clean, self-contained copy even from inside presentation mode.
   const source = document.documentElement.cloneNode(true);
+  function reveal(target){
+    for(let el=target; el; el=el.parentElement) if(el.tagName==='DETAILS') el.open=true;
+  }
+  function selectOne(buttons, render){
+    function choose(index){
+      buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
+      render(index);
+    }
+    buttons.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
+    choose(buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true'));
+  }
+  const descriptions=[
+    ['One vector per view','Each robot announces a DINO description of the entire image. Object records are ignored.'],
+    ['A local dictionary','Link each object to the keyframes that saw it. Keep several examples of its appearance.'],
+    ['A local scene graph','Keep the same dictionary. Connect objects seen together by their distance and relative range.']
+  ];
+  selectOne([...document.querySelectorAll('.steps27 button')],i=>{
+    const notes=[
+      descriptions[Math.min(i,2)],
+      i===0 ? ['Image similarity','Find the two peer images most similar to this frame. Fetch grayscale and depth.'] :
+      i===1 ? ['Object similarity','Match the crate and its neighbours by appearance. Let them vote for up to two peer views.'] :
+      ['Object similarity and layout','Give more weight to votes when the matched objects also have a similar arrangement.'],
+      i<3 ? ['Geometric confirmation','Fit the camera poses using depth. Require a second agreeing pair before joining the maps.'] :
+      i===3 ? ['Challenge the pose','Fetch colour and parts up front. Veto a fit if three separated parts contradict it. Still require a second pair.'] :
+      ['Delay the extra request','Only ask for colour and parts after geometry passes. Apply the same veto and confirmation as D.']
+    ];
+    $('explain27').replaceChildren(...notes.map(([title,copy])=>{
+      const div=document.createElement('div'), head=document.createElement('h4'), p=document.createElement('p');
+      head.textContent=title; p.textContent=copy; div.append(head,p); return div;
+    }));
+    $('pipeline27').dataset.setting='ABCDE'[i];
+  });
+  const panels=[...document.querySelectorAll('#cohorts27 button')];
+  selectOne(panels,i=>panels.forEach((b,j)=>$(b.getAttribute('aria-controls')).hidden=i!==j));
   source.querySelector('#studio').replaceChildren();
   // E26: rows track exchange.json. Rates in display order; no external data request.
   const budgetCases = [
@@ -178,8 +212,7 @@
     $('prev').disabled = index===0;
     $('next').textContent = index===chapters.length-1?'Finish':'Next';
     $('counter').textContent = (index+1)+' / '+chapters.length+' · '+chapters[index].dataset.chapter;
-    const panel=target?.closest('details');
-    if(panel)panel.open=true;
+    reveal(target);
     (target||chapters[index]).scrollIntoView({block:'start'});
     track();
   }
@@ -215,8 +248,7 @@
       if(!deck.hidden || a.hash===location.hash){
         e.preventDefault();go(a.hash);
       }else {
-        const panel=$(a.hash.slice(1))?.closest('details');
-        if(panel)panel.open=true;
+        reveal($(a.hash.slice(1)));
       }
     });
   }

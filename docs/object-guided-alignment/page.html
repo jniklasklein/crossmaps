@@ -21,7 +21,7 @@
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow">Research brief <span class="revision">v1.28</span></div>
+<div class="eyebrow">Research brief <span class="revision">v1.29</span></div>
 <h1>Can objects<br><em>align maps?</em></h1>
 <p>Two robots record the same room from different angles. Can a memory of the objects and their layout tell them which views to compare?</p>
 <div class="actions">
@@ -29,7 +29,7 @@
 <a id="watch" href="#film" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12L6 20Z" fill="currentColor" stroke-linejoin="round"/></svg>Watch pipeline</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-17">17 Dec 2026</time> <b>·</b> <a href="#e27">E27 · 14 replays, five settings</a>
+<small class="stamp">Updated <time datetime="2026-12-17">17 Dec 2026</time> <b>·</b> <a href="#e28">E28 · Indoor benchmark in progress</a>
 </small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
@@ -47,6 +47,7 @@
 <button type="button" aria-controls="explain27" aria-pressed="true"><b>C</b>Layout</button>
 <button type="button" aria-controls="explain27" aria-pressed="false"><b>D</b>Scene check</button>
 <button type="button" aria-controls="explain27" aria-pressed="false"><b>E</b>On demand</button>
+<button type="button" aria-controls="explain27" aria-pressed="false"><b>R</b>Reset IDs</button>
 </div>
 <div class="diagram27" aria-hidden="true">
 <svg viewBox="0 0 310 152">
@@ -484,9 +485,10 @@
 <article><b>Exchange · measured in bytes</b><h3>Ask for colour after geometry</h3><p>Compared with sending context up front, E saved 32.54 MB on the maze with the same decisions. This is a saving against D, not a radio latency result or a win over sending no context.</p></article>
 </div>
 <p class="position"><strong>Research direction:</strong> use an object’s local observation history to choose the next view that distinguishes rival places. The test is whether that beats simple image search at equal cost. <a href="#prior">Prior work</a> already uses object indices and scene graphs.</p>
-<details id="hypotheses"><summary>Hypothesis tracker<span>H1–H31 · Evidence, limits and next tests</span></summary>
+<details id="hypotheses"><summary>Hypothesis tracker<span>H1–H32 · Evidence, limits and next tests</span></summary>
 <div class="detail-body">
 <div class="record">
+<article><div><b>H32 · Persistence</b><strong>Testing</strong></div><div><h4>Does reusing IDs improve alignment beyond the same objects seen once?</h4><p>Compare E and R on identical frames. Only the search index in R treats every local ID as new at the next capture.</p></div><div><p>Report correct matches gained and lost, wrong first decisions, connected teams and team trajectory error.</p><a href="#e28">E28</a></div></article>
 <article><div><b>H28 · Objects</b><strong>Maze only</strong></div><div><h4>Object-guided search improves query coverage.</h4><p>161/170 versus 152/170. The sparse Outdoor sample reversed the gain.</p></div><div><p><strong>Next test.</strong> Keep features fixed and reset track IDs.</p><a href="#e27">E27</a></div></article>
 <article><div><b>H29 · Layout</b><strong>Mixed</strong></div><div><h4>Relative layout improves the map beyond object search.</h4><p>Five queries gained, three lost. Pooled error rose from 3.21 to 3.39 cm.</p></div><div><p><strong>Next test.</strong> Repeat on held-out routes with different layouts.</p><a href="#e27">E27</a></div></article>
 <article><div><b>H30 · Context</b><strong>Not supported</strong></div><div><h4>A pair-local scene test prevents wrong first links.</h4><p>Four wrong first decisions remained on moving twins.</p></div><div><p><strong>Next test.</strong> Request an earlier view that distinguishes competing rooms.</p><a href="#e27">E27</a></div></article>
@@ -530,7 +532,7 @@
 <section id="protocol" data-chapter="Experiments" class="tint"><div class="wrap">
 <div class="eyebrow">Experiment archive</div>
 <h2 id="ledger">Evidence and earlier decisions</h2>
-<p class="lead">Start with E27 for the controlled comparison. E0–E26 document the ideas that led to it. Each study links to a <a href="#hypotheses">hypothesis</a>.</p>
+<p class="lead">E28 tests the E27 pipeline on full indoor trajectories. E0–E26 document the ideas that led to it. Each study links to a <a href="#hypotheses">hypothesis</a>.</p>
 <div class="ledger-controls">
 <div class="view-switch" role="group" aria-label="Organize experiments">
 <button id="questions" type="button" aria-controls="studies" aria-pressed="true">By question</button>
@@ -542,7 +544,13 @@
 <p class="note" id="ledger-info" aria-live="polite">Open an experiment for its controls, counts and limitations.</p>
 <div id="topic-links" class="topics"><a href="#controlled">A–E</a><a href="#field-test">Dataset tests</a><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a></div>
 <div class="tests" id="studies">
-<div class="topic" id="controlled"><b>Current experiment</b><h3>One alignment pipeline, five settings</h3></div>
+<div class="topic" id="controlled"><b>Object-guided alignment</b><h3>Does remembering an object improve the map?</h3></div>
+<details class="study" id="e28" data-date="2026-12-17"><summary><b>E28</b><span><strong>Indoor teams and the ID reset control</strong><small>H32 · AriaMultiagent and ReplicaMultiAgent Plus</small></span><strong>In progress</strong><span>Five scenes, six settings. One frozen pipeline.</span></summary>
+<div class="detail-body">
+<p><strong>E versus R.</strong> The local mapper sees the same sequence in both runs. R forgets which parts belonged to a track across captures, but keeps parts grouped within each view. Everything else, including the bytes used to announce the views, stays the same.</p>
+<p>Every RGB-D frame drives motion estimation. At 1.5 Hz, EfficientSAM, DINOv2 and MobileCLIP build local observations for search. The final optimizer corrects keyframe poses; each intervening frame inherits the last correction. Only the judge reads reference trajectories.</p>
+<p>Report trajectory error with one rigid alignment per agent and with one for the entire connected team. Individual fits can hide a bad merge. No team score if disconnected. <a href="https://arxiv.org/html/2605.10760v1">Published Tables 2 and 7</a> provide context, not identical runs.</p>
+</div></details>
 <details class="study" id="e27" data-date="2026-12-17"><summary><b>E27</b><span><strong>Can local object graphs guide map alignment?</strong><small>H28–31 · Paired replays of 14 inputs</small></span><strong>152 → 161 → 163</strong><span>Maze queries with a correct fit. The graph found the most. Objects alone gave the lowest pooled trajectory error.</span></summary>
 <div class="detail-body">
 <p><a href="#primer">Compare settings</a> · <a href="#question">Results by environment</a> · <a href="#rules27">Decision rules</a></p>
@@ -1956,10 +1964,12 @@
 <div class="split">
 <div>
 <p class="lead">Does remembering the same object matter?</p>
-<p>Next test: keep detections, features, verifier and search budget fixed. Reset IDs at every frame versus carrying them forward. Use held-out routes with repeated objects. The <a href="#exchange">E26 window transfer test</a> remains open.</p>
-<a class="btn primary" href="#question">Review the evidence</a>
+<p>Keep the six settings fixed on all five scenes. Count failures as well as improvements. The <a href="#exchange">E26 window transfer test</a> remains open.</p>
+<a class="btn primary" href="#e28">Indoor protocol</a>
 </div>
 <details class="archive"><summary>Revision history<span>Decisions since v1.0</span></summary><div class="timeline">
+<article><small>17 Dec 2026 · <strong>v1.29</strong> · E28 / H32</small><h4>Freeze before testing transfer</h4>
+<p>Repeat E27 with a retrieval-only ID reset. Keep the 30 Hz motion stream separate from the 1.5 Hz semantic clock. Score full trajectories and audit disconnected teams. No method selected from the test results.</p></article>
 <article><small>17 Dec 2026 · <strong>v1.28</strong> · E27 / H28–H31 · Object-guided alignment</small>
 <h4>Separate search from proof</h4>
 <p>One controlled replay replaces comparisons across unrelated variants. Object search improved maze coverage. Layout added two net hits but no trajectory gain over B. Pair-local context failed on moving twins. Delay context to save payload, not to improve decisions. Outdoor track persistence remains untested. Keep the live system unchanged.</p>

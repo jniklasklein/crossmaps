@@ -1,0 +1,74 @@
+{
+  "source": "https://arxiv.org/html/2605.10760v1",
+  "tables": [
+    2,
+    7
+  ],
+  "metric": "Reported ATE RMSE in cm; reference only, not matched reruns",
+  "scenes": [
+    "room0",
+    "room1",
+    "Office-2",
+    "Apart-0",
+    "Apart-2"
+  ],
+  "methods": [
+    [
+      "MNE-SLAM",
+      "RGB-D",
+      1.81,
+      0.95,
+      0.508,
+      0.974,
+      0.614
+    ],
+    [
+      "MAGiC-SLAM",
+      "RGB-D",
+      1.15,
+      0.65,
+      0.395,
+      0.612,
+      0.365
+    ],
+    [
+      "MAGS-SLAM",
+      "RGB",
+      0.86,
+      0.54,
+      0.354,
+      0.282,
+      0.404
+    ],
+    [
+      "MAC-Ego3D",
+      "RGB-D",
+      null,
+      null,
+      0.485,
+      0.594,
+      0.329
+    ],
+    [
+      "Swarm-SLAM",
+      "RGB-D",
+      6.45,
+      4.78,
+      null,
+      null
+    ],
+    [
+      "MultiSlam-DiffPose",
+      "RGB",
+      1.05,
+      0.85,
+      null,
+      null,
+      null
+    ]
+  ],
+  "omissions": "Unreported cells null. No CP-SLAM two-agent averages or failed CCM-SLAM rows.",
+  "init": "https://github.com/VladimirYugay/MAGiC-SLAM/blob/main/src/entities/agent.py#L140-L200",
+  "metric_code": "https://github.com/VladimirYugay/MAGiC-SLAM/blob/main/src/entities/logger.py#L80-L90",
+  "mags_source": "https://github.com/mags-slam/mags-slam"
+}

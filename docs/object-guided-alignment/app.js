@@ -25,7 +25,7 @@
   ];
   selectOne([...document.querySelectorAll('.steps27 button')],i=>{
     const notes=[
-      descriptions[Math.min(i,2)],
+      i===5 ? ['Reset between views','E28 control: give the crate a fresh search ID in each view. Keep the same masks and all parts from this view together.'] : descriptions[Math.min(i,2)],
       i===0 ? ['Image similarity','Find the two peer images most similar to this frame. Fetch grayscale and depth.'] :
       i===1 ? ['Object similarity','Match the crate and its neighbours by appearance. Let them vote for up to two peer views.'] :
       ['Object similarity and layout','Give more weight to votes when the matched objects also have a similar arrangement.'],
@@ -37,7 +37,7 @@
       const div=document.createElement('div'), head=document.createElement('h4'), p=document.createElement('p');
       head.textContent=title; p.textContent=copy; div.append(head,p); return div;
     }));
-    $('pipeline27').dataset.setting='ABCDE'[i];
+    $('pipeline27').dataset.setting='ABCDER'[i];
   });
   const panels=[...document.querySelectorAll('#cohorts27 button')];
   selectOne(panels,i=>panels.forEach((b,j)=>$(b.getAttribute('aria-controls')).hidden=i!==j));

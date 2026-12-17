@@ -1,0 +1,112 @@
+{
+  "release": "ReplicaMultiAgent Plus",
+  "source": "https://mags-slam.github.io/dataset/",
+  "cohort": "MAGS-SLAM Table 7",
+  "paper": "https://arxiv.org/html/2605.10760v1",
+  "retrieved": "2026-12-17",
+  "frames": 21633,
+  "archive_bytes": 7639338153,
+  "reader": "simulation/gazebo/probes/replica28.py",
+  "order": "Per-agent zero-based frame number at 30 Hz. rover_a ... rover_d correspond to part1 ... part4.",
+  "archive_sha256": "SHA-256 of the entire official archive, computed locally. All extracted RGB-D PNGs decoded and CRC-checked. No semantic masks or meshes extracted.",
+  "sha256_of_png_hashes": "SHA-256 of concatenated raw SHA-256 digests of the PNG files in frame order, RGB then depth.",
+  "decoded_input_digest": "SHA-256 of concatenated native BGR uint8 and optical depth float32 metres, C-order, little-endian, per frame. Compare with indoor_motion28.py input_digest for all frames before sampling.",
+  "scenes": {
+    "Office-2": {
+      "url": "https://drive.google.com/file/d/1jL7r1u0OeOe1X1Ep18Tcn9S0t7qZwFk4/view?usp=sharing",
+      "archive": "Office-2.zip",
+      "archive_bytes": 1521244387,
+      "archive_sha256": "76be1ef88aaad115b468690af7e77f083f0ae946f2a25d144ed506127531b55d",
+      "agents": {
+        "rover_a": {
+          "frames": 885,
+          "input_png_bytes": 295087537,
+          "sha256_of_png_hashes": "c2a6896f248510e63aebb38f34b01065c089cc6227dbdbe87120638be1345292",
+          "decoded_input_digest": "382df8c7c114bd5c87a9f883517d95c3488278247410f4e85f8d38afd431ceda"
+        },
+        "rover_b": {
+          "frames": 1303,
+          "input_png_bytes": 437231323,
+          "sha256_of_png_hashes": "0acc14f56f8359d21aa1b6b9cfa76ff972649a5a0676c502b2e7ccc4ca183450",
+          "decoded_input_digest": "ea819c260b409581236fca3a43318958f2d0c08e633da8024778443ea0e3861f"
+        },
+        "rover_c": {
+          "frames": 1256,
+          "input_png_bytes": 443402214,
+          "sha256_of_png_hashes": "54a5551c2680d501a18d46be61a6a4717baf5d7c8e641abee3ceb94a26c84a83",
+          "decoded_input_digest": "92f719c5d89df34c356a16c67e320259bcbb73c3b25201be78455f563462b916"
+        },
+        "rover_d": {
+          "frames": 881,
+          "input_png_bytes": 305872772,
+          "sha256_of_png_hashes": "cc67a1134bf1195d13e006d69874019878454c0f61c2a564a806e6ccb3d2ce1d",
+          "decoded_input_digest": "f43af1492b737eb4fba448e2b2dd90d6ed6dc665e81356c023bc03ec6d51dab6"
+        }
+      }
+    },
+    "Apart-0": {
+      "url": "https://drive.google.com/file/d/1QE28hqLz--6QYis_Mga-8BreljMOPITG/view?usp=sharing",
+      "archive": "Apart-0.zip",
+      "archive_bytes": 2742777579,
+      "archive_sha256": "ee961efa0c52f0574008f3faa929a5fbd4d00d0cc43ae326c705dc38a3a3327b",
+      "agents": {
+        "rover_a": {
+          "frames": 1816,
+          "input_png_bytes": 630671356,
+          "sha256_of_png_hashes": "3fc8d3cfaea567bbf2400564e0b0a863c36f4ff1b3d6133fde1dac2fd89826ed",
+          "decoded_input_digest": "1d5f9ac163d1652c4343ca1e07ab89cd64eb1978d395cece88676ea9d08b5a89"
+        },
+        "rover_b": {
+          "frames": 1696,
+          "input_png_bytes": 571872335,
+          "sha256_of_png_hashes": "afdd5edface3186ab459ce67f21c31c1a8df254657a234971d289b3b7daecafc",
+          "decoded_input_digest": "01b56d5e7b534f3e202c2e7438647dc99f1dd8ec9c09b65246bb12f4df9e6305"
+        },
+        "rover_c": {
+          "frames": 2042,
+          "input_png_bytes": 670347555,
+          "sha256_of_png_hashes": "789221ef716831164d27c6c8694e411cf1946e37ea44a8b0d71848df767ed1bb",
+          "decoded_input_digest": "02a77fba6efbc78cafb1037288d130306712c1b4163f7eff7fb20aadf8d5a82d"
+        },
+        "rover_d": {
+          "frames": 2238,
+          "input_png_bytes": 787255677,
+          "sha256_of_png_hashes": "9cd1082e3906121c2bfd6703f8bbd7e89519734b2d36ee2ae099b498ff188aeb",
+          "decoded_input_digest": "3afed6db981faa4d78541402e50d72405a62f5bad18387e630685c37ab43ca1e"
+        }
+      }
+    },
+    "Apart-2": {
+      "url": "https://drive.google.com/file/d/1d4FjtAXtJuTEPQrvEZVFxeAa9AJe-3g0/view?usp=sharing",
+      "archive": "Apart-2.zip",
+      "archive_bytes": 3375316187,
+      "archive_sha256": "bc0759bd6a0a867243eb06861c8ab781383edcbf9c8cbe72239710f03a2d30ac",
+      "agents": {
+        "rover_a": {
+          "frames": 2312,
+          "input_png_bytes": 744964662,
+          "sha256_of_png_hashes": "9bd07729ff295688d230f356cb42f0b74f17ba5c4ca8afce87b8aea507fdff0c",
+          "decoded_input_digest": "df0de35a63f048c7bf0b249b340740bdb6ae4053619753550cc5ad4df2fc636b"
+        },
+        "rover_b": {
+          "frames": 2093,
+          "input_png_bytes": 746233010,
+          "sha256_of_png_hashes": "ca63332543af472ed7435ae6a14b0fe1aafd046e2abfd353f8bb94f219b93fe3",
+          "decoded_input_digest": "7a4fb64ca8e2d2122db1a86c386b41cd8f6f0505260d2b400da6eb3a244d6e21"
+        },
+        "rover_c": {
+          "frames": 2062,
+          "input_png_bytes": 747218196,
+          "sha256_of_png_hashes": "3ca996ba6b7c8543f206ba6f91882391ffbec15449718c6ba7245250828fee32",
+          "decoded_input_digest": "19609bdab8da212f9f5b83c213bae862d1a530baa3a4551d45062790d8061fd6"
+        },
+        "rover_d": {
+          "frames": 3049,
+          "input_png_bytes": 1034848689,
+          "sha256_of_png_hashes": "841c3851b46c8e067d39e10819b2005ecd94bc5d7a7633f3b04e8d9b6c7340a4",
+          "decoded_input_digest": "aa47637e10f789de4fa3ec761d6b681b02216c591862d95399f3339e7f2c6ea7"
+        }
+      }
+    }
+  }
+}

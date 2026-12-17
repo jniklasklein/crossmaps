@@ -657,11 +657,11 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 /* E27: keep the current test separate from the historical experiments. */
 .eyebrow i{display:none}
 #pipeline27,.panel27{margin-top:30px;background:white;border:1px solid #cdd9ee;border-radius:16px;overflow:hidden}
-.steps27,:is(#cohorts27,#cohorts28){display:flex;flex-wrap:wrap;gap:4px;padding:5px;background:#edf2fc}
-.steps27 button,:is(#cohorts27,#cohorts28) button{flex:1 1 auto;padding:12px 10px;color:#273d65;font:inherit;font-weight:600;cursor:pointer;background:transparent;border:none;border-radius:10px}
+.steps27,:is(#cohorts27,#cohorts28,#cohorts29){display:flex;flex-wrap:wrap;gap:4px;padding:5px;background:#edf2fc}
+.steps27 button,:is(#cohorts27,#cohorts28,#cohorts29) button{flex:1 1 auto;padding:12px 10px;color:#273d65;font:inherit;font-weight:600;cursor:pointer;background:transparent;border:none;border-radius:10px}
 .steps27 b,.scroll27 th b{display:inline-block;width:1.55em;line-height:1.55;text-align:center;background:#e1e9ff;color:#2549ca;border-radius:5px;margin-right:.55em}
-.steps27 button:hover,:is(#cohorts27,#cohorts28) button:hover{background:#dde7ff}
-.steps27 button[aria-pressed=true],:is(#cohorts27,#cohorts28) button[aria-pressed=true]{background:var(--blue);color:white}
+.steps27 button:hover,:is(#cohorts27,#cohorts28,#cohorts29) button:hover{background:#dde7ff}
+.steps27 button[aria-pressed=true],:is(#cohorts27,#cohorts28,#cohorts29) button[aria-pressed=true]{background:var(--blue);color:white}
 .steps27 button[aria-pressed=true] b{background:#fff}
 .diagram27,#explain27{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4%;padding:0 3%}
 .diagram27{padding-top:26px}
@@ -671,9 +671,16 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 #pipeline27[data-setting=B] svg:first-child path[stroke]{opacity:.3}
 #explain27{padding-block:20px 30px}
 #explain27 p,.panel27 p{font-size:1.04rem;line-height:1.55;color:var(--p);margin-top:10px}
-:is(#cohorts27,#cohorts28){margin-top:24px;width:fit-content;background:#e8eefb;border-radius:14px}
-:is(#cohorts27,#cohorts28) button{padding-inline:20px}
+:is(#cohorts27,#cohorts28,#cohorts29){margin-top:24px;width:fit-content;background:#e8eefb;border-radius:14px}
+:is(#cohorts27,#cohorts28,#cohorts29) button{padding-inline:20px}
 .panel27{padding:clamp(16px,3vw,34px);margin-top:14px}
+#memory29{margin-top:32px}
+.path29{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin-top:20px}
+.path29 svg{display:block;width:100%;height:140px;margin-bottom:16px;background:#f6f9ff;border-radius:12px}
+.path29 text{font:600 14px system-ui;fill:var(--ink)}
+#question [id^="indoor29-"] th b{width:2.1em}
+#question [id^="indoor29-"] tbody tr:nth-child(4){border-top:2px solid #aebfe2}
+@media(max-width:780px){.path29{grid-template-columns:1fr;gap:22px}.path29 svg{height:120px}}
 .panel27 small{display:block;color:var(--muted);font-size:.92rem;margin-top:12px;line-height:1.5}
 .scroll27{overflow:auto;margin:18px 0 24px;font-variant-numeric:tabular-nums}
 .scroll27 table{min-width:655px;width:100%;border-collapse:collapse;font-size:1rem}
@@ -688,9 +695,9 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
   #explain27{grid-template-columns:1fr;gap:18px;padding:18px}
   .diagram27{padding-top:16px;column-gap:0}
   .diagram27 text{display:none}
-  .steps27 button,:is(#cohorts27,#cohorts28) button{font-size:.9rem;padding:10px}
+  .steps27 button,:is(#cohorts27,#cohorts28,#cohorts29) button{font-size:.9rem;padding:10px}
   .scroll27 table{min-width:550px;font-size:.88rem}
   .scroll27 td,.scroll27 th{padding:10px 6px}
   .scroll27 tr th:first-child{position:sticky;left:0;background:#fff}
 }
-@media print{.panel27[hidden]{display:block!important}:is(#cohorts27,#cohorts28){display:none}}
+@media print{.panel27[hidden]{display:block!important}:is(#cohorts27,#cohorts28,#cohorts29){display:none}}

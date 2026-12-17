@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CrossMaps — Object-guided map alignment</title>
-<meta name="description" content="Do local object graphs help robots align their maps? Compare five controlled CrossMaps replays from candidate search to trajectory error and communication cost.">
+<meta name="description" content="How can two robots choose which views to exchange? Explore object memory, scene geometry and the cost of aligning indoor maps.">
 <style>:root{--ink:#121e3a;--blue:#305aea;--p:#43516e;--muted:#586882;--line:#dce3ee;--tint:#f5f8fd;--head:76px;color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -664,11 +664,11 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 /* E27: keep the current test separate from the historical experiments. */
 .eyebrow i{display:none}
 #pipeline27,.panel27{margin-top:30px;background:white;border:1px solid #cdd9ee;border-radius:16px;overflow:hidden}
-.steps27,:is(#cohorts27,#cohorts28){display:flex;flex-wrap:wrap;gap:4px;padding:5px;background:#edf2fc}
-.steps27 button,:is(#cohorts27,#cohorts28) button{flex:1 1 auto;padding:12px 10px;color:#273d65;font:inherit;font-weight:600;cursor:pointer;background:transparent;border:none;border-radius:10px}
+.steps27,:is(#cohorts27,#cohorts28,#cohorts29){display:flex;flex-wrap:wrap;gap:4px;padding:5px;background:#edf2fc}
+.steps27 button,:is(#cohorts27,#cohorts28,#cohorts29) button{flex:1 1 auto;padding:12px 10px;color:#273d65;font:inherit;font-weight:600;cursor:pointer;background:transparent;border:none;border-radius:10px}
 .steps27 b,.scroll27 th b{display:inline-block;width:1.55em;line-height:1.55;text-align:center;background:#e1e9ff;color:#2549ca;border-radius:5px;margin-right:.55em}
-.steps27 button:hover,:is(#cohorts27,#cohorts28) button:hover{background:#dde7ff}
-.steps27 button[aria-pressed=true],:is(#cohorts27,#cohorts28) button[aria-pressed=true]{background:var(--blue);color:white}
+.steps27 button:hover,:is(#cohorts27,#cohorts28,#cohorts29) button:hover{background:#dde7ff}
+.steps27 button[aria-pressed=true],:is(#cohorts27,#cohorts28,#cohorts29) button[aria-pressed=true]{background:var(--blue);color:white}
 .steps27 button[aria-pressed=true] b{background:#fff}
 .diagram27,#explain27{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4%;padding:0 3%}
 .diagram27{padding-top:26px}
@@ -678,9 +678,16 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 #pipeline27[data-setting=B] svg:first-child path[stroke]{opacity:.3}
 #explain27{padding-block:20px 30px}
 #explain27 p,.panel27 p{font-size:1.04rem;line-height:1.55;color:var(--p);margin-top:10px}
-:is(#cohorts27,#cohorts28){margin-top:24px;width:fit-content;background:#e8eefb;border-radius:14px}
-:is(#cohorts27,#cohorts28) button{padding-inline:20px}
+:is(#cohorts27,#cohorts28,#cohorts29){margin-top:24px;width:fit-content;background:#e8eefb;border-radius:14px}
+:is(#cohorts27,#cohorts28,#cohorts29) button{padding-inline:20px}
 .panel27{padding:clamp(16px,3vw,34px);margin-top:14px}
+#memory29{margin-top:32px}
+.path29{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin-top:20px}
+.path29 svg{display:block;width:100%;height:140px;margin-bottom:16px;background:#f6f9ff;border-radius:12px}
+.path29 text{font:600 14px system-ui;fill:var(--ink)}
+#question [id^="indoor29-"] th b{width:2.1em}
+#question [id^="indoor29-"] tbody tr:nth-child(4){border-top:2px solid #aebfe2}
+@media(max-width:780px){.path29{grid-template-columns:1fr;gap:22px}.path29 svg{height:120px}}
 .panel27 small{display:block;color:var(--muted);font-size:.92rem;margin-top:12px;line-height:1.5}
 .scroll27{overflow:auto;margin:18px 0 24px;font-variant-numeric:tabular-nums}
 .scroll27 table{min-width:655px;width:100%;border-collapse:collapse;font-size:1rem}
@@ -695,12 +702,12 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
   #explain27{grid-template-columns:1fr;gap:18px;padding:18px}
   .diagram27{padding-top:16px;column-gap:0}
   .diagram27 text{display:none}
-  .steps27 button,:is(#cohorts27,#cohorts28) button{font-size:.9rem;padding:10px}
+  .steps27 button,:is(#cohorts27,#cohorts28,#cohorts29) button{font-size:.9rem;padding:10px}
   .scroll27 table{min-width:550px;font-size:.88rem}
   .scroll27 td,.scroll27 th{padding:10px 6px}
   .scroll27 tr th:first-child{position:sticky;left:0;background:#fff}
 }
-@media print{.panel27[hidden]{display:block!important}:is(#cohorts27,#cohorts28){display:none}}
+@media print{.panel27[hidden]{display:block!important}:is(#cohorts27,#cohorts28,#cohorts29){display:none}}
 </style>
 </head>
 <body>
@@ -717,7 +724,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <section id="overview" data-chapter="Overview" class="hero">
 <div class="wrap intro">
 <div class="opening">
-<div class="eyebrow">Research brief <span class="revision">v1.30</span></div>
+<div class="eyebrow">Research brief <span class="revision">v1.31</span></div>
 <h1>Can objects<br><em>align maps?</em></h1>
 <p>Two robots record the same room from different angles. Can a memory of the objects and their layout tell them which views to compare?</p>
 <div class="actions">
@@ -725,7 +732,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <a id="watch" href="#film" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12L6 20Z" fill="currentColor" stroke-linejoin="round"/></svg>Watch pipeline</a>
 <button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button>
 </div>
-<small class="stamp">Updated <time datetime="2026-12-17">17 Dec 2026</time> <b>·</b> <a href="#e28">E28 · Five indoor scenes scored</a>
+<small class="stamp">Updated <time datetime="2026-12-17">17 Dec 2026</time> <b>·</b> <a href="#e29">E29 · Choosing a second view</a>
 </small>
 </div>
 <figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg>
@@ -736,6 +743,45 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <div class="eyebrow">01 / The experiment</div>
 <h2>Use objects to find views.<br>Use geometry to align maps.</h2>
 <p class="lead">Each robot keeps its own object IDs. A crate points back to the camera views that captured it. A similar crate on the other robot’s map gives us a place to look, even before we know how the maps fit together.</p>
+<div id="memory29" class="panel27">
+<div class="eyebrow">E29 · The second request</div>
+<h3>Two robots, two chances to find overlap</h3>
+<p>First, request the peer’s closest whole-image match. What should the second request buy?</p>
+<div class="path29">
+<div>
+<svg viewBox="0 0 280 130" aria-hidden="true">
+<g fill="#e1e9ff" stroke="#264bbf" stroke-width="2"><rect x="14" y="12" width="70" height="46" rx="6"/><rect x="14" y="76" width="70" height="46" rx="6"/></g>
+<path d="M84 35L141 65L84 99M141 65H231" stroke="#5279dc" stroke-dasharray="4 4" stroke-width="2" fill="none"/>
+<g fill="#d38024"><path d="M33 25h25v22H33zM38 89l21-4v24l-21 2zM124 50h34v31h-34z"/></g>
+<circle cx="231" cy="65" r="15" fill="#128568"/><path d="M194 54l10 11-10 11" fill="none" stroke="#264bbf" stroke-width="3"/>
+<text x="179" y="32">Δ update</text><text x="112" y="109">Crate</text>
+</svg>
+<h4>1 · Remember the object</h4>
+<p>Link each part to its views. Send changed features and measured positions. Repeated, steady observations carry more weight.</p>
+</div>
+<div>
+<svg viewBox="0 0 280 130" aria-hidden="true">
+<path d="M22 100L97 99L49 32ZM168 98L242 98L194 31Z" fill="#e8eefb" stroke="#264bbf" stroke-width="2" stroke-dasharray="5 3"/>
+<g fill="#d38024"><path d="M12 90h20v20H12zM158 88h20v20h-20z"/></g>
+<g fill="#164ad2"><circle cx="97" cy="99" r="11"/><circle cx="242" cy="98" r="11"/></g>
+<circle cx="49" cy="32" r="12" fill="#128568"/><path d="M194 17l14 14-14 14-14-14z" fill="#ab501f"/>
+<text x="92" y="34">or</text><text x="37" y="77">1</text><text x="183" y="77">2</text>
+</svg>
+<h4>2 · Keep competing layouts</h4>
+<p>Two corners could fit the same crate and chair. Use nearby landmarks to propose up to three ways the maps might line up.</p>
+</div>
+<div>
+<svg viewBox="0 0 280 130" aria-hidden="true">
+<path d="M17 69L128 11V117Z" fill="#e1e9ff" stroke="#264bbf" stroke-width="2"/>
+<circle cx="90" cy="51" r="13" fill="#128568"/><path d="M82 74h18v18H82z" fill="#d38024"/>
+<path d="M142 66H181M170 56l11 10-11 10" stroke="#264bbf" stroke-width="2.5" fill="none"/>
+<g stroke="#128568" fill="none" stroke-width="3"><circle cx="225" cy="66" r="28"/><path d="M210 66l11 11 19-23"/></g>
+<text x="185" y="117">RGB-D fit</text>
+</svg>
+<h4>3 · Ask for a useful view</h4>
+<p>Look where the two corners differ. Prefer a low-cost view showing that difference. Only two independent geometric matches can connect the maps.</p>
+</div></div></div>
+<details class="history27" id="variants28"><summary>Earlier search strategies<span>E27–28 · A–E and ID reset</span></summary>
 <div id="pipeline27">
 <div class="steps27" aria-label="Select a replay setting" role="group">
 <button type="button" aria-controls="explain27" aria-pressed="false"><b>A</b>Whole image</button>
@@ -770,6 +816,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <div id="explain27" aria-live="polite"></div>
 </div>
 <p class="position"><strong>Fixed in A–E and R:</strong> arrival order, local poses, up to two views per query per peer, the RGB-D fit, a second agreeing view pair and the pose optimizer. In R only the search index forgets IDs between views. The local mapper still tracks objects. <a href="#rules27">Decision rules</a></p>
+</details>
 <details class="history27"><summary>Walk through the live mapper and the original crate example<span>Animation and interactive map</span></summary>
 <div id="film" class="movie" role="region" aria-label="Animated CrossMaps walkthrough">
 <div class="film-jumps" role="group" aria-label="Jump to a phase"></div>
@@ -838,8 +885,78 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 </details>
 </div></section>
 <section data-chapter="Results" id="question" class="tint"><div class="wrap">
-<div class="eyebrow">02 / Indoor results · E28</div>
-<h2>Did remembering objects help?</h2>
+<div class="eyebrow">02 / Choosing a second view · E29</div>
+<h2>How much does the graph add?</h2>
+<p class="lead">With limited bandwidth, ordinary image search linked 21 of 24 robot pairs. A graph-guided second request linked 23. So did simply reusing a downloaded image. The graph found 25 more matches than reuse alone, with no improvement in average trajectory error.</p>
+<div id="cohorts29" role="group" aria-label="Select scene for second-view results"><button type="button" aria-controls="indoor29-0" aria-pressed="true">All scenes</button><button type="button" aria-controls="indoor29-1" aria-pressed="false">Aria 0</button><button type="button" aria-controls="indoor29-2" aria-pressed="false">Aria 1</button><button type="button" aria-controls="indoor29-3" aria-pressed="false">Office-2</button><button type="button" aria-controls="indoor29-4" aria-pressed="false">Apart-0</button><button type="button" aria-controls="indoor29-5" aria-pressed="false">Apart-2</button></div>
+<div class="panel27" id="indoor29-0"><h3>Five scenes · 320 more hits under the cap</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="Five scenes · six second-view settings"><table><thead><tr><th scope="col">Second request</th><th scope="col">Hits / 3564</th><th scope="col">Checks</th><th scope="col">Pairs / 24</th><th scope="col">Team cm</th><th scope="col">MB</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b>Two images</th><td>1046</td><td>7080</td><td>22</td><td>4.904</td><td>829.45</td></tr>
+<tr><th scope="row"><b>H</b>Layout</th><td>1080</td><td>7080</td><td>23</td><td>4.765</td><td>887.78</td></tr>
+<tr><th scope="row"><b>Q</b>Adaptive</th><td>1076</td><td>7080</td><td>23</td><td>4.714</td><td>682.96</td></tr>
+<tr><th scope="row"><b>AL</b>Two images · cap</th><td>524</td><td>3840</td><td>21</td><td>5.537</td><td>396.52</td></tr>
+<tr><th scope="row"><b>HL</b>Layout · cap</th><td>546</td><td>3535</td><td>21</td><td>5.491</td><td>399.95</td></tr>
+<tr><th scope="row"><b>QL</b>Adaptive · cap</th><td>844</td><td>5243</td><td>23</td><td>5.005</td><td>384.42</td></tr>
+<tr><th scope="row"><b>CL</b>Cache first · cap¹</th><td>819</td><td>5503</td><td>23</td><td>4.966</td><td>376.93</td></tr></tbody></table></div>
+<p>Under the cap, adaptive search gained 373 hits and lost 53 compared with image search. Without a cap, it gained 51 and lost 21.</p>
+<small>The limit adds 128 KiB per announced keyframe per recipient. Unspent credit carries forward for that peer. MB includes announcements, requests and replies. ¹ Extra control: use the best already downloaded alternative image, if available. No graph.</small></div>
+<div class="panel27" id="indoor29-1" hidden><h3>Aria 0 · 12 more hits under the cap</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="Aria 0 · six second-view settings"><table><thead><tr><th scope="col">Second request</th><th scope="col">Hits / 150</th><th scope="col">Checks</th><th scope="col">Pairs / 3</th><th scope="col">Team cm</th><th scope="col">MB</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b>Two images</th><td>57</td><td>294</td><td>2</td><td>4.255</td><td>41.42</td></tr>
+<tr><th scope="row"><b>H</b>Layout</th><td>56</td><td>294</td><td>3</td><td>3.867</td><td>43.45</td></tr>
+<tr><th scope="row"><b>Q</b>Adaptive</th><td>56</td><td>294</td><td>3</td><td>3.878</td><td>34.13</td></tr>
+<tr><th scope="row"><b>AL</b>Two images · cap</th><td>36</td><td>105</td><td>2</td><td>5.081</td><td>16.81</td></tr>
+<tr><th scope="row"><b>HL</b>Layout · cap</th><td>33</td><td>83</td><td>2</td><td>4.677</td><td>16.94</td></tr>
+<tr><th scope="row"><b>QL</b>Adaptive · cap</th><td>48</td><td>145</td><td>3</td><td>4.100</td><td>16.05</td></tr>
+<tr><th scope="row"><b>CL</b>Cache first · cap¹</th><td>53</td><td>184</td><td>3</td><td>3.960</td><td>15.88</td></tr></tbody></table></div>
+<p>Under the cap, adaptive search gained 15 hits and lost 3 compared with image search. Without a cap, it gained 1 and lost 2.</p>
+<small>Time to connect all robots with correct links: A 8.7 s · H 8.7 s · Q 8.7 s · AL 11.3 s · HL 11.3 s · QL 11.3 s · CL 12.0 s on the replay clock. ¹ Extra control: use the best already downloaded alternative image, if available. No graph.</small></div>
+<div class="panel27" id="indoor29-2" hidden><h3>Aria 1 · 28 more hits under the cap</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="Aria 1 · six second-view settings"><table><thead><tr><th scope="col">Second request</th><th scope="col">Hits / 150</th><th scope="col">Checks</th><th scope="col">Pairs / 3</th><th scope="col">Team cm</th><th scope="col">MB</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b>Two images</th><td>123</td><td>294</td><td>3</td><td>1.777</td><td>50.00</td></tr>
+<tr><th scope="row"><b>H</b>Layout</th><td>122</td><td>294</td><td>3</td><td>1.721</td><td>52.30</td></tr>
+<tr><th scope="row"><b>Q</b>Adaptive</th><td>123</td><td>294</td><td>3</td><td>1.720</td><td>44.99</td></tr>
+<tr><th scope="row"><b>AL</b>Two images · cap</th><td>70</td><td>90</td><td>3</td><td>1.980</td><td>17.20</td></tr>
+<tr><th scope="row"><b>HL</b>Layout · cap</th><td>68</td><td>99</td><td>3</td><td>2.074</td><td>16.50</td></tr>
+<tr><th scope="row"><b>QL</b>Adaptive · cap</th><td>98</td><td>171</td><td>3</td><td>1.874</td><td>16.16</td></tr>
+<tr><th scope="row"><b>CL</b>Cache first · cap¹</th><td>108</td><td>186</td><td>3</td><td>1.847</td><td>16.47</td></tr></tbody></table></div>
+<p>Under the cap, adaptive search gained 38 hits and lost 10 compared with image search. Without a cap, it gained 2 and lost 2.</p>
+<small>Time to connect all robots with correct links: A 3.3 s · H 3.3 s · Q 3.3 s · AL 4.0 s · HL 4.0 s · QL 4.0 s · CL 4.0 s on the replay clock. ¹ Extra control: use the best already downloaded alternative image, if available. No graph.</small></div>
+<div class="panel27" id="indoor29-3" hidden><h3>Office-2 · 68 more hits under the cap</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="Office-2 · six second-view settings"><table><thead><tr><th scope="col">Second request</th><th scope="col">Hits / 657</th><th scope="col">Checks</th><th scope="col">Pairs / 6</th><th scope="col">Team cm</th><th scope="col">MB</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b>Two images</th><td>222</td><td>1302</td><td>6</td><td>2.612</td><td>123.92</td></tr>
+<tr><th scope="row"><b>H</b>Layout</th><td>235</td><td>1302</td><td>6</td><td>2.565</td><td>130.56</td></tr>
+<tr><th scope="row"><b>Q</b>Adaptive</th><td>238</td><td>1302</td><td>6</td><td>2.570</td><td>105.85</td></tr>
+<tr><th scope="row"><b>AL</b>Two images · cap</th><td>112</td><td>782</td><td>6</td><td>3.187</td><td>65.25</td></tr>
+<tr><th scope="row"><b>HL</b>Layout · cap</th><td>137</td><td>751</td><td>6</td><td>3.432</td><td>67.80</td></tr>
+<tr><th scope="row"><b>QL</b>Adaptive · cap</th><td>180</td><td>957</td><td>6</td><td>2.865</td><td>60.78</td></tr>
+<tr><th scope="row"><b>CL</b>Cache first · cap¹</th><td>165</td><td>1040</td><td>6</td><td>2.739</td><td>57.30</td></tr></tbody></table></div>
+<p>Under the cap, adaptive search gained 82 hits and lost 14 compared with image search. Without a cap, it gained 25 and lost 9.</p>
+<small>Time to connect all robots with correct links: A 0.7 s · H 0.7 s · Q 0.7 s · AL 9.3 s · HL 9.3 s · QL 9.3 s · CL 9.3 s on the replay clock. ¹ Extra control: use the best already downloaded alternative image, if available. No graph.</small></div>
+<div class="panel27" id="indoor29-4" hidden><h3>Apart-0 · 101 more hits under the cap</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="Apart-0 · six second-view settings"><table><thead><tr><th scope="col">Second request</th><th scope="col">Hits / 1173</th><th scope="col">Checks</th><th scope="col">Pairs / 6</th><th scope="col">Team cm</th><th scope="col">MB</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b>Two images</th><td>274</td><td>2334</td><td>6</td><td>5.566</td><td>300.34</td></tr>
+<tr><th scope="row"><b>H</b>Layout</th><td>291</td><td>2334</td><td>6</td><td>5.412</td><td>312.05</td></tr>
+<tr><th scope="row"><b>Q</b>Adaptive</th><td>289</td><td>2334</td><td>6</td><td>5.384</td><td>240.63</td></tr>
+<tr><th scope="row"><b>AL</b>Two images · cap</th><td>129</td><td>1136</td><td>5</td><td>6.081</td><td>136.53</td></tr>
+<tr><th scope="row"><b>HL</b>Layout · cap</th><td>137</td><td>1058</td><td>5</td><td>5.832</td><td>137.45</td></tr>
+<tr><th scope="row"><b>QL</b>Adaptive · cap</th><td>230</td><td>1731</td><td>6</td><td>5.593</td><td>136.37</td></tr>
+<tr><th scope="row"><b>CL</b>Cache first · cap¹</th><td>222</td><td>1767</td><td>6</td><td>5.579</td><td>133.32</td></tr></tbody></table></div>
+<p>Under the cap, adaptive search gained 112 hits and lost 11 compared with image search. Without a cap, it gained 17 and lost 2.</p>
+<small>Time to connect all robots with correct links: A 40.7 s · H 40.7 s · Q 40.7 s · AL 41.3 s · HL 40.7 s · QL 40.7 s · CL 40.7 s on the replay clock. ¹ Extra control: use the best already downloaded alternative image, if available. No graph.</small></div>
+<div class="panel27" id="indoor29-5" hidden><h3>Apart-2 · 111 more hits under the cap</h3>
+<div class="scroll27" tabindex="0" role="region" aria-label="Apart-2 · six second-view settings"><table><thead><tr><th scope="col">Second request</th><th scope="col">Hits / 1434</th><th scope="col">Checks</th><th scope="col">Pairs / 6</th><th scope="col">Team cm</th><th scope="col">MB</th></tr></thead>
+<tbody><tr><th scope="row"><b>A</b>Two images</th><td>370</td><td>2856</td><td>5</td><td>10.312</td><td>313.77</td></tr>
+<tr><th scope="row"><b>H</b>Layout</th><td>376</td><td>2856</td><td>5</td><td>10.260</td><td>349.42</td></tr>
+<tr><th scope="row"><b>Q</b>Adaptive</th><td>370</td><td>2856</td><td>5</td><td>10.016</td><td>257.37</td></tr>
+<tr><th scope="row"><b>AL</b>Two images · cap</th><td>177</td><td>1727</td><td>5</td><td>11.356</td><td>160.74</td></tr>
+<tr><th scope="row"><b>HL</b>Layout · cap</th><td>171</td><td>1544</td><td>5</td><td>11.442</td><td>161.26</td></tr>
+<tr><th scope="row"><b>QL</b>Adaptive · cap</th><td>288</td><td>2239</td><td>5</td><td>10.595</td><td>155.05</td></tr>
+<tr><th scope="row"><b>CL</b>Cache first · cap¹</th><td>271</td><td>2326</td><td>5</td><td>10.708</td><td>153.95</td></tr></tbody></table></div>
+<p>Under the cap, adaptive search gained 126 hits and lost 15 compared with image search. Without a cap, it gained 6 and lost 6.</p>
+<small>Time to connect all robots with correct links: A 26.0 s · H 26.0 s · Q 26.0 s · AL 26.0 s · HL 26.0 s · QL 26.0 s · CL 26.0 s on the replay clock. ¹ Extra control: use the best already downloaded alternative image, if available. No graph.</small></div>
+<p class="position"><strong>Hit:</strong> a query found at least one match to that peer within 10 cm and 5°. <strong>Pairs:</strong> robot pairs with two independent, agreeing matches. <strong>Team:</strong> trajectory RMSE after fitting the team as a whole. No incorrect indoor links. All uncapped methods still made false confirmations in the <a href="#e29">moving twin rooms</a>.</p>
+<details class="history27" id="results28"><summary>Did remembering objects help?<span>E28 · ID reset, six policies and published comparisons</span></summary>
 <p class="lead">A little. Keeping local IDs in search (E) found 27 matches that resetting IDs (R) missed, but lost 15 others. Only one extra robot pair linked directly. All six settings already connected all five teams without a false confirmation.</p>
 <div id="cohorts28" role="group" aria-label="Select indoor scene"><button type="button" aria-controls="indoor28-0" aria-pressed="true">All scenes</button><button type="button" aria-controls="indoor28-1" aria-pressed="false">Aria 0</button><button type="button" aria-controls="indoor28-2" aria-pressed="false">Aria 1</button><button type="button" aria-controls="indoor28-3" aria-pressed="false">Office-2</button><button type="button" aria-controls="indoor28-4" aria-pressed="false">Apart-0</button><button type="button" aria-controls="indoor28-5" aria-pressed="false">Apart-2</button></div>
 <div class="panel27" id="indoor28-0">
@@ -922,6 +1039,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <tr><th scope="row">MultiSlam-DiffPose</th><td>RGB</td><td>1.05</td><td>0.85</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
 <p>CrossMaps starts each camera in its own frame and scores every exposure. <a href="https://github.com/VladimirYugay/MAGiC-SLAM/blob/main/src/entities/agent.py#L140-L200">MAGiC-SLAM</a> uses two reference poses at startup and evaluates keyframes. Sampling every fifth frame of our Aria trajectories gives 3.17 and 1.62 cm; sampling alone does not close that gap.</p>
 <small>Published rows: <a href="https://arxiv.org/html/2605.10760v1">MAGS-SLAM, Tables 2 and 7</a>. Table 2 reports agent averages. Table 7 gives one number per scene; the <a href="https://github.com/mags-slam/mags-slam">released materials</a> do not establish an identical fit or aggregation. Dashes mean no value in those tables. No baseline was rerun here.</small></div></details>
+</details>
 <details class="history27" id="results27"><summary>Earlier tests · maze, identical rooms and Kimera<span>E27 · 14 replays</span></summary>
 <div id="cohorts27" role="group" aria-label="Select recordings"><button type="button" aria-controls="tab27-maze" aria-pressed="true">Maze</button><button type="button" aria-controls="tab27-moving" aria-pressed="false">Moving twins</button><button type="button" aria-controls="tab27-static" aria-pressed="false">Stationary twins</button><button type="button" aria-controls="tab27-transfer" aria-pressed="false">Kimera Outdoor</button></div>
 <div class="panel27" id="tab27-maze">
@@ -1258,16 +1376,19 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <section id="contribution" data-chapter="Contribution"><div class="wrap">
 <div class="eyebrow"><i></i> Contribution</div>
 <h2 id="tracker">What we can defend</h2>
-<p class="lead">Object layout improved search over isolated objects. Whole images remained a strong baseline. A better shortlist did not consistently produce a better trajectory.</p>
+<p class="lead">Memory helps most when robots must choose which images to download. We still need to show that remembering the objects beats remembering the images.</p>
 <div class="claims">
-<article><b>Discovery · depends on the route</b><h3>Layout recovered lost hits</h3><p>Objects alone gained nine hits in the maze but lost 92 indoors versus whole images. Adding layout recovered 96 net hits indoors. On the new Replica scenes, E and A each linked 17 of 18 pairs directly.</p></article>
-<article><b>Verification · unresolved</b><h3>Zero false links, even without the veto</h3><p>The indoor scene check rejected three correct fits and no wrong ones. On moving twins it let four wrong first decisions through. The benefit in the <a href="#e2">changed Annex</a> has not generalized.</p></article>
-<article><b>Exchange · measured in bytes</b><h3>Ask for context after geometry</h3><p>E saved 22.6% indoors and 19.4% in the maze versus D with identical decisions. Sending no context (C) still cost less. The extra request could matter on a slow link.</p></article>
+<article><b>Discovery · measured</b><h3>Layout finds different views</h3><p>Keeping the best image and using layout for the second choice added 34 net hits over two images. The graph’s own top pose met our accuracy target just 215 times in 3,541 attempts. Geometry still decides.</p></article>
+<article><b>Verification · unresolved</b><h3>Lookalike rooms still win</h3><p>The check helped in the <a href="#e2">changed Annex</a>. It did not prevent false links in any moving twin-room clip with unrestricted exchange. Under a cap, the graph made no decision there.</p></article>
+<article><b>Exchange · strong control</b><h3>Reuse explains most of the gain</h3><p>Under the cap, adaptive search found 320 more hits than ordinary image search. Simple cache reuse recovered a net 295. It used fewer bytes and reached the same 23 pairs.</p></article>
 </div>
-<p class="position"><strong>Research direction:</strong> use an object’s local observation history to choose the next view that distinguishes rival places. The test is whether that beats simple image search at equal cost. <a href="#prior">Prior work</a> already uses object indices and scene graphs.</p>
-<details id="hypotheses"><summary>Hypothesis tracker<span>H1–H32 · Evidence, limits and next tests</span></summary>
+<p class="position"><strong>Research direction:</strong> identify when a graph can resolve an ambiguous image match at the same communication cost. <a href="#prior">Prior work</a> already uses object indices and scene graphs.</p>
+<details id="hypotheses"><summary>Hypothesis tracker<span>H1–H35 · Evidence, limits and next tests</span></summary>
 <div class="detail-body">
 <div class="record">
+<article><div><b>H35 · Limited exchange</b><strong>More direct links</strong></div><div><h4>Can we connect more pairs on equal credit?</h4><p>Adaptive requests raised coverage from 21 to 23 of 24 pairs. The cache-only control reached 23. All five teams already connected with image search.</p></div><div><p><strong>Next test.</strong> Repeat with finite caches and delayed delivery.</p><a href="#e29">E29</a></div></article>
+<article><div><b>H34 · Active requests</b><strong>Mixed</strong></div><div><h4>Does choosing a distinguishing view help?</h4><p>Without a cap, Q gained 12 hits and lost 16 versus passive layout, using 23.1% fewer bytes. It still made four wrong first decisions on moving twins.</p></div><div><p><strong>Next test.</strong> Hold cache price and viewpoint diversity fixed. Toggle only the contrast term.</p><a href="#e29">E29</a></div></article>
+<article><div><b>H33 · Hybrid retrieval</b><strong>Small gain</strong></div><div><h4>Keep the image anchor, change only its companion?</h4><p>Layout gained 52 hits and lost 18 versus two images. It added one direct link and cost 7.0% more. A graph guess alone was within 10 cm and 5° in 215 of 3541 first choices.</p></div><div><p><strong>Next test.</strong> Test on unseen trajectories with fewer encounters.</p><a href="#e29">E29</a></div></article>
 <article><div><b>H32 · Persistence</b><strong>Small gain</strong></div><div><h4>Do remembered IDs improve alignment?</h4><p>Keeping ID history added 12 net hits and one direct link over R. Mean team error fell by 0.03 cm. All teams already connected.</p></div><div><p><strong>Next test.</strong> Remove redundant views under a fixed byte budget.</p><a href="#e28">E28</a></div></article>
 <article><div><b>H28 · Objects</b><strong>Mixed</strong></div><div><h4>Object-guided search improves query coverage.</h4><p>B beat A in the maze (161 vs 152), but lost indoors (954 vs 1,046) and outside.</p></div><div><p><strong>Next test.</strong> Predict when object search is worth a request.</p><a href="#results27">E27</a> · <a href="#question">E28</a></div></article>
 <article><div><b>H29 · Layout</b><strong>Mixed</strong></div><div><h4>Relative layout improves the map beyond object search.</h4><p>Maze error rose from 3.21 to 3.39 cm. Indoor mean team error fell from 5.11 to 4.89 cm, with two more direct pairs.</p></div><div><p><strong>Next test.</strong> Control viewpoint overlap.</p><a href="#results27">E27</a> · <a href="#question">E28</a></div></article>
@@ -1312,7 +1433,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <section id="protocol" data-chapter="Experiments" class="tint"><div class="wrap">
 <div class="eyebrow">Experiment archive</div>
 <h2 id="ledger">Evidence and earlier decisions</h2>
-<p class="lead">E28 tests the E27 pipeline on full indoor trajectories. E0–E26 document the ideas that led to it. Each study links to a <a href="#hypotheses">hypothesis</a>.</p>
+<p class="lead">E29 holds the first view fixed and changes how robots spend their second request. E28 tested ID history. E27 established the comparison. Each study links to a <a href="#hypotheses">hypothesis</a>.</p>
 <div class="ledger-controls">
 <div class="view-switch" role="group" aria-label="Organize experiments">
 <button id="questions" type="button" aria-controls="studies" aria-pressed="true">By question</button>
@@ -1322,12 +1443,28 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <a href="#metrics">Scoring rules</a>
 </div>
 <p class="note" id="ledger-info" aria-live="polite">Open an experiment for its controls, counts and limitations.</p>
-<div id="topic-links" class="topics"><a href="#controlled">A–E</a><a href="#field-test">Dataset tests</a><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a></div>
+<div id="topic-links" class="topics"><a href="#controlled">Object memory</a><a href="#field-test">Dataset tests</a><a href="#overlap">Sparse overlap</a><a href="#challenges">Place verification</a><a href="#discovery">View retrieval</a><a href="#radio">Communication</a></div>
 <div class="tests" id="studies">
 <div class="topic" id="controlled"><b>Object-guided alignment</b><h3>Does remembering an object improve the map?</h3></div>
+<details class="study" id="e29" data-date="2026-12-17"><summary><b>E29</b><span><strong>How should a robot spend its second request?</strong><small>H33–35 · Distributed object memory</small></span><strong>23 / 24 pairs</strong><span>Adaptive search and simple cache reuse tied on direct links. Moving twins still fooled every uncapped method.</span></summary>
+<div class="detail-body">
+<p><a href="#question">Results by scene</a> · <a href="#memory29">How memory works</a> · <a href="#results28">Previous indoor comparison</a></p>
+<p><strong>One first choice.</strong> Search peer images by whole-view DINO similarity. A tries the next closest image. H uses landmarks from nearby views to predict overlap. Q also uses the first paid fit if it passed the scene check, weighs differences between plausible layouts, and discounts expensive or redundant views. No new robot motion.</p>
+<p><strong>Building the memory.</strong> Each agent advertises up to 24 measured parts per capture (quality ≥0.30), with a local owner, centre and size. It sends a feature only for a new or improved prototype. Each object gets one position vote per capture, a median over its last 24 and up to three appearance prototypes. Unstable positions and repeated lookalikes count less. Floors and walls are not alignment landmarks.</p>
+<p><strong>Testing placements.</strong> Within 3 m of query objects, try up to three counterparts per landmark (cosine ≥0.55). Compare triangles with corners at least 20 cm apart in both maps. Keep up to three distinct rigid placements. Ask about differences supported by observations, never a missing object alone. A predicted placement cannot join maps.</p>
+<p><strong>What stays fixed.</strong> Same local observations and motion, two request slots per peer and the same <a href="#rules27">geometric fit, context veto and independent confirmation</a>. A now uses the veto too. The suffix L limits traffic to 128 KiB per announced keyframe per recipient, with separate balances and caches. A failed purchase leaves that slot empty. Credit is reserved for both stages but context is only fetched after geometry passes.</p>
+<h4>What the graph can estimate</h4>
+<p>Before any request, the graph proposed a placement for 3,541 of 3,564 queries. The top choice was within 50 cm and 15° in 1,165 cases. Only 215 met our 10 cm and 5° standard. Keeping three candidates raised that to 229. With Q, only five of 1,237 checks at 90–135° yielded correct fits, and none of 257 at 135–180°. Those are selected checks, not recall.</p>
+<h4>Why include a cache control?</h4>
+<p>QL reused downloaded geometry 4,548 times, versus 3,080 for AL. We added CL after the pilot: try the best cached alternative before paying for another image. CL and QL shared 720 hits. QL gained 124 but lost 99. In Aria it lost 15 net, in Replica it gained 40. It cost 7.49 MB more and did not add a direct link over CL. Both connected all five teams. No indoor policy confirmed a wrong link.</p>
+<h4>The moving twins still fail</h4>
+<p>Four stationary clips produced no confirmations. In four moving clips, each uncapped policy had four wrong first decisions and three we could not score, counting the two directions separately. Each clip had a provably wrong confirmation. Under the cap AL and CL each made one wrong first decision. HL and QL made none at all. QL checked just 21 pairs against Q’s 74.</p>
+<h4>Scope and checks</h4>
+<p>Same 1,238 keyframes and local motion as <a href="#e28">E28</a>. All 78 primary predictions were frozen before scoring, plus 13 separate cache controls. A pilot exposed a vote lost when competing placements had different support. We fixed the count and repeated every primary run. Each choice uses only announced views. The final solve is centralized and offline. Bytes cover retrieval, not network loss or a distributed solver. These are five previously seen scenes.</p>
+</div></details>
 <details class="study" id="e28" data-date="2026-12-17"><summary><b>E28</b><span><strong>Indoor teams and the ID reset control</strong><small>H32 · AriaMultiagent and ReplicaMultiAgent Plus</small></span><strong>23 / 24 pairs</strong><span>With ID history: 27 queries gained, 15 lost. One extra direct link.</span></summary>
 <div class="detail-body">
-<p><a href="#question">Six settings by scene</a> · <a href="#papers28">Published results</a> · <a href="#rules27">Frozen decision rules</a></p>
+<p><a href="#results28">Six settings by scene</a> · <a href="#papers28">Published results</a> · <a href="#rules27">Frozen decision rules</a></p>
 <p><strong>What changed?</strong> R gives each object a fresh search ID in every capture. Local tracking, grouping within a view and announcement packets are identical to E. A different shortlist can change later requests. Only available observations enter the search.</p>
 <p><strong>What we ran.</strong> 24,633 RGB-D frames, 18 agent trajectories, no tracking resets. Both <a href="https://huggingface.co/datasets/voviktyl/AriaMultiagent">Aria rooms</a> were used in earlier experiments (real RGB, rendered depth). The three new <a href="https://mags-slam.github.io/dataset/">ReplicaMultiAgent Plus</a> scenes are the synthetic Table 7 subset, not the entire release. On Replica alone E found 872 hits, A 866 and R 863. Mean team errors were 6.24, 6.16 and 6.28 cm respectively.</p>
 <p><strong>Motion and semantics.</strong> Every exposure drives local motion. At 1.5 Hz, EfficientSAM, DINOv2 and MobileCLIP build local observations for search (1,238 keyframes). The final optimizer corrects keyframe poses; each intervening frame inherits the last correction. Final poses never influence earlier requests. The scorer opened reference trajectories only after all 30 predictions were fixed.</p>
@@ -2746,11 +2883,14 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
 <h2>Decisions and open tests</h2>
 <div class="split">
 <div>
-<p class="lead">When is another view worth its cost?</p>
-<p>Keep the image baseline. Test whether a robot can spend the same bytes more effectively by requesting a view that separates two plausible places. Measure wrong first decisions in moving twins and direct links under sparse overlap. The <a href="#exchange">E26 window test</a> remains open.</p>
+<p class="lead">When does the graph beat reuse?</p>
+<p>Keep the cached-image baseline. Enforce the same cache and number of checks. Test whether choosing views that separate rival layouts avoids a wrong link in a repeated room without losing a real one. Repeat on new physical routes.</p>
 <a class="btn primary" href="#question">Indoor results</a>
 </div>
 <details class="archive"><summary>Revision history<span>Decisions since v1.0</span></summary><div class="timeline">
+<article><small>17 Dec 2026 · <strong>v1.31</strong> · E29 / H33–H35</small><h4>Keep a cache-only baseline</h4>
+<p>The graph added 25 hits over reusing images under the cap, with no extra direct link. It lost ground on Aria. Keep the scene graph as a view selector, not a source of confirmed poses.</p>
+<a href="#e29">Second-view experiment</a></article>
 <article><small>17 Dec 2026 · <strong>v1.30</strong> · E28 / H32</small><h4>Keep whole images as the baseline</h4>
 <p>ID history added one direct link over reset. All six settings connected every team. Scene context saved no false confirmations here. The full method cost 47.1% more than whole images for similar team error.</p>
 <a href="#e28">Frozen indoor test</a></article>
@@ -3079,7 +3219,7 @@ drawStudio(document.getElementById('studio'));
     }));
     $('pipeline27').dataset.setting='ABCDER'[i];
   });
-  for (const id of ['cohorts27','cohorts28']) {
+  for (const id of ['cohorts27','cohorts28','cohorts29']) {
     const panels=[...$(id).querySelectorAll('button')];
     selectOne(panels,i=>panels.forEach((b,j)=>$(b.getAttribute('aria-controls')).hidden=i!==j));
   }

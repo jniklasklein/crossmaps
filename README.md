@@ -9,11 +9,16 @@ The original [twin rooms](simulation/gazebo/BENCHMARK.md) remain a separate stre
 The benchmark has Finder start/stop launchers and its own dashboard, separate
 from the physical-rover workflow below.
 
-This is the **`experimental/revisable-scene-identities`** research branch. The
+This is the **`research/object-guided-alignment`** branch. The
+[research overview](docs/object-guided-alignment/README.md) links the architecture,
+benchmark protocols, trajectory maps and offline handout. The
 tested collaborative mapper remains on `experimental/crossmaps-collaborative`
 at `4050bb7`. The [redesign experiments and launch options](simulation/gazebo/baselines/revisable-identities-20261207/RESULTS.md)
 compare measured neighboring-object witnesses and a less expensive MobileCLIP input path on new simulator captures.
 Both are opt-in. The [revision plan and experiment gates](docs/scene-identity-revision.md) explain the longer-term architecture.
+For object identity, see [what is measured locally, what can be recovered, and what counts as a shared object](docs/object-recovery-architecture.md), including the held-out trajectory and the watering-can, crate and pot results.
+Use the [whole-maze shared identity benchmark](simulation/gazebo/baselines/revisable-identities-20261207/WHOLE-MAZE.md)
+for system-level results; the single-room clips are diagnostic tests.
 Start with the [illustrated fleet architecture](docs/collaborative-architecture.md)
 for the two-rover data flow, ID decisions and profile differences, or the
 [fleet launch guide](crossmaps_dino_experimental/COLLABORATIVE.md) to run it.

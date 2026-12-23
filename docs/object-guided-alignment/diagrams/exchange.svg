@@ -1,0 +1,71 @@
+<svg class="cm-exchange" data-source-sha256="fcf225ac35aaf17070de78f51ce278a7f67176a6da69a721dcf04c4b44b1383a" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 369.7265 325" width="369.7265" height="325" style="--bg:#ffffff;--fg:#14264b;--line:#637ca4;--accent:#3155a3;--muted:#425d86;--surface:#f0f5ff;--border:#90a8d7;background:var(--bg)">
+<style>
+
+  .cm-exchange text { font-family: 'Arial', system-ui, sans-serif; }
+  .cm-exchange {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="cm-exchange-seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="cm-exchange-seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<g class="block" data-type="opt" data-label="Selected view absent from A's cache">
+  <rect x="33.98650000000001" y="133" width="305.74" height="100" rx="6" ry="6" fill="none" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="33.98650000000001" y="133" width="230.16999999999996" height="18" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="39.98650000000001" y="142" font-size="11" font-weight="600" fill="var(--_text-sec)" dy="3.8499999999999996">opt [Selected view absent from A&#39;s cache]</text>
+</g>
+<line class="lifeline" data-actor="A" x1="107.274" y1="70" x2="107.274" y2="295" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="B" x1="270.144" y1="70" x2="270.144" y2="295" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="B" data-to="A" data-label="Keyframe summary with local track IDs" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="270.144" y1="90" x2="107.274" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#cm-exchange-seq-arrow)" />
+  <text x="188.709" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Keyframe summary with local track IDs</text>
+</g>
+<g class="message" data-from="A" data-to="B" data-label="Request keyframe by ID" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="107.274" y1="173" x2="270.144" y2="173" stroke="var(--_line)" stroke-width="1" marker-end="url(#cm-exchange-seq-arrow)" />
+  <text x="188.709" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Request keyframe by ID</text>
+</g>
+<g class="message" data-from="B" data-to="A" data-label="Grayscale, depth, intrinsics, local pose" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="270.144" y1="213" x2="107.274" y2="213" stroke="var(--_line)" stroke-width="1" marker-end="url(#cm-exchange-seq-arrow)" />
+  <text x="188.709" y="203" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Grayscale, depth, intrinsics, local pose</text>
+</g>
+<g class="note" data-position="over" data-actors="A">
+  <polygon points="36.53399999999999,98 172.014,98 178.014,104 178.014,121 36.53399999999999,121" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <polygon points="172.014,98 178.014,104 172.014,104" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="107.274" y="109.5" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Rank B&#39;s released views</text>
+</g>
+<g class="note" data-position="over" data-actors="A">
+  <polygon points="43.66199999999999,221 164.88600000000002,221 170.88600000000002,227 170.88600000000002,244 43.66199999999999,244" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <polygon points="164.88600000000002,221 170.88600000000002,227 164.88600000000002,227" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="107.274" y="232.5" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Verify locally, retain fit</text>
+</g>
+<g class="note" data-position="over" data-actors="A">
+  <polygon points="30,248 178.548,248 184.548,254 184.548,271 30,271" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <polygon points="178.548,248 184.548,254 178.548,254" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="107.274" y="259.5" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Wait for an independent pair</text>
+</g>
+<g class="actor" data-id="cm-exchange-A" data-label="Robot A · query" data-type="participant">
+  <rect x="43.98650000000001" y="30" width="126.57499999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="107.274" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Robot A · query</text>
+</g>
+<g class="actor" data-id="cm-exchange-B" data-label="Robot B · peer" data-type="participant">
+  <rect x="210.56150000000002" y="30" width="119.16499999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="270.144" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Robot B · peer</text>
+</g>
+</svg>

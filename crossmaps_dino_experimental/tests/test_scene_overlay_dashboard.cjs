@@ -1,5 +1,13 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict");
+test("view evidence is camera scoped, never a shared-ID decision",()=>{
+ const {viewEvidenceText}=require("../collab_dashboard/scene-overlay.js");
+ const rows=[{robot_id:"A",state:"nearer_surface"},{robot_id:"B",state:"compatible_depth"}];
+ assert.match(viewEvidenceText(rows,"A"),/nearer depth/);
+ assert.doesNotMatch(viewEvidenceText(rows,"A"),/B:/);
+ assert.match(viewEvidenceText(rows,"combined"),/ID not measured/);
+ assert.match(viewEvidenceText([],"combined"),/no comparable/);
+});
 const {graphAtState,mapGraph,drawMapGraph}=require("../collab_dashboard/scene-overlay.js");
 const st={revision:3,map_generation:"run",robots:[{robot_id:"A",session_id:"a"},{robot_id:"B",session_id:"b"}]};
 const geo=(frame,p,more={})=>({frame,mean_observed_center:p,captures:2,units:"m",...more});

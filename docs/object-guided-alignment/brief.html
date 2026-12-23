@@ -1,0 +1,373 @@
+<section class="brief39 overview39" id="overview" data-chapter="Architecture"><div class="wrap">
+<div class="eyebrow">CrossMaps · System concept <time datetime="2026-12-20">20 December 2026</time></div>
+<div class="opening41"><div>
+<h1>Finding shared places <em>before maps align</em></h1>
+<p class="intro39">Robots use <b>objects and their spatial layout</b> to find overlapping views. They exchange selected images and use depth and motion to align their maps.</p>
+<div class="links39"><a id="watch" href="#film" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12L6 20Z" fill="currentColor" stroke-linejoin="round"/></svg>Play walkthrough</a><a href="#question" class="btn light">Results</a><a href="#trajectory-maps" class="btn light">Trajectory maps</a><button id="save" class="btn light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save offline</button></div>
+</div>
+<figure class="image"><svg id="studio" viewBox="0 0 760 515" role="img" aria-label="Concept diagram of two mobile robots viewing a crate, lamp and plant in the same room from different angles. The three objects form a triangle of relative distances."></svg></figure>
+</div>
+<!-- diagram:system Each robot backprojects masks into 3D and indexes local tracks by keyframe. Compare graph summaries, request the top two views, verify camera poses with depth and local motion, corroborate, optimize, then recheck object identities. -->
+<div class="lanes40"><a href="#primer">Local memory</a><a href="#retrieval">Peer-to-peer search</a><a href="#alignment39">Verification and fusion</a></div>
+<p class="caption39"><a href="#retrieval">Graph-first</a> ranks all peer views by object support. <a href="#image-first39">Image-first</a> uses the graph to choose a second view. Both test object identity only after alignment.</p>
+<h2 class="rq40" id="research-questions">Research problems and potential contributions</h2>
+<div class="trio39 focus40">
+<div><h3>Can robots find overlap without a shared origin?</h3><p>Match local tracks and weight their votes by spatial agreement. Each track points back to the views that saw it.</p><a href="#hits39"><strong>+96 hits</strong> vs objects alone · +4 vs images</a></div>
+<div><h3>Can we distinguish identical layouts?</h3><p>Project the proposed alignment into both cameras. Check whether surrounding surfaces agree in depth but conflict in appearance.</p><a href="#twins39"><strong>28 to 0</strong> possible false links · Annex</a></div>
+<div><h3>Which view is worth transmitting?</h3><p>Exchange compact summaries, then test whether object layout selects better views than cached pose and depth alone.</p><a href="#budget39"><strong>834 vs 835 hits</strong> at identical traffic</a></div>
+</div>
+</div></section>
+<section class="brief39" id="walkthrough" data-chapter="Animated demo"><div class="wrap">
+<div class="eyebrow">Animated example · Graph-first retrieval</div>
+<h2>How two robots match a room</h2>
+<div id="film" class="movie" role="region" aria-label="Animated CrossMaps walkthrough">
+<div class="film-jumps" role="group" aria-label="Jump to a phase"></div>
+<div class="film-view">
+<svg id="screen" viewBox="0 0 760 408" aria-hidden="true"></svg>
+<div class="film-script">
+<b id="film-mode"></b><h3 id="film-title"></h3>
+<p id="film-caption"></p><p id="film-result"></p>
+</div>
+</div>
+<div class="film-controls">
+<button id="play" type="button" class="btn primary">Play</button>
+<button type="button" id="step-back" aria-label="Previous scene">Back</button>
+<button type="button" id="step-forward" aria-label="Next scene">Next</button>
+<input id="film-seek" type="range" min="0" step="0.1" value="0" aria-label="Playback position">
+<output id="film-time" aria-live="off"></output>
+<select aria-label="Playback speed" id="film-rate"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+</div>
+</div>
+<details id="transcript"><summary>Transcript</summary><ol></ol></details>
+</div></section>
+<section class="brief39 tint" id="primer" data-chapter="Local mapping"><div class="wrap">
+<div class="eyebrow">01 / On each robot · Indoor benchmark</div>
+<h2>From pixels to a searchable local map</h2>
+<!-- diagram:local Local motion is estimated at 30 Hz. EfficientSAM masks, depth and appearance features on every twentieth frame feed local association and a keyframe index. -->
+<div class="memory">
+<figure>
+<svg viewBox="0 0 300 176" role="img" aria-label="Two camera views of a crate with the same front surface outlined. Its right side is now visible.">
+<rect x="3" y="12" width="138" height="118" fill="#eaf0fb" rx="8"/><rect x="159" y="12" width="138" height="118" fill="#eaf0fb" rx="8"/>
+<path d="M3 88H141V122Q141 130 133 130H11Q3 130 3 122ZM159 88H297V122Q297 130 289 130H167Q159 130 159 122Z" fill="#dbe4f3"/>
+<path d="M32 46L42 34H116L110 46M179 54L211 34L277 43L241 65" fill="#88a8fe"/>
+<path d="M110 46L116 34V93L110 105M241 65L277 43V91L241 114" fill="#203f92"/>
+<path d="M32 46H110V105H32ZM179 54L241 65V114L179 103Z" stroke="#154bc8" stroke-width="2" fill="#4971e5"/>
+<path d="M54 63H88M196 70L222 75" stroke="#152f70" stroke-width="7" stroke-linecap="round"/>
+<path d="M25 40H116V111H25ZM173 48L247 60V121L173 108Z" stroke="#027764" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+<text x="72" y="155">Frame 12</text><text x="228" y="155">Frame 16</text>
+</svg>
+<figcaption><b>Mask in each view</b>EfficientSAM outlines the crate face. Its outline changes with the camera angle and has no persistent ID.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 300 176" role="img" aria-label="Dots on a measured surface and two numerical vectors for comparing its appearance.">
+<rect x="3" y="12" width="294" height="118" fill="#eef3fc" rx="8"/>
+<path d="M17 29L113 42V118L17 106Z" stroke="#718abb" fill="#dce8ff"/>
+<g fill="#315ce5"><circle cx="26" cy="38" r="3.5"/><circle cx="37" cy="40" r="3.5"/><circle cx="48" cy="41" r="3.5"/><circle cx="59" cy="43" r="3.5"/><circle cx="70" cy="44" r="3.5"/><circle cx="81" cy="46" r="3.5"/><circle cx="92" cy="48" r="3.5"/><circle cx="103" cy="49" r="3.5"/><circle cx="26" cy="50" r="3.5"/><circle cx="37" cy="52" r="3.5"/><circle cx="48" cy="53" r="3.5"/><circle cx="59" cy="55" r="3.5"/><circle cx="70" cy="56" r="3.5"/><circle cx="81" cy="58" r="3.5"/><circle cx="92" cy="60" r="3.5"/><circle cx="103" cy="61" r="3.5"/><circle cx="26" cy="62" r="3.5"/><circle cx="37" cy="64" r="3.5"/><circle cx="48" cy="65" r="3.5"/><circle cx="59" cy="67" r="3.5"/><circle cx="70" cy="68" r="3.5"/><circle cx="81" cy="70" r="3.5"/><circle cx="92" cy="72" r="3.5"/><circle cx="103" cy="73" r="3.5"/><circle cx="26" cy="74" r="3.5"/><circle cx="37" cy="76" r="3.5"/><circle cx="48" cy="77" r="3.5"/><circle cx="59" cy="79" r="3.5"/><circle cx="70" cy="80" r="3.5"/><circle cx="81" cy="82" r="3.5"/><circle cx="92" cy="84" r="3.5"/><circle cx="103" cy="85" r="3.5"/><circle cx="26" cy="86" r="3.5"/><circle cx="37" cy="88" r="3.5"/><circle cx="48" cy="89" r="3.5"/><circle cx="59" cy="91" r="3.5"/><circle cx="70" cy="92" r="3.5"/><circle cx="81" cy="94" r="3.5"/><circle cx="92" cy="96" r="3.5"/><circle cx="103" cy="97" r="3.5"/><circle cx="26" cy="98" r="3.5"/><circle cx="37" cy="100" r="3.5"/><circle cx="48" cy="101" r="3.5"/><circle cx="59" cy="103" r="3.5"/><circle cx="70" cy="104" r="3.5"/><circle cx="81" cy="106" r="3.5"/><circle cx="92" cy="108" r="3.5"/><circle cx="103" cy="109" r="3.5"/></g>
+<path d="M117 76H166M159 69L166 76L159 83" fill="none" stroke="#7591b7" stroke-width="2"/>
+<path d="M180 63V42M196 63V28M212 63V47M228 63V38M244 63V50M260 63V26M276 63V45" stroke="#365de1" stroke-width="10"/>
+<path d="M180 112V80M196 112V95M212 112V79M228 112V97M244 112V82M260 112V93M276 112V78" stroke="#17826a" stroke-width="10"/>
+<text x="66" y="155">XYZ</text><text x="227" y="155">Features</text>
+</svg>
+<figcaption><b>3D part and appearance</b>Depth locates visible points. DINOv2 and MobileCLIP2 describe the patch. This part covers only the front of the crate.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 300 176" role="img" aria-label="Rover A’s track 17 refers back to keyframes 12 and 16. Another observation updated memory without becoming a keyframe.">
+<rect x="3" y="12" width="294" height="118" fill="#eef3fc" rx="8"/>
+<path d="M56 96V77H244V96M150 55V77" stroke="#4261ae" stroke-width="2" fill="none"/>
+<path d="M150 77V101" stroke="#688097" stroke-dasharray="3 4" stroke-width="2"/>
+<rect x="87" y="24" width="126" height="34" rx="17" fill="#234bbe"/>
+<text x="150" y="46" fill="white">A · Track 17</text>
+<g fill="#d1eee4" stroke="#14745c"><rect x="18" y="92" width="76" height="30" rx="5"/><rect x="206" y="92" width="76" height="30" rx="5"/></g>
+<circle cx="150" cy="106" r="6" fill="#8298b2"/><text x="56" y="112">K12</text><text x="244" y="112">K16</text><text x="150" y="155">Two saved views</text>
+</svg>
+<figcaption><b>Track and keyframes</b>Robot A links both patches to track 17. Looking up that track returns keyframes 12 and 16, with their images, depth and poses.</figcaption>
+</figure>
+</div>
+<details class="fold39"><summary>What is a node, and what is an edge?<span>Two different graphs</span></summary>
+<div class="prose39"><p><b>Retrieval graph.</b> A part is the 3D support of a mask, not a whole object mesh. Its representative point is a coordinate-wise median in the camera frame. Eligible parts carry a quality weight, visual features and a local track key, falling back to a segment key. Several parts can refer to one track. In a particular view, pairs of represented tracks yield spatial relations computed on demand. A surface such as a wall can contribute. Fragmentation and repeated furniture remain possible.</p>
+<p><b>Pose graph.</b> Nodes are camera poses. Edges are relative motion within one robot or accepted geometric measurements between robots. A centralized robust Pose3 optimization estimates all poses in each connected component at the end of replay. Those optimized poses never feed back into earlier retrieval. <a href="#rules27">Implementation record</a></p></div></details>
+</div></section>
+<section class="brief39" id="retrieval" data-chapter="Retrieval"><div class="wrap">
+<div class="eyebrow">02 / Standalone graph retrieval · E28 setting C</div>
+<h2>Objects vote for views. Layout weights the votes.</h2>
+<p class="intro39">A chair alone is ambiguous. A chair 80 cm from a lamp and 1.5 m from a crate gives the peer a more specific view to look for.</p>
+<!-- diagram:retrieval Query parts match peer tracks by appearance. Group votes using the track-to-view index. Select distinct pairs and reweight their votes by their spatial relations to rank peer views. -->
+<div class="trio39">
+<div><h3>1 · Match appearances</h3><p>Compare DINOv2 and MobileCLIP features. Combine the two observed parts with each track’s best remembered appearance. Discount common matches and low-quality parts.</p></div>
+<div><h3>2 · Count distinct support</h3><p>For each candidate view, greedily keep up to six positive matches by weight. A local track can vote only once on either side, even if split into several masks.</p></div>
+<div><h3>3 · Test the arrangement</h3><p>Compare the distance and relative range of each matched pair of nodes. Inconsistent edges reduce a vote’s weight. Send at most two positive-scoring views per peer for verification.</p></div>
+</div>
+<details class="fold39" id="score39"><summary>Scoring equations and decision boundaries<span>Implemented in E27–E28</span></summary>
+<div class="prose39">
+<h3>Appearance and memory</h3>
+<p>For a query part <i>i</i> and peer part <i>j</i>, let <i>a</i> be the visual affinity. With both features present, use 80% DINOv2-S/14 and 20% MobileCLIP2-S2. Rescale each cosine with <i>clip((cos − floor)/(1 − floor), 0, 1)</i>; floors are 0.55 and 0.75. With missing features, divide the available weighted sum by the larger of 0.5 and the available weight.</p>
+<div class="math39">vᵢⱼ = 0.60 aᵢⱼ + 0.40 a<sub>best</sub> &nbsp; · &nbsp; wᵢⱼ = √(qᵢ qⱼ) vᵢⱼ / (1 + fᵢ)</div>
+<p>The best affinity includes the direct pair and up to three distinct high-quality exemplars per track on either side (retain if affinity to every previous exemplar is below 0.90). The qualities <i>q</i> come from the local mapper. Frequency <i>fᵢ</i> is the fraction of compatible peer views with any <i>vᵢⱼ ≥ 0.5</i>. Select one-to-one pairs in descending <i>w</i>.</p>
+<h3>Edge consistency</h3>
+<p>For matches <i>m</i> and <i>n</i>, compute an edge in each view: <i>d = ‖pₘ − pₙ‖</i> and <i>s = (‖pₘ‖ − ‖pₙ‖) / max(d, 0.12)</i>. Points are camera-relative, in metres. Δ denotes the difference between the two views. The signed range term is viewpoint-sensitive; an opposite view can reverse it.</p>
+<div class="math39">κₘₙ = exp{−½ [(Δd / (0.15 + 0.12 min(d₁,d₂)))² + (Δs / 0.8)²]}</div>
+<p>Set κ to zero if either distance is below 12 cm, so nearby fragments cannot reinforce one another. Average κ over the other selected matches for each vote. For one match use a multiplier of 1.</p>
+<div class="math39">B = Σ wₘ / 6 &nbsp; · &nbsp; C = Σ wₘ (0.45 + 0.55 meanₙ≠ₘ κₘₙ) / 6</div>
+<p>Scores rank views, not probabilities. C cannot increase a view’s absolute score over B; it can promote the view relative to weaker alternatives. The fixed divisor rewards multiple correspondences. No learned graph network, category label or common coordinate frame is used.</p>
+</div></details>
+<details class="fold39"><summary>Full graph-only path<span>Motion and retrieval meet at verification</span></summary>
+<!-- diagram:architecture Two paths from RGB-D: estimate camera motion at full rate, retrieve peer keyframes from local object tracks, verify geometry, corroborate across captures and optimize the team trajectories. -->
+</details>
+</div></section>
+<section class="brief39 tint" id="image-first39" data-chapter="Image-first"><div class="wrap"><div class="eyebrow">03 / Image-first search · E30–E34</div>
+<h2>Image-first retrieval under a byte limit</h2>
+<p class="intro39">Whole-image DINO similarity chooses the first view. The graph can rerank the second view only if alternatives are already in the cache.</p>
+<!-- diagram:hybrid An image match anchors slot one. In the fixed-cache study the geometry of cached alternatives and optional graph relationships rerank slot two. Both slots must pass geometric verification. -->
+<div class="trio39">
+<div><h3>Equal cache</h3><p>Keep the same purchases. Switch the second check only between complete cached views. Without alternatives, retain the original choice.</p></div>
+<div><h3>Place the parts</h3><p>At a candidate placement, compare 3D overlap, appearance and depth quality. Enforce one partner per part. Parts from one parent cannot provide independent layout support.</p></div>
+<div><h3>Check contradictions</h3><p>Project the proposed alignment into observed surfaces. Conflicting colour or pattern can veto a fit. Missing or occluded evidence alone cannot establish a conflict.</p></div></div>
+<details class="fold39"><summary>How the second slot is scored<span>E30 · Fixed cache</span></summary>
+<div class="prose39"><p>Use at most 32 previously measured fits in this direction, including a paid first-slot fit. Compare the predicted camera poses within 30 cm and 12°. A tied placement falls back to the image choice. Score up to 12 complete cached alternatives.</p>
+<div class="math39">P = image cosine + 0.22 × depth overlap + 0.05 × positive heading cosine<br>G = P + 0.22 × object support</div>
+<p>Compute overlap with 16 × 12 rays each way, tolerating 12 cm plus 3.5% of depth. The additional object term combines appearance, surface support and inter-part distance agreement. This is the comparison in the <a href="#budget39">limited-bandwidth results</a>.</p></div></details>
+</div></section>
+<section class="brief39" id="network" data-chapter="Exchange"><div class="wrap">
+<div class="eyebrow">04 / Communication · E28 C</div>
+<h2>What each robot sends</h2>
+<div class="comm39">
+<!-- diagram:exchange Robot B announces a keyframe summary. A ranks available views and asks B for geometry only on a cache miss. A verifies the pair and waits for a second independent measurement. -->
+<div>
+<h3>What crosses the link?</h3>
+<p>Each robot advertises at most 24 parts of quality ≥0.30 per keyframe: a source-local key, quality, 3D centre in millimetres and quantized 8-bit descriptors. Peers reconstruct the index locally. They do not exchange full graphs or agree on object names.</p>
+<p>A cache miss triggers a request for grayscale and metric depth, camera calibration and a local pose. A failed verification still costs bytes. A repeated request can reuse the view.</p>
+<div class="net39"><b>797.18 MB</b> <span>Five scenes · all recipients</span></div>
+<div class="wire39" role="img" aria-label="9.3 percent summaries, less than 0.01 percent requests, 90.7 percent geometry"><i></i><i></i><i></i></div>
+<div class="key39"><span>Summaries <strong>73.98 MB</strong></span><span>Requests <strong>64.48 kB</strong></span><span>Replies <strong>723.14 MB</strong></span></div>
+<p class="caption39">E28 counts application payload per recipient in a causal replay. It assumes immediate, reliable delivery. Network overhead, packet loss and the final centralized solve are outside this budget.</p>
+</div></div>
+<p class="caption39"><b>Limited-link variant, E30–34:</b> advertise image descriptions and prices instead of broadcasting the graph. Grant 128 KiB per released keyframe per recipient, roll unused credit forward on that directed link, reserve the full cost before buying a view and fetch context only after a geometric fit.</p>
+<details class="fold39" id="directions37"><summary>Can we send directions instead of full part descriptors?<span>E37 · Compact retrieval</span></summary>
+<div class="trio39">
+<div><h3>1 · Encode the direction</h3><div class="math39">DINO → 192 signs → 24 B</div><p>Each robot uses the same fixed random planes. A bit records which side of a plane the descriptor falls on. Add 8 bytes for the part centre, quality and within-view owner.</p></div>
+<div><h3>2 · Rank the layout</h3><div class="math39">bit agreement → votes → layout</div><p>Estimate angular similarity, downweight common parts and check the spacing and depth order of up to six one-to-one votes. No persistent ID has to cross the link.</p></div>
+<div><h3>3 · Reuse the second view</h3><div class="math39">best → best cached alternative</div><p>Keep the top choice. Prefer a different previously fetched view for slot two, otherwise take the runner-up. The image control uses the same rule. Both slots still need geometry.</p></div>
+</div><p class="caption39">This tests communication, not sublinear search. The receiver scans all available signatures. <a href="#budget39">Compare traffic</a> · <a href="#e37">Protocol</a></p></details>
+</div></section>
+<section class="brief39 tint" id="alignment39" data-chapter="Alignment"><div class="wrap">
+<div class="eyebrow">05 / Geometric verification · Indoor benchmark</div>
+<h2>How two views become a map constraint</h2>
+<!-- diagram:alignment Robustly estimate a camera transform. Test its reprojection and depth, compose with local poses and require agreement between independent pairs. Optimize accepted measurements and odometry jointly. -->
+<div class="trio39">
+<div><h3>Fit the camera pair</h3><p>Match image features with depth. Require at least 12 inliers, 25% overlap in both directions and at most 6.5 cm fit RMSE, plus reprojection and free-space checks.</p></div>
+<div><h3>Confirm the map transform</h3><p>Use four distinct captures. At least one robot changes viewpoint. The two inferred map transforms must agree within 18 cm at all four camera centres and within 7°.</p></div>
+<div><h3>Optimize the team</h3><p>Combine unique cross-robot factors with local odometry. A robust joint solve adjusts the trajectories after replay. No optimized future poses enter the search.</p></div>
+</div>
+<p class="caption39"><b>Independent judge:</b> the benchmark scores an estimate as correct within 10 cm and 5° of the reference. These are evaluation thresholds, not inputs to the matcher.</p>
+<details class="fold39" id="map-example"><summary>Explore the map transform<span>Two local maps, one crate and a lookalike</span></summary>
+<div class="primer-switch" role="group" aria-label="Explore the crate example">
+<button type="button" aria-pressed="true" aria-controls="maps-demo">Local maps</button>
+<button type="button" aria-pressed="false" aria-controls="maps-demo">Proposed fit</button>
+<button type="button" aria-pressed="false" aria-controls="maps-demo">Second view</button>
+<button type="button" aria-pressed="false" aria-controls="maps-demo">Look-alike room</button>
+</div>
+<div id="maps-demo">
+<figure><svg id="map-plan" viewBox="0 0 540 310" role="img"></svg>
+<figcaption>Top view · 1 m per square.</figcaption></figure>
+<div class="primer-text" aria-live="polite">
+<article>
+<b>Local memory</b>
+<h3>What does each robot see?</h3>
+<p>Each sends a colour image, a distance for each measured pixel (depth) and an estimate of where its camera was and which way it faced (pose). A central computer uses these to build a separate 3D map for each robot.</p>
+<p>The crate sits at <strong>(3, 2) for A</strong> and <strong>(1, 1) for B</strong>. To compare the maps, CrossMaps saves selected views, called <strong>keyframes</strong>, along with their depth and poses.</p>
+</article>
+<article hidden>
+<b>Geometric fit</b>
+<h3>Which turn and shift could work?</h3>
+<p>Similar images and surfaces put two keyframes on a shortlist. CrossMaps matches many image details, uses depth to fit the cameras together and checks other pixels it held back. Knowing where each camera was in its own map tells us how to turn and shift the entire map. The dashed circles mark B’s predictions.</p>
+<p>Here, turn B’s map <strong>90° anticlockwise</strong>, then shift it <strong>4 m right and 1 m up</strong>. The same crate’s coordinates change from (1, 1) to (−1, 1) to (3, 2). A single point alone could never tell us which way to turn.</p>
+</article>
+<article hidden>
+<b>Independent confirmation</b>
+<h3>Does the alignment survive a move?</h3>
+<p>A drives to a new viewpoint. The crate looks different and the cameras are now closer, but the relationship between the two <em>maps</em> should stay the same. A second verified pair must agree on that relationship within <strong>18 cm and 7°</strong>.</p>
+<p>The coordinator can now connect the two sets of camera poses. It adjusts the shared map to fit both the new link and each robot’s recorded motion. It leaves local navigation and object IDs alone.</p>
+</article>
+<article hidden>
+<b>Alternative outcome · Scene veto</b>
+<h3>What if it’s an identical crate?</h3>
+<p>Suppose the crate fits, but B’s camera sees clear space where A predicts a lamp, a plant and a stool. Before confirmation, our experimental check can reject the fit using these <strong>three separated conflicts</strong>.</p>
+<p>A single conflicting part wouldn’t block the fit. A lamp hidden behind the crate tells us nothing. If the check finds no conflict, the system still needs a second viewpoint.</p>
+</article>
+</div>
+</div>
+</details>
+<details class="fold39" id="confirm39"><summary>Transform equation and acceptance rules<span>7,080 checks · 1,799 unique factors</span></summary>
+<div class="prose39"><h3>Fit a camera pair</h3>
+<p>Match ORB features, with RootSIFT and AKAZE fallbacks. Estimate a pose using measured depth with robust sampling or bidirectional PnP. Check reprojection, dense surface agreement and free space. Require at least 12 inliers, overlap of at least 25% in both directions and worst-direction fit RMSE at most 6.5 cm. Setting C applies no semantic veto.</p>
+<h3>Confirm from distinct captures</h3>
+<p>Let P<sub>A</sub>(q) map query camera q into A’s local map, P<sub>B</sub>(t) the target camera into B’s map, and Z<sub>t←q</sub> be the fitted camera transform. Each pair proposes the map transform:</p>
+<div class="math39">T<sub>B←A</sub> = P<sub>B</sub>(t) · Z<sub>t←q</sub> · P<sub>A</sub>(q)⁻¹</div>
+<p>Require two fits in the same query direction using four distinct captures. On at least one robot, motion must reach 12 cm or 6° plus normalized image change of at least 0.12. The two transforms must agree within 18 cm at all four camera centres and within 7° in rotation. These are consistency gates, not the judge’s accuracy threshold.</p>
+<h3>Optimize once</h3>
+<p>In C, 1,863 camera fits passed verification, one outside the evaluation tolerance. Confirmation and deduplication produced 1,799 unique cross-agent pose factors, none outside tolerance. Combine them with local odometry in a robust GTSAM pose graph (Huber loss). The final solve is offline. The decentralized component is the search and request protocol.</p></div></details>
+</div></section>
+<section class="brief39" id="identity39" data-chapter="Shared IDs"><div class="wrap">
+<div class="eyebrow">06 / After alignment · E36 · Offline</div>
+<h2>A camera match does not prove object identity.</h2>
+<p class="intro39">A chair can span multiple masks. A shared ID links the underlying tracks across agents without replacing their local IDs.</p>
+<!-- diagram:identity In the aligned map, match tracks mutually, recheck with distinct captures on both sides, form reversible shared cores and join cores only with corroborated local grouping. Re-evaluate after pose changes. -->
+<div class="trio39">
+<div><h3>Mutual support</h3><p>Use corroborated camera links. Require two-way surface overlap, visual agreement and a 0.06 score margin over competitors. A segment ID stays local.</p></div>
+<div><h3>Another viewpoint</h3><p>Both agents must move at least 12 cm or rotate 6°. Reversing the same pair does not count. Search stored views for tracks that remain unclaimed.</p></div>
+<div><h3>Reversible grouping</h3><p>Start with one core track per agent. Join cores only with agreement on two robots and repeated contact. Retain the original observations so a pose revision can withdraw a link.</p></div>
+</div>
+<p class="caption39">E36 uses final aligned poses and both local archives. Its additional checks are outside the measured network budget. The resulting IDs were never used to retrieve the original views. <a href="#rules36">Identity thresholds</a></p>
+<details class="fold39"><summary>Inspect the red chair tracks<span>Aria Room 0 · Recorded example</span></summary>
+<div id="parts36" class="panel27">
+<div class="eyebrow">E36 · After alignment · Aria Room 0</div>
+<h3>How many chairs did the robots see?</h3>
+<p>Searching for “red chair” found a part on B. Eleven matches in nine checks connected the surrounding parts, but those checks verified camera poses. We tested the parts again in the aligned map.</p>
+<div class="path29">
+<div><svg viewBox="0 0 280 130" role="img" aria-label="Two independent local track numbers per observer on A and B">
+<g fill="#e1e9fa"><rect x="36" y="19" width="90" height="36" rx="8"/><rect x="36" y="73" width="90" height="36" rx="8"/><rect x="150" y="19" width="90" height="36" rx="8"/><rect x="150" y="73" width="90" height="36" rx="8"/></g>
+<g text-anchor="middle"><text x="81" y="42">A · P17</text><text x="81" y="96">A · P2</text><text x="195" y="42">B · P22</text><text x="195" y="96">B · P55</text></g></svg>
+<b>1 · Keep local parts</b><p>A track follows one part over time. One physical object can have several tracks.</p></div>
+<div><svg viewBox="0 0 280 130" role="img" aria-label="Two groups of matching parts across observers">
+<path d="M56 38H221 M56 93H139" fill="none" stroke="#315daf" stroke-width="3"/>
+<g fill="#e1e9fa" stroke="#315daf"><circle cx="56" cy="38" r="22"/><circle cx="139" cy="38" r="22"/><circle cx="221" cy="38" r="22"/><circle cx="56" cy="93" r="22"/><circle cx="139" cy="93" r="22"/></g>
+<g text-anchor="middle"><text x="56" y="43">A17</text><text x="139" y="43">B22</text><text x="221" y="43">C18</text><text x="56" y="98">A2</text><text x="139" y="98">B55</text></g></svg>
+<b>2 · Verify each link</b><p>Require mutual matches in two distinct views on both sides. A track must beat competing surfaces nearby.</p></div>
+<div><svg viewBox="0 0 280 130" role="img" aria-label="Both agents group the two parts, B also sees sustained contact. One shared ID.">
+<rect x="30" y="14" width="220" height="102" rx="16" stroke="#178468" fill="#e0f6ef" stroke-width="2"/>
+<g text-anchor="middle"><text x="140" y="42">A17 + B22 + C18</text><text x="140" y="64">A2 + B55</text><text x="140" y="99">S37c215b5fe14</text></g><path d="M57 77H223" stroke="#178468"/></svg>
+<b>3 · Join the parts</b><p>A and B grouped them together. B also saw repeated contact. The older shared ID survives; the source tracks stay separate.</p></div>
+</div>
+<small>Recorded track membership, graph-consistent replay. The visual example has no independent instance label. <a href="#results36">Test against known objects</a> · <a href="#rules36">Identity rules</a></small>
+</div>
+</details>
+</div></section>
+<section class="brief39 tint" id="question" data-chapter="Results"><div class="wrap">
+<div class="eyebrow">07 / Benchmark evidence · December 2026</div>
+<h2>What did the graph contribute?</h2>
+<div class="tabset39" role="tablist" aria-label="Benchmark results">
+<button role="tab" type="button" aria-controls="hits39" id="tab-hits39" aria-selected="true" tabindex="0">Graph retrieval</button>
+<button role="tab" type="button" aria-controls="trajectories" id="tab-trajectories" aria-selected="false" tabindex="-1">Trajectory maps</button>
+<button role="tab" type="button" aria-controls="published39" id="tab-published39" aria-selected="false" tabindex="-1">Other systems</button>
+<button role="tab" type="button" aria-controls="budget39" id="tab-budget39" aria-selected="false" tabindex="-1">Limited bandwidth</button>
+<button role="tab" type="button" aria-controls="twins39" id="tab-twins39" aria-selected="false" tabindex="-1">Twin rooms</button>
+<button role="tab" type="button" aria-controls="objects39" id="tab-objects39" aria-selected="false" tabindex="-1">Shared IDs</button>
+</div>
+<div class="panel39" role="tabpanel" tabindex="0" aria-labelledby="tab-hits39" id="hits39">
+<h3 class="title39">Layout improves object retrieval in all five scenes.</h3>
+<p class="intro39">Two Aria rooms, three Replica scenes. A <b>hit</b> requires at least one requested pair within <b>10 cm and 5°</b> of ground truth. Relative to image retrieval, the graph gained four hits for 21% more traffic.</p>
+<div class="table39" tabindex="0" role="region" aria-label="Controlled retrieval comparisons"><table>
+<thead><tr><th scope="col">Retrieval method</th><th scope="col">Hits / 3,564</th><th scope="col">Direct links</th><th scope="col">Team ATE ↓</th><th scope="col">Traffic ↓</th></tr></thead>
+<tbody><tr><th scope="row">A · Whole-image DINO</th><td>1,046</td><td>22 / 24</td><td>4.902 cm</td><td>659.08 MB</td></tr>
+<tr><th scope="row">B · Object appearance</th><td>954</td><td>21 / 24</td><td>5.112 cm</td><td>716.35 MB</td></tr>
+<tr class="main39"><th scope="row">C · Objects + spatial relations</th><td>1,050</td><td>23 / 24</td><td>4.893 cm</td><td>797.18 MB</td></tr></tbody></table></div>
+<div class="paired39">
+<div><h3>C versus B <b>+96 hits</b></h3><div class="diff39" role="img" aria-label="30 B-only hits and 126 C-only hits"><i style="width:23.81%"></i><i style="width:100%"></i></div><p>30 lost · 126 gained · 924 in common</p></div>
+<div><h3>C versus A <b>+4 hits</b></h3><div class="diff39" role="img" aria-label="66 A-only hits and 70 C-only hits"><i style="width:52.38%"></i><i style="width:55.56%"></i></div><p>66 lost · 70 gained · 980 in common</p></div>
+</div>
+<p class="caption39">A query is one released keyframe against one already publishing peer. All arms ran 7,080 checks. The 3,564 queries include views with no overlap, so the hit count is not recall. Direct links count distinct robot pairs, not all connected pairs.</p>
+<details class="fold39" id="pairs39"><summary>Scene-by-scene wins and losses<span>Same query, same peer, different ranker</span></summary>
+<div class="table39" tabindex="0" role="region" aria-label="Successes and paired wins and losses by scene"><table>
+<thead><tr><th scope="col">Scene</th><th scope="col">Queries</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">C vs B · + / −</th><th scope="col">C vs A · + / −</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#trajectory-maps" data-path-scene="room0">Aria · Room 0</a></th><td>150</td><td>57</td><td>41</td><td>59</td><td>19 / 1</td><td>4 / 2</td></tr>
+<tr><th scope="row">Aria · Room 1</th><td>150</td><td>123</td><td>115</td><td>119</td><td>5 / 1</td><td>2 / 6</td></tr>
+<tr><th scope="row">Replica · Office-2</th><td>657</td><td>222</td><td>189</td><td>224</td><td>51 / 16</td><td>32 / 30</td></tr>
+<tr><th scope="row">Replica · Apart-0</th><td>1,173</td><td>274</td><td>262</td><td>281</td><td>25 / 6</td><td>21 / 14</td></tr>
+<tr><th scope="row">Replica · Apart-2</th><td>1,434</td><td>370</td><td>347</td><td>367</td><td>26 / 6</td><td>11 / 14</td></tr>
+</tbody></table></div>
+<p>Gains and losses compare the same query against the same peer, not the same target frame. The only extra link over A was in Aria Room 0, after the team had already connected. On the three transfer scenes, C and A each covered 17 of 18 direct links, with 872 and 866 hits.</p></details>
+<details class="fold39" id="design39"><summary>Experimental design and the registered control<span>E vs R · persistence</span></summary>
+<div class="prose39">
+<p><b>Development:</b> two <a href="https://huggingface.co/datasets/voviktyl/AriaMultiagent">AriaMultiagent</a> rooms, three agents each, real RGB with rendered ADT depth. <b>Transfer:</b> three <a href="https://mags-slam.github.io/dataset/">ReplicaMultiAgent Plus</a> scenes, four agents each, synthetic RGB-D. All 18 trajectories completed, 24,633 frames scored, 1,238 semantic keyframes. This covers the three Table 7 scenes, not all six Replica scenes.</p>
+<p>The same extracted parts, features, local motion, release order, verifier, two-slot limit and optimizer serve all settings. State resets between scenes. Tied timestamps are released together; no future images or backfill. All 30 predictions were frozen before scoring. Ground truth enters only the judge. Repeated views share evidence, so 3,564 queries are not 3,564 independent trials.</p>
+<p><b>Original E28 question:</b> does track history help? D adds a projected conflict check to C. E requests that context only after geometry succeeds. R is E with fresh retrieval IDs in every frame, leaving the mapper and same-frame grouping untouched. E versus R: <b>1,049 vs 1,037 hits, 23 vs 22 links, 4.904 vs 4.934 cm</b>. D and E yield identical decisions; delaying context saves 22.6% of D’s traffic.</p>
+<p><b>Current analysis:</b> A, B and C were fixed settings in the same experiment. Comparing them isolates the retrieval question; it was not the registered primary persistence comparison. <a href="#results28">Inspect all six settings</a> · <a href="#e28">E28 record</a> See <a href="#budget39">E37</a> for the compact variants and matched image reuse control.</p>
+</div></details>
+</div>
+<div class="panel39" role="tabpanel" tabindex="0" aria-labelledby="tab-trajectories" id="trajectories" hidden>
+<div id="trajectory-maps" role="region" aria-label="Benchmark paths and ground truth"></div>
+<!-- trajectory-data -->
+<h3 class="title39">One extra direct link, nearly unchanged team error</h3>
+<p class="intro39">Compared with image retrieval, the graph reduced team trajectory error in three scenes and increased it in two. The mean changed by just <b>0.009 cm</b>. On Replica alone the graph was slightly worse: 6.245 vs 6.163 cm.</p>
+<div class="table39" tabindex="0" role="region" aria-label="Team absolute trajectory RMSE in centimetres"><table>
+<thead><tr><th scope="col">Team ATE ↓ · cm</th><th scope="col">Aria 0</th><th scope="col">Aria 1</th><th scope="col">Office-2</th><th scope="col">Apart-0</th><th scope="col">Apart-2</th><th scope="col">Mean</th></tr></thead>
+<tbody><tr><th scope="row">A · Image</th><td>4.244</td><td>1.777</td><td>2.612</td><td>5.566</td><td>10.312</td><td>4.902</td></tr>
+<tr><th scope="row">B · Objects</th><td>4.343</td><td>1.704</td><td>3.560</td><td>5.453</td><td>10.500</td><td>5.112</td></tr>
+<tr class="main39"><th scope="row">C · Graph</th><td>4.004</td><td>1.725</td><td>2.954</td><td>5.150</td><td>10.630</td><td>4.893</td></tr></tbody></table></div>
+<p class="caption39"><b>Team ATE:</b> root mean squared camera position error after one rigid fit for the entire team, no scale adjustment. Every frame contributes within a scene; the mean weights each scene equally. Separate fits per agent can hide a misplaced map.</p><p><b>The extra link did not connect a new team.</b> Only Aria Room 0 gained a direct edge over image retrieval. It already had an indirect path. No setting introduced an incorrect optimizer factor on these five scenes.</p>
+<details class="fold39"><summary>Earlier outdoor trajectory benchmark<span>Kimera-Multi · E25</span></summary><p>Six Campus Outdoor drives, 566 scored map centres, one rigid fit for the group. The uncorrected pipeline achieved 11.97 m final RMSE. Correcting local travel only in the trajectory optimizer achieved 4.17 m with 8/15 direct links in a follow-up. Correcting the maps as well left one drive disconnected. This was an earlier image-based pipeline, not evidence for the indoor graph ranker. <a href="#e25">Outdoor protocol</a></p></details>
+</div>
+<div class="panel39" role="tabpanel" tabindex="0" aria-labelledby="tab-published39" id="published39" hidden>
+<h3 class="title39">Published trajectories set a tougher accuracy target</h3>
+<p>Graph retrieval C with each agent aligned separately averages <b>2.394 cm on Aria</b> and <b>4.109 cm on Replica</b>. Several published systems report lower errors. The rows below compare reported scales, not performance under identical conditions.</p>
+<div class="table39" tabindex="0" role="region" aria-label="Per-agent CrossMaps reference and published trajectory results in centimetres"><table>
+<thead><tr><th scope="col">System · cm ↓</th><th scope="col">Input</th><th scope="col">Aria 0</th><th scope="col">Aria 1</th><th scope="col">Office-2</th><th scope="col">Apart-0</th><th scope="col">Apart-2</th></tr></thead>
+<tbody><tr class="main39"><th scope="row">CrossMaps C · agent</th><td>RGB-D</td><td>3.172</td><td>1.617</td><td>2.379</td><td>3.726</td><td>6.222</td></tr>
+<tr><th scope="row">MNE-SLAM</th><td>RGB-D</td><td>1.81</td><td>0.95</td><td>0.508</td><td>0.974</td><td>0.614</td></tr>
+<tr><th scope="row">MAGiC-SLAM</th><td>RGB-D</td><td>1.15</td><td>0.65</td><td>0.395</td><td>0.612</td><td>0.365</td></tr>
+<tr><th scope="row">MAGS-SLAM</th><td>RGB</td><td>0.86</td><td>0.54</td><td>0.354</td><td>0.282</td><td>0.404</td></tr>
+<tr><th scope="row">MAC-Ego3D</th><td>RGB-D</td><td>—</td><td>—</td><td>0.485</td><td>0.594</td><td>0.329</td></tr>
+<tr><th scope="row">Swarm-SLAM</th><td>RGB-D</td><td>6.45</td><td>4.78</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">MultiSlam-DiffPose</th><td>RGB</td><td>1.05</td><td>0.85</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p class="caption39">Published rows from <a href="https://arxiv.org/html/2605.10760v1">MAGS-SLAM, Tables 2 and 7</a>. Table 2 reports agent averages; Table 7 gives scene values, with the exact fitting and aggregation not independently established. Dashes mean no entry here. <a href="https://github.com/VladimirYugay/MAGiC-SLAM/blob/main/src/entities/agent.py#L140-L200">MAGiC-SLAM</a> uses reference poses at startup and evaluates keyframes. We start independently and score all frames. These are complete systems, not tests of retrieval alone.</p>
+<details class="fold39"><summary>ROMAN · same-input matcher comparison<span>Kimera Outdoor · E26</span></summary>
+<p>On the same local tracks and poses, ROMAN’s wide-object solver reached <b>17.61%</b> heading-balanced registration success against <b>1.09%</b> for our wide-object matcher. Our texture-then-layout variant reached <b>18.87%</b> with additional texture information. All missed all 29 opposite-heading pairs. These are pair registrations at 1 m / 5°, not trajectory errors or a full ROMAN rerun. <a href="#e26">Comparison protocol</a></p></details>
+</div>
+<div class="panel39" role="tabpanel" tabindex="0" aria-labelledby="tab-budget39" id="budget39" hidden>
+<h3 class="title39">Reusing the second view saves more than compressing the graph</h3>
+<p class="intro39">E37 · Same 18 indoor trajectories, up to two checks per query. Compact graph search kept the Aria A–B link and used 13.1% fewer bytes than standard image retrieval. Giving image search the same reuse rule saved more.</p>
+<div class="table39" tabindex="0" role="region" aria-label="Measured application traffic and direct links"><table>
+<thead><tr><th>Retrieval</th><th>Hits / 3,564</th><th>Links / 24</th><th>A–B (s)</th><th>ATE (cm)</th><th>Index MB</th><th>Total MB</th></tr></thead><tbody>
+<tr><th scope="row">Whole image</th><td>1,046</td><td>22</td><td>—</td><td>4.902</td><td>3.08</td><td>659.08</td></tr>
+<tr><th scope="row">Full graph</th><td>1,050</td><td>23</td><td>9.33</td><td>4.893</td><td>73.98</td><td>797.18</td></tr>
+<tr><th scope="row">+ layout</th><td>1,031</td><td>23</td><td>9.33</td><td>4.897</td><td>2.60</td><td>742.53</td></tr>
+<tr class="main39"><th scope="row">Compact graph + reuse</th><td>1,039</td><td>23</td><td>9.33</td><td>4.819</td><td>2.60</td><td>573.03</td></tr>
+<tr><th scope="row">Whole image + reuse</th><td>1,047</td><td>23</td><td>14.67</td><td>4.776</td><td>3.08</td><td>506.93</td></tr>
+</tbody></table></div>
+<p><b>Why the graph was earlier.</b> In Aria Room 0, the compact graph ranked both supporting views first. Image search ranked them fifth and tenth. It needed a different pair to confirm A–B. Across ten projection seeds, the graph confirmed it in 9.33–13.33 seconds of replay time.</p>
+<p class="caption39">Team ATE averages five scenes. Index bytes are included in totals. No wrong indoor proofs; both reuse policies still produced four known wrong first decisions on moving twins. E37 measures spend without a cap. <a href="#directions37">Encoding</a> · <a href="#e37">All variants</a></p>
+<h3 class="title39">At equal traffic, pose and depth explain the gain</h3>
+<p class="intro39">All four E30 settings spent exactly 376,929,273 bytes and ran 5,503 checks on the same five scenes. Only the choice between already cached views and the evidence checks could change.</p>
+<div class="table39" tabindex="0" role="region" aria-label="Fixed cache indoor trials"><table>
+<thead><tr><th>Second-view policy</th><th>Hits / 3,564</th><th>Links / 24</th><th>Team ATE ↓</th></tr></thead>
+<tbody><tr><th>Image + cache</th><td>819</td><td>23</td><td>4.966 cm</td></tr>
+<tr><th>+ spatial appearance check</th><td>819</td><td>23</td><td>4.967 cm</td></tr>
+<tr><th>+ pose and depth ranking</th><td>835</td><td>23</td><td>5.031 cm</td></tr>
+<tr class="main39"><th>+ object layout</th><td>834</td><td>23</td><td>5.047 cm</td></tr></tbody></table></div>
+<p><b>Pose and depth provided the gain.</b> Adding the graph gained five hits and lost six. No setting added a wrong confirmation. In the later E34 assignment study, greedy, Hungarian and graph-consistent matching each produced 833 hits and 23 links.</p>
+<p class="caption39">A separate uncapped E29 test kept an image first and chose the second view by layout. Hits rose from 1,046 to 1,080, but traffic rose from 829.45 to 887.78 MB. This is not an equal-byte gain. <a href="#e29">E29</a> · <a href="#e30">E30</a> · <a href="#e34">E34</a></p>
+</div>
+<div class="panel39" role="tabpanel" tabindex="0" aria-labelledby="tab-twins39" id="twins39" hidden>
+<h3 class="title39">Scene context resolves the Annex, but not every moving trial</h3>
+<div class="twins41"><div><p class="intro39"><b>Why test twins?</b> In the original simulation, a false alignment placed cameras 9 m apart just 3.4 mm apart.</p><p>In the separate Annex test below, we held geometry and candidate pairs fixed and checked whether the surrounding scene could rule out the match.</p></div>
+<figure class="twins">
+<svg viewBox="0 0 490 245" role="img" aria-label="Two similar, separate rooms 9 metres apart connect by a gallery. The two rover positions should not be overlaid.">
+<defs><g id="room"><path d="M53 51H8V195H171V51H124" fill="#fff" stroke="#435377" stroke-width="5"/><rect x="26" y="71" width="48" height="26" rx="3" fill="#ffdb9c"/><rect x="128" y="118" width="24" height="59" rx="3" fill="#dae1ee"/><circle cx="125" cy="82" r="13" fill="#85c6a9"/><path d="M80 160L33 71H131Z" fill="currentColor" opacity=".14"/><path d="M77 143l-10 24 10-4 10 4Z" fill="currentColor"/></g></defs>
+<path d="M30 65V12H460V65" stroke="#435377" stroke-width="5" fill="#fff"/>
+<text x="245" y="39">Shared gallery</text>
+<use href="#room" x="22" color="#315bee"/><use href="#room" x="297" color="#ef672a"/>
+<path d="M99 181v45m275-45v45m-275-8h275" stroke="#8995ad" stroke-dasharray="4 3" fill="none"/>
+<rect x="196" y="201" width="82" height="34" fill="#f3f6fc"/><text x="236" y="224">9 m</text>
+</svg>
+<figcaption>Original simulation · 9 m separation</figcaption>
+</figure>
+</div>
+<div class="table39" tabindex="0" role="region" aria-label="Possible wrong first confirmations in the Annex"><table>
+<thead><tr><th>Possible wrong first links ↓</th><th>Original</th><th>+ Depth</th><th>+ Scene</th><th>+ Both</th><th>Correct kept · both</th></tr></thead>
+<tbody><tr><th>Annex · original</th><td>28</td><td>28</td><td>0</td><td>0</td><td>32 / 32</td></tr>
+<tr><th>Toolbox moved 55 cm</th><td>20</td><td>20</td><td>0</td><td>0</td><td>16 / 16</td></tr></tbody></table></div>
+<p><b>Context helped verification here.</b> Depth alone left all false activations possible. This tests a veto after fitting a pose, not graph retrieval. Counts span repeated library and search settings, not independent rooms.</p>
+<p><b>Moving robots exposed the limit.</b> In E30’s four moving negative clips, the spatial appearance check removed the only capped false link. Uncapped, it reduced 15 demonstrably wrong two-pair proofs to four, all in one clip; ten were unscored. Deferral removed all proofs, at a cost of 25 hits indoors.</p>
+<p class="caption39"><a href="#e2">Annex protocol</a> · <a href="#e30">Moving-room controls</a></p>
+</div>
+<div class="panel39" role="tabpanel" tabindex="0" aria-labelledby="tab-objects39" id="objects39" hidden>
+<h3 class="title39">Most missed objects disappear before assignment.</h3>
+<p class="intro39">On 100 fixed camera pairs in the maze, simulator labels identified 360 opportunities to match an object visible to both robots. Of 157 misses, 152 lacked an eligible, sufficiently pure part on at least one side.</p>
+<div class="flow39" role="group" aria-label="E35 object correspondence losses"><span><strong>360</strong>visible to both</span><span><strong>256</strong>enough pure samples</span><span><strong>208</strong>eligible parts</span><span><strong>204</strong>pass geometry and appearance</span><span><strong>203</strong>assigned</span></div>
+<p><b>Persistent identity is harder.</b> In a separate E36 test across five drives and 48 objects per drive, rechecking all parts produced 14 repeatedly supported shared IDs out of 240 object–drive opportunities. Searching stored views raised that to <b>20 / 240</b>. The crate linked in five drives; the watering can in two.</p>
+<p class="caption39">No conflicting known labels after the two-sided check, but 31 of 63 issued IDs including structural surfaces had insufficient labels. The red chair in Aria was a qualitative example only. <a href="#e35">Observation audit</a> · <a href="#e36">Shared-ID protocol</a></p>
+</div>
+<div id="contribution"><h3 id="tracker">What the evidence supports</h3><p>Layout beat object appearance in all five indoor scenes. Compact layout confirmed Aria A–B earlier, but image reuse cost less for the same direct coverage. In the twin rooms, scene context helped reject false alignments that depth alone could not distinguish.</p>
+<details class="fold39"><summary>Open question and next controlled test</summary><p>Can a robot spend its second request on a view that distinguishes competing places? Compare image, cached geometry and graph-guided requests on unseen routes, holding credit and first choice fixed. Count new correct direct links, false first links, time to connect, team trajectory error and bytes. A new correspondence alone is not a win.</p></details></div>
+</div></section>

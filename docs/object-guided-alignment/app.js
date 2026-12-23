@@ -219,6 +219,15 @@
     track();
   }
   function mode(on){
+    if(on){
+      track();
+      // Sticky header clicks may reposition the viewport while a hash is settling.
+      const current=$(location.hash.slice(1))?.closest('section');
+      if(current){
+        const {top,bottom}=current.getBoundingClientRect();
+        if(top<window.innerHeight*.65 && bottom>window.innerHeight*.5)index=chapters.indexOf(current);
+      }
+    }
     deck.hidden=!on;
     document.body.classList.toggle('presenting',on);
     if(on)control.textContent='Exit presentation';

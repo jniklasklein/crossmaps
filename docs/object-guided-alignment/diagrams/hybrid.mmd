@@ -1,0 +1,16 @@
+flowchart LR
+  Q["New keyframe"] --> A["Rank whole<br/>images by DINO"]
+  A --> R["First view<br/>RGB-D fit"]
+  A --> C["Alternatives<br/>in peer cache"]
+  R --> H["Pose and depth<br/>compatibility"]
+  C --> H
+  C --> G["Match parts<br/>and layout"]
+  G --> S["Rerank second<br/>cached view"]
+  H --> S
+  S --> V["Geometric fit<br/>+ scene check"]
+  R --> P["Require<br/>agreement"]
+  V --> P
+  classDef focus fill:#214ac7,color:#ffffff,stroke:#173eab
+  classDef agent fill:#def5f0,color:#005b53,stroke:#48a698
+  class G focus
+  class A,C agent

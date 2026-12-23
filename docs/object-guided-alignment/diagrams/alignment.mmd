@@ -1,0 +1,13 @@
+flowchart LR
+  Q["Requested<br/>RGB-D pair"] --> M["Image matches<br/>+ depth"]
+  M --> T["Robust camera<br/>transform"]
+  T --> V["Reprojection<br/>+ depth checks"]
+  V --> P["Map transform<br/>hypothesis"]
+  L["Local poses"] --> P
+  P --> F["Two agreeing<br/>measurements"]
+  F --> G["Joint pose graph<br/>Huber loss"]
+  O["Local odometry"] --> G
+  classDef focus fill:#214ac7,color:#ffffff,stroke:#173eab
+  classDef agent fill:#def5f0,color:#005b53,stroke:#48a698
+  class F focus
+  class L,O agent

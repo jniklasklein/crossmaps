@@ -1,0 +1,12 @@
+flowchart LR
+  Q["Query parts"] --> M["Pair tracks<br/>by appearance"]
+  E["Peer tracks<br/>and exemplars"] --> M
+  M --> J["Group votes<br/>by peer view"]
+  I["Track-to-view<br/>index"] --> J
+  J --> L["Keep up to 6<br/>one-to-one pairs"]
+  L --> S["Compare<br/>edge lengths<br/>and ranges"]
+  S --> R["Rank views<br/>by support"]
+  classDef focus fill:#214ac7,color:#ffffff,stroke:#173eab
+  classDef agent fill:#def5f0,color:#005b53,stroke:#48a698
+  class S focus
+  class E,I agent

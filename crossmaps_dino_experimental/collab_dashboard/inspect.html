@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrossMaps · Match inspector</title>
+<link rel="stylesheet" href="/inspect.css">
+<link rel="stylesheet" href="/api/inspect/trajectories.css">
+<script src="/api/inspect/trajectories.js" defer></script>
+<script src="/inspection-cloud.js" defer></script><script src="/inspect-graph.js" defer></script>
+<script src="/inspect-groups.js" defer></script><script src="/inspect-search.js" defer></script>
+<script src="/inspect.js" defer></script>
+</head><body>
+<header><div class="brand"><b>CM</b><h1>CrossMaps <span>Match inspector</span></h1></div>
+<a href="/?graph=1">Rover dashboard ↗</a></header>
+<main>
+<div class="bar">
+<label>Recording <select id="scene"></select></label>
+<label>Method <select id="policy"></select></label>
+<label hidden>Identity <select id="identity-method" aria-controls="entity-panel shared-total">
+<option value="entity">Two checks</option><option value="memory">+ Stored views</option>
+</select></label>
+<span id="shared-total" title="E36 · Confirmed shared IDs across this recording for the selected method, using the final map" hidden></span>
+<button id="graph" aria-pressed="false" aria-controls="graph-panel">Scene graph</button>
+<button type="button" id="benchmark-paths" aria-controls="trajectory-maps" aria-expanded="false">Benchmark paths</button>
+<span id="provenance"></span>
+</div>
+<div id="trajectory-maps" data-inspector role="region" aria-label="Saved benchmark trajectories" hidden></div>
+<section id="search" aria-label="Object search" hidden>
+<form id="search-form" role="search" autocomplete="off" method="post">
+<label for="search-text">Find in 3D</label>
+<input id="search-text" type="search" placeholder="e.g. bed" maxlength="160" required spellcheck="false">
+<button id="search-go" disabled>Search</button>
+<button id="search-clear" type="button" hidden>Clear</button>
+<p id="search-status" role="status"></p>
+</form>
+<div id="search-results" role="group" aria-label="Show a recorded part in 3D, ranked by CLIP cosine similarity" hidden></div>
+</section>
+<p id="message" role="status">Opening recorded experiment…</p>
+<details id="funnel" hidden>
+<summary>Where matches drop out · Greedy</summary>
+<p>Fixed Greedy diagnostic for this recording. Changing Method does not change these counts.</p>
+<div class="funnel-grid">
+<div>
+<strong id="query-total"></strong>
+<ol id="query-stages" aria-labelledby="query-total"></ol>
+<p id="query-coverage"></p>
+</div>
+<div id="observation-audit">
+<strong id="observation-total"></strong>
+<ol id="observation-stages" aria-labelledby="observation-total"></ol>
+<p id="observation-scope"></p>
+</div>
+</div>
+</details>
+<div id="work" hidden>
+<div class="grid">
+<section class="images">
+<div class="row"><h2>Camera evidence</h2><strong id="verdict"></strong>
+<select id="layer" aria-label="Image overlay">
+<option value="rgb">Original RGB</option><option value="depth">Depth agreement</option>
+<option value="parts">Local parts</option><option value="groups" hidden disabled>Local groups</option></select></div>
+<div class="pair">
+<figure><figcaption id="query"></figcaption><canvas id="left" aria-label="Query image"></canvas></figure>
+<figure><figcaption id="target"></figcaption><canvas id="right" aria-label="Peer image"></canvas></figure>
+</div>
+<div id="groups" hidden>
+<div class="stages">
+<div id="stages" role="group" aria-label="Preview local grouping on these two frames">
+<button value="J">Original</button><button value="D">Deduplicate</button><button value="F">+ Planes</button><button value="O">+ Objects</button>
+</div>
+<span id="group-method"></span>
+</div>
+<div class="group-grid">
+<div><div class="group-chips" id="query-groups" role="group" aria-label="Inspect changed query groups"></div><div class="group-links" id="query-links"></div></div>
+<div><div class="group-chips" id="peer-groups" role="group" aria-label="Inspect changed peer groups"></div><div class="group-links" id="peer-links"></div></div>
+</div>
+</div>
+<div class="caption" id="guide"></div>
+</section>
+<section class="map">
+<div class="row">
+<select aria-label="Point cloud" id="space"><option value="pair">3D · Pair fit</option><option value="proposal" disabled>3D · Proposal</option><option value="team">3D · Final map</option></select>
+<div class="controls map-layers" role="group" aria-label="3D overlays">
+<label hidden><input type="checkbox" id="map-graph" aria-controls="cloud" checked>Graph overlay</label>
+<label hidden><input type="checkbox" id="map-trails" aria-controls="cloud" checked>Trails &amp; fits</label>
+</div>
+<div class="controls"><button id="search-recenter" aria-controls="cloud" hidden>Recenter</button>
+<button id="color">By agent</button><button id="top">Top</button><button id="fit">Fit</button></div></div>
+<div id="entity-panel" hidden>
+<div class="entity-tools">
+<div id="entity-scope" role="group" aria-label="Highlight in 3D">
+<button id="entity-segment" aria-controls="cloud" aria-pressed="false">Segment</button>
+<button id="entity-whole" aria-controls="cloud" aria-pressed="false" title="Inspect the broader trace of local groups and direct matches, including auxiliary masks">Whole entity</button>
+</div>
+<div id="entity-agents" role="group" aria-label="Isolate an agent in 3D. Select it again to show all." hidden></div>
+</div>
+<div id="entity-ids" hidden>
+<span id="entity-id-note"></span>
+<div id="entity-id-options" role="group" aria-label="Highlight confirmed members of one shared ID in 3D"></div>
+</div>
+<p id="entity-status" role="status"></p>
+<details id="entity-details" hidden>
+<summary id="entity-summary">Parts &amp; checks</summary>
+<p id="entity-explainer">These checks support camera alignment, not an object ID. Several checks can reuse the same capture.</p>
+<p id="entity-id-explainer" hidden>E36 uses the final map. The check number marks the first supported link, not when every part joined. Highlights show only supporting observations of the confirmed tracks.</p>
+<p id="entity-key" hidden>P = local part. M = auxiliary mask, counted here but never used to link agents.</p>
+<div id="entity-evidence" role="region" aria-label="Local parts and direct matches" tabindex="0"></div>
+</details>
+</div>
+<div class="viewport"><canvas id="cloud" aria-label="Drag to rotate, Shift and drag to pan, scroll to zoom"></canvas><div id="overlay"></div></div>
+<p class="caption" id="cloud-caption"></p>
+</section>
+</div>
+<section id="graph-panel" hidden>
+<div class="row"><h2 id="graph-heading">Scene graph</h2>
+<div class="controls"><span id="graph-count"></span><button id="next-graph">Next layout check →</button></div></div>
+<div class="graph-body">
+<div>
+<div id="assignments" hidden>
+<p>Same cameras &amp; pose · <span id="assignment-note"></span></p>
+<div class="assignment-scroll"><table id="assignment-table" aria-label="Peer part by query part, on the same cameras and pose"></table></div>
+</div>
+<p id="pair-change" hidden></p>
+<div id="pair-scope" role="group" aria-label="Show part matches" hidden></div>
+<div id="pair-list"></div>
+<p id="pair-info"></p><p id="vote-info" hidden></p><div id="relations"></div></div>
+<div><p id="replay-title" hidden></p><p id="graph-reason"></p><div id="ranking"></div>
+<div id="replay-choices" hidden><p>Actual checks · switch Method</p><div id="replay-buttons"></div></div></div>
+</div>
+</section>
+<section class="timeline">
+<div class="row"><div class="controls"><button id="prev" aria-label="Previous check">←</button><button id="play">Play</button>
+<button id="next" aria-label="Next check">→</button><strong id="counter"></strong></div>
+<select aria-label="Show checks" id="filter">
+<option value="all">All checks</option><option value="fit">RGB-D fits</option><option value="used">Used in alignment</option>
+<option value="blocked">Rejected or deferred</option><option value="changed">Changed vs. cache</option>
+<option value="control" disabled hidden>Changed vs. Object layout</option></select></div>
+<div class="strip"><canvas id="ticks"></canvas><input id="scrub" aria-label="Check in replay order" type="range" min="0" max="0" value="0"></div>
+<div class="legend" id="legend"></div>
+</section>
+<div class="grid bottom">
+<section class="explain"><div class="row"><h2>Why this decision?</h2></div>
+<div id="steps"></div><p id="reason"></p>
+<div id="proof"></div>
+</section>
+<section class="compare"><div class="row"><h2>Same query</h2><span id="budget"></span></div>
+<div id="alternatives"></div></section>
+</div>
+<section class="totals">
+<div class="row"><h2>Whole recording</h2><span id="scores"></span></div>
+<div id="traffic"></div><p id="traffic-label"></p>
+<details><summary>How to read this experiment</summary>
+<p>Each tick is a paid camera check, in replay order. A geometric fit alone cannot join maps. A second pair must agree using four distinct captures. “Used later” marks the earlier measurement; “Confirmed” marks the later one. Neither means the match is correct or assigns a shared object ID.</p>
+<p>The capped methods have the same allowance. Colour check adds a test for conflicting appearance. Pose + depth also ranks stored views by predicted overlap. Object layout adds spatial support between observed parts. Layout + defer withholds ambiguous fits. The uncapped group is a separate stress test.</p>
+<p>Pair fit shows the measured placement, even if it was rejected. Final map uses all corroborated fits at the end of the run. The two camera times are relative to the replay clock, not a simultaneous position measurement. A proof is one corroborating pair of measurements; proofs can reuse frames.</p>
+<p>Scene graph replays the second choice from the cache and earlier fits, before verifying this pair. Nodes are measured parts. Same-colour numbers link candidate counterparts, not shared IDs. Solid edges compare centre distances within each view. Wider separation and more similar distances give stronger support. Hover outlines enclose the observed samples, not the whole object. Object layout (E30) keeps one match per local entity.</p>
+<p id="part-help" hidden>Part matches (E31) keeps those matches and adds mutually preferred parts. Each entity’s total weight is capped at its strongest part. Parts of one entity cannot reinforce each other. The query admits parts outside the 7–125 cm range with reduced weight; the peer still sends compact parts only. Parts + defer uses the same search with stricter confirmation.</p>
+<p id="scope-help" hidden>In E31 and E32 a + marks a pair the compact, one-per-owner rule would omit with these owners at this placement. Filters only change what you see. Use Same query to compare actual searches.</p>
+<p id="group-help" hidden>Local groups (E32): switch stages to see how the two selected frames change. These buttons only preview grouping. Use Method to change the replay, including the graph and its votes. Each stage adds to the previous one. Duplicates share influence, Planes joins compatible surface patches, Objects joins parts across surfaces. No source measurements are erased.</p>
+<p id="group-key" hidden>Group colours are local to each camera. Counts include each unassigned part separately and auxiliary masks (M) that cannot vote. The chips trace changed groups back to their original parts (P), entities (E) and masks. G marks a new group without a prior owner. Outlines follow each part separately; dashed camera masks show auxiliary observations. Only numbered graph pairs have counterparts.</p>
+<p id="discovery-help" hidden>Parts first (E33) matches parts one-to-one without using their parents. Compact parts compete first. An out-of-range query part can then match an unused peer if each prefers the other. Original and Objects use the same matches at the same pose. Untracked parts receive less weight. Parents limit the combined weight of their parts and block reinforcement between siblings. A + marks a new pair compared with the earlier matcher using the same parents, cameras and placement. Removed pairs are listed separately. Changing Method can also change the chosen cameras.</p>
+<p id="assignment-help" hidden>Assignment (E34) changes how compact parts compete. Greedy takes the strongest free pair first. Hungarian maximises total affinity. Graph-consistent iterates Hungarian with distance agreement across different parents; it is an approximation. All three use the same fallback, groups and vote caps. The columns preview one fixed camera pair and placement. Rows show only queries whose peer differs (— means unpaired). Select a peer to trace the pair. Layout is the unscaled support on these frames, not a measure of correctness. A + compares Hungarian and Graph-consistent to Greedy here. The recorded ranking, fit and map change only when you switch Method or check.</p>
+<p>The base score is image similarity + 0.22 × depth overlap + 0.05 × heading agreement. The object term adds 0.22 × layout support. The comparison holds the cache and pose history fixed. When no layout vote took place, a graph built using the later fit is labelled post-fit only.</p>
+</details>
+</section>
+</div>
+</main></body></html>

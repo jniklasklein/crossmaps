@@ -23,12 +23,19 @@ class QueryUnavailable(RuntimeError):
 
 
 _STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
+           "/inspect": ("inspect.html", "text/html; charset=utf-8"),
+           "/inspect.css": ("inspect.css", "text/css; charset=utf-8"),
+           "/inspect.js": ("inspect.js", "text/javascript; charset=utf-8"),
+           "/inspect-search.js": ("inspect-search.js", "text/javascript; charset=utf-8"),
+           "/inspect-graph.js": ("inspect-graph.js", "text/javascript; charset=utf-8"),
+           "/inspect-groups.js": ("inspect-groups.js", "text/javascript; charset=utf-8"),
+           "/inspection-cloud.js": ("inspection-cloud.js", "text/javascript; charset=utf-8"),
            "/index.html": ("index.html", "text/html; charset=utf-8"),
            "/app.js": ("app.js", "text/javascript; charset=utf-8"),
            "/text-query.js": ("text-query.js", "text/javascript; charset=utf-8"),
            "/scene-overlay.js": ("scene-overlay.js", "text/javascript; charset=utf-8"),
            "/styles.css": ("styles.css", "text/css; charset=utf-8")}
-_VIEWS = frozenset(("rgb", "sam", "segments", "entities", "shared_entity", "dino", "dino_similarity", "clip", "depth"))
+_VIEWS = frozenset(("rgb", "sam", "segments", "entities", "local_objects", "shared_entity", "dino", "dino_similarity", "clip", "depth"))
 _COMMANDS = frozenset(("anchor", "clear_anchor", "accept_constraint", "reject_constraint", "set_shadow_mode", "accept_entity_link", "unlink_entities", "save", "prepare_storage", "confirm_storage"))
 _ROBOT = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 # All three identifiers are opaque store hashes, never filesystem paths.
@@ -60,10 +67,13 @@ class CollaborativeDashboard:
 
     def __init__(self, state_provider, command_handler, image_provider=None,
                  host="127.0.0.1", port=8766, *, identity_provider=None, witness_provider=None,
-                 scene_graph_provider=None, text_query_provider=None, scene_overlay_provider=None):
+                 scene_graph_provider=None, text_query_provider=None, scene_overlay_provider=None,
+                 replay_image_provider=None):
         self.state_provider = state_provider
+        self.inspection = None  # Only the local, recorded experiment viewer installs this.
         self.command_handler = command_handler
         self.image_provider = image_provider
+        self.replay_image_provider = replay_image_provider
         self.identity_provider = identity_provider
         self.witness_provider = witness_provider
         self.scene_graph_provider = scene_graph_provider
@@ -109,12 +119,16 @@ class CollaborativeDashboard:
                 return hostname in {"localhost", "127.0.0.1", "::1", owner.host}
 
             def _reply(self, status, payload, content_type="application/json; charset=utf-8", *, image_age=None, identity_revision=None,
-                       visible_ids=None, truncated_ids=False):
+                       visible_ids=None, truncated_ids=False, capture=None, ownership_kind=None):
                 if not isinstance(payload, bytes):
                     payload = json.dumps(payload, default=_json_default, allow_nan=False).encode("utf-8")
                 self.send_response(status)
                 self.send_header("Content-Type", content_type)
                 self.send_header("Content-Length", str(len(payload)))
+                if capture is not None:
+                    self.send_header("X-CrossMaps-Capture", capture)
+                    if ownership_kind in ("capture_owners_v1", "sparse_recorded_support"):
+                        self.send_header("X-CrossMaps-Ownership-Kind", ownership_kind)
                 if image_age is not None:
                     self.send_header("X-CrossMaps-Image-Age-S", f"{image_age:.3f}")
                 if identity_revision is not None:
@@ -138,9 +152,25 @@ class CollaborativeDashboard:
                     if parsed.path in _STATIC:
                         name, mime = _STATIC[parsed.path]
                         self._reply(200, (owner._static_root / name).read_bytes(), mime)
+                    elif parsed.path.startswith("/api/inspect/"):
+                        if owner.inspection is None or not _loopback(self.client_address[0]):
+                            self._reply(404, {"error":"No experiment loaded"})
+                            return
+                        if parsed.path == "/api/inspect/session":
+                            # Same local session as /api/state, without downloading a map.
+                            self._reply(200, {"_dashboard": {"command_token": owner._token}})
+                            return
+                        try:
+                            body, mime = owner.inspection(parsed.path)
+                        except (KeyError, ValueError, OSError, IndexError):
+                            self._reply(404, {"error":"Unknown scene or incomplete replay. Check the original files."})
+                            return
+                        self._reply(200, body, mime)
                     elif parsed.path == "/api/state":
                         state = dict(owner.state_provider())
                         local = _loopback(self.client_address[0])
+                        if local and owner.inspection is not None:
+                            state["inspection_available"] = True
                         state["_dashboard"] = {"commands_enabled": local,
                                                "command_token": owner._token if local else None}
                         self._reply(200, state)
@@ -168,13 +198,23 @@ class CollaborativeDashboard:
                             else:
                                 self._reply(200, data, "image/jpeg")
                     elif parsed.path == "/api/image":
-                        query = parse_qs(parsed.query, max_num_fields=8)
+                        query = parse_qs(parsed.query, keep_blank_values=True, max_num_fields=8)
                         robot = query.get("robot", [""])[0]
                         view = query.get("view", ["rgb"])[0]
                         if not _ROBOT.fullmatch(robot) or view not in _VIEWS:
                             self._reply(400, {"ok": False, "error": "Invalid robot or camera view"})
                             return
-                        result = owner.image_provider(robot, view) if owner.image_provider else None
+                        capture = ownership_kind = None
+                        if "capture" in query:
+                            capture = query["capture"][0]
+                            if len(query["capture"]) != 1 or not re.fullmatch(r"[0-9a-f]{20}", capture):
+                                self._reply(400, {"ok": False, "error": "Invalid recorded capture"})
+                                return
+                            provider = owner.replay_image_provider
+                            recorded = provider(robot, view, capture) if provider else None
+                            result, ownership_kind = recorded if recorded else (None, None)
+                        else:
+                            result = owner.image_provider(robot, view) if owner.image_provider else None
                         if result is None:
                             self._reply(404, {"ok": False, "error": "No image received for this view"})
                             return
@@ -201,7 +241,7 @@ class CollaborativeDashboard:
                         if not isinstance(data, bytes) or len(data) > 16 * 1024 * 1024 or mime not in ("image/jpeg", "image/png", "image/webp"):
                             raise ValueError("Invalid image provider result")
                         self._reply(200, data, mime, image_age=age, identity_revision=revision,
-                                    visible_ids=visible,truncated_ids=truncated)
+                                    visible_ids=visible,truncated_ids=truncated,capture=capture,ownership_kind=ownership_kind)
                     else:
                         self._reply(404, {"ok": False, "error": "Not found"})
                 except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
@@ -211,7 +251,7 @@ class CollaborativeDashboard:
 
             def do_POST(self):
                 path=urlsplit(self.path).path
-                if path not in ("/api/command","/api/query"):
+                if path not in ("/api/command","/api/query","/api/inspect/query"):
                     self._reply(404, {"ok": False, "error": "Not found"})
                     return
                 origin = self.headers.get("Origin")
@@ -226,10 +266,15 @@ class CollaborativeDashboard:
                     return
                 try:
                     length = int(self.headers.get("Content-Length", "0"))
-                    if not 0 < length <= (2048 if path=="/api/query" else 65536):
+                    if not 0 < length <= (65536 if path=="/api/command" else 2048):
                         self._reply(413, {"ok": False, "error": "Invalid request size"})
                         return
                     command = json.loads(self.rfile.read(length), parse_constant=lambda _s: (_ for _ in ()).throw(ValueError("Nonfinite JSON")))
+                    if path == "/api/inspect/query":
+                        if owner.inspection is None:
+                            raise QueryUnavailable("No experiment loaded.")
+                        self._reply(200, owner.inspection.query(command))
+                        return
                     if path=="/api/query":
                         if owner.text_query_provider is None:raise QueryUnavailable("Text query is unavailable in this runner.")
                         self._reply(200, owner.text_query_provider(command))

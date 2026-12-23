@@ -1,0 +1,16 @@
+flowchart LR
+  I["RGB-D stream<br/>30 Hz"] --> T["Local motion<br/>tracking + PnP"]
+  I --> K["Keyframes<br/>1.5 Hz"]
+  K --> M["Masks + depth<br/>local 3D parts"]
+  M --> O["Object tracks<br/>+ view index"]
+  O --> G["Graph retrieval<br/>rank peer views"]
+  P["Peer summaries"] --> G
+  G --> V["Verify up to 2<br/>RGB-D pairs"]
+  T --> F["Confirm with<br/>a second pair"]
+  V --> F
+  F --> H["Joint pose<br/>optimization"]
+  T --> H
+  classDef focus fill:#214ac7,color:#ffffff,stroke:#173eab
+  classDef agent fill:#def5f0,color:#005b53,stroke:#48a698
+  class G focus
+  class P,O agent

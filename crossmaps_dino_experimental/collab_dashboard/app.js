@@ -842,9 +842,19 @@ function receivedImageAge(header, headerAt, snapshotAge, snapshotAt, displayedAt
     : displayedImageAge({displayedAge: snapshotAge, displayedAt: snapshotAt}, displayedAt);
 }
 const cameraViews = Object.freeze({rgb:"RGB", sam:"SAM masks", segments:"Local segments", entities:"Local entity IDs",
-  shared_entity:"Shared entity IDs", dino:"DINO", dino_similarity:"DINO similarity", clip:"CLIP", depth:"Depth"});
+  local_objects:"Local objects (recovered)", shared_entity:"Shared entity IDs", dino:"DINO", dino_similarity:"DINO similarity", clip:"CLIP", depth:"Depth"});
 function initialCameraView(search) {
   return new URLSearchParams(search).get("camera") === "shared_entity" ? "shared_entity" : "rgb";
+}
+function cameraChoices(mode, showRecovery) {
+  return Object.entries(cameraViews).filter(([id]) => mode === "recorded_replay"
+    ? ["rgb", "depth", "shared_entity"].includes(id)
+    : id !== "local_objects" || showRecovery);
+}
+function replayCursor(captures, index) {
+  const frame = captures?.[index];
+  if (!frame || !/^[0-9a-f]{20}$/.test(frame.id) || !finite(frame.offset_s)) return null;
+  return {id: frame.id, label: `${index+1} / ${captures.length} · +${frame.offset_s.toFixed(1)} s`};
 }
 function parseVisibleSharedIds(raw, truncated) {
   if (typeof raw !== "string" || raw.length > 2048 || ![null, "0", "1"].includes(truncated)) return null;
@@ -872,7 +882,10 @@ function sharedCameraComparison(robots, cameras, connected, preview = true) {
     : limited ? "No common ID in the reported subset; lists are incomplete." : "No confirmed ID appears in both displayed frames.";
   return `${preview ? "" : "Preview paused · "}${message}`;
 }
-function cameraLegend(view, mode, evidenceKind) {
+function cameraLegend(view, mode, evidenceKind, arbitration) {
+  if (view === "local_objects" && arbitration?.scope === "capture_local_measurements_only")
+    return "Local part arbitration: new assignments mark measured samples only. Competing names stay unresolved without a measured connection. IDs are not shared across rovers.";
+  if (view === "local_objects") return "Source-local preview. Object IDs are supported by new RGB-D evidence from multiple views; local IDs and colors are not shared across rovers.";
   if (view === "entities") return "Local IDs and colors belong to this rover only. Choose Shared entity IDs to compare across rovers.";
   if (view !== "shared_entity") return "";
   return "Shared = one confirmed ID and color across rovers. Local E… = this rover only; ? = uncertain; Unassigned = no local entity." +
@@ -929,7 +942,7 @@ function imageCaption(robot, view, { mode, preview = true, available = false, ag
     return "Last simulation frame · Gazebo paused or clock stopped";
   if (clock.clock_mode === "simulation" && clock.simulation_clock_status === "reset_restart_required")
     return "Previous simulation epoch · restart session after world reset";
-  const mapped = ["segments", "entities", "shared_entity"].includes(view);
+  const mapped = ["segments", "entities", "local_objects", "shared_entity"].includes(view);
   const kind = view === "rgb" ? "Camera frame" : mapped ? "Last mapped overlay" : "Perception image";
   const label = finite(age) ? `${ageLabel(age)} old` : "age unknown";
   return `${preview ? "" : "Preview paused · "}${kind} · ${label}${mapped && mappingPaused(robot) ? " · mapping paused" : ""}`;
@@ -1063,6 +1076,7 @@ function alignmentEvidence(snapshot) {
   }
   const reasons = { insufficient_distinctive_mutual_matches: "too few distinctive visual matches", insufficient_correspondences: "too few matches with valid depth", insufficient_geometric_inliers: "too few consistent 3D matches", localized_or_ambiguous_correspondences: "correspondences are too localized or ambiguous", insufficient_depth_overlap: "insufficient depth overlap or excessive residual", icp_disagrees_with_visual_geometry: "depth refinement disagrees with visual geometry" };
   const beforeFit = ["visual_features", "distinctive_matching", "depth_correspondences"].includes(best?.verification_stage);
+  reasons.cross_view_material_conflict = "the geometry fit, but the colors of measured surfaces disagree across views";
   const support = beforeFit ? ` · ${best.visual_matches ?? 0} visual matches; 3D fit not run` : finite(best?.inliers) ? ` · ${best.inliers} inliers` : "";
   const rejection = best ? `${reasons[best.reason] || String(best.reason || "verification failed").replaceAll("_", " ")}${support}` : "";
   return { retrieved, checked, verified, eligible, active, previews, diagnostics, comparison, unchecked: Math.max(0, retrieved - checked), title, next, rejection,
@@ -1510,6 +1524,8 @@ function startDashboard() {
   const renderRobots = roverCardRenderer($("robots"));
   function invalidateCamera(camera, message) {
     camera.generation++; camera.controller?.abort();
+    clearTimeout(camera.scrubTimer);
+    camera.ownershipKind = null;
     if (camera.url) URL.revokeObjectURL(camera.url);
     camera.url = null; camera.displayedAge = null; camera.displayedAt = null;
     camera.visibleSharedIds = null; camera.displayedSharedRevision = null;
@@ -1538,13 +1554,41 @@ function startDashboard() {
         : camera.url ? "Coordinator disconnected · last received frame" : "Coordinator disconnected";
       const badge = camera.card.querySelector("[data-frame-warning]");
       badge.textContent = frameWarning(camera.view, data); badge.hidden = !badge.textContent;
-      const key = camera.card.querySelector("[data-identity-key]"), legend = cameraLegend(camera.view, snapshot.mode, robot.recorded_ownership_kind);
+      const key = camera.card.querySelector("[data-identity-key]"), legend = camera.capture && !camera.url ? "" :
+        cameraLegend(camera.view, snapshot.mode, camera.capture ? camera.ownershipKind : robot.recorded_ownership_kind, robot.local_object_hypotheses?.part_arbitration);
       if (key.textContent !== legend) key.textContent = legend;
       key.hidden = !legend;
     }
   }
+  function installReplayCursor(id, camera, captures) {
+    if (!captures?.length) return;
+    const bar = document.createElement("div");
+    bar.className = "camera-caption replay-scrub";
+    bar.innerHTML = '<label>Keyframe <input type="range" min="0" step="1"></label><span data-capture-label></span>';
+    const slider = bar.querySelector("input"), output = bar.querySelector("span");
+    slider.setAttribute("aria-label", `${id} recorded keyframe`);
+    slider.max = String(captures.length - 1);
+    slider.value = slider.max;
+    slider.disabled = captures.length === 1;
+    const select = () => {
+      const cursor = replayCursor(captures, slider.valueAsNumber);
+      if (!cursor || cursor.id === camera.capture) return;
+      camera.capture = cursor.id;
+      output.textContent = cursor.label;
+      slider.setAttribute("aria-valuetext", cursor.label);
+      invalidateCamera(camera, preview ? "Loading recorded keyframe…" : "Resume preview to load keyframe");
+      refreshCameraCaptions();
+      camera.scrubTimer = setTimeout(() => refreshCamera(id, camera), 75);
+    };
+    camera.card.querySelector(".camera-image").before(bar);
+    slider.addEventListener("input", select);
+    select();
+  }
   function ensureCameras() {
-    const key = snapshot.robots.map(robotId).join("|");
+    const showRecovery = snapshot.local_recovery_view === true;
+    const replay = snapshot.mode === "recorded_replay";
+    const key = JSON.stringify([showRecovery, replay ? snapshot.map_generation : null,
+      snapshot.robots.map(r => replay ? [robotId(r), r.session_id] : robotId(r))]);
     if (key === robotKey) {
       for (const robot of snapshot.robots) {
         const camera = cameraState.get(robotId(robot));
@@ -1553,21 +1597,35 @@ function startDashboard() {
       return;
     }
     robotKey = key;
+    document.querySelector(".cameras-panel .eyebrow").textContent = replay ? "Recorded observations" : "Live observations";
+    document.querySelector(".query-panel .eyebrow").textContent = replay
+      ? "Camera queries use the latest retained frame, not the slider" : "Search retained observations";
+    $("replay-camera-note")?.remove();
+    if (replay) {
+      const note = document.createElement("p");
+      note.id = "replay-camera-note";
+      note.className = "panel-note";
+      note.textContent = "Browse each camera from its first keyframe. The map, rover positions and shared IDs stay at the end of the run.";
+      $("shared-camera-comparison").before(note);
+    }
     for (const camera of cameraState.values()) invalidateCamera(camera, "Source list changed");
     cameraState.clear();
     $("source-tabs").innerHTML = '<button data-source="combined">Combined</button>' + snapshot.robots.map((robot) => `<button data-source="${escapeText(robotId(robot))}">Rover ${escapeText(robotId(robot))}</button>`).join("");
     if (source !== "combined" && !snapshot.robots.some((robot) => robotId(robot) === source)) source = "combined";
-    $("cameras").innerHTML = snapshot.robots.map((robot, i) => `<article class="camera-card" data-robot="${escapeText(robotId(robot))}"><div class="camera-header"><strong><i class="source-dot ${i % 2 ? "violet" : ""}"></i> Rover ${escapeText(robotId(robot))}</strong><div class="camera-controls"><select aria-label="Rover ${escapeText(robotId(robot))} camera view">${Object.entries(cameraViews).map(([value,label])=>`<option value="${value}">${label}</option>`).join("")}</select><button data-expand>Expand</button></div></div><div class="camera-image"><img alt="Rover ${escapeText(robotId(robot))} camera" hidden><span class="camera-placeholder">Waiting for first image</span><span class="frame-warning" data-frame-warning hidden></span></div><div class="camera-caption"><span data-image-status>Not received</span><span data-image-age></span></div><p class="camera-identity-key" data-identity-key hidden></p></article>`).join("");
+    const options = cameraChoices(snapshot.mode, showRecovery).map(([value,label])=>`<option value="${value}">${label}</option>`).join("");
+    $("cameras").innerHTML = snapshot.robots.map((robot, i) => `<article class="camera-card" data-robot="${escapeText(robotId(robot))}"><div class="camera-header"><strong><i class="source-dot ${i % 2 ? "violet" : ""}"></i> Rover ${escapeText(robotId(robot))}</strong><div class="camera-controls"><select aria-label="Rover ${escapeText(robotId(robot))} camera view">${options}</select><button data-expand>Expand</button></div></div><div class="camera-image"><img alt="Rover ${escapeText(robotId(robot))} camera" hidden><span class="camera-placeholder">Waiting for first image</span><span class="frame-warning" data-frame-warning hidden></span></div><div class="camera-caption"><span data-image-status>Not received</span><span data-image-age></span></div><p class="camera-identity-key" data-identity-key hidden></p></article>`).join("");
     for (const card of $("cameras").querySelectorAll(".camera-card")) {
       const id = card.dataset.robot, robot = snapshot.robots.find(r => robotId(r) === id);
       const camera = { card, view: initialView, busy: false, generation: 0, url: null,
         session: robot?.session_id, sharedRevision: sharedCameraRevision(robot), displayedAge: null, displayedAt: null }; cameraState.set(id, camera);
       card.querySelector("select").value = initialView;
+      if (replay) installReplayCursor(id, camera, robot.recorded_captures);
       card.querySelector("select").addEventListener("change", (event) => {
         camera.view = event.target.value;
         const unavailable = camera.view === "shared_entity" && camera.sharedRevision === null;
         invalidateCamera(camera, unavailable ? "This coordinator has no shared-ID camera view. Restart it with the updated code to enable it." : preview ? "Loading selected view…" : "Preview paused · resume to load selected view");
         refreshCameraCaptions();
+        if (replay) refreshCamera(id, camera);
       });
       card.querySelector("[data-expand]").addEventListener("click", () => fullscreen(card.querySelector(".camera-image")));
     }
@@ -1575,18 +1633,22 @@ function startDashboard() {
     if (snapshot.robots.length > 1 && $("anchor-robot").value === $("anchor-reference").value) $("anchor-robot").value = robotId(snapshot.robots[1]);
   }
   async function refreshCamera(id, camera) {
-    if (!preview || !connected || document.hidden || camera.busy) return;
+    if (!preview || !connected || document.hidden || camera.busy || (camera.capture && camera.url)) return;
     if (camera.view === "shared_entity" && camera.sharedRevision === null) return;
     camera.busy = true; const generation = camera.generation, view = camera.view, sampledAt = snapshotAt, expectedRevision = camera.sharedRevision;
     const sourceAge = imageAge(snapshot.robots.find((robot) => robotId(robot) === id) || {}, view);
     const controller = new AbortController(); camera.controller = controller;
     const timeout = setTimeout(() => controller.abort(), 7000); let url;
     try {
-      const response = await fetch(`/api/image?robot=${encodeURIComponent(id)}&view=${encodeURIComponent(view)}&seq=${sequence++}`, { cache: "no-store", signal: controller.signal });
+      const capture = camera.capture;
+      const response = await fetch(`/api/image?robot=${encodeURIComponent(id)}&view=${encodeURIComponent(view)}&seq=${sequence++}` +
+        (capture ? `&capture=${encodeURIComponent(capture)}` : ""), { cache: "no-store", signal: controller.signal });
       const header = response.headers.get("X-CrossMaps-Image-Age-S"), headerAt = performance.now();
       if (!response.ok) { const error = new Error(response.status === 404 ? view === "shared_entity"
         ? "No shared-ID projection for this view/session yet" : "No image yet for this view/session" : `Image unavailable (${response.status})`); error.missing = response.status === 404; throw error; }
       const receivedRevision = response.headers.get("X-CrossMaps-Identity-Revision");
+      if (capture && response.headers.get("X-CrossMaps-Capture") !== capture)
+        throw new Error("Recorded frame mismatch · waiting for selected keyframe");
       if (view === "shared_entity" && !currentSharedReply(camera, expectedRevision, receivedRevision, generation))
         throw new Error("Identity revision changed · waiting for synchronized overlay");
       const blob = await response.blob(); if (!blob.type.startsWith("image/")) throw new Error("Invalid camera response");
@@ -1595,6 +1657,7 @@ function startDashboard() {
       if (view === "shared_entity" && !currentSharedReply(camera, expectedRevision, receivedRevision, generation)) return;
       const img = camera.card.querySelector("img"), old = camera.url; img.src = url; img.hidden = false; camera.url = url; url = null; if (old) URL.revokeObjectURL(old);
       camera.displayedSharedRevision = view === "shared_entity" ? receivedRevision : null;
+      camera.ownershipKind = response.headers.get("X-CrossMaps-Ownership-Kind");
       camera.visibleSharedIds = view === "shared_entity" ? parseVisibleSharedIds(
         response.headers.get("X-CrossMaps-Visible-Shared-Ids"), response.headers.get("X-CrossMaps-Visible-Shared-Ids-Truncated")) : null;
       camera.displayedAt = performance.now(); camera.displayedAge = receivedImageAge(header, headerAt, sourceAge, sampledAt, camera.displayedAt);
@@ -1704,6 +1767,7 @@ $("entities").insertAdjacentHTML("beforeend", proposedLinks.map((link) => `<arti
       }
       $("connection").textContent = `Coordinator connected · ${snapshot.robots.length} rover sources`; $("connection-dot").classList.add("online");
       const mode = modePresentation(snapshot); $("mode-badge").textContent = mode.label; $("mode-badge").className = `badge ${mode.style}`;
+      if ($("inspect-link")) $("inspect-link").hidden = !snapshot.inspection_available;
       $("shadow").checked = snapshot.shadow_mode !== false; $("shadow").disabled = !snapshot._dashboard?.commands_enabled;
       $("shadow-explanation").textContent = shadowDescription(snapshot.shadow_mode);
       renderRobots(snapshot.robots, snapshot.stats); ensureCameras(); renderEvidence(); inspector.checkSnapshot(); decisionHistory.update(snapshot); storage.refresh();
@@ -1733,5 +1797,5 @@ $("entities").insertAdjacentHTML("beforeend", proposedLinks.map((link) => `<arti
 }
 
 if (typeof module !== "undefined" && module.exports) module.exports = { cameraViews, cameraLegend, syncCameraContext, currentSharedReply, robotId, escapeText, ageLabel, matrix, transformPoint, inverseRigid, matrixProduct, anchorTransform, normalizeSnapshot, buildCloud, buildRoverOverlay, projectMarker, drawRoverOverlay, roverPoseLegend, candidateConstraint, activeEntityLink, modePresentation, imageAge, orderedCandidates, currentComponent, mappingPaused, healthPresentation, healthState, roverHealthCard, roverCardRenderer, displayedImageAge, receivedImageAge, abortableDecode, frameWarning, imageCaption, shadowDescription, alignmentDecision, decisionHistoryContent, installDecisionHistory, alignmentEvidence, candidateReason, evidenceRenderKey, identityUrl, selectedWitness, witnessImage, identityContent, identityRequestReader, identityLinkSignature, identityFromHash, installIdentityInspector, byteLabel, storageModel, storageOverview, storageRunsContent, storagePlanContent, storageResult, storageController, installStorageDialog, simulationEvaluationModel, simulationEvaluationContent, evaluationInterval, renderSimulationEvaluation };
-if (typeof module !== "undefined" && module.exports) Object.assign(module.exports, {initialCameraView, parseVisibleSharedIds, sharedCameraComparison, measuredSurfacePly, floorPatchEvidence, sceneRelationPreview, patchEvidenceTable, presentSharedIdentityCounts});
+if (typeof module !== "undefined" && module.exports) Object.assign(module.exports, {initialCameraView, cameraChoices, replayCursor, parseVisibleSharedIds, sharedCameraComparison, measuredSurfacePly, floorPatchEvidence, sceneRelationPreview, patchEvidenceTable, presentSharedIdentityCounts});
 if (typeof document !== "undefined") { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startDashboard); else startDashboard(); }

@@ -8,6 +8,14 @@ function graphAtState(graph,state) {
   return graph?.schema==="crossmaps_scene_graph_v1" && graph.revision===state.revision &&
     JSON.stringify([graph.generation,Object.entries(graph.sessions||{}).sort()])===graphScope(state);
 }
+function viewEvidenceText(rows,source) {
+  const descriptions={measured:"direct measurement",nearer_surface:"nearer depth at the projected patch",
+    compatible_depth:"depth still fits, ID not measured",farther_surface:"farther depth, not proof of removal",
+    inconclusive:"depth check inconclusive"};
+  const evidence=(rows||[]).filter(r=>(source==="combined"||source===r.robot_id)&&descriptions[r.state]);
+  return "Latest retained view: "+(evidence.length ? evidence.map(r=>r.robot_id+": "+descriptions[r.state]).join("; ") :
+    "no comparable recent measurement")+".";
+}
 function mapGraph(graph,state,source,locals,selected) {
   const nodes=[],links=[];
   if(!graphAtState(graph,state))return {nodes,links};
@@ -18,7 +26,7 @@ function mapGraph(graph,state,source,locals,selected) {
       (source==="combined"?g.frame==="confirmed_world":g.frame==="local"&&target&&g.robot_id===source&&g.session_id===target.session_id));
     const p=g?.mean_observed_center;
     if(!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite))continue;
-    nodes.push({id:n.id,scope:n.scope,p,members:n.members||[],captures:n.capture_count,selected:n.id===selected});
+    nodes.push({id:n.id,scope:n.scope,p,members:n.members||[],viewEvidence:n.view_evidence||[],captures:n.capture_count,selected:n.id===selected});
   }
   const byId=new Map(nodes.map(n=>[n.id,n]));
   for(const e of graph.edges||[]) {
@@ -69,7 +77,7 @@ function installMapGraph($,read,online,source,viewer) {
     menu.value=selected;menu.disabled=!sorted.length;
     status.textContent=sorted.length+" positioned nodes · "+(current.drawLinks||[]).length+" of "+current.links.length+" co-observation edges drawn.";
     details.textContent=chosen?chosen.scope+" "+chosen.id+" · "+chosen.captures+" captures · "+
-      chosen.members.map(m=>m.robot_id+" / "+m.local_id).join(", ")+" · "+current.links.filter(e=>e.a===chosen.id||e.b===chosen.id).length+" co-observed neighbors.":
+      chosen.members.map(m=>m.robot_id+" / "+m.local_id).join(", ")+" · "+current.links.filter(e=>e.a===chosen.id||e.b===chosen.id).length+" co-observed neighbors. "+viewEvidenceText(chosen.viewEvidence,source()):
       "Gold diamonds: shared. Blue dots: local. Lines mean seen together in at least two captures, not touching. Click a node or use Inspect.";
   }
   function refresh(){
@@ -106,4 +114,4 @@ function installMapGraph($,read,online,source,viewer) {
   });
   return {refresh};
 }
-if(typeof module!=="undefined")module.exports={graphScope,graphAtState,mapGraph,drawMapGraph};
+if(typeof module!=="undefined")module.exports={graphScope,graphAtState,mapGraph,drawMapGraph,viewEvidenceText};

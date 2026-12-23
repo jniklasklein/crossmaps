@@ -70,6 +70,22 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(self.request(path="/api/image?robot=../../file&view=rgb")[0], 400)
         self.assertEqual(self.request(path="/api/image?robot=A&view=../../file")[0], 400)
 
+    def test_capture_is_explicit_and_never_falls_back_to_latest(self):
+        base = "/api/image?robot=A&view=rgb&capture="
+        capture = "b"*20
+        self.assertEqual(self.request(path=base+capture)[0], 404)
+        for suffix in ("", "b"*21, "../test", capture+"&capture="+capture):
+            self.assertEqual(self.request(path=base+suffix)[0], 400)
+        self.dashboard.replay_image_provider = lambda robot, view, key: (
+            ((b"frame", "image/jpeg", None, "c"*32), "capture_owners_v1")
+            if (robot, view, key) == ("A", "shared_entity", capture) else None)
+        self.assertEqual(self.request(path=base+capture)[0], 404)
+        status, headers, body = self.request(path=base.replace("rgb", "shared_entity")+capture)
+        self.assertEqual((status, body), (200, b"frame"))
+        self.assertEqual(headers["X-CrossMaps-Capture"], capture)
+        self.assertEqual(headers["X-CrossMaps-Ownership-Kind"], "capture_owners_v1")
+        self.assertEqual(headers["X-CrossMaps-Identity-Revision"], "c"*32)
+
     def test_query_needs_same_origin_token_and_never_runs_command(self):
         from collab_dashboard import QueryUnavailable
         token=json.loads(self.request()[2])['_dashboard']['command_token']
@@ -85,6 +101,27 @@ class DashboardTests(unittest.TestCase):
         def missing(_):raise QueryUnavailable('no current evidence')
         self.dashboard.text_query_provider=missing
         self.assertEqual(self.request('POST','/api/query',payload,headers)[0],503)
+
+    def test_recording_search_has_its_own_local_provider_and_token(self):
+        from unittest.mock import Mock
+        path = "/api/inspect/query"
+        request = {"scene": "Apart-0", "text": "bed"}
+        payload = json.dumps(request)
+        headers = self.command_headers()
+        self.assertEqual(self.request(path="/api/inspect/session")[0], 404)
+        self.assertEqual(self.request("POST", path, payload, headers)[0], 503)
+        search = self.dashboard.inspection = Mock()
+        search.query.return_value = {"results": []}
+        status, _, body = self.request(path="/api/inspect/session")
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body)["_dashboard"]["command_token"], headers["X-CrossMaps-Token"])
+        self.assertEqual(self.request("POST", path, payload)[0], 403)
+        self.assertEqual(self.request("POST", path, payload, dict(headers, Origin="http://elsewhere"))[0], 403)
+        self.assertEqual(self.request("POST", path, " " * 2049, headers)[0], 413)
+        self.assertEqual(self.request("POST", path, payload, headers)[0], 200)
+        search.query.assert_called_once_with(request)
+        self.assertFalse(self.commands)
+        self.assertEqual(self.request(path="/inspect-search.js")[0], 200)
 
     def test_age_belongs_to_the_served_image_only(self):
         self.dashboard.image_provider = lambda *_: (b'old', 'image/jpeg', 188.75)

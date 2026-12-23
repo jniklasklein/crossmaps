@@ -2,14 +2,14 @@
 (() => {
   const $ = id=>document.getElementById(id);
   const screen=$('screen'), player=screen.closest('.movie'), seek=$('film-seek');
-  const live='Live coordinator', peer='Simulated link · E3', veto='Offline test · E2';
+  const live='Graph-first · E28 C', peer='Peer exchange · E28 C', veto='Separate scene test · E2';
   const scenes=[
     ['Observe',live,'Two robots, no shared origin',
       'A and B enter a building at different times. Their cameras may see the same crate. Neither robot knows where the other started.',
       'Goal: place both maps in one coordinate system.'],
     ['',live,'Capture colour, depth and pose',
-      'Each robot sends an image, aligned depth and its local camera pose at the moment of capture. Depth tells us how far each measured surface is from the camera.',
-      'Without a trusted pose, the preview can continue while mapping waits.'],
+      'Each robot keeps its own RGB-D frames and camera poses. Depth measures the distance to each visible surface.',
+      'No shared origin or object names are needed.'],
     ['',live,'Find the visible parts',
       'EfficientSAM outlines regions called masks. DINOv2 and MobileCLIP2 describe their appearance with lists of numbers. A mask may cover only one face of the crate.',
       'A similar description is a clue, not an object ID.'],
@@ -19,39 +19,39 @@
     ['Remember',live,'Recognize a surface again',
       'A changes viewpoint. Projecting the existing surface into the new view helps match changing outlines by depth, overlap and appearance. Repeated support builds a local track.',
       'Several parts may belong to one local entity. Neighbours can stay separate.'],
-    ['',live,'Keep the useful views',
-      'A keyframe saves colour, depth, time, calibration and pose. Motion or better coverage can justify saving a new one. Nearby keyframes form a submap.',
-      'A track can lead back to the images that measured it.'],
-    ['Search',live,'Choose which images to test',
-      'The coordinator ranks B’s views by image similarity, shape and surface features. It checks two now and revisits others when idle.',
-      'The shortlist decides what to test, not what to merge.'],
-    ['Exchange',peer,'What if the link is slow?',
-      'A sends a compact description; B searches its own archive and replies with promising keyframe IDs.',
-      'The robots do not need shared object names to ask for a view.'],
-    ['',peer,'Fetch once, check again',
-      'A downloads B8 once, then checks it against several local views.',
-      'Across three maze drives, both robots confirmed correctly in 9/15 settings, up from 2/15. Each arm delivered 120 images.'],
+    ['',live,'Index the views by object',
+      'Track 17 points to the keyframes where A saw this crate. The indoor replay keeps every twentieth frame for semantic mapping.',
+      'Each view also records which parts appeared together.'],
+    ['Exchange',peer,'Advertise parts, not images',
+      'B sends A up to 24 parts per keyframe: local keys, appearance, reliability and 3D centres. A reconstructs B’s index.',
+      'Neither robot needs to send a full map.'],
+    ['Search',live,'Which views share this layout?',
+      'A compares tracks by appearance. Up to six distinct pairs vote per peer view. Similar spacing and relative range give those votes more weight.',
+      'A selects up to two views without a whole-image shortlist.'],
+    ['',peer,'Fetch the selected views',
+      'For each missing view, A asks B for grayscale, depth, camera calibration and local pose.',
+      'A can check a cached view again without another download.'],
     ['Verify',live,'Estimate the camera transform',
-      'The coordinator uses matching pixels and depth to estimate rotation and translation. It tests the result on pixels left out of the fit.',
-      'The fit must explain enough of both images, including visible depth.'],
+      'Fit a rotation and translation from matching pixels and depth. Test the fit on pixels left out of the estimate.',
+      'The graph chose the view. Geometry supplies the pose.'],
     ['',veto,'Challenge a look-alike',
-      'B41 fits the crate but sees empty space where the plant, stool and lamp should be.',
-      'Three separated conflicts block B41. Hidden surfaces don’t count.'],
+      'In a separate experiment, B41 fits the crate but sees free space where three other objects should be.',
+      'Three separated contradictions veto the fit. Occlusion alone does not.'],
     ['',veto,'Try the other candidate',
       'In B8, the plant and lamp line up. Only the stool has moved.',
       'B8 still needs a second view.'],
-    ['Align',live,'Check a changed viewpoint',
-      'A moves. The camera transform changes, but the two estimates of the map transform must agree within 18 cm and 7°.',
-      'Two compatible fits from distinct views can confirm a link in automatic mode.'],
+    ['Align',live,'Confirm with four captures',
+      'Compare A12 with B8 and A16 with B11. At least one robot must change viewpoint. Both estimates must agree within 18 cm and 7°.',
+      'Reusing B8 would not be independent evidence.'],
     ['',live,'Connect the pose graph',
       'Each dot is a camera pose. Solid lines record local motion. The confirmed match adds a constraint between the paths. The optimizer adjusts connected poses together.',
       'The shared view changes. Neither robot’s navigation is rewritten.'],
     ['',live,'Build the shared map',
       'Reposition the stored surfaces using their updated poses. The two paths and the overlapping geometry now share coordinates. New conflicting evidence can reopen an automatic decision.',
       'A common map does not automatically merge the object records.'],
-    ['',live,'Decide object identity separately',
-      'Only now can we test whether the two crate records overlap in 3D and look alike. If the identity checks pass, a shared ID links the local records without deleting them.',
-      'The map link and the object link can be revised separately.']
+    ['','After alignment · E36','Check the crate separately',
+      'Do the tracks overlap in 3D, look alike and beat nearby alternatives? Both robots must support the match from distinct views.',
+      'A shared ID links the tracks without erasing either local ID.']
   ];
   const ink='#213658',blue='#2856db',amber='#bb5119',green='#087862',red='#bc3344',ice='#dfebff',sand='#ffead8',white='#fff';
   const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
@@ -111,13 +111,15 @@
     if(i===5) return label(380,51,'A’s local memory')+
       many(3,j=>cue(.13*j,.13*j+.22,view(35+241*j,86,.676,j*14)+label(139+241*j,256,'Frame '+[12,16,24][j],ink,22)))+
       many(3,j=>cue(.48,.73,line(139+241*j,273,380,329,blue,2,'5 5')))+cue(.64,.83,chip(380,345,'Track 17',blue,164));
-    if(i===6) return label(184,55,'A’s keyframe',blue)+view(34,96,.98)+label(567,55,'B’s archive',amber)+
+    if(i===7) return label(184,55,'A’s keyframe',blue)+view(34,96,.98)+label(567,55,'B’s index',amber)+
+      cue(.05,.2,path('M86 200L169 241L291 161Z',blue,3,'#305aea12','6 4')+dot(86,200,7,blue)+dot(169,241,7,blue)+dot(291,161,7,blue))+
       many(3,j=>cue(j*.11,.28+j*.11,view(443,74+j*90,.37,25,j!==1,true)+label(615,119+j*90,'B · '+[41,8,35][j],ink,21),75,0))+
+      cue(.36,.6,path('M463 203L503 219L540 188Z',amber,2.5,'none','4 3'))+
       many(2,j=>cue(.4+j*.13,.60+j*.13,line(345,194,434,112+j*90,blue,3,'7 5')+tick(694,112+j*90)))+
-      cue(.65,.82,label(380,376,'2 immediate checks · others can wait'));
-    if(i===7 || i===8) return tower(115,'A',blue)+tower(645,'B',amber)+
-      (i===7?packet(139,false,'View description',.04)+packet(229,true,'Candidate IDs',.36)+cue(.59,.83,label(380,359,'Only summaries so far',amber)):
-      packet(129,false,'Request B · 8',.04)+packet(219,true,'Colour + depth',.29)+
+      cue(.65,.82,label(380,376,'Two views selected for geometry'));
+    if(i===6 || i===8) return tower(115,'A',blue)+tower(645,'B',amber)+
+      (i===6?packet(139,true,'B’s part summaries',.04)+packet(229,false,'A’s part summaries',.36)+cue(.59,.83,label(380,359,'Local keys · features · 3D centres',amber)):
+      packet(129,false,'Request B · 8',.04)+packet(219,true,'Grayscale + depth + pose',.29)+
       cue(.51,.73,view(203,283,.37)+view(441,283,.37,25,false,true)+label(380,332,'reuse',blue,21)));
     if(i===9) return two('A · 12','B · 8')+
       known.map(([x,y,u],j)=>cue(.075*j,.25+.075*j,
@@ -129,8 +131,8 @@
       [[53,99],[262,66],[205,103]].map(([x,y],j)=>cue(.10+.11*j,.35+.11*j,
         tick(x+405,y+93,i===11&&j!==2),-360,0)).join('')+
       cue(.61,.8,i===10?chip(380,350,'Veto · three conflicts',red,285):chip(380,350,'One conflict · keep testing',green,336));
-    if(i===12) return two('A · 12 and 16','B · 8')+
-      cue(.14,.41,view(78,116,.97,35),-35,0)+cue(.38,.60,tick(278,260)+tick(570,237))+
+    if(i===12) return two('A · 12 and 16','B · 8 and 11')+
+      cue(.14,.41,view(78,116,.97,35)+view(434,116,.97,14,false,true),-35,0)+cue(.38,.60,tick(278,260)+tick(570,237))+
       cue(.54,.72,chip(380,361,'Map estimates differ by 7 cm and 2°',green,443));
     if(i===13){
       const road=(p,c)=>p.slice(1).map(([x,y],n)=>line(...p[n],x,y,c,5)).join('')+p.map(q=>dot(...q,11,c)).join('');
@@ -154,7 +156,7 @@
       cue(.55,.78,chip(380,349,'Shared crate',green,218)+tick(380,223));
   }
 
-  const seconds=10, length=scenes.length*seconds, reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const seconds=8, length=scenes.length*seconds, reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   const chapters=[];
   let now=0, frame=0, last=0, current=-1, motion=[], playing=false;
@@ -184,7 +186,7 @@
       $('film-result').textContent=outcome;
       screen.innerHTML=stage(n);
       motion=[...screen.querySelectorAll('[data-cue]')].map(node=>[node,...node.dataset.cue.split(',').map(Number)]);
-      player.classList.toggle('alternate',mode!==live);
+      player.classList.toggle('alternate',mode===veto);
       chapters.forEach(({button,index},k)=>button.setAttribute('aria-pressed',String(index<=n&&(!chapters[k+1]||chapters[k+1].index>n))));
       $('step-back').disabled=n===0;
       $('step-forward').disabled=n===scenes.length-1;

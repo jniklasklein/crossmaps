@@ -1,0 +1,12 @@
+flowchart LR
+  A["Aligned views"] --> M["Mutual nearest<br/>part matches"]
+  M --> V["Check a second<br/>view per agent"]
+  V --> S["Shared core<br/>one track per robot"]
+  S --> J["Join cores with<br/>two-sided support"]
+  J --> I["Persistent ID<br/>+ source tracks"]
+  P["Pose revision"] --> R["Recheck affected<br/>evidence"]
+  R --> S
+  classDef focus fill:#214ac7,color:#ffffff,stroke:#173eab
+  classDef agent fill:#def5f0,color:#005b53,stroke:#48a698
+  class I focus
+  class R agent

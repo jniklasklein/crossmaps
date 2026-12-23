@@ -1,0 +1,18 @@
+flowchart LR
+  I["RGB-D<br/>30 Hz"] --> T["Feature tracking<br/>+ depth PnP"]
+  T --> P["Local poses"]
+  I --> K["Every 20th frame"]
+  K --> M["EfficientSAM<br/>masks"]
+  K --> F["DINOv2<br/>MobileCLIP2"]
+  M --> D["Backproject<br/>valid depth"]
+  F --> E["Part features"]
+  M --> E
+  D --> O["Associate<br/>local tracks"]
+  P --> O
+  E --> O
+  O --> G["Track to<br/>keyframe index"]
+  P --> L["Odometry<br/>constraints"]
+  classDef focus fill:#214ac7,color:#ffffff,stroke:#173eab
+  classDef agent fill:#def5f0,color:#005b53,stroke:#48a698
+  class G focus
+  class E,D agent

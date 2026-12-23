@@ -18,6 +18,13 @@ local coordinates. The **Local nodes too** switch does not change identity
 decisions. The live counter counts distinct confirmed shared IDs, not
 nodes currently on screen, patches, or ground-truth successes.
 
+Selecting a node also shows what the **latest retained camera view** says
+about its last measured patch, separately for each rover. “Direct measurement”
+is an observation. “Depth still fits, ID not measured” means the depth image
+agrees but the current frame did not identify this object. A nearer or farther
+reading, or an inconclusive check, is not a reason to delete an object or link
+two IDs. This is a read-only, on-demand check, not a live detector.
+
 In **Shared entities → Inspect scene graph**, open or download a snapshot of
 the current recording. The same read-only JSON is available at
 `GET /api/scene-graph` (schema `crossmaps_scene_graph_v1`). It includes local
@@ -600,6 +607,56 @@ accuracy**. `--duration 20` is useful for a short smoke test; `--port 8767` allo
 an alternative dashboard port. Run only one coordinator per configured central
 domain at a time, including demos.
 
+### Inspect E30–36 experiments in the dashboard
+
+**Benchmark paths** compares final estimates with ground truth in the same team frame as the [research overview](../docs/object-guided-alignment/dist/index.html#trajectory-maps). It follows the selected Aria or Replica scene, but its E28 retrieval controls are independent of the current experiment method. The explorer also contains E25 Kimera drives. Other recordings have no associated benchmark overlay. Opening it does not change the active match or feed reference poses into the replay.
+
+Open the **Match inspector** at `http://127.0.0.1:8768/inspect` to see actual
+camera pairs, registered depth, local part samples and final maps. Start the
+viewer from the repository root with the E28 camera directory, the original
+sealed E30 prediction directories, and a separate coordinator recording for
+the ordinary dashboard at `/`:
+
+```sh
+python simulation/gazebo/probes/inspect_landmark_dashboard.py \
+  --indoor "$INDOOR" --runs "$OUT" --mazes "$MZ" --replay "$RUN_DIR" --port 8768
+```
+
+See the [E30 replay instructions](../simulation/gazebo/baselines/object-guided-landmarks-20261217/README.md)
+for the directory layout. This viewer checks prediction seals against the
+recorded reports. The reports alone do not include camera data. The inspector
+does not rerun inference or registration, change the measurements or import the
+coordinator map. **Scene graph** replays the retrieval history in release
+order. Only eligible second choices use the part layout (G/S and their E31–34 variants).
+The inspector checks the replayed winner and total support against the saved
+selection and frozen scorer. The base column removes just the object term at
+that same prior, not the whole experiment's placement history. **Post-fit only**
+uses the measured transform for illustration and did not select the view.
+
+Hover or click a part to highlight its projected sample hull in both cameras
+and in 3D. A white outline has no counterpart in this graph. Numbers identify
+proposed pairs within this check, not shared object IDs. Solid edges compare
+within-camera centre separations; dashed links join candidate counterparts.
+The graph stays tied to the selected check when shown on the final map.
+Use **Same query** to compare methods for the same source capture, peer and
+paid check index. Switch **3D · Pair fit** to **3D · Final
+map** for the trajectory after optimization. A rejected fit can still be
+inspected; a disconnected team has no common world frame. Try:
+
+- **Find in 3D** searches the selected experiment across agents, including frames outside the paid checks. Try **bed** in Replica Apart-0. Enter a phrase to focus the top result in 3D. Select another result to switch observations, or use Recenter after orbiting. Choose **Segment** for that observation’s lime samples or **Whole entity** (default) for the combined trace. Camera images stay unmarked. Where no joint pose is available, the inspector uses pair geometry, a proposal or a single local cloud. A check containing this camera opens if available, even when the retrieved part has no counterpart. The graph reflects the selected replay, not the CLIP score. The top 12 distinct agent/part results (at most one per camera capture) are cosine rankings, not detection probabilities. A missing object can still return suggestions. Requires the original cached MobileCLIP2-S2 weights, PyTorch and OpenCLIP. No downloads, prompt storage, or new experiment messages.
+- **Whole entity** is also available after pinning a graph part. Try **red chair** in Aria Room 0, Graph-consistent, result B · P55. Select a colored agent to isolate it; select it again to restore the others. Expand **Part IDs** for the contributing native parts (P), display-only masks (M) and check numbers. This retrospective view follows the same agent’s full part handle over the recording and includes its same-capture group members under the selected method. It adds direct pre-fit assignments from checks used in the map, plus the peer’s co-members in those captures. It never follows a second peer hop, joins by owner number across frames, or treats a preview or a post-fit pairing as a recorded match. The numbered graph still describes just the selected check. A disconnected map or a method without layout assignments stays local. This shows evidence, not a confirmed shared object ID; it does not change the replay.
+- **Graph overlay** hides the 3D nodes and edges without closing the Scene graph panel or resetting the highlighted entity. **Trails & fits** controls the paths and camera links in the final map separately. Search respects the graph setting. The Part IDs panel lists repeated assignments together by agent and part, even if the query direction changes. Several checks can reuse the same frame; neither the number of matches nor the number of checks is an identity vote count.
+- With `--identities "$E36"` and the preceding controls, the [E36 replay](../simulation/gazebo/baselines/object-guided-identity-20261218/README.md) shows **confirmed shared IDs** for the selected method and recording. **Two checks** requires two distinct camera pairs; **+ Stored views** can add IDs from previously unassigned tracks. Both use final map poses. A search opens the ID of the selected track if available. Its colored points come from the supporting observations only; they need not include the current capture. **Whole entity** restores the wider hypothesis, including unconfirmed parts. IDs are local to the recording. Counts are not ground-truth correctness scores.
+- **Where matches drop out · Greedy** ([E35](../simulation/gazebo/baselines/object-guided-funnel-20261217/README.md)) appears with sealed E34 inputs on positive recordings. These are fixed diagnostics for the recording, independent of method and text search. Only the maze has exhaustive native camera trials and physical instance counts.
+- `/inspect?scene=Apart-0&arm=GC&check=997&graph=1` — add `--assignment "$E34"` to the E33 flags below and install SciPy ([E34 replay](../simulation/gazebo/baselines/object-guided-assignment-20261217/README.md)). N/B, HG/HD and GC/GD are greedy, Hungarian and graph-consistent replays, respectively, with deferral second. Switch the **Greedy / Hungarian / Graph** columns to hold the cameras and pose fixed, or select a part to pin it. `&preview=HG` only changes this preview, not the recorded ranking. Check 997 shows a supported replacement; 1274 a disjoint replacement. On maze `20261130-133838-55392` check 137, both alternatives match another part of the same watering can.
+- `/inspect?scene=Office-2&arm=N&check=511&graph=1` — add `--parts "$PARTS" --groups "$GROUPS" --independent "$E33"` ([E33 replay](../simulation/gazebo/baselines/object-guided-independent-20261217/README.md)). **New** shows two recovered pairs; **Shared cap** explains which votes draw on one parent. I/Y use original owners; N/B use composed parents. The second method in each pair defers ambiguous fits. New and removed pairs compare the old rule on the **same cameras and pose**, even if the old method picked a different camera in the full replay. Try Apart-2 N #1207 for a disjoint pair, Aria room1 N #121 for a changed camera choice.
+- `/inspect?scene=room0&arm=O&check=103&graph=1&focus=0:22` — add `--parts "$PARTS" --groups "$GROUPS"` ([E32 replay](../simulation/gazebo/baselines/object-guided-consolidation-20261217/README.md)). The query’s red chair starts pinned. Use `focus=0:10` to see the wall. **Local groups** shows the original segments and attached masks, then successive stages for this exact camera pair. Only **Method** changes the scored search. D/T group duplicates, F/L also consolidate flat surfaces, O/H also compose objects; the second letter in each pair defers ambiguous fits. Colors and parent names are per camera, not shared identities.
+- `/inspect?scene=Apart-0&arm=J&check=414&graph=1` — with `--parts "$PARTS"` ([E31 replay](../simulation/gazebo/baselines/object-guided-correspondence-20261217/README.md)), use **Extra** to see additional part pairs, **Shared cap** for distributed voting weights. Offline labels require the separate verified audit export. Not audited means that exact frame/part pairing is absent; unresolved means it was tested but the reference was inadequate.
+- `/inspect?scene=Apart-0&arm=G&check=414&graph=1` — the object term changes the second choice.
+- `/inspect?scene=Apart-0&arm=G&check=115&graph=1` — image-only choice, post-fit overlay.
+- `/inspect?scene=room0&arm=G&check=103` — Aria, same query, different second views.
+- `/inspect?scene=twin_6906_moving&arm=G&check=7` — different simulated rooms; compare cache only and colour check.
+
 ### Inspect a recorded run without changing it
 
 ```sh
@@ -612,7 +669,9 @@ Open `http://127.0.0.1:8767`. Replay loads the retained checkpoint and source
 observations without ROS connections or model initialization. The dashboard
 clearly labels it **Recorded replay**. Alignment and identity decisions can be
 explored in memory; the source recording is unchanged and checkpoint/save is
-disabled. The camera cards offer the latest retained RGB/depth observations, not
+disabled. The camera sliders browse retained observations independently; the
+map and identities stay at the replay's end state. Camera text queries still
+use the last retained capture. The sliders show RGB/depth observations, not
 fresh inference or a time-stepped video reconstruction. The shared-ID replay
 view marks only the recorded 3-D evidence projected onto that capture; it does
 not reconstruct dense masks or use benchmark ground truth. SAM/DINO/CLIP overlay

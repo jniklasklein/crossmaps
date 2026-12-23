@@ -5,6 +5,18 @@ const { abortableDecode, receivedImageAge, frameWarning, healthPresentation, rov
 const { cameraViews, cameraLegend, syncCameraContext, currentSharedReply, imageCaption } = require("../collab_dashboard/app.js");
 const { initialCameraView, parseVisibleSharedIds, sharedCameraComparison } = require("../collab_dashboard/app.js");
 
+test("replay offers only retained image modes and a source-relative keyframe cursor", () => {
+  const { cameraChoices, replayCursor } = require("../collab_dashboard/app.js");
+  assert.deepEqual(cameraChoices("recorded_replay", true).map(([v])=>v), ["rgb","shared_entity","depth"]);
+  assert.deepEqual(cameraChoices("live", true), Object.entries(cameraViews));
+  assert.equal(cameraChoices("live", false).some(([v])=>v==="local_objects"), false);
+  const id = "a".repeat(20), frames = [{id,offset_s:0},{id:"b".repeat(20),offset_s:61.529}];
+  assert.deepEqual(replayCursor(frames,0),{id,label:"1 / 2 · +0.0 s"});
+  assert.equal(replayCursor(frames,1).label,"2 / 2 · +61.5 s");
+  assert.equal(replayCursor(frames,2),null);
+  assert.equal(replayCursor([{id:"bad",offset_s:0}],0),null);
+});
+
 test("shared-camera deep link is opt-in, RGB remains default", () => {
   assert.equal(initialCameraView("?camera=shared_entity"), "shared_entity");
   for (const search of ["", "?camera=entities", "?camera=__proto__", "?other=shared_entity"])
@@ -44,6 +56,9 @@ test("compare only visible IDs on both displayed session- and revision-matched J
 
 test("local and shared views retain separate labels in live and recorded sessions", () => {
   assert.equal(cameraViews.entities,"Local entity IDs");
+  assert.equal(cameraViews.local_objects,"Local objects (recovered)");
+  assert.match(cameraLegend("local_objects","live"),/not shared/);
+  assert.match(cameraLegend("local_objects","live",null,{scope:"capture_local_measurements_only"}),/measured samples only/);
   assert.equal(cameraViews.shared_entity,"Shared entity IDs");
   assert.match(cameraLegend("entities","live"),/this rover only/i);
   assert.match(cameraLegend("shared_entity","live"),/confirmed ID and color across rovers/);

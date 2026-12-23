@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant A as Robot A · query
+    participant B as Robot B · peer
+    B->>A: Keyframe summary with local track IDs
+    Note over A: Rank B's released views
+    opt Selected view absent from A's cache
+        A->>B: Request keyframe by ID
+        B->>A: Grayscale, depth, intrinsics, local pose
+    end
+    Note over A: Verify locally, retain fit
+    Note over A: Wait for an independent pair

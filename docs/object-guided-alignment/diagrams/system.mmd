@@ -1,0 +1,16 @@
+flowchart LR
+  A["Robot A<br/>RGB-D"] --> B["Masks + depth<br/>3D parts"]
+  B --> C["Graph A<br/>track index"]
+  D["Robot B<br/>RGB-D"] --> E["Masks + depth<br/>3D parts"]
+  E --> F["Graph B<br/>track index"]
+  C --> G["Rank peer views<br/>by appearance<br/>and layout"]
+  F --> G
+  G --> H["Pull ≤ 2<br/>RGB-D views"]
+  H --> I["Fit pose + test<br/>consistency"]
+  L["Local camera<br/>trajectories"] --> I
+  I --> J["Confirm from<br/>distinct views"]
+  J --> K["Joint pose graph<br/>+ ID recheck"]
+  classDef focus fill:#214ac7,color:#ffffff,stroke:#173eab
+  classDef agent fill:#def5f0,color:#005b53,stroke:#48a698
+  class G,H focus
+  class C,F,K agent

@@ -123,19 +123,31 @@ def _score(a,b):
 
 class ContrastWitnesses:
     """No ID recycling. Missing/merged views cannot emit or strengthen an ID."""
-    def __init__(self,*,joint_history=True):
+    def __init__(self,*,joint_history=True,measured_recall=False):
         self.tracks={};self.serial=0;self.stamp=None;self.pose=None;self.calibration=None
         self.joint_history=joint_history  # False is a replay-only mechanism ablation.
+        self.recall=None
+        if measured_recall:
+            if not joint_history:raise ValueError('Measured recall requires certified two-view neighboring surfaces')
+            from collab_measured_recall import MeasuredRecall
+            self.recall=MeasuredRecall()
         self.diagnostics={}
+
+    def reset_continuity(self):
+        self.tracks.clear()
+        if self.recall is not None:self.recall.clear()
 
     def observe(self,*,stamp,depth,K,pose,masks,dense,step,calibration):
         if self.stamp is not None and stamp<=self.stamp:return [],[]
         if (depth.ndim!=2 or depth.size>2073600 or K.shape!=(3,3) or pose.shape!=(4,4)
                 or not np.isfinite(K).all() or min(K[0,0],K[1,1])<=0 or not np.isfinite(pose).all()
                 or not 1<=step<=16):return [],[]
-        if self.stamp is not None and (stamp-self.stamp>2.5e9 or self.calibration!=calibration
-                or np.linalg.norm(self.pose[:3,3]-pose[:3,3])>.65 or self.pose[:3,2]@pose[:3,2]<.65):
-            self.tracks.clear()
+        if self.stamp is not None:
+            if (self.calibration!=calibration or np.linalg.norm(self.pose[:3,3]-pose[:3,3])>.65
+                    or self.pose[:3,2]@pose[:3,2]<.65):
+                self.reset_continuity()
+            elif stamp-self.stamp>2.5e9:
+                self.tracks.clear()
         self.stamp,self.pose,self.calibration=stamp,pose.copy(),calibration
         self.tracks={k:v for k,v in self.tracks.items() if stamp-v.stamp<=5e9}
         alive=self.tracks.keys()
@@ -203,6 +215,16 @@ class ContrastWitnesses:
                                  points_camera=xyz,dino=r.descriptor,clip=None,observation_support='current_mask_depth'))
             overlay.append((name,pix))
         self.diagnostics=dict(regions=len(rows),separating_pairs=len(edges),confirmed=len(surfaces),tracks=len(self.tracks))
+        if self.recall is not None:
+            certified={i:matched[i] for i in sorted(output)[:6]}
+            solo=self.recall.observe(rows,certified,self.tracks,stamp,pose,K,step,z,_score,6-len(surfaces))
+            for i,(k,q) in solo.items():
+                _,pix,xyz,_,r=rows[i];name='mask:part:contrast:'+str(k)
+                surfaces.append(dict(local_id='contrast-segment:'+str(k),entity_id=name,quality=q,
+                    points_camera=xyz,dino=r.descriptor,clip=None,observation_support='current_mask_depth',
+                    recognition_only=True))
+                overlay.append((name,pix))
+            self.diagnostics['reobserved']=len(solo)
         return surfaces,overlay
 
 

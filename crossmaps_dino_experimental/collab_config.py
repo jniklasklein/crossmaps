@@ -20,7 +20,8 @@ DEFAULT_CONFIG = {
         "min_depth_m": 0.2, "max_depth_m": 8.0,
     },
     "perception": {"record_part_mask_pairs": False, "record_capture_dino": False, "record_camera_ownership": False, "rgbd_detail_regions": 0, "source_mask_tracks": False, "local_surface_boundaries": False, "compact_reacquisition": False,
-                   "preassignment_depth_warp": False, "contrast_witnesses": False, "parameters": {
+                   "preassignment_depth_warp": False, "contrast_witnesses": False, "measured_part_recall": False,
+                   "local_object_recovery": False, "arbitrate_local_parts": False, "parameters": {
         # Preserve the meaning of older partial configs. Only the packaged
         # fresh-run profile opts into the MobileCLIP2 trial.
         "esam_variant": "vitt", **CLIP_PRESETS["vit-l-14"], "dinov2_model_name": "dinov2_vits14",
@@ -102,14 +103,25 @@ def validate_config(config):
     if unknown:
         raise ValueError(f"unknown configuration fields: {sorted(unknown)}")
     config = merge(DEFAULT_CONFIG, config)
+    # Older recordings included this retired diagnostic-only switch. Accept
+    # its old boolean form without re-enabling it or publishing stale aliases.
+    if isinstance(config.get('perception'),dict) and 'local_part_parents' in config['perception']:
+        if type(config['perception'].pop('local_part_parents')) is not bool:
+            raise ValueError('retired perception.local_part_parents setting must be boolean')
     for section in ('dashboard', 'input', 'perception', 'pose_guard', 'backend', 'storage'):
         if not isinstance(config[section], dict):
             raise ValueError(f'{section} must be an object')
         if section != 'backend' and set(config[section])-set(DEFAULT_CONFIG[section]):
             raise ValueError(f'unknown fields in {section}')
-    for name in ('record_part_mask_pairs', 'record_capture_dino','record_camera_ownership','source_mask_tracks','local_surface_boundaries','compact_reacquisition','preassignment_depth_warp','contrast_witnesses'):
+    for name in ('record_part_mask_pairs', 'record_capture_dino','record_camera_ownership','source_mask_tracks','local_surface_boundaries','compact_reacquisition','preassignment_depth_warp','contrast_witnesses','measured_part_recall','local_object_recovery','arbitrate_local_parts'):
         if type(config['perception'][name]) is not bool:
             raise ValueError(f'perception.{name} must be boolean')
+    if config['perception']['measured_part_recall'] and not config['perception']['contrast_witnesses']:
+        raise ValueError('measured_part_recall requires contrast_witnesses')
+    if config['perception']['arbitrate_local_parts']:
+        if config['input']['use_sim_time'] is not True:
+            raise ValueError('arbitrate_local_parts is a simulation-only preview')
+        config['perception']['local_object_recovery']=True
     budget = config['perception']['rgbd_detail_regions']
     if type(budget) is not int or not 0 <= budget <= 12:
         raise ValueError('perception.rgbd_detail_regions must be an integer between 0 and 12')

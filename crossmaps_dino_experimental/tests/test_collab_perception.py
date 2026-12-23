@@ -173,6 +173,113 @@ class FleetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "out-of-order"):
             self.fleet.process(old_stamp)
 
+    def test_recovery_view_is_source_session_scoped_and_blind_to_peer_matcher(self):
+        baseline=PerceptionFleet(config(),node_factory=Factory()); self.addCleanup(baseline.close)
+        for fleet in [self.fleet,baseline]:fleet.config['perception']['record_camera_ownership']=True
+        self.fleet.config['perception']['local_object_recovery']=True
+        with patch('collab_object_recovery.ObjectRecovery.observe',autospec=True,
+                   side_effect=lambda state,**kw:(kw['owners'],kw['local_ids'])) as observe:
+            for seq in range(1,4):
+                original=frame(seq=seq)
+                original['received_monotonic']=float(seq)
+                a,b=(fleet.process(copy.deepcopy(original)) for fleet in (baseline,self.fleet))
+                self.assertEqual(len(a['surfaces']),len(b['surfaces']))
+                for left,right in zip(a['surfaces'],b['surfaces']):
+                    self.assertEqual(left.keys(),right.keys())
+                    for key,v in left.items(): np.testing.assert_equal(v,right[key])
+                x,y=a['_capture_camera_ownership'],b['_capture_camera_ownership']
+                self.assertEqual(x.local_ids,y.local_ids);np.testing.assert_equal(x.owners,y.owners)
+            self.assertEqual(self.fleet.image_metadata('A','test_session')['local_objects'],3.)
+            self.assertIsNone(self.fleet.recovery_image('A','stale_session'))
+            jpeg,receipt=self.fleet.recovery_image('A','test_session')
+            self.assertTrue(jpeg.startswith(b'\xff\xd8'));self.assertEqual(receipt,3.)
+            self.assertIsNone(baseline.recovery_image('A','test_session'))
+            layer=observe.call_args.args[0]
+            with patch.object(layer,'reset_continuity') as reset,patch.object(self.fleet._guards['A'],'check',
+                       return_value={'integration_allowed':False,'status':'visual_odometry_contradiction'}):
+                self.fleet.process(frame(seq=4));reset.assert_called_once()
+            self.assertEqual(self.fleet.recovery_image('A','test_session')[1],3.)
+            self.fleet.process(frame(session='new_session'))
+            self.assertIsNone(self.fleet.recovery_image('A','test_session'))
+
+    def test_arbitration_is_session_local_pruned_and_disputed_nodes_never_go_to_peers(self):
+        self.fleet.config['perception'].update(local_object_recovery=True,arbitrate_local_parts=True,record_camera_ownership=True)
+        self.fleet.config.setdefault('input',{})['use_sim_time']=True
+        vanilla=PerceptionFleet(config(),node_factory=Factory());self.addCleanup(vanilla.close)
+        vanilla.config['perception']['record_camera_ownership']=True
+        for seq in (1,2):
+            p=frame(seq=seq);a=self.fleet.process(copy.deepcopy(p));b=vanilla.process(p)
+            for k in ('points_camera','surfaces','global_descriptor'):np.testing.assert_equal(a[k],b[k])
+            self.assertNotIn('part_arbitration',a)
+            np.testing.assert_equal(a['_capture_camera_ownership'].owners,b['_capture_camera_ownership'].owners)
+            ledger=self.fleet.recovery_nodes('A','test_session')['part_arbitration']
+            self.assertEqual((ledger['source_key'],ledger['capture_stamp_ns']),(['A','test_session'],p['stamp_ns']))
+            self.assertNotIn('nodes',ledger)
+        with patch('collab_competing_names.RevisableParts.observe',side_effect=RuntimeError('test')):
+            self.assertTrue(self.fleet.process(frame(seq=3))['map_integrated'])
+        self.assertEqual(self.fleet.health()['A']['local_object_recovery']['stage'],'arbitrate')
+        self.assertIsNone(self.fleet.recovery_nodes('A','test_session'))
+        self.assertIsNone(self.fleet.nodes[0]._part_arbitrator._stamp)
+        self.fleet.process(frame(seq=4))
+        self.assertIsNotNone(self.fleet.recovery_nodes('A','test_session'))
+        with patch.object(self.fleet._guards['A'],'check',return_value={'integration_allowed':False,'status':'visual_odometry_contradiction'}):
+            self.fleet.process(frame(seq=5))
+        self.assertIsNone(self.fleet.recovery_image('A','test_session'))
+        self.fleet.process(frame(session='new_session'))
+        self.assertIsNone(self.fleet.recovery_nodes('A','test_session'))
+
+    def test_failed_optional_stages_cannot_drop_or_change_native_observations(self):
+        baseline=PerceptionFleet(config(),node_factory=Factory()); self.addCleanup(baseline.close)
+        for fleet in [self.fleet,baseline]:fleet.config['perception']['record_camera_ownership']=True
+        self.fleet.config['perception']['local_object_recovery']=True
+        seq=0
+        for stage,target in [('observe','collab_object_recovery.ObjectRecovery.observe'),
+                             ('project','collab_shared_projection.recovered_camera_frame'),
+                             ('hypotheses','collab_recovery_observations.RecoveryObservations.update')]:
+            with self.subTest(stage=stage):
+                seq+=1
+                valid=frame(seq=seq)
+                for fleet in [self.fleet,baseline]:fleet.process(copy.deepcopy(valid))
+                self.assertIsNotNone(self.fleet.recovery_image('A','test_session'))
+                self.assertIsNotNone(self.fleet.recovery_nodes('A','test_session'))
+                self.assertNotIn('local_object_recovery',self.fleet.health()['A'])
+                state=self.fleet.nodes[0]._object_recovery
+                state._next=42
+                seq+=1
+                packet=frame(seq=seq)
+                with patch(target,side_effect=ValueError('private frame details')):
+                    actual=self.fleet.process(copy.deepcopy(packet))
+                control=baseline.process(packet)
+                self.assertTrue(actual['map_integrated'])
+                self.assertEqual(self.fleet.health()['A']['status'],'processed')
+                self.assertEqual(self.fleet.health()['A']['local_object_recovery'],
+                                {'status':'unavailable','stage':stage,'error_type':'ValueError'})
+                np.testing.assert_equal(actual['points_camera'],control['points_camera'])
+                np.testing.assert_equal(actual['surfaces'],control['surfaces'])
+                np.testing.assert_equal(actual['global_descriptor'],control['global_descriptor'])
+                source=actual['_capture_camera_ownership']
+                self.assertIs(source,self.fleet.shared_projection('A','test_session'))
+                self.assertEqual(source.stamp_ns,packet['rgb_stamp_ns'])
+                np.testing.assert_equal(source.owners,control['_capture_camera_ownership'].owners)
+                self.assertIsNone(self.fleet.recovery_image('A','test_session'))
+                self.assertIsNone(self.fleet.recovery_nodes('A','test_session'))
+                self.assertNotIn('local_objects',self.fleet.image_metadata('A','test_session'))
+                self.assertIsNone(state._stamp)
+                self.assertGreaterEqual(state._next,42)
+
+    def test_recovery_jpeg_failure_is_bounded_and_recovers_on_a_new_frame(self):
+        self.fleet.config['perception']['local_object_recovery']=True
+        self.fleet.process(frame())
+        with patch('collab_shared_projection.render_recovered_camera',side_effect=ValueError('bad encoding')) as encode:
+            for _ in range(2):self.assertIsNone(self.fleet.recovery_image('A','test_session'))
+            encode.assert_called_once()
+        self.assertIsNone(self.fleet.recovery_nodes('A','test_session'))
+        self.assertIsNotNone(self.fleet.shared_projection('A','test_session'))
+        self.assertEqual(self.fleet.health()['A']['local_object_recovery']['stage'],'encode')
+        self.assertTrue(self.fleet.process(frame(seq=2))['map_integrated'])
+        self.assertIsNotNone(self.fleet.recovery_image('A','test_session'))
+        self.assertNotIn('local_object_recovery',self.fleet.health()['A'])
+
     def test_session_restart_reuses_models_but_starts_fresh_identity(self):
         first = self.fleet.process(frame())
         node = self.fleet.nodes[0]

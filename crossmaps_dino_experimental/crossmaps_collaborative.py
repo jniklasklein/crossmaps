@@ -40,6 +40,16 @@ from collab_transport import require_compressed_transport, run_adapter
 from pipeline_instance import PipelineInstance
 
 
+def _recorded_jpeg(frame, view):
+    image = frame['rgb']
+    if view == 'depth':
+        depth = frame['depth']
+        image = cv2.applyColorMap(np.clip(255*(1-depth/8), 0, 255).astype(np.uint8), cv2.COLORMAP_TURBO)
+        image[~np.isfinite(depth) | (depth <= 0)] = 0
+    ok, encoded = cv2.imencode('.jpg', image)
+    return encoded.tobytes() if ok else None
+
+
 class FleetApplication:
     """Owns all writes to backend state and exposes immutable UI snapshots."""
     def __init__(self, config, run_dir, *, demo=False, fleet=None, replay=False, storage=None, evaluation=None):
@@ -102,6 +112,7 @@ class FleetApplication:
         self.mp_context = mp.get_context('spawn')
         self.input_stop = self.mp_context.Event()
         self.dashboard = CollaborativeDashboard(self.snapshot, self.command, self._image_response,
+                                                replay_image_provider=self._recorded_image if replay else None,
                                                 identity_provider=self.identity_inspection,
                                                 witness_provider=self.witness_image,
                                                 scene_graph_provider=self.scene_graph,
@@ -132,17 +143,16 @@ class FleetApplication:
                 keys=self.backend.sessions[source['source_id']]['keyframe_ids']
                 if not keys:
                     continue
+                first = self.backend.keyframes[keys[0]]['stamp_ns']
+                self.telemetry[robot]['recorded_captures'] = [
+                    dict(id=key, offset_s=round((self.backend.keyframes[key]['stamp_ns'] - first) / 1e9, 3))
+                    for key in keys]
                 frame=self.backend.keyframes[keys[-1]]
                 self._source_projections[robot]=projection_from_keyframe(frame,self.started)
-                ok, image = cv2.imencode('.jpg', frame['rgb'])
-                if ok:
-                    self.images[(robot, 'rgb')] = (image.tobytes(), self.started)
-                depth = frame['depth']
-                color = cv2.applyColorMap(np.clip(255*(1-depth/8), 0, 255).astype(np.uint8), cv2.COLORMAP_TURBO)
-                color[~np.isfinite(depth) | (depth <= 0)] = 0
-                ok, image = cv2.imencode('.jpg', color)
-                if ok:
-                    self.images[(robot, 'depth')] = (image.tobytes(), self.started)
+                for view in ('rgb', 'depth'):
+                    image = _recorded_jpeg(frame, view)
+                    if image is not None:
+                        self.images[(robot, view)] = (image, self.started)
 
     def event(self, kind, message):
         with self.state_lock:
@@ -484,6 +494,7 @@ class FleetApplication:
                     data.update(status='recorded', frame_age_s=None, observation_age_s=None,
                                 image_age_s={key: None for key in data['image_age_s']})
             snapshot.update(robots=robots, mode='recorded_replay' if self.replay else 'synthetic_demo' if self.demo else 'live',
+                local_recovery_view=bool(not self.replay and not self.demo and self.config.get('perception',{}).get('local_object_recovery',False)),
                 run_dir=str(self.run_dir), map_generation=self.map_generation, central_domain=self.config['central_domain'],
                 uptime_s=round(now-self.started, 1), timing=self.total_timing.snapshot(),
                 active_robot=self.active_robot,
@@ -509,6 +520,8 @@ class FleetApplication:
             elif self.fleet and session:
                 for view, received in self.fleet.image_metadata(robot, session).items():
                     data['image_age_s'].setdefault(view, round(max(0., now-received), 2))
+                if snapshot['local_recovery_view'] and not self._simulation_reset_blocked(robot):
+                    data['local_object_hypotheses']=self.fleet.recovery_nodes(robot,session,self.map_epoch_started)
         snapshot['storage'] = self.storage.inventory() if self.storage else None
         return snapshot
 
@@ -529,13 +542,34 @@ class FleetApplication:
             self._shared_tables[robot]=(ids,hashlib.sha256(token).hexdigest()[:32])
         return self._shared_tables[robot]
 
-    def _shared_image(self,robot):
+    def _recorded_image(self, robot, view, capture):
+        """Per-request camera cursor. Do not rewind the map, CLIP or other viewers."""
+        if not self.replay or view not in ('rgb', 'depth', 'shared_entity'):
+            return None
+        # Replay observations are immutable; resolve against the active source
+        # in memory only. An earlier session may have the same local track IDs.
+        with self.state_lock:
+            frame = self.backend.keyframes.get(capture)
+            session = self.telemetry.get(robot, {}).get('session_id')
+            if (not session or frame is None or frame['robot_id'] != robot or
+                    frame['session_id'] != session or frame['source_id'] != self.backend.robots.get(robot)):
+                return None
+        if view == 'shared_entity':
+            projection = projection_from_keyframe(frame, self.started)
+            if projection is None:
+                return None
+            result = self._shared_image(robot, projection)
+            return (result, projection.evidence_kind) if result is not None else None
+        image = _recorded_jpeg(frame, view)
+        return ((image, 'image/jpeg', None), None) if image is not None else None
+
+    def _shared_image(self,robot,recorded_frame=None):
         for _ in range(2):  # A concurrent operator unlink must win over an in-flight render.
             with self.state_lock:
                 session=self.telemetry[robot].get('session_id')
                 if not session or self.map_reset_error or self._simulation_reset_blocked(robot):
                     return None
-                frame=self._source_projections.get(robot)
+                frame=recorded_frame if recorded_frame is not None else self._source_projections.get(robot)
                 if self.fleet is not None and not (self.demo or self.replay):
                     frame=self.fleet.shared_projection(robot,session)
                 if (frame is None or frame.robot_id!=robot or frame.session_id!=session or
@@ -563,6 +597,17 @@ class FleetApplication:
             return None
         if view=='shared_entity':
             return self._shared_image(robot)
+        if view=='local_objects':
+            with self.state_lock:
+                session=self.telemetry[robot].get('session_id')
+                if (not self.fleet or self.replay or self.demo or self.map_reset_error or not session
+                        or not self.config.get('perception',{}).get('local_object_recovery',False)
+                        or self._simulation_reset_blocked(robot)):return None
+            result=self.fleet.recovery_image(robot,session)
+            with self.state_lock:
+                if (not result or result[1]<self.map_epoch_started or self.telemetry[robot].get('session_id')!=session
+                        or self.map_reset_error or self._simulation_reset_blocked(robot)):return None
+                return result[0],'image/jpeg',max(0.,time.monotonic()-result[1])
         if self.map_reset_error and view not in ('rgb', 'depth'):
             return None
         with self.state_lock:
@@ -685,7 +730,7 @@ class FleetApplication:
                 # Freeze current poses/factors under lock. Capture arrays are
                 # immutable; photometric checks run outside the coordinator lock.
                 frames = [{k:f[k] for k in ('id','robot_id','session_id','stamp_ns','surfaces','T_local_camera',
-                                            'rgb','depth','K','feature_space_id') if k in f}
+                                            'rgb','depth','K','feature_space_id','calibration_id') if k in f}
                           for f in backend.keyframes.values()]
                 factors = [dict(e) for e in backend.constraints.values() if e.get('kind')=='loop']
                 state = backend.scene_inputs()
@@ -700,10 +745,12 @@ class FleetApplication:
             graph = build_scene_graph(frames, sessions, groups, registry, local_equivalences=repairs,
                                       blocked_links=blocked, revision=revision, generation=generation, extend_shared=extend_shared)
             attach_scene_geometry(graph,frames,poses)
+            from collab_view_evidence import attach_view_evidence
+            attach_view_evidence(graph,frames)
             if overlay:
                 # Never rerun the dense patch matcher just to paint dots on a map.
                 graph = {k: graph[k] for k in ('schema','generation','revision','sessions','nodes','edges')}
-                graph['nodes']=[{k:n[k] for k in ('id','scope','members','capture_count','measured_geometry') if k in n} for n in graph['nodes']]
+                graph['nodes']=[{k:n[k] for k in ('id','scope','members','capture_count','measured_geometry','view_evidence') if k in n} for n in graph['nodes']]
                 graph['edges']=[{k:e[k] for k in ('source','target','type','capture_count')} for e in graph['edges']]
             else:
                 from collab_surface_correspondence import surface_correspondences
@@ -886,7 +933,7 @@ def check_environment(config, demo=False):
             print('Warning: ROS_LOCALHOST_ONLY=1 prevents discovery of remote rovers; unset it for the live two-rover run.', file=sys.stderr)
 
 
-def main(argv=None):
+def main(argv=None, *, inspection=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--config', help='JSON config; defaults to the two-rover profile or saved run config on resume/replay')
     parser.add_argument('--run-dir', help='Child of experimental/.runtime/collaboration; a new directory by default')
@@ -912,6 +959,8 @@ def main(argv=None):
         parser.error('--resume requires --run-dir')
     if args.replay and (args.demo or args.resume or args.run_dir):
         parser.error('--replay cannot be combined with --demo, --resume, or --run-dir')
+    if inspection is not None and not args.replay:
+        parser.error('Match inspection requires --replay')
     if args.shadow_mode and (args.resume or args.replay or args.setup_relay_auth):
         parser.error('--shadow-mode is a startup option for new runs; existing runs retain their checkpoint mode')
     if args.clip_preset and (args.resume or args.replay or args.setup_relay_auth):
@@ -999,6 +1048,8 @@ def main(argv=None):
             shutdown.set()
         old_handlers = {sig: signal.signal(sig, stop) for sig in (signal.SIGINT, signal.SIGTERM)}
         try:
+            if inspection is not None:
+                app.dashboard.inspection = inspection
             app.start(live=not args.demo and not args.replay, relay_passwords=relay_passwords)
             relay_passwords.clear()  # individual adapters now own only their session credential
             mode = ('RECORDED REPLAY (source read-only)' if args.replay else 'SYNTHETIC DEMO (no robots)' if args.demo

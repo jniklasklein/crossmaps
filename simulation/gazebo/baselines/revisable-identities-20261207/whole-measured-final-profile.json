@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "description": "One full-drive simulation replay, local camera-only recognitions + encounter-local constraint revision + material veto. No fresh model call, Gazebo world poses only in evaluation.",
+  "full_receipt_sha256": "29b81950956364a417eee80ad8f48063aca91f5ca174b7b4283a8627016dc2d3",
+  "local_input_separation": {
+    "shared_inputs": {
+      "identical_npz": 198,
+      "ordered_content_sha256": "f99425f55e51ae9433fe2b13a61e7586e47c42ef77341b791dcd95145d0209a5"
+    },
+    "rasters": {
+      "identical_npz": 198,
+      "ordered_content_sha256": "2961df3335e952625d3a31240d2ac26ac2f1a817c9ee3a943ec0b56126dd756a"
+    }
+  },
+  "v2_without_solo_votes": {
+    "manifest_sha256": "3aab3256fe5e34b2dc00f9854f06ebfd1b7d0ff224a39179b6fe915c24a3c143",
+    "effective_config_sha256": "303240b1d5d7ffb5c40cfa0166181e372aab3e7e9b9ceb9e6db2d51942f9fad8",
+    "input_digest": "f99425f55e51ae9433fe2b13a61e7586e47c42ef77341b791dcd95145d0209a5",
+    "backend_receipt": {
+      "collab_backend.py": "c0abb0f733f7d36a17cf617a68664407f7ee263db4d672b3bf0840e1b1652fb4",
+      "collab_config.py": "a80122b860fac09d1bacc2807f4be92af3244cafa55f7071cf01bf5487bd67e3",
+      "collab_encounters.py": "0268a2bbcc0dd9cc90b59d0902307187bc9f712652603a9bf16be9cce668f140",
+      "collab_material_evidence.py": "0b718609ae3b8eae0f83b52a58be84c51a3d5f743aadddffa259099bed1e6303"
+    },
+    "retained": 91,
+    "evidence_bytes": 49829460,
+    "score": {
+      "jointly_visible": 62,
+      "bilateral_local": 38,
+      "clean_shared": 17,
+      "conflicting_common_group": 0,
+      "without_common_group": 45,
+      "neither_local": 8,
+      "one_local": 16,
+      "bilateral_local_without_common_group": 21,
+      "shared_recall": 0.27419354838709675,
+      "local_recall": 0.6129032258064516,
+      "shared_given_bilateral_local": 0.4473684210526316
+    },
+    "camera": {
+      "eligible_instance_views": 1727,
+      "clean_shared": 113,
+      "conflicting_published_support": 4,
+      "unknown_published_support": 62,
+      "local_only": 1187,
+      "no_named_measurement": 361,
+      "coverage": 0.06543138390272148
+    },
+    "shared_objects": [
+      "reading_nook/book_0_11",
+      "reading_nook/book_0_12",
+      "reading_nook/book_0_4",
+      "reading_nook/book_0_9",
+      "reading_nook/book_1_1",
+      "reading_nook/book_1_10",
+      "reading_nook/book_1_11",
+      "reading_nook/book_1_12",
+      "reading_nook/book_1_2",
+      "reading_nook/book_1_4",
+      "reading_nook/book_1_5",
+      "reading_nook/book_1_6",
+      "reading_nook/book_1_7",
+      "reading_nook/book_1_9",
+      "reading_nook/bookcase",
+      "reading_nook/lamp",
+      "tile_atrium/watering_can"
+    ],
+    "shared_groups": {
+      "agreeing": 19,
+      "wrong": 0,
+      "unknown": 8,
+      "judged_precision": 1.0
+    },
+    "closure_geometry": {
+      "all": {
+        "total": 39,
+        "within": 35,
+        "wrong": [
+          "f076428bfa2324ada179",
+          "0aaf2158d7d2f5874f9f",
+          "e615a1041401ff7b2aaa",
+          "dd2c54767d010e9350cf"
+        ]
+      },
+      "active": {
+        "total": 16,
+        "within": 16,
+        "wrong": []
+      },
+      "ever_active": {
+        "total": 25,
+        "within": 25,
+        "wrong": []
+      }
+    },
+    "relative_base_pose": {
+      "online": {
+        "pairs": 99,
+        "estimated": 79,
+        "unavailable": 20,
+        "translation_rmse_m": 1.558783047317173,
+        "rotation_rmse_deg": 22.28152768613546,
+        "median_translation_m": 0.11192907754424843,
+        "max_translation_m": 3.868520830465732,
+        "within_10cm_5deg": 38,
+        "within_25cm_10deg": 40,
+        "above_50cm": 36
+      },
+      "terminal": {
+        "pairs": 99,
+        "estimated": 99,
+        "unavailable": 0,
+        "translation_rmse_m": 0.8995641699913629,
+        "rotation_rmse_deg": 8.53854723156864,
+        "median_translation_m": 0.16628783821484694,
+        "max_translation_m": 3.0941925240728763,
+        "within_10cm_5deg": 45,
+        "within_25cm_10deg": 54,
+        "above_50cm": 41
+      }
+    },
+    "material_contradiction_veto": false,
+    "material_checks": {}
+  },
+  "v2_with_solo_votes_negative_control": {
+    "manifest_sha256": "3aab3256fe5e34b2dc00f9854f06ebfd1b7d0ff224a39179b6fe915c24a3c143",
+    "effective_config_sha256": "303240b1d5d7ffb5c40cfa0166181e372aab3e7e9b9ceb9e6db2d51942f9fad8",
+    "input_digest": "3ecb9fee45a66c2ba41ad8c98e4e3779466c5b3b5a4e4746bdc09a7307c6da55",
+    "backend_receipt": {
+      "collab_backend.py": "c0abb0f733f7d36a17cf617a68664407f7ee263db4d672b3bf0840e1b1652fb4",
+      "collab_config.py": "a80122b860fac09d1bacc2807f4be92af3244cafa55f7071cf01bf5487bd67e3",
+      "collab_encounters.py": "0268a2bbcc0dd9cc90b59d0902307187bc9f712652603a9bf16be9cce668f140",
+      "collab_material_evidence.py": "0b718609ae3b8eae0f83b52a58be84c51a3d5f743aadddffa259099bed1e6303"
+    },
+    "retained": 91,
+    "evidence_bytes": 49876297,
+    "score": {
+      "jointly_visible": 62,
+      "bilateral_local": 38,
+      "clean_shared": 15,
+      "conflicting_common_group": 0,
+      "without_common_group": 47,
+      "neither_local": 8,
+      "one_local": 16,
+      "bilateral_local_without_common_group": 23,
+      "shared_recall": 0.24193548387096775,
+      "local_recall": 0.6129032258064516,
+      "shared_given_bilateral_local": 0.39473684210526316
+    },
+    "camera": {
+      "eligible_instance_views": 1727,
+      "clean_shared": 112,
+      "conflicting_published_support": 4,
+      "unknown_published_support": 62,
+      "local_only": 1188,
+      "no_named_measurement": 361,
+      "coverage": 0.06485234510712218
+    },
+    "shared_objects": [
+      "reading_nook/book_0_11",
+      "reading_nook/book_0_12",
+      "reading_nook/book_0_4",
+      "reading_nook/book_0_9",
+      "reading_nook/book_1_1",
+      "reading_nook/book_1_10",
+      "reading_nook/book_1_11",
+      "reading_nook/book_1_12",
+      "reading_nook/book_1_2",
+      "reading_nook/book_1_5",
+      "reading_nook/book_1_7",
+      "reading_nook/book_1_9",
+      "reading_nook/bookcase",
+      "reading_nook/lamp",
+      "tile_atrium/watering_can"
+    ],
+    "shared_groups": {
+      "agreeing": 16,
+      "wrong": 0,
+      "unknown": 8,
+      "judged_precision": 1.0
+    },
+    "closure_geometry": {
+      "all": {
+        "total": 39,
+        "within": 35,
+        "wrong": [
+          "f076428bfa2324ada179",
+          "0aaf2158d7d2f5874f9f",
+          "e615a1041401ff7b2aaa",
+          "dd2c54767d010e9350cf"
+        ]
+      },
+      "active": {
+        "total": 16,
+        "within": 16,
+        "wrong": []
+      },
+      "ever_active": {
+        "total": 25,
+        "within": 25,
+        "wrong": []
+      }
+    },
+    "relative_base_pose": {
+      "online": {
+        "pairs": 99,
+        "estimated": 79,
+        "unavailable": 20,
+        "translation_rmse_m": 1.558783047317173,
+        "rotation_rmse_deg": 22.28152768613546,
+        "median_translation_m": 0.11192907754424843,
+        "max_translation_m": 3.868520830465732,
+        "within_10cm_5deg": 38,
+        "within_25cm_10deg": 40,
+        "above_50cm": 36
+      },
+      "terminal": {
+        "pairs": 99,
+        "estimated": 99,
+        "unavailable": 0,
+        "translation_rmse_m": 0.8995641699913629,
+        "rotation_rmse_deg": 8.53854723156864,
+        "median_translation_m": 0.16628783821484694,
+        "max_translation_m": 3.0941925240728763,
+        "within_10cm_5deg": 45,
+        "within_25cm_10deg": 54,
+        "above_50cm": 41
+      }
+    },
+    "material_contradiction_veto": false,
+    "material_checks": {}
+  },
+  "voting_lost_instances": [
+    "reading_nook/book_1_4",
+    "reading_nook/book_1_6"
+  ],
+  "paired_no_veto_ablation_backend_code_identical": true,
+  "paired_no_veto_ablation_retained_ids_identical": true,
+  "paired_no_veto_ablation_relative_pose_identical": true,
+  "final_profile": {
+    "manifest_sha256": "3aab3256fe5e34b2dc00f9854f06ebfd1b7d0ff224a39179b6fe915c24a3c143",
+    "effective_config_sha256": "f89e7cb1ffe8cc3fa400e0fc941ffb511ff2ddea306c618bea6ffdce9ff15113",
+    "input_digest": "f99425f55e51ae9433fe2b13a61e7586e47c42ef77341b791dcd95145d0209a5",
+    "backend_receipt": {
+      "collab_backend.py": "c0abb0f733f7d36a17cf617a68664407f7ee263db4d672b3bf0840e1b1652fb4",
+      "collab_config.py": "a80122b860fac09d1bacc2807f4be92af3244cafa55f7071cf01bf5487bd67e3",
+      "collab_encounters.py": "0268a2bbcc0dd9cc90b59d0902307187bc9f712652603a9bf16be9cce668f140",
+      "collab_material_evidence.py": "0b718609ae3b8eae0f83b52a58be84c51a3d5f743aadddffa259099bed1e6303"
+    },
+    "retained": 91,
+    "evidence_bytes": 49829460,
+    "score": {
+      "jointly_visible": 62,
+      "bilateral_local": 38,
+      "clean_shared": 17,
+      "conflicting_common_group": 0,
+      "without_common_group": 45,
+      "neither_local": 8,
+      "one_local": 16,
+      "bilateral_local_without_common_group": 21,
+      "shared_recall": 0.27419354838709675,
+      "local_recall": 0.6129032258064516,
+      "shared_given_bilateral_local": 0.4473684210526316
+    },
+    "camera": {
+      "eligible_instance_views": 1727,
+      "clean_shared": 113,
+      "conflicting_published_support": 4,
+      "unknown_published_support": 62,
+      "local_only": 1187,
+      "no_named_measurement": 361,
+      "coverage": 0.06543138390272148
+    },
+    "shared_objects": [
+      "reading_nook/book_0_11",
+      "reading_nook/book_0_12",
+      "reading_nook/book_0_4",
+      "reading_nook/book_0_9",
+      "reading_nook/book_1_1",
+      "reading_nook/book_1_10",
+      "reading_nook/book_1_11",
+      "reading_nook/book_1_12",
+      "reading_nook/book_1_2",
+      "reading_nook/book_1_4",
+      "reading_nook/book_1_5",
+      "reading_nook/book_1_6",
+      "reading_nook/book_1_7",
+      "reading_nook/book_1_9",
+      "reading_nook/bookcase",
+      "reading_nook/lamp",
+      "tile_atrium/watering_can"
+    ],
+    "shared_groups": {
+      "agreeing": 19,
+      "wrong": 0,
+      "unknown": 8,
+      "judged_precision": 1.0
+    },
+    "closure_geometry": {
+      "all": {
+        "total": 39,
+        "within": 35,
+        "wrong": [
+          "f076428bfa2324ada179",
+          "0aaf2158d7d2f5874f9f",
+          "e615a1041401ff7b2aaa",
+          "dd2c54767d010e9350cf"
+        ]
+      },
+      "active": {
+        "total": 16,
+        "within": 16,
+        "wrong": []
+      },
+      "ever_active": {
+        "total": 25,
+        "within": 25,
+        "wrong": []
+      }
+    },
+    "relative_base_pose": {
+      "online": {
+        "pairs": 99,
+        "estimated": 79,
+        "unavailable": 20,
+        "translation_rmse_m": 1.558783047317173,
+        "rotation_rmse_deg": 22.28152768613546,
+        "median_translation_m": 0.11192907754424843,
+        "max_translation_m": 3.868520830465732,
+        "within_10cm_5deg": 38,
+        "within_25cm_10deg": 40,
+        "above_50cm": 36
+      },
+      "terminal": {
+        "pairs": 99,
+        "estimated": 99,
+        "unavailable": 0,
+        "translation_rmse_m": 0.8995641699913629,
+        "rotation_rmse_deg": 8.53854723156864,
+        "median_translation_m": 0.16628783821484694,
+        "max_translation_m": 3.0941925240728763,
+        "within_10cm_5deg": 45,
+        "within_25cm_10deg": 54,
+        "above_50cm": 41
+      }
+    },
+    "material_contradiction_veto": true,
+    "material_checks": {
+      "no_veto": 39
+    }
+  }
+}

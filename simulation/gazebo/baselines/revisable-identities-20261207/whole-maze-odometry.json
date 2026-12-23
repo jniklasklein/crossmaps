@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "kind": "grader_only_pose_source_audit",
+  "reports": [
+    {
+      "mode": "isolated_gazebo_whole_maze_systematic_bursts",
+      "run_id": "new-full-camera",
+      "input_manifest_sha256": "3aab3256fe5e34b2dc00f9854f06ebfd1b7d0ff224a39179b6fe915c24a3c143",
+      "local_pose_source": "interpolated native wheel odom @ calibrated base-from-optical; not Gazebo truth or scan SLAM",
+      "per_rover": {
+        "rover_a": {
+          "n": 99,
+          "translation_rmse_m": 2.3320624507790604,
+          "yaw_rmse_deg": 19.62173063007748,
+          "max_translation_m": 3.483226566905036,
+          "max_abs_yaw_deg": 26.413942913881954,
+          "final_translation_m": 3.3713799030384286,
+          "final_yaw_error_deg": 22.65845122208958
+        },
+        "rover_b": {
+          "n": 99,
+          "translation_rmse_m": 1.2407254571570732,
+          "yaw_rmse_deg": 16.646188647216203,
+          "max_translation_m": 2.471151293691831,
+          "max_abs_yaw_deg": 22.613059338533702,
+          "final_translation_m": 1.650760858840018,
+          "final_yaw_error_deg": -21.693650037010343
+        }
+      },
+      "reference_hold": "reading_nook",
+      "reference_stamp_ns": 120334000000,
+      "holds": [
+        {
+          "phase": "separate_starts",
+          "kind": "separate_start",
+          "selected_pairs": 5,
+          "stamp_ns": 15334000000,
+          "ideal_A_from_B_xyz_m": [
+            -0.29999998959130103,
+            9.900000000071381,
+            2.3288681634029383e-06
+          ],
+          "ideal_A_from_B_yaw_deg": 89.99999993222052,
+          "versus_reading_nook": {
+            "origin_shift_m": 1.9535009367303204,
+            "abs_transform_yaw_change_deg": 10.080444540209186,
+            "base_error_if_reference_kept_m": 1.9535009367314828,
+            "abs_base_yaw_error_deg": 10.080444540209186
+          }
+        },
+        {
+          "phase": "through_stack_and_loading_bays",
+          "kind": "transit",
+          "selected_pairs": 3,
+          "stamp_ns": 60668000000,
+          "ideal_A_from_B_xyz_m": [
+            -2.0379678233028367,
+            9.67646174450786,
+            6.964322883070903e-06
+          ],
+          "ideal_A_from_B_yaw_deg": 97.85490562644094,
+          "versus_reading_nook": {
+            "origin_shift_m": 0.20629073847368867,
+            "abs_transform_yaw_change_deg": 2.2255388459887513,
+            "base_error_if_reference_kept_m": 0.10887600746529513,
+            "abs_base_yaw_error_deg": 2.2255388459807364
+          },
+          "versus_previous_observed_hold": {
+            "origin_shift_m": 1.7522846637284246,
+            "abs_transform_yaw_change_deg": 7.854905694220406,
+            "base_error_if_reference_kept_m": 1.4692880807416098,
+            "abs_base_yaw_error_deg": 7.854905694230297
+          }
+        },
+        {
+          "phase": "reading_nook_approach",
+          "kind": "transit",
+          "selected_pairs": 1,
+          "stamp_ns": 90334000000,
+          "ideal_A_from_B_xyz_m": [
+            -2.247222960624325,
+            9.686260222095363,
+            -9.670402841809424e-06
+          ],
+          "ideal_A_from_B_yaw_deg": 100.12812912840994,
+          "versus_reading_nook": {
+            "origin_shift_m": 0.012908801572150679,
+            "abs_transform_yaw_change_deg": 0.04768465598021976,
+            "base_error_if_reference_kept_m": 0.012747921083206815,
+            "abs_base_yaw_error_deg": 0.04768465595066118
+          },
+          "versus_previous_observed_hold": {
+            "origin_shift_m": 0.2094844217004734,
+            "abs_transform_yaw_change_deg": 2.2732235019689995,
+            "base_error_if_reference_kept_m": 0.03598230121292435,
+            "abs_base_yaw_error_deg": 2.273223501899423
+          }
+        },
+        {
+          "phase": "reading_nook",
+          "kind": "rendezvous",
+          "selected_pairs": 6,
+          "stamp_ns": 120334000000,
+          "ideal_A_from_B_xyz_m": [
+            -2.243079505527777,
+            9.698485969491017,
+            -3.4647831341279734e-06
+          ],
+          "ideal_A_from_B_yaw_deg": 100.0804444724297,
+          "versus_reading_nook": {
+            "origin_shift_m": 0.0,
+            "abs_transform_yaw_change_deg": 0.0,
+            "base_error_if_reference_kept_m": 0.0,
+            "abs_base_yaw_error_deg": 0.0
+          },
+          "versus_previous_observed_hold": {
+            "origin_shift_m": 0.012908801572150679,
+            "abs_transform_yaw_change_deg": 0.04768465598021976,
+            "base_error_if_reference_kept_m": 0.013009126043072519,
+            "abs_base_yaw_error_deg": 0.047684655951400146
+          }
+        },
+        {
+          "phase": "service_chicanes",
+          "kind": "transit",
+          "selected_pairs": 0,
+          "stamp_ns": null
+        },
+        {
+          "phase": "pump_gallery_approach",
+          "kind": "transit",
+          "selected_pairs": 3,
+          "stamp_ns": 210668000000,
+          "ideal_A_from_B_xyz_m": [
+            -7.501910184107648,
+            11.519892653940076,
+            -6.831272212168716e-07
+          ],
+          "ideal_A_from_B_yaw_deg": 139.02700223210937,
+          "versus_reading_nook": {
+            "origin_shift_m": 5.565323208595911,
+            "abs_transform_yaw_change_deg": 38.94655775967965,
+            "base_error_if_reference_kept_m": 0.6601529849004698,
+            "abs_base_yaw_error_deg": 38.94655775973399
+          },
+          "versus_previous_observed_hold": {
+            "origin_shift_m": 5.565323208595911,
+            "abs_transform_yaw_change_deg": 38.94655775967965,
+            "base_error_if_reference_kept_m": 0.6601529849004698,
+            "abs_base_yaw_error_deg": 38.94655775973399
+          }
+        },
+        {
+          "phase": "pump_gallery",
+          "kind": "rendezvous",
+          "selected_pairs": 6,
+          "stamp_ns": 240334000000,
+          "ideal_A_from_B_xyz_m": [
+            -6.943466841974751,
+            11.508883348583048,
+            3.836529473458033e-06
+          ],
+          "ideal_A_from_B_yaw_deg": 134.8923507061886,
+          "versus_reading_nook": {
+            "origin_shift_m": 5.036981217247855,
+            "abs_transform_yaw_change_deg": 34.81190623375892,
+            "base_error_if_reference_kept_m": 0.5901131255900531,
+            "abs_base_yaw_error_deg": 34.811906233964464
+          },
+          "versus_previous_observed_hold": {
+            "origin_shift_m": 0.5585518518431669,
+            "abs_transform_yaw_change_deg": 4.134651525920759,
+            "base_error_if_reference_kept_m": 0.043978179127073164,
+            "abs_base_yaw_error_deg": 4.134651525768419
+          }
+        },
+        {
+          "phase": "through_winter_garden_doors",
+          "kind": "transit",
+          "selected_pairs": 1,
+          "stamp_ns": 331000000000,
+          "ideal_A_from_B_xyz_m": [
+            -7.098829280093136,
+            11.487575056011098,
+            -4.085748294733061e-06
+          ],
+          "ideal_A_from_B_yaw_deg": 136.11140729812004,
+          "versus_reading_nook": {
+            "origin_shift_m": 5.1748570639870985,
+            "abs_transform_yaw_change_deg": 36.030962825690324,
+            "base_error_if_reference_kept_m": 3.592763127722522,
+            "abs_base_yaw_error_deg": 36.03096282052502
+          },
+          "versus_previous_observed_hold": {
+            "origin_shift_m": 0.15681686954273494,
+            "abs_transform_yaw_change_deg": 1.2190565919314338,
+            "base_error_if_reference_kept_m": 0.1518513250423634,
+            "abs_base_yaw_error_deg": 1.2190565867448697
+          }
+        },
+        {
+          "phase": "tile_atrium_approach",
+          "kind": "transit",
+          "selected_pairs": 3,
+          "stamp_ns": 360668000000,
+          "ideal_A_from_B_xyz_m": [
+            -7.099682109284991,
+            11.516505495460104,
+            2.4149095124615e-05
+          ],
+          "ideal_A_from_B_yaw_deg": 136.24256829036585,
+          "versus_reading_nook": {
+            "origin_shift_m": 5.185728863755677,
+            "abs_transform_yaw_change_deg": 36.16212381793616,
+            "base_error_if_reference_kept_m": 2.818175677459018,
+            "abs_base_yaw_error_deg": 36.16212381782407
+          },
+          "versus_previous_observed_hold": {
+            "origin_shift_m": 0.028943020601683325,
+            "abs_transform_yaw_change_deg": 0.13116099224581035,
+            "base_error_if_reference_kept_m": 0.027214372712112554,
+            "abs_base_yaw_error_deg": 0.13116098562494471
+          }
+        },
+        {
+          "phase": "tile_atrium",
+          "kind": "rendezvous",
+          "selected_pairs": 6,
+          "stamp_ns": 390334000000,
+          "ideal_A_from_B_xyz_m": [
+            -7.105005473844054,
+            11.537192306441021,
+            -8.011635384153103e-06
+          ],
+          "ideal_A_from_B_yaw_deg": 136.1897585055965,
+          "versus_reading_nook": {
+            "origin_shift_m": 5.197996259612827,
+            "abs_transform_yaw_change_deg": 36.10931403316681,
+            "base_error_if_reference_kept_m": 2.998525467448401,
+            "abs_base_yaw_error_deg": 36.10931403319006
+          },
+          "versus_previous_observed_hold": {
+            "origin_shift_m": 0.021360791022372764,
+            "abs_transform_yaw_change_deg": 0.05280978476935161,
+            "base_error_if_reference_kept_m": 0.029024258719080917,
+            "abs_base_yaw_error_deg": 0.05280978463372321
+          }
+        },
+        {
+          "phase": "atrium_face_away",
+          "kind": "transit",
+          "selected_pairs": 5,
+          "stamp_ns": 420334000000,
+          "ideal_A_from_B_xyz_m": [
+            -7.077847064004589,
+            11.525494590905167,
+            1.0093350309789721e-05
+          ],
+          "ideal_A_from_B_yaw_deg": 136.00560936561635,
+          "versus_reading_nook": {
+            "origin_shift_m": 5.168456040966712,
+            "abs_transform_yaw_change_deg": 35.92516489318666,
+            "base_error_if_reference_kept_m": 2.9940883998989474,
+            "abs_base_yaw_error_deg": 35.92516489320772
+          },
+          "versus_previous_observed_hold": {
+            "origin_shift_m": 0.029570527583332097,
+            "abs_transform_yaw_change_deg": 0.1841491399801498,
+            "base_error_if_reference_kept_m": 0.005795083661363571,
+            "abs_base_yaw_error_deg": 0.18414913999052374
+          }
+        },
+        {
+          "phase": "atrium_away_baseline",
+          "kind": "transit",
+          "selected_pairs": 3,
+          "stamp_ns": 435668000000,
+          "ideal_A_from_B_xyz_m": [
+            -7.050921311821514,
+            11.496098205818578,
+            -1.2009836333478708e-05
+          ],
+          "ideal_A_from_B_yaw_deg": 135.93803095302576,
+          "versus_reading_nook": {
+            "origin_shift_m": 5.132908784170377,
+            "abs_transform_yaw_change_deg": 35.85758648059607,
+            "base_error_if_reference_kept_m": 2.6248504115866793,
+            "abs_base_yaw_error_deg": 35.85758648066627
+          },
+          "versus_previous_observed_hold": {
+            "origin_shift_m": 0.03986406997954737,
+            "abs_transform_yaw_change_deg": 0.06757841259059205,
+            "base_error_if_reference_kept_m": 0.02894733165485754,
+            "abs_base_yaw_error_deg": 0.06757841253059382
+          }
+        },
+        {
+          "phase": "atrium_return",
+          "kind": "rendezvous",
+          "selected_pairs": 6,
+          "stamp_ns": 480334000000,
+          "ideal_A_from_B_xyz_m": [
+            -6.807537235151897,
+            11.429440544009244,
+            1.3674964786653757e-05
+          ],
+          "ideal_A_from_B_yaw_deg": 134.35210123870553,
+          "versus_reading_nook": {
+            "origin_shift_m": 4.881647068855421,
+            "abs_transform_yaw_change_deg": 34.27165676627584,
+            "base_error_if_reference_kept_m": 2.8797090202457887,
+            "abs_base_yaw_error_deg": 34.27165676632805
+          },
+          "versus_previous_observed_hold": {
+            "origin_shift_m": 0.2523470889745285,
+            "abs_transform_yaw_change_deg": 1.5859297143202298,
+            "base_error_if_reference_kept_m": 0.07837411301707423,
+            "abs_base_yaw_error_deg": 1.5859297143428535
+          }
+        }
+      ]
+    },
+    {
+      "mode": "whole_maze_retained_keyframes",
+      "run_id": "20261130-132824-53854",
+      "input_manifest_sha256": "18b375404f6fd8a867f6ce3f534570d4692b16b84ac4c5f480ef611efb21db5e",
+      "local_pose_source": "persisted source T_local_camera (scan); not simulator truth",
+      "per_rover": {
+        "rover_a": {
+          "n": 56,
+          "translation_rmse_m": 0.032730781921987175,
+          "yaw_rmse_deg": 0.7666899678197827,
+          "max_translation_m": 0.056110515454388256,
+          "max_abs_yaw_deg": 3.4563580258731292,
+          "final_translation_m": 0.05173934132401175,
+          "final_yaw_error_deg": -1.1646014069460762
+        },
+        "rover_b": {
+          "n": 54,
+          "translation_rmse_m": 0.07216545503215119,
+          "yaw_rmse_deg": 0.36773402989951387,
+          "max_translation_m": 0.13600763911129876,
+          "max_abs_yaw_deg": 1.622858522203387,
+          "final_translation_m": 0.1324513021111884,
+          "final_yaw_error_deg": 0.26541665561791206
+        }
+      },
+      "hold_comparison": "not scored: asynchronous captures; no interpolated pairs"
+    },
+    {
+      "mode": "whole_maze_retained_keyframes",
+      "run_id": "20261130-133838-55392",
+      "input_manifest_sha256": "6206633214a66415be936f82a1f6e4cf0b43dcfd8bf7e70d733dc92206f31983",
+      "local_pose_source": "persisted source T_local_camera (scan); not simulator truth",
+      "per_rover": {
+        "rover_a": {
+          "n": 49,
+          "translation_rmse_m": 0.06442422583622155,
+          "yaw_rmse_deg": 0.3060580000494026,
+          "max_translation_m": 0.11970932608277478,
+          "max_abs_yaw_deg": 0.5197564877510104,
+          "final_translation_m": 0.11496352731175116,
+          "final_yaw_error_deg": -0.48614444972929505
+        },
+        "rover_b": {
+          "n": 48,
+          "translation_rmse_m": 0.057890195730989906,
+          "yaw_rmse_deg": 0.8703430117374906,
+          "max_translation_m": 0.09709291836228272,
+          "max_abs_yaw_deg": 1.3070065262341473,
+          "final_translation_m": 0.08001683834740843,
+          "final_yaw_error_deg": 1.161205568511292
+        }
+      },
+      "hold_comparison": "not scored: asynchronous captures; no interpolated pairs"
+    }
+  ],
+  "method": "T_world_local(t) = T_world_base_GT(t) inv(T_local_base_input(t)); local error compares the first T_world_local times current T_local_base to truth. Translation is 3D Euclidean metres; yaw is wrapped horizontal heading in degrees. Each retained exposure has equal weight.",
+  "hold_method": "For synchronous sources H(t)=inv(T_world_local_A(t)) T_world_local_B(t), mapping B local coordinates to A local coordinates. Evaluate H at the upper-median sampled timestamp of each hold. No world alignment or cross-time synchronization is fitted.",
+  "limits": "Different capture schedules and pose sources are not a controlled ablation. Large source drift can make a single fixed transform inconsistent but cannot identify the cause of an individual rejected constraint."
+}

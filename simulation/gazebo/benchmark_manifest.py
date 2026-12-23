@@ -29,6 +29,14 @@ def coordinator_config(args, base_config, *, scenario_id=None):
     if getattr(args, 'witness_search', False):
         config['backend']['witness_search'] = True
     config['backend']['entity_view_diversity'] = getattr(args, 'entity_view_diversity', False)
+    if getattr(args,'encounter_local_constraints',False):
+        config['backend']['encounter_local_constraints']=True
+    if getattr(args,'material_contradiction_veto',False):
+        config['backend']['material_contradiction_veto']=True
+    if getattr(args,'encounter_strict_retry',False):
+        if not config['backend'].get('encounter_local_constraints',False):
+            raise ValueError('encounter_strict_retry requires encounter_local_constraints')
+        config['backend']['encounter_strict_retry']=True
     if getattr(args, 'furnishing_identity', None) is not None:
         enabled=args.furnishing_identity
         config['backend']['object_rgbd_certificates']=enabled
@@ -51,8 +59,14 @@ def coordinator_config(args, base_config, *, scenario_id=None):
     held = getattr(args, 'registered_held_view', None)
     reacquire = getattr(args, 'compact_reacquisition', None)
     config['perception']['compact_reacquisition'] = maze if reacquire is None else reacquire
-    if getattr(args,'contrast_witnesses',False):
+    if getattr(args,'contrast_witnesses',False) or getattr(args,'measured_part_recall',False):
         config['perception']['contrast_witnesses']=True
+    if getattr(args,'measured_part_recall',False):
+        config['perception']['measured_part_recall']=True
+    if getattr(args,'arbitrate_local_parts',False):
+        config['perception']['arbitrate_local_parts']=True
+    if getattr(args,'local_object_recovery',False) or getattr(args,'arbitrate_local_parts',False):
+        config['perception']['local_object_recovery']=True
     compute=getattr(args,'compute_path','stock')
     if compute not in ('stock','crops'):
         raise ValueError('Unknown experimental compute path')
@@ -119,6 +133,12 @@ def experiment(args, scene_path, base_config, root, logs):
                     record_camera_ownership=config['perception']['record_camera_ownership'],
                     compact_reacquisition=config['perception']['compact_reacquisition'],
                     contrast_witnesses=config['perception'].get('contrast_witnesses',False),
+                    measured_part_recall=config['perception'].get('measured_part_recall',False),
+                    local_object_recovery=config['perception'].get('local_object_recovery',False),
+                    arbitrate_local_parts=config['perception'].get('arbitrate_local_parts',False),
+                    encounter_local_constraints=config['backend'].get('encounter_local_constraints',False),
+                    material_contradiction_veto=config['backend'].get('material_contradiction_veto',False),
+                    encounter_strict_retry=config['backend'].get('encounter_strict_retry',False),
                     clip_exact_crop_acceleration=config['perception']['parameters'].get('clip_exact_crop_acceleration',False),
                     structural_floor=config['backend']['structural_floor'],
                     structural_walls=config['backend']['structural_walls'],

@@ -21,7 +21,7 @@ from collab_detail_regions import detail_regions
 from collab_part_appearance import CAPTURE_DINO_VERSION, attach_capture_dino
 from collab_pose_audit import anchor_comparison, checked_chain
 from collab_shared_projection import add_mask_tracks, projection_from_node
-from collab_membership import retained_surfaces
+from collab_membership import evidence_and_current_owners
 
 
 MODEL_KEYS = (
@@ -611,6 +611,8 @@ class PerceptionFleet:
         self._last_integrated, self._preview_cache, self._active_frames = {}, {}, {}
         self._models = None
         self._images, self._health, self._shared_projections = {}, {}, {}
+        self._recovery_frames,self._recovery_jpegs,self._recovery_nodes={},{},{}
+        self._recovery_errors={}
         self._snapshot_lock = threading.Lock()
         self._process_lock = threading.Lock()
 
@@ -646,7 +648,39 @@ class PerceptionFleet:
             projection=self._shared_projections.get(str(robot))
             if projection is not None and (session_id is None or projection.session_id==session_id):
                 ages['shared_entity']=projection.received_monotonic
+            local=self._recovery_frames.get(str(robot))
+            if local and (session_id is None or local.session_id==session_id):
+                ages['local_objects']=local.received_monotonic
             return ages
+
+    def recovery_image(self,robot,session_id):
+        """Only live measured local objects, never shared identity votes or old sessions."""
+        with self._snapshot_lock:
+            frame=self._recovery_frames.get(robot)
+            if frame is None or frame.session_id!=session_id:return None
+            cached=self._recovery_jpegs.get(robot)
+            if cached and cached[0] is frame:return cached[1],frame.received_monotonic
+        try:
+            from collab_shared_projection import render_recovered_camera
+            jpeg=render_recovered_camera(frame)
+        except Exception as exc:
+            with self._snapshot_lock:
+                # A reader finishing late cannot invalidate a newer capture.
+                if self._recovery_frames.get(robot) is frame:
+                    self._invalidate_recovery_locked(robot,session_id,'encode',exc)
+            return None
+        with self._snapshot_lock:
+            current=self._recovery_frames.get(robot)
+            if current is None or current.session_id!=session_id:return None
+            if current is frame:self._recovery_jpegs[robot]=(frame,jpeg)
+        return jpeg,frame.received_monotonic
+
+    def recovery_nodes(self,robot,session_id,min_receipt=0.):
+        from copy import deepcopy
+        with self._snapshot_lock:
+            frame=self._recovery_frames.get(robot)
+            if frame is None or frame.session_id!=session_id or frame.received_monotonic<min_receipt:return None
+            return deepcopy(self._recovery_nodes.get(robot))
 
     def shared_projection(self, robot, session_id):
         """Immutable source raster from the last successful local integration."""
@@ -656,7 +690,106 @@ class PerceptionFleet:
 
     def health(self):
         with self._snapshot_lock:
-            return {robot: dict(data) for robot, data in self._health.items()}
+            result={robot: dict(data) for robot, data in self._health.items()}
+            for robot,(session,error) in self._recovery_errors.items():
+                if robot in result and result[robot].get('session_id')==session:
+                    result[robot]['local_object_recovery']=dict(error)
+            return result
+
+    def _invalidate_recovery_locked(self,robot,session,stage,exc):
+        self._recovery_frames.pop(robot,None)
+        self._recovery_nodes.pop(robot,None)
+        self._recovery_jpegs.pop(robot,None)
+        # A single bounded status per source; no frame-by-frame log or exception text.
+        self._recovery_errors[robot]=(session,{'status':'unavailable','stage':stage,
+                                               'error_type':type(exc).__name__})
+
+    def _update_recovery(self,node,robot,session,*,projection=None,depth=None,K=None,
+                         T=None,bgr=None,stamp=None,masks=(),observation=None):
+        """Best effort, after native projection & packet construction. No native writes."""
+        if getattr(node,'_recovery_disabled',False):
+            return
+        state=getattr(node,'_object_recovery',None)
+        arb=getattr(node,'_part_arbitrator',None)
+        stage='reset'
+        try:
+            with self._snapshot_lock:
+                failed=self._recovery_errors.get(robot)
+            # Only the producer thread resets the tracker, including after an
+            # asynchronous camera encoder failure. Keep the track ID high-water mark.
+            if projection is None or (failed and failed[0]==session and failed[1]['stage']=='encode'):
+                if state is not None:
+                    state.reset_continuity()
+                    node._recovery_observations=None
+                if arb is not None:arb.reset_continuity()
+                if projection is None:
+                    if arb is not None:
+                        with self._snapshot_lock:
+                            self._recovery_frames.pop(robot,None)
+                            self._recovery_nodes.pop(robot,None)
+                            self._recovery_jpegs.pop(robot,None)
+                    return
+            stage='prepare'
+            from collab_object_recovery import ObjectRecovery
+            from collab_recovery_observations import RecoveryObservations
+            from collab_shared_projection import projection_step,recovered_camera_frame
+            if state is None:
+                state=node._object_recovery=ObjectRecovery()
+            if getattr(node,'_recovery_observations',None) is None:
+                node._recovery_observations=RecoveryObservations()
+            base=projection_step(depth.shape)
+            stride=max(1,int(np.ceil(max(projection.owners.shape[1]/240,projection.owners.shape[0]/144))))
+            step=base*stride
+            owners=projection.owners[::stride,::stride]
+            stage='observe'
+            params=dict(stamp=stamp,depth=depth,K=K,pose=T,bgr=bgr,
+                owners=owners,local_ids=projection.local_ids,
+                masks=[m[::step,::step] for m in masks[:96] if isinstance(m,np.ndarray) and m.shape==depth.shape],
+                step=step,calibration=observation['calibration_id'])
+            pred,labels=state.observe(**params)
+            stage='project'
+            local=recovered_camera_frame(projection,pred,labels,depth,base,stride)
+            stage='hypotheses'
+            nodes=node._recovery_observations.update(robot,session,stamp,state,
+                owners,pred,labels,depth,K,T,step)
+            if self.config['perception'].get('arbitrate_local_parts',False):
+                stage='arbitrate'
+                from copy import deepcopy
+                from collab_competing_names import RevisableParts
+                from collab_shared_projection import arbitrated_measured_frame
+                if self.config['input'].get('use_sim_time') is not True:
+                    raise ValueError('Arbitration is available only in the simulation preview')
+                if arb is None:arb=node._part_arbitrator=RevisableParts()
+                revised,rlabels=arb.observe(**params,base_owners=pred,base_ids=labels)
+                if arb._stamp!=stamp:raise ValueError('No fresh arbitration observation')
+                local=arbitrated_measured_frame(local,pred,revised,rlabels,depth,base,stride)
+                # Only expose decisions, not the pre-arbitration fragment tracker's
+                # candidate "confirmed" nodes. The existing recovered node list
+                # above continues to describe C; no entry in it is a shared ID.
+                nodes['part_arbitration']=dict(scope='capture_local_measurements_only',
+                    source_key=[str(robot),str(session)],capture_stamp_ns=int(stamp),
+                    observed_sites=int(arb.diagnostics.get('changed_sites',0)),
+                    reviewed_components=int(arb.diagnostics.get('arbitrated_components',0)),
+                    events=deepcopy(arb._arbitrations))
+            with self._snapshot_lock:
+                self._recovery_frames[robot]=local
+                self._recovery_nodes[robot]=nodes
+                self._recovery_jpegs.pop(robot,None)
+                self._recovery_errors.pop(robot,None)
+        except Exception as exc:
+            if state is not None and stage!='reset':
+                try:
+                    state.reset_continuity()
+                    if arb is not None:arb.reset_continuity()
+                except Exception as reset_error:
+                    stage,exc='reset',reset_error
+            if stage=='reset':
+                # Never replace a broken state with an ID counter starting at zero.
+                # A fresh native session gets a new node and can use recovery again.
+                node._recovery_disabled=True
+            node._recovery_observations=None
+            with self._snapshot_lock:
+                self._invalidate_recovery_locked(robot,session,stage,exc)
 
     def _get_node(self, robot, session):
         if self._sessions.get(robot) != session:
@@ -682,6 +815,10 @@ class PerceptionFleet:
             with self._snapshot_lock:
                 self._images = {key: val for key, val in self._images.items() if key[0] != robot}
                 self._shared_projections.pop(robot,None)
+                self._recovery_frames.pop(robot,None)
+                self._recovery_jpegs.pop(robot,None)
+                self._recovery_nodes.pop(robot,None)
+                self._recovery_errors.pop(robot,None)
             node = self.node_factory(robot, self._parameters[robot], self._models, self.context, self._put_image)
             self._nodes[robot] = node
             self._sessions[robot] = session
@@ -903,7 +1040,8 @@ class PerceptionFleet:
                 from collab_contrast_witness import ContrastWitnesses, lift_pixels
                 witness=getattr(node,'_contrast_witnesses',None)
                 if witness is None:
-                    witness=node._contrast_witnesses=ContrastWitnesses()
+                    witness=node._contrast_witnesses=ContrastWitnesses(
+                        measured_recall=self.config['perception'].get('measured_part_recall',False))
                 step=max(2,int(np.ceil(max(depth.shape[1]/240,depth.shape[0]/144))))
                 extra,grids=witness.observe(stamp=stamp,depth=depth,K=K,pose=T,
                     masks=[m[::step,::step] if isinstance(m,np.ndarray) and m.shape==depth.shape else None
@@ -911,8 +1049,7 @@ class PerceptionFleet:
                 surfaces.extend(extra)
                 footprint_overlays.extend(lift_pixels(grids,depth,step))
                 result['contrast_witnesses']=dict(witness.diagnostics)
-            surfaces=retained_surfaces(surfaces)
-            retained_ids={row.get('entity_id') for row in surfaces}
+            surfaces,retained_ids=evidence_and_current_owners(surfaces)
             track_overlays=[overlay for overlay in track_overlays if overlay[0] in retained_ids]
             # The model's projected IDs and RGB must be the SAME capture. Store
             # no snapshot on the preview/rejected-pose branch; its newer camera
@@ -934,10 +1071,19 @@ class PerceptionFleet:
                     result['_capture_camera_ownership']=projection
                 with self._snapshot_lock:
                     self._shared_projections[robot]=projection
+                if self.config['perception'].get('local_object_recovery',False):
+                    # The immutable archived/shared projection above is already complete.
+                    # Only this independent local camera may consume the recovery result.
+                    mark=time.perf_counter()
+                    self._update_recovery(node,robot,session,projection=projection,depth=depth,K=K,
+                        T=T,bgr=bgr,stamp=stamp,masks=masks,observation=observation)
+                    phases['local_object_recovery_ms']=(time.perf_counter()-mark)*1000
         else:
+            if not preview_only and getattr(node,'_object_recovery',None) is not None:
+                self._update_recovery(node,robot,session)
             if not preview_only and getattr(node,'_contrast_witnesses',None) is not None:
                 # Break continuity without recycling any previously emitted ID.
-                node._contrast_witnesses.tracks.clear()
+                node._contrast_witnesses.reset_continuity()
             # These methods render camera-space diagnostics only. In particular
             # never call apply_semantic_result with an invented/frozen pose.
             if not preview_only and getattr(node,'_preassignment_warp',None) is not None:
@@ -1048,6 +1194,10 @@ class PerceptionFleet:
                 self._images.clear()
                 self._health.clear()
                 self._shared_projections.clear()
+                self._recovery_frames.clear()
+                self._recovery_jpegs.clear()
+                self._recovery_nodes.clear()
+                self._recovery_errors.clear()
             for node in old_nodes:
                 node.destroy_node()
 
@@ -1057,6 +1207,11 @@ class PerceptionFleet:
                 node.destroy_node()
             self._nodes.clear()
             self._models = None
+            with self._snapshot_lock:
+                self._recovery_frames.clear()
+                self._recovery_jpegs.clear()
+                self._recovery_nodes.clear()
+                self._recovery_errors.clear()
             self._mask_tracks.clear()
             self._floor_tracks.clear()
             self._wall_tracks.clear()

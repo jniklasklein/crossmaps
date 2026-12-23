@@ -306,6 +306,85 @@ def render_shared_projection(frame, confirmed):
     return render_shared_projection_with_ids(frame, confirmed)[0]
 
 
+def recovered_camera_frame(frame, prediction, labels, depth, base, stride):
+    """Lift only newly measured local ownership; do not modify the source frame.
+
+    The native palette may be implicit. Converting the entire frame (not just
+    the strided sample) preserves all original labels, including tiny objects
+    visible only between grid sites and signed pending labels. Reject a cell
+    where its depth or native owner changes; never overwrite a positive site.
+    """
+    src=frame.owners
+    raw=src[::stride,::stride]; z=depth[::base,::base]
+    if (z.shape!=src.shape or prediction.shape!=raw.shape or prediction.dtype.kind!='i'):
+        return frame
+    delta=((raw==0)|(raw==-1))&(prediction>0)
+    if not delta.any():return frame
+    slots=np.unique(prediction[delta])
+    if len(labels)>4096 or slots[-1]>len(labels):return frame
+    if frame.local_ids:names,out=list(frame.local_ids),src.copy()
+    else:names,out=_footprint_palette(src)
+    idx={n:i+1 for i,n in enumerate(names)}
+    if len(names)+len(slots)>4096:return frame
+    changed=np.zeros(raw.shape,np.int32)
+    for slot in slots:
+        name=labels[slot-1]
+        if not isinstance(name,str) or not name:return frame
+        if name not in idx:
+            names.append(name);idx[name]=len(names)
+        changed[delta&(prediction==slot)]=idx[name]
+    h,w=src.shape
+    def expand(a): return a.repeat(stride,axis=0).repeat(stride,axis=1)[:h,:w]
+    nearest=expand(z[::stride,::stride])
+    area=expand(changed)
+    valid=(area>0)&(src==expand(raw))&np.isfinite(z)&(z>0)&np.isfinite(nearest)&(nearest>0)
+    valid[valid]=np.abs(z[valid]-nearest[valid])<.022+.008*nearest[valid]
+    if not valid.any():return frame
+    out[valid]=area[valid]
+    return replace(frame,owners=np.frombuffer(out.tobytes(),np.int32).reshape(src.shape),local_ids=tuple(names))
+
+
+def arbitrated_measured_frame(frame, fixed, prediction, labels, depth, base, stride):
+    """Only add a reviewed identity at the exact measured sensor lattice site.
+
+    Unlike the existing C preview, never extend a new claim to a cell around
+    a sample, even on a flat surface. 'frame' is the independent C preview,
+    not the archived ownership or the shared-ID source.
+    """
+    src=frame.owners;sample=src[::stride,::stride];z=depth[::base*stride,::base*stride]
+    if (fixed.shape!=sample.shape or prediction.shape!=sample.shape or z.shape!=sample.shape or
+        prediction.dtype.kind!='i'):raise ValueError('Invalid arbitration output grid')
+    delta=(fixed<=0)&(prediction>0)
+    if not delta.any():return frame
+    if np.any((sample[delta]>0)|~np.isfinite(z[delta])|(z[delta]<=0)):
+        raise ValueError('Arbitration disputed a confident or unmeasured site')
+    names,out=(list(frame.local_ids),src.copy()) if frame.local_ids else _footprint_palette(src)
+    slots=np.unique(prediction[delta]);ids={name:i+1 for i,name in enumerate(names)}
+    if len(labels)>4096 or slots[-1]>len(labels):raise ValueError('Invalid arbitration palette')
+    measured=out[::stride,::stride]
+    for slot in slots:
+        name=labels[slot-1]
+        if not isinstance(name,str) or not name:raise ValueError('Invalid arbitration name')
+        if name not in ids:names.append(name);ids[name]=len(names)
+        measured[delta&(prediction==slot)]=ids[name]
+    if len(names)>4096:raise ValueError('Arbitration palette is full')
+    return replace(frame,owners=np.frombuffer(out.tobytes(),np.int32).reshape(src.shape),local_ids=tuple(names))
+
+
+def render_recovered_camera(frame):
+    keys,inv,counts=np.unique(frame.owners,return_inverse=True,return_counts=True)
+    inv=inv.reshape(frame.owners.shape)
+    styles=[]
+    for slot in keys:
+        style=_style(slot,frame.local_ids,{})
+        if slot>0:
+            eid=frame.local_ids[slot-1] if frame.local_ids else str(slot)
+            label=('Object '+eid.partition('object:local:')[2] if eid.startswith('object:local:') else style[0])
+            style=(label,shared_bgr(f'{frame.robot_id}:{frame.session_id}:{eid}'),None)
+        styles.append(style)
+    return _render_labels(frame,keys,inv,counts,styles)[0]
+
+
 def _label_styles(frame,confirmed):
     """Classify the actual visible raster once (also used by the offline pixel judge)."""
     owners=frame.owners
@@ -354,8 +433,12 @@ def render_shared_projection_with_ids(frame, confirmed):
     region to *this* render, not that a text chip fit or a linked object exists
     elsewhere in either source map.
     """
-    bgr=frame.bgr;owners=frame.owners
     keys,inverse,counts,styles=_label_styles(frame,confirmed)
+    return _render_labels(frame,keys,inverse,counts,styles)
+
+
+def _render_labels(frame,keys,inverse,counts,styles):
+    bgr=frame.bgr;owners=frame.owners
     visible=sorted({s[2] for s,n in zip(styles,counts) if n and s and s[2] is not None})
     palette=np.asarray([s[1] if s else (0,0,0) for s in styles],np.uint8)
     surface=palette[inverse]

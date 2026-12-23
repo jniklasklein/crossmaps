@@ -1,0 +1,758 @@
+{
+  "arms": {
+    "control": {
+      "by_class": {
+        "all": {
+          "adjacent_visible": 1839,
+          "both_clean": 413,
+          "clean_owned": 545,
+          "clean_switches": 11,
+          "dominant": 719,
+          "iou50": 503,
+          "one_to_one_iou_sum": 484.50968441534735,
+          "reacquired_different_id": 37,
+          "reacquired_same_id": 23,
+          "reacquisitions_after_missing": 60,
+          "same_clean": 402,
+          "visible_frames": 2059
+        },
+        "architecture": {
+          "adjacent_visible": 524,
+          "both_clean": 214,
+          "clean_owned": 276,
+          "clean_switches": 7,
+          "dominant": 323,
+          "iou50": 257,
+          "one_to_one_iou_sum": 245.16591838931095,
+          "reacquired_different_id": 24,
+          "reacquired_same_id": 8,
+          "reacquisitions_after_missing": 32,
+          "same_clean": 207,
+          "visible_frames": 597
+        },
+        "furnishings": {
+          "adjacent_visible": 1315,
+          "both_clean": 199,
+          "clean_owned": 269,
+          "clean_switches": 4,
+          "dominant": 396,
+          "iou50": 246,
+          "one_to_one_iou_sum": 239.34376602603584,
+          "reacquired_different_id": 13,
+          "reacquired_same_id": 15,
+          "reacquisitions_after_missing": 28,
+          "same_clean": 195,
+          "visible_frames": 1462
+        }
+      },
+      "change_since_control": {},
+      "lifetime_pure_repeatable_bilateral": 8,
+      "new_dominant_neighbor_joins": [],
+      "owners_clean_on_multiple_objects_twice": [
+        {
+          "objects": {
+            "architecture/wall/nook_back": 6,
+            "reading_nook/bookcase": 16
+          },
+          "owner": "16",
+          "robot": "rover_b"
+        },
+        {
+          "objects": {
+            "architecture/floor/parquet": 13,
+            "architecture/wall/garden_baffle": 2
+          },
+          "owner": "47",
+          "robot": "rover_b"
+        },
+        {
+          "objects": {
+            "architecture/floor/parquet": 18,
+            "architecture/wall/pump_back": 10
+          },
+          "owner": "56",
+          "robot": "rover_b"
+        }
+      ],
+      "pot_clean_views": {
+        "tile_atrium/terracotta_0": 0,
+        "tile_atrium/terracotta_1": 11,
+        "tile_atrium/terracotta_2": 0
+      },
+      "pot_pair_views": {
+        "distinct_and_lifetime_pure": 0,
+        "visible_pot_pairs": 102
+      },
+      "same_dominant_pot_pairs": 12,
+      "touching_furnishings": {
+        "clean_separate": 58,
+        "clean_separation_rate": 0.028812717337307503,
+        "distinct_but_impure": 53,
+        "missing_dominant_owner": 1842,
+        "pair_views": 2013,
+        "same_dominant_owner": 60
+      },
+      "touching_state_changes": {},
+      "transitions": {
+        "changed_view": {
+          "different_clean_id": 10,
+          "same_clean_id": 79,
+          "total": 511,
+          "unscored_ownership": 422
+        },
+        "near_stationary": {
+          "different_clean_id": 4,
+          "same_clean_id": 329,
+          "total": 1536,
+          "unscored_ownership": 1203
+        },
+        "reappearance": {
+          "different_clean_id": 2,
+          "same_clean_id": 9,
+          "total": 86,
+          "unscored_ownership": 75
+        }
+      }
+    },
+    "guarded_including_tentative": {
+      "by_class": {
+        "all": {
+          "adjacent_visible": 1839,
+          "both_clean": 643,
+          "clean_owned": 813,
+          "clean_switches": 32,
+          "dominant": 985,
+          "iou50": 779,
+          "one_to_one_iou_sum": 743.0756397652218,
+          "reacquired_different_id": 46,
+          "reacquired_same_id": 24,
+          "reacquisitions_after_missing": 70,
+          "same_clean": 611,
+          "visible_frames": 2059
+        },
+        "architecture": {
+          "adjacent_visible": 524,
+          "both_clean": 214,
+          "clean_owned": 276,
+          "clean_switches": 7,
+          "dominant": 323,
+          "iou50": 257,
+          "one_to_one_iou_sum": 245.6625496434592,
+          "reacquired_different_id": 24,
+          "reacquired_same_id": 8,
+          "reacquisitions_after_missing": 32,
+          "same_clean": 207,
+          "visible_frames": 597
+        },
+        "furnishings": {
+          "adjacent_visible": 1315,
+          "both_clean": 429,
+          "clean_owned": 537,
+          "clean_switches": 25,
+          "dominant": 662,
+          "iou50": 522,
+          "one_to_one_iou_sum": 497.4130901217647,
+          "reacquired_different_id": 22,
+          "reacquired_same_id": 16,
+          "reacquisitions_after_missing": 38,
+          "same_clean": 404,
+          "visible_frames": 1462
+        }
+      },
+      "change_since_control": {
+        "same_clean_id -> unscored_ownership": 4,
+        "unscored_ownership -> different_clean_id": 10,
+        "unscored_ownership -> same_clean_id": 13
+      },
+      "lifetime_pure_repeatable_bilateral": 22,
+      "new_dominant_neighbor_joins": [
+        {
+          "now": "same_dominant_owner",
+          "objects": [
+            "reading_nook/atlas",
+            "reading_nook/pamphlet"
+          ],
+          "robot": "rover_a",
+          "stamp_ns": 75668000000,
+          "was": "missing_dominant_owner"
+        }
+      ],
+      "owners_clean_on_multiple_objects_twice": [
+        {
+          "objects": {
+            "architecture/wall/nook_back": 6,
+            "reading_nook/bookcase": 16
+          },
+          "owner": "16",
+          "robot": "rover_b"
+        },
+        {
+          "objects": {
+            "architecture/floor/parquet": 13,
+            "architecture/wall/garden_baffle": 2
+          },
+          "owner": "47",
+          "robot": "rover_b"
+        },
+        {
+          "objects": {
+            "architecture/floor/parquet": 18,
+            "architecture/wall/pump_back": 10
+          },
+          "owner": "56",
+          "robot": "rover_b"
+        }
+      ],
+      "pot_clean_views": {
+        "tile_atrium/terracotta_0": 12,
+        "tile_atrium/terracotta_1": 17,
+        "tile_atrium/terracotta_2": 0
+      },
+      "pot_pair_views": {
+        "distinct_and_lifetime_pure": 12,
+        "visible_pot_pairs": 102
+      },
+      "same_dominant_pot_pairs": 6,
+      "touching_furnishings": {
+        "clean_separate": 243,
+        "clean_separation_rate": 0.12071535022354694,
+        "distinct_but_impure": 81,
+        "missing_dominant_owner": 1634,
+        "pair_views": 2013,
+        "same_dominant_owner": 55
+      },
+      "touching_state_changes": {
+        "clean_separate -> clean_separate": 54,
+        "clean_separate -> missing_dominant_owner": 4,
+        "distinct_but_impure -> distinct_but_impure": 46,
+        "distinct_but_impure -> missing_dominant_owner": 7,
+        "missing_dominant_owner -> clean_separate": 183,
+        "missing_dominant_owner -> distinct_but_impure": 35,
+        "missing_dominant_owner -> missing_dominant_owner": 1623,
+        "missing_dominant_owner -> same_dominant_owner": 1,
+        "same_dominant_owner -> clean_separate": 6,
+        "same_dominant_owner -> same_dominant_owner": 54
+      },
+      "transitions": {
+        "changed_view": {
+          "different_clean_id": 20,
+          "same_clean_id": 88,
+          "total": 511,
+          "unscored_ownership": 403
+        },
+        "near_stationary": {
+          "different_clean_id": 21,
+          "same_clean_id": 532,
+          "total": 1536,
+          "unscored_ownership": 983
+        },
+        "reappearance": {
+          "different_clean_id": 5,
+          "same_clean_id": 10,
+          "total": 86,
+          "unscored_ownership": 71
+        }
+      }
+    },
+    "guarded_unclaimed": {
+      "by_class": {
+        "all": {
+          "adjacent_visible": 1839,
+          "both_clean": 559,
+          "clean_owned": 710,
+          "clean_switches": 31,
+          "dominant": 885,
+          "iou50": 672,
+          "one_to_one_iou_sum": 640.6538121242072,
+          "reacquired_different_id": 43,
+          "reacquired_same_id": 22,
+          "reacquisitions_after_missing": 65,
+          "same_clean": 528,
+          "visible_frames": 2059
+        },
+        "architecture": {
+          "adjacent_visible": 524,
+          "both_clean": 214,
+          "clean_owned": 276,
+          "clean_switches": 7,
+          "dominant": 323,
+          "iou50": 257,
+          "one_to_one_iou_sum": 245.6625496434592,
+          "reacquired_different_id": 24,
+          "reacquired_same_id": 8,
+          "reacquisitions_after_missing": 32,
+          "same_clean": 207,
+          "visible_frames": 597
+        },
+        "furnishings": {
+          "adjacent_visible": 1315,
+          "both_clean": 345,
+          "clean_owned": 434,
+          "clean_switches": 24,
+          "dominant": 562,
+          "iou50": 415,
+          "one_to_one_iou_sum": 394.99126248074805,
+          "reacquired_different_id": 19,
+          "reacquired_same_id": 14,
+          "reacquisitions_after_missing": 33,
+          "same_clean": 321,
+          "visible_frames": 1462
+        }
+      },
+      "change_since_control": {
+        "same_clean_id -> unscored_ownership": 2,
+        "unscored_ownership -> different_clean_id": 9,
+        "unscored_ownership -> same_clean_id": 9
+      },
+      "lifetime_pure_repeatable_bilateral": 14,
+      "new_dominant_neighbor_joins": [
+        {
+          "now": "same_dominant_owner",
+          "objects": [
+            "reading_nook/atlas",
+            "reading_nook/pamphlet"
+          ],
+          "robot": "rover_a",
+          "stamp_ns": 75668000000,
+          "was": "missing_dominant_owner"
+        }
+      ],
+      "owners_clean_on_multiple_objects_twice": [
+        {
+          "objects": {
+            "architecture/wall/nook_back": 6,
+            "reading_nook/bookcase": 16
+          },
+          "owner": "16",
+          "robot": "rover_b"
+        },
+        {
+          "objects": {
+            "architecture/floor/parquet": 13,
+            "architecture/wall/garden_baffle": 2
+          },
+          "owner": "47",
+          "robot": "rover_b"
+        },
+        {
+          "objects": {
+            "architecture/floor/parquet": 18,
+            "architecture/wall/pump_back": 10
+          },
+          "owner": "56",
+          "robot": "rover_b"
+        }
+      ],
+      "pot_clean_views": {
+        "tile_atrium/terracotta_0": 6,
+        "tile_atrium/terracotta_1": 17,
+        "tile_atrium/terracotta_2": 0
+      },
+      "pot_pair_views": {
+        "distinct_and_lifetime_pure": 6,
+        "visible_pot_pairs": 102
+      },
+      "same_dominant_pot_pairs": 12,
+      "touching_furnishings": {
+        "clean_separate": 142,
+        "clean_separation_rate": 0.07054148037754596,
+        "distinct_but_impure": 63,
+        "missing_dominant_owner": 1747,
+        "pair_views": 2013,
+        "same_dominant_owner": 61
+      },
+      "touching_state_changes": {
+        "clean_separate -> clean_separate": 57,
+        "clean_separate -> missing_dominant_owner": 1,
+        "distinct_but_impure -> distinct_but_impure": 46,
+        "distinct_but_impure -> missing_dominant_owner": 7,
+        "missing_dominant_owner -> clean_separate": 85,
+        "missing_dominant_owner -> distinct_but_impure": 17,
+        "missing_dominant_owner -> missing_dominant_owner": 1739,
+        "missing_dominant_owner -> same_dominant_owner": 1,
+        "same_dominant_owner -> same_dominant_owner": 60
+      },
+      "transitions": {
+        "changed_view": {
+          "different_clean_id": 19,
+          "same_clean_id": 86,
+          "total": 511,
+          "unscored_ownership": 406
+        },
+        "near_stationary": {
+          "different_clean_id": 20,
+          "same_clean_id": 451,
+          "total": 1536,
+          "unscored_ownership": 1065
+        },
+        "reappearance": {
+          "different_clean_id": 5,
+          "same_clean_id": 9,
+          "total": 86,
+          "unscored_ownership": 72
+        }
+      }
+    },
+    "including_tentative": {
+      "by_class": {
+        "all": {
+          "adjacent_visible": 1839,
+          "both_clean": 652,
+          "clean_owned": 825,
+          "clean_switches": 32,
+          "dominant": 998,
+          "iou50": 795,
+          "one_to_one_iou_sum": 754.773064646302,
+          "reacquired_different_id": 48,
+          "reacquired_same_id": 24,
+          "reacquisitions_after_missing": 72,
+          "same_clean": 620,
+          "visible_frames": 2059
+        },
+        "architecture": {
+          "adjacent_visible": 524,
+          "both_clean": 214,
+          "clean_owned": 276,
+          "clean_switches": 7,
+          "dominant": 323,
+          "iou50": 257,
+          "one_to_one_iou_sum": 245.6625496434592,
+          "reacquired_different_id": 24,
+          "reacquired_same_id": 8,
+          "reacquisitions_after_missing": 32,
+          "same_clean": 207,
+          "visible_frames": 597
+        },
+        "furnishings": {
+          "adjacent_visible": 1315,
+          "both_clean": 438,
+          "clean_owned": 549,
+          "clean_switches": 25,
+          "dominant": 675,
+          "iou50": 538,
+          "one_to_one_iou_sum": 509.11051500284526,
+          "reacquired_different_id": 24,
+          "reacquired_same_id": 16,
+          "reacquisitions_after_missing": 40,
+          "same_clean": 413,
+          "visible_frames": 1462
+        }
+      },
+      "change_since_control": {
+        "same_clean_id -> unscored_ownership": 4,
+        "unscored_ownership -> different_clean_id": 10,
+        "unscored_ownership -> same_clean_id": 15
+      },
+      "lifetime_pure_repeatable_bilateral": 23,
+      "new_dominant_neighbor_joins": [
+        {
+          "now": "same_dominant_owner",
+          "objects": [
+            "reading_nook/atlas",
+            "reading_nook/pamphlet"
+          ],
+          "robot": "rover_a",
+          "stamp_ns": 75668000000,
+          "was": "missing_dominant_owner"
+        },
+        {
+          "now": "same_dominant_owner",
+          "objects": [
+            "reading_nook/atlas",
+            "reading_nook/journal"
+          ],
+          "robot": "rover_a",
+          "stamp_ns": 91000000000,
+          "was": "missing_dominant_owner"
+        },
+        {
+          "now": "same_dominant_owner",
+          "objects": [
+            "reading_nook/atlas",
+            "reading_nook/pamphlet"
+          ],
+          "robot": "rover_a",
+          "stamp_ns": 91000000000,
+          "was": "missing_dominant_owner"
+        }
+      ],
+      "owners_clean_on_multiple_objects_twice": [
+        {
+          "objects": {
+            "architecture/wall/nook_back": 6,
+            "reading_nook/bookcase": 16
+          },
+          "owner": "16",
+          "robot": "rover_b"
+        },
+        {
+          "objects": {
+            "architecture/floor/parquet": 13,
+            "architecture/wall/garden_baffle": 2
+          },
+          "owner": "47",
+          "robot": "rover_b"
+        },
+        {
+          "objects": {
+            "architecture/floor/parquet": 18,
+            "architecture/wall/pump_back": 10
+          },
+          "owner": "56",
+          "robot": "rover_b"
+        }
+      ],
+      "pot_clean_views": {
+        "tile_atrium/terracotta_0": 12,
+        "tile_atrium/terracotta_1": 17,
+        "tile_atrium/terracotta_2": 0
+      },
+      "pot_pair_views": {
+        "distinct_and_lifetime_pure": 12,
+        "visible_pot_pairs": 102
+      },
+      "same_dominant_pot_pairs": 6,
+      "touching_furnishings": {
+        "clean_separate": 273,
+        "clean_separation_rate": 0.13561847988077497,
+        "distinct_but_impure": 73,
+        "missing_dominant_owner": 1610,
+        "pair_views": 2013,
+        "same_dominant_owner": 57
+      },
+      "touching_state_changes": {
+        "clean_separate -> clean_separate": 53,
+        "clean_separate -> missing_dominant_owner": 5,
+        "distinct_but_impure -> clean_separate": 1,
+        "distinct_but_impure -> distinct_but_impure": 45,
+        "distinct_but_impure -> missing_dominant_owner": 7,
+        "missing_dominant_owner -> clean_separate": 213,
+        "missing_dominant_owner -> distinct_but_impure": 28,
+        "missing_dominant_owner -> missing_dominant_owner": 1598,
+        "missing_dominant_owner -> same_dominant_owner": 3,
+        "same_dominant_owner -> clean_separate": 6,
+        "same_dominant_owner -> same_dominant_owner": 54
+      },
+      "transitions": {
+        "changed_view": {
+          "different_clean_id": 20,
+          "same_clean_id": 90,
+          "total": 511,
+          "unscored_ownership": 401
+        },
+        "near_stationary": {
+          "different_clean_id": 20,
+          "same_clean_id": 540,
+          "total": 1536,
+          "unscored_ownership": 976
+        },
+        "reappearance": {
+          "different_clean_id": 5,
+          "same_clean_id": 10,
+          "total": 86,
+          "unscored_ownership": 71
+        }
+      }
+    },
+    "unclaimed_only": {
+      "by_class": {
+        "all": {
+          "adjacent_visible": 1839,
+          "both_clean": 566,
+          "clean_owned": 719,
+          "clean_switches": 32,
+          "dominant": 898,
+          "iou50": 684,
+          "one_to_one_iou_sum": 650.5662050529327,
+          "reacquired_different_id": 43,
+          "reacquired_same_id": 23,
+          "reacquisitions_after_missing": 66,
+          "same_clean": 534,
+          "visible_frames": 2059
+        },
+        "architecture": {
+          "adjacent_visible": 524,
+          "both_clean": 214,
+          "clean_owned": 276,
+          "clean_switches": 7,
+          "dominant": 323,
+          "iou50": 257,
+          "one_to_one_iou_sum": 245.6625496434592,
+          "reacquired_different_id": 24,
+          "reacquired_same_id": 8,
+          "reacquisitions_after_missing": 32,
+          "same_clean": 207,
+          "visible_frames": 597
+        },
+        "furnishings": {
+          "adjacent_visible": 1315,
+          "both_clean": 352,
+          "clean_owned": 443,
+          "clean_switches": 25,
+          "dominant": 575,
+          "iou50": 427,
+          "one_to_one_iou_sum": 404.90365540947374,
+          "reacquired_different_id": 19,
+          "reacquired_same_id": 15,
+          "reacquisitions_after_missing": 34,
+          "same_clean": 327,
+          "visible_frames": 1462
+        }
+      },
+      "change_since_control": {
+        "same_clean_id -> unscored_ownership": 2,
+        "unscored_ownership -> different_clean_id": 9,
+        "unscored_ownership -> same_clean_id": 10
+      },
+      "lifetime_pure_repeatable_bilateral": 14,
+      "new_dominant_neighbor_joins": [
+        {
+          "now": "same_dominant_owner",
+          "objects": [
+            "reading_nook/atlas",
+            "reading_nook/pamphlet"
+          ],
+          "robot": "rover_a",
+          "stamp_ns": 75668000000,
+          "was": "missing_dominant_owner"
+        },
+        {
+          "now": "same_dominant_owner",
+          "objects": [
+            "reading_nook/atlas",
+            "reading_nook/journal"
+          ],
+          "robot": "rover_a",
+          "stamp_ns": 91000000000,
+          "was": "missing_dominant_owner"
+        },
+        {
+          "now": "same_dominant_owner",
+          "objects": [
+            "reading_nook/atlas",
+            "reading_nook/pamphlet"
+          ],
+          "robot": "rover_a",
+          "stamp_ns": 91000000000,
+          "was": "missing_dominant_owner"
+        }
+      ],
+      "owners_clean_on_multiple_objects_twice": [
+        {
+          "objects": {
+            "architecture/wall/nook_back": 6,
+            "reading_nook/bookcase": 16
+          },
+          "owner": "16",
+          "robot": "rover_b"
+        },
+        {
+          "objects": {
+            "architecture/floor/parquet": 13,
+            "architecture/wall/garden_baffle": 2
+          },
+          "owner": "47",
+          "robot": "rover_b"
+        },
+        {
+          "objects": {
+            "architecture/floor/parquet": 18,
+            "architecture/wall/pump_back": 10
+          },
+          "owner": "56",
+          "robot": "rover_b"
+        }
+      ],
+      "pot_clean_views": {
+        "tile_atrium/terracotta_0": 6,
+        "tile_atrium/terracotta_1": 17,
+        "tile_atrium/terracotta_2": 0
+      },
+      "pot_pair_views": {
+        "distinct_and_lifetime_pure": 6,
+        "visible_pot_pairs": 102
+      },
+      "same_dominant_pot_pairs": 12,
+      "touching_furnishings": {
+        "clean_separate": 162,
+        "clean_separation_rate": 0.08047690014903129,
+        "distinct_but_impure": 64,
+        "missing_dominant_owner": 1724,
+        "pair_views": 2013,
+        "same_dominant_owner": 63
+      },
+      "touching_state_changes": {
+        "clean_separate -> clean_separate": 57,
+        "clean_separate -> missing_dominant_owner": 1,
+        "distinct_but_impure -> distinct_but_impure": 46,
+        "distinct_but_impure -> missing_dominant_owner": 7,
+        "missing_dominant_owner -> clean_separate": 105,
+        "missing_dominant_owner -> distinct_but_impure": 18,
+        "missing_dominant_owner -> missing_dominant_owner": 1716,
+        "missing_dominant_owner -> same_dominant_owner": 3,
+        "same_dominant_owner -> same_dominant_owner": 60
+      },
+      "transitions": {
+        "changed_view": {
+          "different_clean_id": 19,
+          "same_clean_id": 87,
+          "total": 511,
+          "unscored_ownership": 405
+        },
+        "near_stationary": {
+          "different_clean_id": 20,
+          "same_clean_id": 457,
+          "total": 1536,
+          "unscored_ownership": 1059
+        },
+        "reappearance": {
+          "different_clean_id": 5,
+          "same_clean_id": 9,
+          "total": 86,
+          "unscored_ownership": 72
+        }
+      }
+    }
+  },
+  "inputs_and_cost": {
+    "arm_counts": {
+      "guarded_including_tentative": {
+        "extra_sites": 157960,
+        "frames_touched": 79,
+        "from_explicitly_unassigned": 89855,
+        "from_tentative": 68105,
+        "from_untouched": 0
+      },
+      "guarded_unclaimed": {
+        "extra_sites": 89855,
+        "frames_touched": 66,
+        "from_explicitly_unassigned": 89855,
+        "from_tentative": 0,
+        "from_untouched": 0
+      },
+      "including_tentative": {
+        "extra_sites": 164439,
+        "frames_touched": 81,
+        "from_explicitly_unassigned": 94842,
+        "from_tentative": 69597,
+        "from_untouched": 0
+      },
+      "unclaimed_only": {
+        "extra_sites": 94842,
+        "frames_touched": 67,
+        "from_explicitly_unassigned": 94842,
+        "from_tentative": 0,
+        "from_untouched": 0
+      }
+    },
+    "kernel_ms": {
+      "median": 9.824479115195572,
+      "n": 198,
+      "p95": 25.084959727246304
+    },
+    "manifest_sha256": "3aab3256fe5e34b2dc00f9854f06ebfd1b7d0ff224a39179b6fe915c24a3c143",
+    "shared_payloads_sha256": "f99425f55e51ae9433fe2b13a61e7586e47c42ef77341b791dcd95145d0209a5"
+  },
+  "schema": 1,
+  "scope": "Frozen native inputs. Separate exploratory mask-first parent substrate, NOT layered on top of the alias arm or passed to the shared matcher."
+}

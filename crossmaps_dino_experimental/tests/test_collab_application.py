@@ -32,6 +32,24 @@ class ApplicationTests(unittest.TestCase):
             self.assertTrue(self.app.process_one())
         return packets
 
+    def test_recovered_camera_is_opt_in_live_only_and_epoch_scoped(self):
+        app=self.app
+        self.assertFalse(app.snapshot()['local_recovery_view'])
+        self.assertIsNone(app.image('rover_a','local_objects'))
+        app.config['perception']['local_object_recovery']=True
+        self.assertFalse(app.snapshot()['local_recovery_view']) # synthetic frames are not object recovery
+        app.demo=False
+        app.telemetry['rover_a']['session_id']='scene1'
+        mock=Mock();app.fleet=mock
+        mock.recovery_image.return_value=(b'local-only',12.)
+        app.map_epoch_started=11.
+        self.assertEqual(app.image('rover_a','local_objects'),(b'local-only','image/jpeg'))
+        mock.recovery_image.assert_called_once_with('rover_a','scene1')
+        app.map_epoch_started=13.
+        self.assertIsNone(app.image('rover_a','local_objects'))
+        app.config['perception']['local_object_recovery']=False
+        self.assertIsNone(app.image('rover_a','local_objects'))
+
     def test_two_sources_own_local_maps_until_supplied_alignment(self):
         self.pair()
         state = self.app.snapshot()
@@ -263,6 +281,36 @@ class ApplicationTests(unittest.TestCase):
         self.app.offer(observations(0, self.config['robots'])[1])
         self.assertTrue(self.app.process_one())
         self.assertIsNone(self.app.snapshot()['active_robot'])
+
+    def test_recorded_camera_cursor_is_source_scoped_and_does_not_change_default(self):
+        self.pair()
+        self.pair(10)
+        self.app.close()
+        replay = FleetApplication(self.config, self.directory.name, replay=True)
+        self.addCleanup(replay.close)
+        state = replay.snapshot()
+        a, b = state['robots']
+        captures = a['recorded_captures']
+        self.assertEqual(len(captures), 2)
+        self.assertEqual(captures[0]['offset_s'], 0)
+        first, last = (f['id'] for f in captures)
+        self.assertIsNone(self.app._recorded_image('rover_a','rgb',first))
+        self.assertIsNone(replay._recorded_image('rover_a','depth',b['recorded_captures'][0]['id']))
+        self.assertIsNone(replay._recorded_image('rover_a','sam',first))
+        self.assertIsNone(replay._recorded_image('rover_b','shared_entity',last))
+        for view in ('rgb', 'depth', 'shared_entity'):
+            default = replay._image_response('rover_a', view)
+            earlier, kind = replay._recorded_image('rover_a', view, first)
+            self.assertNotEqual(earlier[0], default[0])
+            self.assertEqual(earlier[1:3],('image/jpeg',None))
+            if view == 'shared_entity':
+                self.assertEqual(kind, 'sparse_recorded_support')
+                self.assertEqual(earlier[3], a['shared_entity_revision'])
+            self.assertEqual(replay._image_response('rover_a', view), default)
+            self.assertEqual(replay._recorded_image('rover_a', view, last)[0], default)
+        self.assertEqual(replay.snapshot()['revision'], state['revision'])
+        replay.telemetry['rover_a']['session_id'] = 'other'
+        self.assertIsNone(replay._recorded_image('rover_a', 'rgb', first))
 
     def test_recorded_replay_no_workers_no_source_writes_and_explicit_ages(self):
         self.pair()

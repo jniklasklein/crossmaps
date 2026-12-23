@@ -1,0 +1,124 @@
+{
+  "systematic": {
+    "schema": 1,
+    "source": "new-full-systematic",
+    "stock_config_sha256": "87c708db98c7ed8b2f048cf18a79f4654d88006ad49f7f9dfe7771de2d2fb275",
+    "scope": "Shadow: post-ingest sensor-only inspection, no estimator changes. Stop once both tests can first pass. Latency uses original simulation capture timestamps.",
+    "snapshots": [
+      {
+        "stamp_ns": 76000000000,
+        "active": [
+          "3c2bc06b8f2235060ff9",
+          "7ed51eaf16914a241559"
+        ],
+        "available_loops": 2,
+        "passes_by_now": [],
+        "first_pairs": [
+          {
+            "edges": [
+              "3c2bc06b8f2235060ff9",
+              "7ed51eaf16914a241559"
+            ],
+            "disjoint_frames": false,
+            "independent_view": true,
+            "translation_m": [
+              0.009333801630273038,
+              2.220446049250313e-16
+            ],
+            "dense_individually": [
+              true,
+              true
+            ]
+          }
+        ]
+      },
+      {
+        "stamp_ns": 105334000000,
+        "active": [
+          "3c2bc06b8f2235060ff9",
+          "7ed51eaf16914a241559",
+          "a91497467fca16356fb0",
+          "b69a99f152e3de35696a",
+          "c87bfc3965c37f8c4500",
+          "5af7df6a0869f4897bbd"
+        ],
+        "available_loops": 6,
+        "passes_by_now": [
+          "active",
+          "verified_at_time"
+        ],
+        "first_pairs": []
+      }
+    ],
+    "first_pass": {
+      "active": {
+        "stamp_ns": 105334000000,
+        "witness_ids": [
+          "a91497467fca16356fb0",
+          "5af7df6a0869f4897bbd"
+        ]
+      },
+      "verified_at_time": {
+        "stamp_ns": 105334000000,
+        "witness_ids": [
+          "a91497467fca16356fb0",
+          "5af7df6a0869f4897bbd"
+        ]
+      }
+    }
+  },
+  "distinct_twins": {
+    "schema": 1,
+    "source": "benchmark-20261124-144154-6906",
+    "stock_config_sha256": "87c708db98c7ed8b2f048cf18a79f4654d88006ad49f7f9dfe7771de2d2fb275",
+    "scope": "Shadow: post-ingest sensor-only inspection, no estimator changes. Stop once both tests can first pass. Latency uses original simulation capture timestamps.",
+    "snapshots": [
+      {
+        "stamp_ns": 57334000000,
+        "active": [
+          "b8fae1654a48190d5eca",
+          "7166cdbc6d26bd5ef52c"
+        ],
+        "available_loops": 6,
+        "passes_by_now": [
+          "active",
+          "verified_at_time"
+        ],
+        "first_pairs": [
+          {
+            "edges": [
+              "b8fae1654a48190d5eca",
+              "7166cdbc6d26bd5ef52c"
+            ],
+            "disjoint_frames": true,
+            "independent_view": true,
+            "translation_m": [
+              0.8170335169554196,
+              0.19392408677429276
+            ],
+            "dense_individually": [
+              true,
+              true
+            ]
+          }
+        ]
+      }
+    ],
+    "first_pass": {
+      "active": {
+        "stamp_ns": 57334000000,
+        "witness_ids": [
+          "b8fae1654a48190d5eca",
+          "7166cdbc6d26bd5ef52c"
+        ]
+      },
+      "verified_at_time": {
+        "stamp_ns": 57334000000,
+        "witness_ids": [
+          "b8fae1654a48190d5eca",
+          "7166cdbc6d26bd5ef52c"
+        ]
+      }
+    }
+  }
+}

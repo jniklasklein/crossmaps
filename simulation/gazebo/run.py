@@ -198,7 +198,9 @@ def main():
                         help="Measure local mapping with automatic cross-rover merges disabled")
     parser.add_argument("--appearance", choices=("text-and-paint", "paint-only", "text-only", "identical", "distinct"),
                         help="Twin-room appearance treatment; benchmark default: text-and-paint (geometry stays fixed)")
-    parser.add_argument("--retrieval-mode", choices=("multicue", "geometry"), default="multicue",
+    parser.add_argument("--retrieval-mode", choices=("multicue", "geometry", "content", "global",
+                        "segments", "objects", "graph", "hybrid", "hybrid-diverse",
+                        "hybrid-discriminate"), default="multicue",
                         help="Benchmark candidate cues; RGB-D verification remains unchanged")
     parser.add_argument("--perspective-checks", action=argparse.BooleanOptionalAction, default=False,
                         help="Benchmark treatment: enable calibrated perspective proposals on at most one in three checked pairs")
@@ -228,6 +230,18 @@ def main():
                         help="Benchmark: reacquire measured observations of mature compact IDs (maze default: on; requires compact parts)")
     parser.add_argument("--contrast-witnesses", action="store_true",
                         help="Benchmark: add measured negative evidence between nearby separated surfaces (default: off)")
+    parser.add_argument("--measured-part-recall", action="store_true",
+                        help="Benchmark: recognize previously certified parts from fresh measured silhouettes, including without their neighbors (enables contrast witnesses)")
+    parser.add_argument("--local-object-recovery", action="store_true",
+                        help="Benchmark: separate measured local object recovery preview. No change to native map or peer matching.")
+    parser.add_argument("--arbitrate-local-parts", action="store_true",
+                        help="Simulation benchmark only: arbitrate competing names on measured local samples (implies --local-object-recovery).")
+    parser.add_argument("--encounter-local-constraints", action="store_true",
+                        help="Benchmark: test a separate, independently verified RGB-D constraint at a later meeting (default: off)")
+    parser.add_argument("--encounter-strict-retry", action="store_true",
+                        help="Benchmark: allow a bounded stronger visual recheck of a weak rendezvous fit (requires --encounter-local-constraints)")
+    parser.add_argument("--material-contradiction-veto", action="store_true",
+                        help="Benchmark: reject a geometric match when two measured surface colors contradict each other across cameras (default: off)")
     parser.add_argument("--compute-path", choices=("stock","crops"), default="stock",
                         help="Benchmark: use equivalent fast MobileCLIP crop preparation. No change to model cadence.")
     parser.add_argument("--registered-held-view", action=argparse.BooleanOptionalAction, default=None,
@@ -246,8 +260,14 @@ def main():
     parser.add_argument("--rviz", choices=("none", "rover_a", "rover_b", "both"), default="none",
                         help="Open Nav2 click-to-drive windows (requires --nav2)")
     args = parser.parse_args()
-    if (args.contrast_witnesses or args.compute_path!="stock") and not args.benchmark:
-        parser.error('--contrast-witnesses / --compute-path require --benchmark')
+    if args.local_object_recovery and not args.benchmark:
+        parser.error('--local-object-recovery requires --benchmark')
+    if args.arbitrate_local_parts and not args.benchmark:
+        parser.error('--arbitrate-local-parts requires --benchmark')
+    if args.encounter_strict_retry and not args.encounter_local_constraints:
+        parser.error('--encounter-strict-retry requires --encounter-local-constraints')
+    if (args.contrast_witnesses or args.measured_part_recall or args.encounter_local_constraints or args.material_contradiction_veto or args.compute_path!="stock") and not args.benchmark:
+        parser.error('--contrast-witnesses / --measured-part-recall / --encounter-local-constraints / --material-contradiction-veto / --compute-path require --benchmark')
     if args.compact_reacquisition is not None and not args.benchmark:
         parser.error('--[no-]compact-reacquisition requires --benchmark')
     if args.registered_held_view is not None and not args.benchmark:

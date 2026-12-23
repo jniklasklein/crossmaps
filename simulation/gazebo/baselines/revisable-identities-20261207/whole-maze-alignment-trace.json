@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "backend_arm": "stock",
+  "scope": "Same full-route systematic RGB-D schedule. Trace observes decisions after each native ingest. Gazebo optical pose at each frame's own timestamp judges completed predictions only.",
+  "trace_sha256": "29cd1ba8f78634ff87f08bf197f4de0e48864ee23e40f72d305653e1ffe9d883",
+  "clip_manifest_sha256": "3aab3256fe5e34b2dc00f9854f06ebfd1b7d0ff224a39179b6fe915c24a3c143",
+  "config_sha256": "87c708db98c7ed8b2f048cf18a79f4654d88006ad49f7f9dfe7771de2d2fb275",
+  "stock_shared_report_sha256": "cef325eb6af091522b2615bdb391279aafe4812c90fc2c7d05ca97461610da62",
+  "captures": 198,
+  "native_retained": 91,
+  "loop_end_states": {
+    "conflicting": 11,
+    "verified": 28
+  },
+  "geometry_check": {
+    "tolerances": {
+      "translation_m": 0.1,
+      "rotation_deg": 5.0
+    },
+    "total": 39,
+    "within_tolerance": 35
+  },
+  "transitions": [
+    {
+      "robot": "rover_a",
+      "stamp_ns": 76000000000,
+      "sim_elapsed_s": 75.66600000000001,
+      "period": "drive_to/reading_nook_approach",
+      "previous_count": 0,
+      "active_count": 2
+    },
+    {
+      "robot": "rover_a",
+      "stamp_ns": 90334000000,
+      "sim_elapsed_s": 90.0,
+      "period": "dwell/reading_nook_approach",
+      "previous_count": 2,
+      "active_count": 3
+    },
+    {
+      "robot": "rover_b",
+      "stamp_ns": 90334000000,
+      "sim_elapsed_s": 90.0,
+      "period": "dwell/reading_nook_approach",
+      "previous_count": 3,
+      "active_count": 5
+    },
+    {
+      "robot": "rover_a",
+      "stamp_ns": 105334000000,
+      "sim_elapsed_s": 105.0,
+      "period": "dwell/reading_nook",
+      "previous_count": 5,
+      "active_count": 6
+    },
+    {
+      "robot": "rover_b",
+      "stamp_ns": 105334000000,
+      "sim_elapsed_s": 105.0,
+      "period": "dwell/reading_nook",
+      "previous_count": 6,
+      "active_count": 8
+    },
+    {
+      "robot": "rover_a",
+      "stamp_ns": 120334000000,
+      "sim_elapsed_s": 120.00000000000001,
+      "period": "dwell/reading_nook",
+      "previous_count": 8,
+      "active_count": 10
+    },
+    {
+      "robot": "rover_b",
+      "stamp_ns": 120334000000,
+      "sim_elapsed_s": 120.00000000000001,
+      "period": "dwell/reading_nook",
+      "previous_count": 10,
+      "active_count": 11
+    },
+    {
+      "robot": "rover_a",
+      "stamp_ns": 360334000000,
+      "sim_elapsed_s": 360.0,
+      "period": "dwell/tile_atrium_approach",
+      "previous_count": 11,
+      "active_count": 0,
+      "revision": {
+        "action": "withdraw",
+        "reason": "competing_independent_alignments",
+        "incumbent_support": 1,
+        "challenger_support": 2,
+        "trigger_edge": "f34819895dc7fdcf436b",
+        "trigger_measurement": {
+          "state": "verified",
+          "keyframes": [
+            "2774be08084735320975",
+            "02586d98da01cb7df0aa"
+          ],
+          "source_phase": "dwell/tile_atrium_approach",
+          "target_phase": "drive_to/tile_atrium_approach",
+          "camera_translation_error_m": 0.002707752971008971,
+          "camera_rotation_error_deg": 0.08687928160608432
+        },
+        "incumbent_camera_error_range": {
+          "camera_translation_error_m": {
+            "min": 0.0009027166171435189,
+            "max": 0.008433378286889837
+          },
+          "camera_rotation_error_deg": {
+            "min": 0.026580825319136872,
+            "max": 0.20406871247558925
+          }
+        },
+        "session_origin_difference_range": {
+          "measured_translation_m": {
+            "min": 5.032487401971556,
+            "max": 5.061457486570869
+          },
+          "gt_implied_translation_m": {
+            "min": 5.035586664317672,
+            "max": 5.041339614771256
+          },
+          "measured_rotation_deg": {
+            "min": 36.110498711164084,
+            "max": 36.31759609204625
+          },
+          "gt_implied_rotation_deg": {
+            "min": 36.07990651124575,
+            "max": 36.15933783302723
+          }
+        },
+        "gt_implied_difference_at_measured_cameras_m": {
+          "min": 2.871800997956651,
+          "max": 3.091569005122854
+        },
+        "previous_edges": [
+          "1b231b9e384db8c8f36d",
+          "3c2bc06b8f2235060ff9",
+          "3c49a45a1ef9c7ff64a3",
+          "50c1183e65e4dc89e634",
+          "5af7df6a0869f4897bbd",
+          "7ed51eaf16914a241559",
+          "a0699b0e7ce27813bef3",
+          "a91497467fca16356fb0",
+          "b69a99f152e3de35696a",
+          "c87bfc3965c37f8c4500",
+          "e98fee4438ee8b65fc16"
+        ],
+        "candidate_families": [
+          {
+            "support": 1,
+            "witnesses": [
+              "1b231b9e384db8c8f36d"
+            ]
+          },
+          {
+            "support": 2,
+            "witnesses": [
+              "090bca93f7b287373181",
+              "f34819895dc7fdcf436b"
+            ]
+          },
+          {
+            "support": 1,
+            "witnesses": [
+              "f076428bfa2324ada179"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

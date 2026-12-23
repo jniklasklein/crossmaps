@@ -106,7 +106,12 @@ class GroundTruthTests(unittest.TestCase):
 
     def test_native_evaluation_branch_has_no_motion_publisher(self):
         source = Path(__file__).with_name('gz_capture.cpp').read_text()
-        branch = source.split('if (std::string(argv[1]) == "evaluation") {',1)[1].split('const std::string root',1)[0]
+        self.assertIn('survey = role == "terminal_evaluation"', source)
+        evaluation = 'if (role == "evaluation" || survey) {'
+        self.assertIn(evaluation, source)
+        branch, boundary, _ = source.split(evaluation, 1)[1].partition('const std::string root')
+        self.assertTrue(boundary, "Missing start of rover-only setup")
+        self.assertIn('return 0;', branch)
         self.assertIn('Pose_V', branch)
         self.assertNotIn('Advertise', branch)
         self.assertNotIn('cmd_vel', branch)

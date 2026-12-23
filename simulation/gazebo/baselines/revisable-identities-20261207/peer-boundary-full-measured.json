@@ -1,0 +1,2782 @@
+{
+  "method": "Truth-blind registered peer boundary replay; unique target exposures, not published IDs. Counts across ownership/mask bases are not additive.",
+  "witness": "measured",
+  "manifest_sha256": "3aab3256fe5e34b2dc00f9854f06ebfd1b7d0ff224a39179b6fe915c24a3c143",
+  "geometry_sha256": "de10591e22bbb401e2a6ff8e3b477fce645d2bad2f302398e51c7d1938f2fcfb",
+  "source_hashes": {
+    "sensors": "35ba993bbe97a76b344d4765c3f357d345e0c6de8a404f545ba8a7fb6936adb6",
+    "features": "17c8f85dc4cb996c74cd1bcf2ddf9bd2848a27393bbea62b60f4ce0494997d71",
+    "proposals": "11631a6b9baacc409ddd6ea787a3e37334b617fd5d13577bc38691395d2c4d03",
+    "output": "dfefd3f795bab1e716cc81aba6d3aa536d0394f6f81efcda5b0bde16ed76b046"
+  },
+  "sealed_local_receipt": "c97af8337729c3a34c058dc56e3d78207fee4c866f01f1098c06495969366716",
+  "kernel_sha256": "c16f564ad2d25e2f9a84d85c40cb9ad0f22fbc57382d1ab3eb0b3dfde3a7b006",
+  "validator_sha256": "5e10df0facd0b575bbcc205411225b2395d9b9abb6162a556a98619d2e79078b",
+  "runner_sha256": "606353c24c2a6dd4f634d32b9e7dd2c4d75083bcdccc3c3e261cd4e4061aaf07",
+  "grader_sha256": "f432761ab72e5bee1cb80c485040f8b20823d610ad6f0026251ab87c0d0ca904",
+  "arms": {
+    "ownership-peer-none": {
+      "prediction_sha256": "195fe952bc7bb057baf48c4703c6fca22dc5d53bf0a78c8071ce73276745a2cc",
+      "detailed_grade_sha256": "1af00c02fd30dbff71f1985feee3c29b72a26d7311b7b0de89b4e7489a177d04",
+      "opportunities": 70,
+      "unique_target_captures": 30,
+      "eligible_targets": 30,
+      "proposed": {
+        "split": 8,
+        "join": 1
+      },
+      "states": {
+        "pending": 9
+      },
+      "later_tests": {
+        "ambiguous": 24,
+        "unobserved": 30,
+        "not_independent": 18
+      },
+      "applied": {},
+      "funnel": {
+        "regions_over_budget": 0,
+        "split_compared": 7424,
+        "split_dino": 1126,
+        "split_registered": 320,
+        "split_over_budget": 0,
+        "join_compared": 7424,
+        "join_dino": 1126,
+        "join_registered": 320,
+        "join_over_budget": 0,
+        "split_tested": 200,
+        "split_proposed": 8,
+        "split_no_peer_gap": 179,
+        "join_tested": 200,
+        "join_no_3d_connector": 197,
+        "split_no_receiver_gap": 5,
+        "split_measured_connection": 8,
+        "join_receiver_rival": 2,
+        "join_proposed": 1
+      },
+      "proposal_kernel_ms": {
+        "median": 16.87483408022672,
+        "p95": 55.19119374221188
+      },
+      "score": {
+        "metrics": {
+          "before": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 305,
+            "iou50": 174,
+            "pq50_matches": 174,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 449,
+            "neighbor_same_best_mask": 3,
+            "neighbor_clean_separate": 85,
+            "neighbor_distinct_mixed": 59,
+            "one_to_one_mean_iou": 0.32835033627836246,
+            "one_to_one_mean_boundary_f1": 0.29672608626427577,
+            "pq50": 0.37346539650688054
+          },
+          "after": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 305,
+            "iou50": 174,
+            "pq50_matches": 174,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 449,
+            "neighbor_same_best_mask": 3,
+            "neighbor_clean_separate": 85,
+            "neighbor_distinct_mixed": 59,
+            "one_to_one_mean_iou": 0.32835033627836246,
+            "one_to_one_mean_boundary_f1": 0.29672608626427577,
+            "pq50": 0.37346539650688054
+          }
+        },
+        "counts": {
+          "all_registered_targets": 30,
+          "evaluated_targets": 30,
+          "not_applicable_targets": 0,
+          "unchanged_targets": 30,
+          "applied": 0,
+          "injected_faults": 0,
+          "exact_injected_edits_selected": 0,
+          "exact_injected_edits_correct": 0,
+          "exact_injected_edits_wrong": 0
+        },
+        "relation_counts": {
+          "split/pending/unscorable": 7,
+          "join/pending/wrong": 1,
+          "split/pending/correct": 1
+        },
+        "hypotheses": [
+          {
+            "target": "rover_a/225334000000.npz",
+            "peer": "rover_b/240334000000.npz",
+            "reference": "rover_b/240334000000.npz",
+            "pair": "db4a3b17a5040a94dddb",
+            "kind": "split",
+            "target_keys": [
+              "39"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 371,
+                "support": 371,
+                "unknown": 2
+              },
+              {
+                "instance": null,
+                "known": 307,
+                "support": 307,
+                "unknown": 13
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/225334000000.npz",
+            "peer": "rover_b/225334000000.npz",
+            "reference": "rover_b/225334000000.npz",
+            "pair": "f5e1b85022ce0c0c6191",
+            "kind": "split",
+            "target_keys": [
+              "39"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 364,
+                "support": 364,
+                "unknown": 2
+              },
+              {
+                "instance": null,
+                "known": 313,
+                "support": 313,
+                "unknown": 9
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/240334000000.npz",
+            "peer": "rover_b/255334000000.npz",
+            "reference": "rover_b/255334000000.npz",
+            "pair": "090bca93f7b287373181",
+            "kind": "split",
+            "target_keys": [
+              "39"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 370,
+                "support": 370,
+                "unknown": 2
+              },
+              {
+                "instance": null,
+                "known": 296,
+                "support": 296,
+                "unknown": 12
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/240334000000.npz",
+            "peer": "rover_b/240334000000.npz",
+            "reference": "rover_b/240334000000.npz",
+            "pair": "ca71d53943a0bb2f4a87",
+            "kind": "split",
+            "target_keys": [
+              "39"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 371,
+                "support": 371,
+                "unknown": 2
+              },
+              {
+                "instance": null,
+                "known": 307,
+                "support": 307,
+                "unknown": 13
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/240334000000.npz",
+            "peer": "rover_b/225334000000.npz",
+            "reference": "rover_b/225334000000.npz",
+            "pair": "ef4f5e43876ef584d94b",
+            "kind": "split",
+            "target_keys": [
+              "39"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 364,
+                "support": 364,
+                "unknown": 2
+              },
+              {
+                "instance": null,
+                "known": 313,
+                "support": 313,
+                "unknown": 9
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/255334000000.npz",
+            "peer": "rover_b/225334000000.npz",
+            "reference": "rover_b/225334000000.npz",
+            "pair": "687c281c19b11e5d94b7",
+            "kind": "split",
+            "target_keys": [
+              "39"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 372,
+                "support": 372,
+                "unknown": 0
+              },
+              {
+                "instance": null,
+                "known": 271,
+                "support": 271,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/255334000000.npz",
+            "peer": "rover_b/255334000000.npz",
+            "reference": "rover_b/255334000000.npz",
+            "pair": "7a40a70f29944221407d",
+            "kind": "split",
+            "target_keys": [
+              "39"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 388,
+                "support": 388,
+                "unknown": 0
+              },
+              {
+                "instance": null,
+                "known": 317,
+                "support": 317,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/90334000000.npz",
+            "peer": "rover_b/75334000000.npz",
+            "reference": "rover_b/75334000000.npz",
+            "pair": "a91497467fca16356fb0",
+            "kind": "join",
+            "target_keys": [
+              "mask:part:contrast:8",
+              "15"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "wrong",
+            "relation": "join_distinct",
+            "side_truth": [
+              {
+                "instance": "reading_nook/book_1_0",
+                "known": 205,
+                "support": 205,
+                "unknown": 0
+              },
+              {
+                "instance": "reading_nook/bookcase",
+                "known": 116,
+                "support": 112,
+                "unknown": 8
+              }
+            ],
+            "whole_source_join_truth": "wrong",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_b/105334000000.npz",
+            "peer": "rover_a/76000000000.npz",
+            "reference": "rover_a/76000000000.npz",
+            "pair": "e98fee4438ee8b65fc16",
+            "kind": "split",
+            "target_keys": [
+              "16"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "split_distinct",
+            "side_truth": [
+              {
+                "instance": "reading_nook/book_1_3",
+                "known": 234,
+                "support": 234,
+                "unknown": 0
+              },
+              {
+                "instance": "reading_nook/book_1_1",
+                "known": 227,
+                "support": 227,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          }
+        ]
+      }
+    },
+    "ownership-local-none": {
+      "prediction_sha256": "c946a99424d04913020e1427c2fa036ba842ff64a87cceb667b0ae6d0f2cec5b",
+      "detailed_grade_sha256": "804e99cb2da43b61a936df64fd986189e062796435d012c615838e2edbfe74f9",
+      "opportunities": 70,
+      "unique_target_captures": 30,
+      "eligible_targets": 30,
+      "proposed": {},
+      "states": {},
+      "later_tests": {},
+      "applied": {},
+      "funnel": {
+        "regions_over_budget": 0,
+        "split_compared": 7430,
+        "split_dino": 1711,
+        "split_registered": 308,
+        "split_over_budget": 0,
+        "join_compared": 7430,
+        "join_dino": 1711,
+        "join_registered": 389,
+        "join_over_budget": 0,
+        "join_tested": 63,
+        "join_no_3d_connector": 63,
+        "split_tested": 19,
+        "split_no_peer_gap": 19
+      },
+      "proposal_kernel_ms": {
+        "median": 23.27439549844712,
+        "p95": 36.59970174776389
+      },
+      "score": {
+        "metrics": {
+          "before": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 305,
+            "iou50": 174,
+            "pq50_matches": 174,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 449,
+            "neighbor_same_best_mask": 3,
+            "neighbor_clean_separate": 85,
+            "neighbor_distinct_mixed": 59,
+            "one_to_one_mean_iou": 0.32835033627836246,
+            "one_to_one_mean_boundary_f1": 0.29672608626427577,
+            "pq50": 0.37346539650688054
+          },
+          "after": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 305,
+            "iou50": 174,
+            "pq50_matches": 174,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 449,
+            "neighbor_same_best_mask": 3,
+            "neighbor_clean_separate": 85,
+            "neighbor_distinct_mixed": 59,
+            "one_to_one_mean_iou": 0.32835033627836246,
+            "one_to_one_mean_boundary_f1": 0.29672608626427577,
+            "pq50": 0.37346539650688054
+          }
+        },
+        "counts": {
+          "all_registered_targets": 30,
+          "evaluated_targets": 30,
+          "not_applicable_targets": 0,
+          "unchanged_targets": 30,
+          "applied": 0,
+          "injected_faults": 0,
+          "exact_injected_edits_selected": 0,
+          "exact_injected_edits_correct": 0,
+          "exact_injected_edits_wrong": 0
+        },
+        "relation_counts": {},
+        "hypotheses": []
+      }
+    },
+    "ownership-sham-none": {
+      "prediction_sha256": "21c51ca9d499f52e1d58c64c0496724b97a30554e91b540153163d37325d28d7",
+      "detailed_grade_sha256": "2279de691cc6d460d7d31fb9dbb1fb182ded4ff0b7df6cee54aebbbf93f32d51",
+      "opportunities": 70,
+      "unique_target_captures": 30,
+      "eligible_targets": 30,
+      "proposed": {},
+      "states": {},
+      "later_tests": {},
+      "applied": {},
+      "funnel": {
+        "regions_over_budget": 0,
+        "split_compared": 7424,
+        "split_dino": 1126,
+        "split_over_budget": 0,
+        "join_compared": 7424,
+        "join_dino": 1126,
+        "join_over_budget": 0,
+        "split_registered": 3,
+        "join_registered": 13,
+        "join_tested": 2,
+        "join_no_3d_connector": 2
+      },
+      "proposal_kernel_ms": {
+        "median": 7.618437637574971,
+        "p95": 23.531145497690886
+      },
+      "score": {
+        "metrics": {
+          "before": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 305,
+            "iou50": 174,
+            "pq50_matches": 174,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 449,
+            "neighbor_same_best_mask": 3,
+            "neighbor_clean_separate": 85,
+            "neighbor_distinct_mixed": 59,
+            "one_to_one_mean_iou": 0.32835033627836246,
+            "one_to_one_mean_boundary_f1": 0.29672608626427577,
+            "pq50": 0.37346539650688054
+          },
+          "after": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 305,
+            "iou50": 174,
+            "pq50_matches": 174,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 449,
+            "neighbor_same_best_mask": 3,
+            "neighbor_clean_separate": 85,
+            "neighbor_distinct_mixed": 59,
+            "one_to_one_mean_iou": 0.32835033627836246,
+            "one_to_one_mean_boundary_f1": 0.29672608626427577,
+            "pq50": 0.37346539650688054
+          }
+        },
+        "counts": {
+          "all_registered_targets": 30,
+          "evaluated_targets": 30,
+          "not_applicable_targets": 0,
+          "unchanged_targets": 30,
+          "applied": 0,
+          "injected_faults": 0,
+          "exact_injected_edits_selected": 0,
+          "exact_injected_edits_correct": 0,
+          "exact_injected_edits_wrong": 0
+        },
+        "relation_counts": {},
+        "hypotheses": []
+      }
+    },
+    "masks-peer-none": {
+      "prediction_sha256": "62fb375b74b77d613fac2c6d3394a1d11804ed59f9ec75f4b1f7bdd60cc6bd2f",
+      "detailed_grade_sha256": "42e3952eeec111ab5af8d066975fb862e81d59c7ef25bb40f55d2c888518c6a0",
+      "opportunities": 70,
+      "unique_target_captures": 30,
+      "eligible_targets": 30,
+      "proposed": {
+        "join": 5,
+        "split": 2
+      },
+      "states": {
+        "pending": 7
+      },
+      "later_tests": {
+        "ambiguous": 14,
+        "unobserved": 15,
+        "not_independent": 18
+      },
+      "applied": {},
+      "funnel": {
+        "regions_over_budget": 0,
+        "split_compared": 93088,
+        "split_dino": 14520,
+        "split_registered": 1758,
+        "split_over_budget": 4,
+        "join_compared": 93088,
+        "join_dino": 14520,
+        "join_registered": 1758,
+        "join_over_budget": 4,
+        "split_tested": 581,
+        "split_no_peer_gap": 550,
+        "split_no_receiver_gap": 16,
+        "join_tested": 581,
+        "join_target_overlap": 243,
+        "join_no_3d_connector": 333,
+        "split_measured_connection": 13,
+        "join_proposed": 5,
+        "split_proposed": 2
+      },
+      "proposal_kernel_ms": {
+        "median": 35.5234791059047,
+        "p95": 68.54428388178349
+      },
+      "score": {
+        "metrics": {
+          "before": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 1014,
+            "iou50": 395,
+            "pq50_matches": 395,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 100,
+            "neighbor_same_best_mask": 6,
+            "neighbor_clean_separate": 294,
+            "neighbor_distinct_mixed": 196,
+            "one_to_one_mean_iou": 0.7646010564145406,
+            "one_to_one_mean_boundary_f1": 0.7287573718521662,
+            "pq50": 0.4761062438792996
+          },
+          "after": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 1014,
+            "iou50": 395,
+            "pq50_matches": 395,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 100,
+            "neighbor_same_best_mask": 6,
+            "neighbor_clean_separate": 294,
+            "neighbor_distinct_mixed": 196,
+            "one_to_one_mean_iou": 0.7646010564145406,
+            "one_to_one_mean_boundary_f1": 0.7287573718521662,
+            "pq50": 0.4761062438792996
+          }
+        },
+        "counts": {
+          "all_registered_targets": 30,
+          "evaluated_targets": 30,
+          "not_applicable_targets": 0,
+          "unchanged_targets": 30,
+          "applied": 0,
+          "injected_faults": 0,
+          "exact_injected_edits_selected": 0,
+          "exact_injected_edits_correct": 0,
+          "exact_injected_edits_wrong": 0
+        },
+        "relation_counts": {
+          "join/pending/correct": 5,
+          "split/pending/unscorable": 2
+        },
+        "hypotheses": [
+          {
+            "target": "rover_a/225334000000.npz",
+            "peer": "rover_b/240334000000.npz",
+            "reference": "rover_b/240334000000.npz",
+            "pair": "db4a3b17a5040a94dddb",
+            "kind": "join",
+            "target_keys": [
+              "mask:30",
+              "mask:24"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "join_same",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 217,
+                "support": 217,
+                "unknown": 2
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 138,
+                "support": 138,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": "correct",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/225334000000.npz",
+            "peer": "rover_b/225334000000.npz",
+            "reference": "rover_b/225334000000.npz",
+            "pair": "f5e1b85022ce0c0c6191",
+            "kind": "join",
+            "target_keys": [
+              "mask:30",
+              "mask:24"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "join_same",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 217,
+                "support": 217,
+                "unknown": 2
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 138,
+                "support": 138,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": "correct",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/240334000000.npz",
+            "peer": "rover_b/240334000000.npz",
+            "reference": "rover_b/240334000000.npz",
+            "pair": "ca71d53943a0bb2f4a87",
+            "kind": "join",
+            "target_keys": [
+              "mask:30",
+              "mask:24"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "join_same",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 217,
+                "support": 217,
+                "unknown": 2
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 138,
+                "support": 138,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": "correct",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/240334000000.npz",
+            "peer": "rover_b/225334000000.npz",
+            "reference": "rover_b/225334000000.npz",
+            "pair": "ef4f5e43876ef584d94b",
+            "kind": "join",
+            "target_keys": [
+              "mask:30",
+              "mask:24"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "join_same",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 217,
+                "support": 217,
+                "unknown": 2
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 138,
+                "support": 138,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": "correct",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/255334000000.npz",
+            "peer": "rover_b/225334000000.npz",
+            "reference": "rover_b/225334000000.npz",
+            "pair": "687c281c19b11e5d94b7",
+            "kind": "join",
+            "target_keys": [
+              "mask:29",
+              "mask:24"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "join_same",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 211,
+                "support": 211,
+                "unknown": 2
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 134,
+                "support": 134,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": "correct",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/465334000000.npz",
+            "peer": "rover_b/390334000000.npz",
+            "reference": "rover_b/390334000000.npz",
+            "pair": "e60ba2f2c1c2b7ad9898",
+            "kind": "split",
+            "target_keys": [
+              "mask:30"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 97
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 86
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/480334000000.npz",
+            "peer": "rover_b/346000000000.npz",
+            "reference": "rover_b/346000000000.npz",
+            "pair": "b624a86e7b042a4a0dfb",
+            "kind": "split",
+            "target_keys": [
+              "mask:30"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 62
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 56
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          }
+        ]
+      }
+    },
+    "masks-local-none": {
+      "prediction_sha256": "5fc1e198fb9c62d30c257e37b4979572d5cfcae32588ca7c7a31a0de932d4006",
+      "detailed_grade_sha256": "04624adb52d8a8c2d9f95f3f018b397fc822453f465db8a3ec509465780bb293",
+      "opportunities": 70,
+      "unique_target_captures": 30,
+      "eligible_targets": 30,
+      "proposed": {
+        "split": 5
+      },
+      "states": {
+        "pending": 5
+      },
+      "later_tests": {
+        "not_independent": 11,
+        "unobserved": 26
+      },
+      "applied": {},
+      "funnel": {
+        "regions_over_budget": 0,
+        "split_compared": 72920,
+        "split_dino": 11759,
+        "split_registered": 1471,
+        "split_over_budget": 40,
+        "join_compared": 72920,
+        "join_dino": 11759,
+        "join_registered": 1610,
+        "join_over_budget": 8,
+        "split_tested": 501,
+        "split_no_peer_gap": 482,
+        "join_tested": 836,
+        "join_target_overlap": 339,
+        "join_no_3d_connector": 497,
+        "split_no_receiver_gap": 2,
+        "split_measured_connection": 12,
+        "split_proposed": 5
+      },
+      "proposal_kernel_ms": {
+        "median": 34.61814590264112,
+        "p95": 58.49013513652607
+      },
+      "score": {
+        "metrics": {
+          "before": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 1014,
+            "iou50": 395,
+            "pq50_matches": 395,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 100,
+            "neighbor_same_best_mask": 6,
+            "neighbor_clean_separate": 294,
+            "neighbor_distinct_mixed": 196,
+            "one_to_one_mean_iou": 0.7646010564145406,
+            "one_to_one_mean_boundary_f1": 0.7287573718521662,
+            "pq50": 0.4761062438792996
+          },
+          "after": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 1014,
+            "iou50": 395,
+            "pq50_matches": 395,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 100,
+            "neighbor_same_best_mask": 6,
+            "neighbor_clean_separate": 294,
+            "neighbor_distinct_mixed": 196,
+            "one_to_one_mean_iou": 0.7646010564145406,
+            "one_to_one_mean_boundary_f1": 0.7287573718521662,
+            "pq50": 0.4761062438792996
+          }
+        },
+        "counts": {
+          "all_registered_targets": 30,
+          "evaluated_targets": 30,
+          "not_applicable_targets": 0,
+          "unchanged_targets": 30,
+          "applied": 0,
+          "injected_faults": 0,
+          "exact_injected_edits_selected": 0,
+          "exact_injected_edits_correct": 0,
+          "exact_injected_edits_wrong": 0
+        },
+        "relation_counts": {
+          "split/pending/unscorable": 5
+        },
+        "hypotheses": [
+          {
+            "target": "rover_b/375334000000.npz",
+            "peer": "rover_a/390334000000.npz",
+            "reference": "rover_b/361000000000.npz",
+            "pair": "b18bec3cb254d34d26ba",
+            "kind": "split",
+            "target_keys": [
+              "mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 68
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 65
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_b/375334000000.npz",
+            "peer": "rover_a/375334000000.npz",
+            "reference": "rover_b/361000000000.npz",
+            "pair": "c2450ba02df2ef1367c7",
+            "kind": "split",
+            "target_keys": [
+              "mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 68
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 65
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_b/390334000000.npz",
+            "peer": "rover_a/390334000000.npz",
+            "reference": "rover_b/361000000000.npz",
+            "pair": "701cdb7410e7918b3aea",
+            "kind": "split",
+            "target_keys": [
+              "mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 68
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 65
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_b/390334000000.npz",
+            "peer": "rover_a/375334000000.npz",
+            "reference": "rover_b/361000000000.npz",
+            "pair": "ce8f1ed144be7f6fbe5c",
+            "kind": "split",
+            "target_keys": [
+              "mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 68
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 65
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_b/390334000000.npz",
+            "peer": "rover_a/465334000000.npz",
+            "reference": "rover_b/361000000000.npz",
+            "pair": "e60ba2f2c1c2b7ad9898",
+            "kind": "split",
+            "target_keys": [
+              "mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 68
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 65
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          }
+        ]
+      }
+    },
+    "masks-sham-none": {
+      "prediction_sha256": "91b9dc0fa1ad5b8d12646ffdd125452532553779f45f02ed818b6869898bb958",
+      "detailed_grade_sha256": "7a16d1b727adebefdffa68aa587eb9fecebed77b34d552c6f241fab72940946a",
+      "opportunities": 70,
+      "unique_target_captures": 30,
+      "eligible_targets": 30,
+      "proposed": {},
+      "states": {},
+      "later_tests": {},
+      "applied": {},
+      "funnel": {
+        "regions_over_budget": 0,
+        "split_compared": 93088,
+        "split_dino": 14520,
+        "split_over_budget": 0,
+        "join_compared": 93088,
+        "join_dino": 14520,
+        "join_over_budget": 0,
+        "split_registered": 15,
+        "join_registered": 8
+      },
+      "proposal_kernel_ms": {
+        "median": 26.674167020246387,
+        "p95": 40.09281862527132
+      },
+      "score": {
+        "metrics": {
+          "before": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 1014,
+            "iou50": 395,
+            "pq50_matches": 395,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 100,
+            "neighbor_same_best_mask": 6,
+            "neighbor_clean_separate": 294,
+            "neighbor_distinct_mixed": 196,
+            "one_to_one_mean_iou": 0.7646010564145406,
+            "one_to_one_mean_boundary_f1": 0.7287573718521662,
+            "pq50": 0.4761062438792996
+          },
+          "after": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 1014,
+            "iou50": 395,
+            "pq50_matches": 395,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 100,
+            "neighbor_same_best_mask": 6,
+            "neighbor_clean_separate": 294,
+            "neighbor_distinct_mixed": 196,
+            "one_to_one_mean_iou": 0.7646010564145406,
+            "one_to_one_mean_boundary_f1": 0.7287573718521662,
+            "pq50": 0.4761062438792996
+          }
+        },
+        "counts": {
+          "all_registered_targets": 30,
+          "evaluated_targets": 30,
+          "not_applicable_targets": 0,
+          "unchanged_targets": 30,
+          "applied": 0,
+          "injected_faults": 0,
+          "exact_injected_edits_selected": 0,
+          "exact_injected_edits_correct": 0,
+          "exact_injected_edits_wrong": 0
+        },
+        "relation_counts": {},
+        "hypotheses": []
+      }
+    },
+    "masks-peer-under": {
+      "prediction_sha256": "b65ed0858c7081c5a35ff2c4bd8cb243a7e1e86dc59d9fe96b7d35267a853071",
+      "detailed_grade_sha256": "5a6f24ac7851144a6e60591316ea08a88a92ea476000e298a3163cf988b96294",
+      "opportunities": 70,
+      "unique_target_captures": 30,
+      "eligible_targets": 29,
+      "proposed": {
+        "split": 9,
+        "join": 5
+      },
+      "states": {
+        "confirmed": 2,
+        "pending": 12
+      },
+      "later_tests": {
+        "confirmed": 7,
+        "unobserved": 49,
+        "ambiguous": 32,
+        "not_independent": 24
+      },
+      "applied": {
+        "split": 1
+      },
+      "funnel": {
+        "regions_over_budget": 0,
+        "split_compared": 85327,
+        "split_dino": 13240,
+        "split_registered": 1758,
+        "split_over_budget": 4,
+        "join_compared": 85327,
+        "join_dino": 13240,
+        "join_registered": 1533,
+        "join_over_budget": 2,
+        "split_tested": 894,
+        "split_no_peer_gap": 797,
+        "split_no_receiver_gap": 65,
+        "join_tested": 441,
+        "join_target_overlap": 195,
+        "split_measured_connection": 20,
+        "join_no_3d_connector": 241,
+        "split_peer_rival": 3,
+        "challenge_not_applicable": 1,
+        "split_proposed": 9,
+        "join_proposed": 5
+      },
+      "proposal_kernel_ms": {
+        "median": 39.23279093578458,
+        "p95": 80.43326647020864
+      },
+      "score": {
+        "metrics": {
+          "before": {
+            "evaluated_frames": 29,
+            "eligible_instances": 471,
+            "predicted_masks": 917,
+            "iou50": 336,
+            "pq50_matches": 336,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 112,
+            "neighbor_same_best_mask": 19,
+            "neighbor_clean_separate": 217,
+            "neighbor_distinct_mixed": 248,
+            "one_to_one_mean_iou": 0.6783458461717178,
+            "one_to_one_mean_boundary_f1": 0.6527511190348991,
+            "pq50": 0.42910345680232564
+          },
+          "after": {
+            "evaluated_frames": 29,
+            "eligible_instances": 471,
+            "predicted_masks": 919,
+            "iou50": 338,
+            "pq50_matches": 338,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 112,
+            "neighbor_same_best_mask": 18,
+            "neighbor_clean_separate": 218,
+            "neighbor_distinct_mixed": 248,
+            "one_to_one_mean_iou": 0.680376502543084,
+            "one_to_one_mean_boundary_f1": 0.6540527179024034,
+            "pq50": 0.4305402399821449
+          }
+        },
+        "counts": {
+          "unresolved_split_sites": 220,
+          "all_registered_targets": 30,
+          "evaluated_targets": 29,
+          "not_applicable_targets": 1,
+          "unchanged_targets": 28,
+          "applied": 1,
+          "injected_faults": 85,
+          "exact_injected_edits_selected": 1,
+          "exact_injected_edits_correct": 1,
+          "exact_injected_edits_wrong": 0
+        },
+        "relation_counts": {
+          "split/pending/correct": 7,
+          "join/pending/correct": 5,
+          "split/confirmed/correct": 2
+        },
+        "hypotheses": [
+          {
+            "target": "rover_a/225334000000.npz",
+            "peer": "rover_b/240334000000.npz",
+            "reference": "rover_b/240334000000.npz",
+            "pair": "db4a3b17a5040a94dddb",
+            "kind": "split",
+            "target_keys": [
+              "fault:under:2:mask:18+mask:17"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "split_distinct",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_0",
+                "known": 565,
+                "support": 565,
+                "unknown": 0
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 371,
+                "support": 371,
+                "unknown": 1
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": "fault:under:2:mask:18+mask:17"
+          },
+          {
+            "target": "rover_a/225334000000.npz",
+            "peer": "rover_b/240334000000.npz",
+            "reference": "rover_b/240334000000.npz",
+            "pair": "db4a3b17a5040a94dddb",
+            "kind": "join",
+            "target_keys": [
+              "mask:30",
+              "mask:24"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "join_same",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 217,
+                "support": 217,
+                "unknown": 2
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 138,
+                "support": 138,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": "correct",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/225334000000.npz",
+            "peer": "rover_b/225334000000.npz",
+            "reference": "rover_b/225334000000.npz",
+            "pair": "f5e1b85022ce0c0c6191",
+            "kind": "split",
+            "target_keys": [
+              "fault:under:2:mask:18+mask:17"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "split_distinct",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_0",
+                "known": 565,
+                "support": 565,
+                "unknown": 0
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 371,
+                "support": 371,
+                "unknown": 1
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": "fault:under:2:mask:18+mask:17"
+          },
+          {
+            "target": "rover_a/225334000000.npz",
+            "peer": "rover_b/225334000000.npz",
+            "reference": "rover_b/225334000000.npz",
+            "pair": "f5e1b85022ce0c0c6191",
+            "kind": "join",
+            "target_keys": [
+              "mask:30",
+              "mask:24"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "join_same",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 217,
+                "support": 217,
+                "unknown": 2
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 138,
+                "support": 138,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": "correct",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/240334000000.npz",
+            "peer": "rover_b/240334000000.npz",
+            "reference": "rover_b/240334000000.npz",
+            "pair": "ca71d53943a0bb2f4a87",
+            "kind": "split",
+            "target_keys": [
+              "fault:under:2:mask:18+mask:17"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "split_distinct",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_0",
+                "known": 565,
+                "support": 565,
+                "unknown": 0
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 371,
+                "support": 371,
+                "unknown": 1
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": "fault:under:2:mask:18+mask:17"
+          },
+          {
+            "target": "rover_a/240334000000.npz",
+            "peer": "rover_b/240334000000.npz",
+            "reference": "rover_b/240334000000.npz",
+            "pair": "ca71d53943a0bb2f4a87",
+            "kind": "join",
+            "target_keys": [
+              "mask:30",
+              "mask:24"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "join_same",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 217,
+                "support": 217,
+                "unknown": 2
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 138,
+                "support": 138,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": "correct",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/240334000000.npz",
+            "peer": "rover_b/225334000000.npz",
+            "reference": "rover_b/225334000000.npz",
+            "pair": "ef4f5e43876ef584d94b",
+            "kind": "split",
+            "target_keys": [
+              "fault:under:2:mask:18+mask:17"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "split_distinct",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_0",
+                "known": 565,
+                "support": 565,
+                "unknown": 0
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 371,
+                "support": 371,
+                "unknown": 1
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": "fault:under:2:mask:18+mask:17"
+          },
+          {
+            "target": "rover_a/240334000000.npz",
+            "peer": "rover_b/225334000000.npz",
+            "reference": "rover_b/225334000000.npz",
+            "pair": "ef4f5e43876ef584d94b",
+            "kind": "join",
+            "target_keys": [
+              "mask:30",
+              "mask:24"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "join_same",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 217,
+                "support": 217,
+                "unknown": 2
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 138,
+                "support": 138,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": "correct",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/255334000000.npz",
+            "peer": "rover_b/225334000000.npz",
+            "reference": "rover_b/225334000000.npz",
+            "pair": "687c281c19b11e5d94b7",
+            "kind": "join",
+            "target_keys": [
+              "mask:29",
+              "mask:24"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "join_same",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 211,
+                "support": 211,
+                "unknown": 2
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 134,
+                "support": 134,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": "correct",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_b/210334000000.npz",
+            "peer": "rover_a/210334000000.npz",
+            "reference": "rover_a/210334000000.npz",
+            "pair": "e4b7388d356487ab507b",
+            "kind": "split",
+            "target_keys": [
+              "fault:under:1:mask:18+mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "split_distinct",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 97,
+                "support": 97,
+                "unknown": 0
+              },
+              {
+                "instance": "pump_gallery/toolbox",
+                "known": 60,
+                "support": 60,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": "fault:under:1:mask:18+mask:20"
+          },
+          {
+            "target": "rover_b/225334000000.npz",
+            "peer": "rover_a/255334000000.npz",
+            "reference": "rover_a/255334000000.npz",
+            "pair": "687c281c19b11e5d94b7",
+            "kind": "split",
+            "target_keys": [
+              "fault:under:2:mask:22+mask:26"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "split_distinct",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_0",
+                "known": 349,
+                "support": 349,
+                "unknown": 1
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 216,
+                "support": 216,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": "fault:under:2:mask:22+mask:26"
+          },
+          {
+            "target": "rover_b/225334000000.npz",
+            "peer": "rover_a/255334000000.npz",
+            "reference": "rover_a/255334000000.npz",
+            "pair": "687c281c19b11e5d94b7",
+            "kind": "split",
+            "target_keys": [
+              "fault:under:2:mask:22+mask:26"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "split_distinct",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_0",
+                "known": 349,
+                "support": 349,
+                "unknown": 1
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 134,
+                "support": 134,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": "fault:under:2:mask:22+mask:26"
+          },
+          {
+            "target": "rover_b/90334000000.npz",
+            "peer": "rover_a/120334000000.npz",
+            "reference": "rover_a/120334000000.npz",
+            "pair": "3c49a45a1ef9c7ff64a3",
+            "kind": "split",
+            "target_keys": [
+              "fault:under:2:mask:1+mask:8"
+            ],
+            "state": "confirmed",
+            "selected": true,
+            "truth": "correct",
+            "relation": "split_distinct",
+            "side_truth": [
+              {
+                "instance": "reading_nook/book_1_6",
+                "known": 239,
+                "support": 239,
+                "unknown": 0
+              },
+              {
+                "instance": "reading_nook/book_1_5",
+                "known": 184,
+                "support": 184,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": "fault:under:2:mask:1+mask:8"
+          },
+          {
+            "target": "rover_b/90334000000.npz",
+            "peer": "rover_a/105334000000.npz",
+            "reference": "rover_a/105334000000.npz",
+            "pair": "5af7df6a0869f4897bbd",
+            "kind": "split",
+            "target_keys": [
+              "fault:under:2:mask:1+mask:8"
+            ],
+            "state": "confirmed",
+            "selected": false,
+            "truth": "correct",
+            "relation": "split_distinct",
+            "side_truth": [
+              {
+                "instance": "reading_nook/book_1_6",
+                "known": 239,
+                "support": 239,
+                "unknown": 0
+              },
+              {
+                "instance": "reading_nook/book_1_5",
+                "known": 184,
+                "support": 184,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": "fault:under:2:mask:1+mask:8"
+          }
+        ]
+      }
+    },
+    "masks-local-under": {
+      "prediction_sha256": "83178a7e02f527cd6eafc9869009d9ca25a35448c8457bc8cc26722d57785b27",
+      "detailed_grade_sha256": "93493d3eed63274a6207fcc2f6eda38061a6a82404b7ab1188cf8a83a78af3d8",
+      "opportunities": 70,
+      "unique_target_captures": 30,
+      "eligible_targets": 29,
+      "proposed": {
+        "split": 10
+      },
+      "states": {
+        "pending": 10
+      },
+      "later_tests": {
+        "not_independent": 27,
+        "unobserved": 50
+      },
+      "applied": {},
+      "funnel": {
+        "regions_over_budget": 0,
+        "split_compared": 66972,
+        "split_dino": 10774,
+        "split_registered": 1484,
+        "split_over_budget": 40,
+        "join_compared": 66972,
+        "join_dino": 10774,
+        "join_registered": 1397,
+        "join_over_budget": 3,
+        "split_tested": 705,
+        "split_no_peer_gap": 657,
+        "split_no_receiver_gap": 24,
+        "join_tested": 722,
+        "join_target_overlap": 318,
+        "split_measured_connection": 14,
+        "join_no_3d_connector": 404,
+        "split_proposed": 10,
+        "challenge_not_applicable": 1
+      },
+      "proposal_kernel_ms": {
+        "median": 37.74354211054742,
+        "p95": 77.76807514019309
+      },
+      "score": {
+        "metrics": {
+          "before": {
+            "evaluated_frames": 29,
+            "eligible_instances": 471,
+            "predicted_masks": 917,
+            "iou50": 336,
+            "pq50_matches": 336,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 112,
+            "neighbor_same_best_mask": 19,
+            "neighbor_clean_separate": 217,
+            "neighbor_distinct_mixed": 248,
+            "one_to_one_mean_iou": 0.6783458461717178,
+            "one_to_one_mean_boundary_f1": 0.6527511190348991,
+            "pq50": 0.42910345680232564
+          },
+          "after": {
+            "evaluated_frames": 29,
+            "eligible_instances": 471,
+            "predicted_masks": 917,
+            "iou50": 336,
+            "pq50_matches": 336,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 112,
+            "neighbor_same_best_mask": 19,
+            "neighbor_clean_separate": 217,
+            "neighbor_distinct_mixed": 248,
+            "one_to_one_mean_iou": 0.6783458461717178,
+            "one_to_one_mean_boundary_f1": 0.6527511190348991,
+            "pq50": 0.42910345680232564
+          }
+        },
+        "counts": {
+          "all_registered_targets": 30,
+          "evaluated_targets": 29,
+          "not_applicable_targets": 1,
+          "unchanged_targets": 29,
+          "applied": 0,
+          "injected_faults": 85,
+          "exact_injected_edits_selected": 0,
+          "exact_injected_edits_correct": 0,
+          "exact_injected_edits_wrong": 0
+        },
+        "relation_counts": {
+          "split/pending/correct": 5,
+          "split/pending/unscorable": 5
+        },
+        "hypotheses": [
+          {
+            "target": "rover_a/105334000000.npz",
+            "peer": "rover_b/105334000000.npz",
+            "reference": "rover_a/91000000000.npz",
+            "pair": "1b231b9e384db8c8f36d",
+            "kind": "split",
+            "target_keys": [
+              "fault:under:2:mask:25+mask:10"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "split_distinct",
+            "side_truth": [
+              {
+                "instance": "reading_nook/book_1_3",
+                "known": 197,
+                "support": 197,
+                "unknown": 21
+              },
+              {
+                "instance": "reading_nook/book_1_4",
+                "known": 171,
+                "support": 171,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": "fault:under:2:mask:25+mask:10"
+          },
+          {
+            "target": "rover_a/105334000000.npz",
+            "peer": "rover_b/90334000000.npz",
+            "reference": "rover_a/91000000000.npz",
+            "pair": "5af7df6a0869f4897bbd",
+            "kind": "split",
+            "target_keys": [
+              "fault:under:2:mask:25+mask:10"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "split_distinct",
+            "side_truth": [
+              {
+                "instance": "reading_nook/book_1_3",
+                "known": 197,
+                "support": 197,
+                "unknown": 21
+              },
+              {
+                "instance": "reading_nook/book_1_4",
+                "known": 171,
+                "support": 171,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": "fault:under:2:mask:25+mask:10"
+          },
+          {
+            "target": "rover_a/120334000000.npz",
+            "peer": "rover_b/90334000000.npz",
+            "reference": "rover_a/91000000000.npz",
+            "pair": "3c49a45a1ef9c7ff64a3",
+            "kind": "split",
+            "target_keys": [
+              "fault:under:2:mask:25+mask:10"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "split_distinct",
+            "side_truth": [
+              {
+                "instance": "reading_nook/book_1_3",
+                "known": 197,
+                "support": 197,
+                "unknown": 21
+              },
+              {
+                "instance": "reading_nook/book_1_4",
+                "known": 171,
+                "support": 171,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": "fault:under:2:mask:25+mask:10"
+          },
+          {
+            "target": "rover_a/120334000000.npz",
+            "peer": "rover_b/120334000000.npz",
+            "reference": "rover_a/91000000000.npz",
+            "pair": "50c1183e65e4dc89e634",
+            "kind": "split",
+            "target_keys": [
+              "fault:under:2:mask:25+mask:10"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "split_distinct",
+            "side_truth": [
+              {
+                "instance": "reading_nook/book_1_3",
+                "known": 197,
+                "support": 197,
+                "unknown": 21
+              },
+              {
+                "instance": "reading_nook/book_1_4",
+                "known": 171,
+                "support": 171,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": "fault:under:2:mask:25+mask:10"
+          },
+          {
+            "target": "rover_a/120334000000.npz",
+            "peer": "rover_b/105334000000.npz",
+            "reference": "rover_a/91000000000.npz",
+            "pair": "a0699b0e7ce27813bef3",
+            "kind": "split",
+            "target_keys": [
+              "fault:under:2:mask:25+mask:10"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "split_distinct",
+            "side_truth": [
+              {
+                "instance": "reading_nook/book_1_3",
+                "known": 197,
+                "support": 197,
+                "unknown": 21
+              },
+              {
+                "instance": "reading_nook/book_1_4",
+                "known": 171,
+                "support": 171,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": "fault:under:2:mask:25+mask:10"
+          },
+          {
+            "target": "rover_b/375334000000.npz",
+            "peer": "rover_a/390334000000.npz",
+            "reference": "rover_b/361000000000.npz",
+            "pair": "b18bec3cb254d34d26ba",
+            "kind": "split",
+            "target_keys": [
+              "mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 68
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 65
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_b/375334000000.npz",
+            "peer": "rover_a/375334000000.npz",
+            "reference": "rover_b/361000000000.npz",
+            "pair": "c2450ba02df2ef1367c7",
+            "kind": "split",
+            "target_keys": [
+              "mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 68
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 65
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_b/390334000000.npz",
+            "peer": "rover_a/390334000000.npz",
+            "reference": "rover_b/361000000000.npz",
+            "pair": "701cdb7410e7918b3aea",
+            "kind": "split",
+            "target_keys": [
+              "mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 68
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 65
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_b/390334000000.npz",
+            "peer": "rover_a/375334000000.npz",
+            "reference": "rover_b/361000000000.npz",
+            "pair": "ce8f1ed144be7f6fbe5c",
+            "kind": "split",
+            "target_keys": [
+              "mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 68
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 65
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_b/390334000000.npz",
+            "peer": "rover_a/465334000000.npz",
+            "reference": "rover_b/361000000000.npz",
+            "pair": "e60ba2f2c1c2b7ad9898",
+            "kind": "split",
+            "target_keys": [
+              "mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 68
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 65
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          }
+        ]
+      }
+    },
+    "masks-sham-under": {
+      "prediction_sha256": "66bee73e4bf6ef6134845eca09b0c8c198cc813357061a35d949b46fd7c62783",
+      "detailed_grade_sha256": "7c3f1a374d7a95a0d0995f6e1059a0be585e06e78d88f0306f726d512756b8a4",
+      "opportunities": 70,
+      "unique_target_captures": 30,
+      "eligible_targets": 29,
+      "proposed": {},
+      "states": {},
+      "later_tests": {},
+      "applied": {},
+      "funnel": {
+        "regions_over_budget": 0,
+        "split_compared": 85327,
+        "split_dino": 13240,
+        "split_over_budget": 0,
+        "join_compared": 85327,
+        "join_dino": 13240,
+        "join_over_budget": 0,
+        "challenge_not_applicable": 1,
+        "split_registered": 15,
+        "join_registered": 2,
+        "split_tested": 2,
+        "split_no_peer_gap": 2
+      },
+      "proposal_kernel_ms": {
+        "median": 26.121958158910275,
+        "p95": 43.695158092305064
+      },
+      "score": {
+        "metrics": {
+          "before": {
+            "evaluated_frames": 29,
+            "eligible_instances": 471,
+            "predicted_masks": 917,
+            "iou50": 336,
+            "pq50_matches": 336,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 112,
+            "neighbor_same_best_mask": 19,
+            "neighbor_clean_separate": 217,
+            "neighbor_distinct_mixed": 248,
+            "one_to_one_mean_iou": 0.6783458461717178,
+            "one_to_one_mean_boundary_f1": 0.6527511190348991,
+            "pq50": 0.42910345680232564
+          },
+          "after": {
+            "evaluated_frames": 29,
+            "eligible_instances": 471,
+            "predicted_masks": 917,
+            "iou50": 336,
+            "pq50_matches": 336,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 112,
+            "neighbor_same_best_mask": 19,
+            "neighbor_clean_separate": 217,
+            "neighbor_distinct_mixed": 248,
+            "one_to_one_mean_iou": 0.6783458461717178,
+            "one_to_one_mean_boundary_f1": 0.6527511190348991,
+            "pq50": 0.42910345680232564
+          }
+        },
+        "counts": {
+          "all_registered_targets": 30,
+          "evaluated_targets": 29,
+          "not_applicable_targets": 1,
+          "unchanged_targets": 29,
+          "applied": 0,
+          "injected_faults": 85,
+          "exact_injected_edits_selected": 0,
+          "exact_injected_edits_correct": 0,
+          "exact_injected_edits_wrong": 0
+        },
+        "relation_counts": {},
+        "hypotheses": []
+      }
+    },
+    "masks-peer-over": {
+      "prediction_sha256": "90c4db3b03d2d39a2164170b3b24fcb5acfa205405eccf545ef49fb9988f0a64",
+      "detailed_grade_sha256": "398a753cc6685754fb1ffcb7403591ca0646db4c51ee3c5c5a314084360be416",
+      "opportunities": 70,
+      "unique_target_captures": 30,
+      "eligible_targets": 30,
+      "proposed": {
+        "join": 5,
+        "split": 2
+      },
+      "states": {
+        "pending": 7
+      },
+      "later_tests": {
+        "ambiguous": 14,
+        "unobserved": 15,
+        "not_independent": 18
+      },
+      "applied": {},
+      "funnel": {
+        "regions_over_budget": 0,
+        "split_compared": 100699,
+        "split_dino": 14935,
+        "split_registered": 1692,
+        "split_over_budget": 4,
+        "join_compared": 100699,
+        "join_dino": 14935,
+        "join_registered": 1910,
+        "join_over_budget": 4,
+        "split_tested": 555,
+        "split_no_peer_gap": 524,
+        "split_no_receiver_gap": 16,
+        "join_tested": 787,
+        "join_target_overlap": 277,
+        "join_no_3d_connector": 505,
+        "split_measured_connection": 13,
+        "join_proposed": 5,
+        "split_proposed": 2
+      },
+      "proposal_kernel_ms": {
+        "median": 39.993437472730875,
+        "p95": 64.99692682409658
+      },
+      "score": {
+        "metrics": {
+          "before": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 1103,
+            "iou50": 345,
+            "pq50_matches": 346,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 100,
+            "neighbor_same_best_mask": 6,
+            "neighbor_clean_separate": 337,
+            "neighbor_distinct_mixed": 153,
+            "one_to_one_mean_iou": 0.7125283028115544,
+            "one_to_one_mean_boundary_f1": 0.6926102140425237,
+            "pq50": 0.3926373867115664
+          },
+          "after": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 1103,
+            "iou50": 345,
+            "pq50_matches": 346,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 100,
+            "neighbor_same_best_mask": 6,
+            "neighbor_clean_separate": 337,
+            "neighbor_distinct_mixed": 153,
+            "one_to_one_mean_iou": 0.7125283028115544,
+            "one_to_one_mean_boundary_f1": 0.6926102140425237,
+            "pq50": 0.3926373867115664
+          }
+        },
+        "counts": {
+          "all_registered_targets": 30,
+          "evaluated_targets": 30,
+          "not_applicable_targets": 0,
+          "unchanged_targets": 30,
+          "applied": 0,
+          "injected_faults": 90,
+          "exact_injected_edits_selected": 0,
+          "exact_injected_edits_correct": 0,
+          "exact_injected_edits_wrong": 0
+        },
+        "relation_counts": {
+          "join/pending/correct": 5,
+          "split/pending/unscorable": 2
+        },
+        "hypotheses": [
+          {
+            "target": "rover_a/225334000000.npz",
+            "peer": "rover_b/240334000000.npz",
+            "reference": "rover_b/240334000000.npz",
+            "pair": "db4a3b17a5040a94dddb",
+            "kind": "join",
+            "target_keys": [
+              "mask:30",
+              "mask:24"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "join_same",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 217,
+                "support": 217,
+                "unknown": 2
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 138,
+                "support": 138,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": "correct",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/225334000000.npz",
+            "peer": "rover_b/225334000000.npz",
+            "reference": "rover_b/225334000000.npz",
+            "pair": "f5e1b85022ce0c0c6191",
+            "kind": "join",
+            "target_keys": [
+              "mask:30",
+              "mask:24"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "join_same",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 217,
+                "support": 217,
+                "unknown": 2
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 138,
+                "support": 138,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": "correct",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/240334000000.npz",
+            "peer": "rover_b/240334000000.npz",
+            "reference": "rover_b/240334000000.npz",
+            "pair": "ca71d53943a0bb2f4a87",
+            "kind": "join",
+            "target_keys": [
+              "mask:30",
+              "mask:24"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "join_same",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 217,
+                "support": 217,
+                "unknown": 2
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 138,
+                "support": 138,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": "correct",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/240334000000.npz",
+            "peer": "rover_b/225334000000.npz",
+            "reference": "rover_b/225334000000.npz",
+            "pair": "ef4f5e43876ef584d94b",
+            "kind": "join",
+            "target_keys": [
+              "mask:30",
+              "mask:24"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "join_same",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 217,
+                "support": 217,
+                "unknown": 2
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 138,
+                "support": 138,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": "correct",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/255334000000.npz",
+            "peer": "rover_b/225334000000.npz",
+            "reference": "rover_b/225334000000.npz",
+            "pair": "687c281c19b11e5d94b7",
+            "kind": "join",
+            "target_keys": [
+              "mask:29",
+              "mask:24"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "correct",
+            "relation": "join_same",
+            "side_truth": [
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 211,
+                "support": 211,
+                "unknown": 2
+              },
+              {
+                "instance": "pump_gallery/reservoir_1",
+                "known": 134,
+                "support": 134,
+                "unknown": 0
+              }
+            ],
+            "whole_source_join_truth": "correct",
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/465334000000.npz",
+            "peer": "rover_b/390334000000.npz",
+            "reference": "rover_b/390334000000.npz",
+            "pair": "e60ba2f2c1c2b7ad9898",
+            "kind": "split",
+            "target_keys": [
+              "mask:30"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 97
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 86
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_a/480334000000.npz",
+            "peer": "rover_b/346000000000.npz",
+            "reference": "rover_b/346000000000.npz",
+            "pair": "b624a86e7b042a4a0dfb",
+            "kind": "split",
+            "target_keys": [
+              "mask:30"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 62
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 56
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          }
+        ]
+      }
+    },
+    "masks-local-over": {
+      "prediction_sha256": "b618e4ee6b70920e84fabe5f396dafb54ce5ed09cf0661a9461876c767579f04",
+      "detailed_grade_sha256": "1688fd461a345f9447299c4522b25eaeb526538fc7ea46a9301e3cc935b7e137",
+      "opportunities": 70,
+      "unique_target_captures": 30,
+      "eligible_targets": 30,
+      "proposed": {
+        "split": 5
+      },
+      "states": {
+        "pending": 5
+      },
+      "later_tests": {
+        "not_independent": 11,
+        "unobserved": 26
+      },
+      "applied": {},
+      "funnel": {
+        "regions_over_budget": 0,
+        "split_compared": 78884,
+        "split_dino": 12185,
+        "split_registered": 1358,
+        "split_over_budget": 40,
+        "join_compared": 78884,
+        "join_dino": 12185,
+        "join_registered": 1778,
+        "join_over_budget": 18,
+        "split_tested": 434,
+        "split_no_peer_gap": 419,
+        "join_tested": 1139,
+        "join_target_overlap": 434,
+        "join_no_3d_connector": 705,
+        "split_measured_connection": 10,
+        "split_proposed": 5
+      },
+      "proposal_kernel_ms": {
+        "median": 41.40287486370653,
+        "p95": 67.28979633189738
+      },
+      "score": {
+        "metrics": {
+          "before": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 1103,
+            "iou50": 345,
+            "pq50_matches": 346,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 100,
+            "neighbor_same_best_mask": 6,
+            "neighbor_clean_separate": 337,
+            "neighbor_distinct_mixed": 153,
+            "one_to_one_mean_iou": 0.7125283028115544,
+            "one_to_one_mean_boundary_f1": 0.6926102140425237,
+            "pq50": 0.3926373867115664
+          },
+          "after": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 1103,
+            "iou50": 345,
+            "pq50_matches": 346,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 100,
+            "neighbor_same_best_mask": 6,
+            "neighbor_clean_separate": 337,
+            "neighbor_distinct_mixed": 153,
+            "one_to_one_mean_iou": 0.7125283028115544,
+            "one_to_one_mean_boundary_f1": 0.6926102140425237,
+            "pq50": 0.3926373867115664
+          }
+        },
+        "counts": {
+          "all_registered_targets": 30,
+          "evaluated_targets": 30,
+          "not_applicable_targets": 0,
+          "unchanged_targets": 30,
+          "applied": 0,
+          "injected_faults": 90,
+          "exact_injected_edits_selected": 0,
+          "exact_injected_edits_correct": 0,
+          "exact_injected_edits_wrong": 0
+        },
+        "relation_counts": {
+          "split/pending/unscorable": 5
+        },
+        "hypotheses": [
+          {
+            "target": "rover_b/375334000000.npz",
+            "peer": "rover_a/390334000000.npz",
+            "reference": "rover_b/361000000000.npz",
+            "pair": "b18bec3cb254d34d26ba",
+            "kind": "split",
+            "target_keys": [
+              "mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 68
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 65
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_b/375334000000.npz",
+            "peer": "rover_a/375334000000.npz",
+            "reference": "rover_b/361000000000.npz",
+            "pair": "c2450ba02df2ef1367c7",
+            "kind": "split",
+            "target_keys": [
+              "mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 68
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 65
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_b/390334000000.npz",
+            "peer": "rover_a/390334000000.npz",
+            "reference": "rover_b/361000000000.npz",
+            "pair": "701cdb7410e7918b3aea",
+            "kind": "split",
+            "target_keys": [
+              "mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 68
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 65
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_b/390334000000.npz",
+            "peer": "rover_a/375334000000.npz",
+            "reference": "rover_b/361000000000.npz",
+            "pair": "ce8f1ed144be7f6fbe5c",
+            "kind": "split",
+            "target_keys": [
+              "mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 68
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 65
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          },
+          {
+            "target": "rover_b/390334000000.npz",
+            "peer": "rover_a/465334000000.npz",
+            "reference": "rover_b/361000000000.npz",
+            "pair": "e60ba2f2c1c2b7ad9898",
+            "kind": "split",
+            "target_keys": [
+              "mask:20"
+            ],
+            "state": "pending",
+            "selected": false,
+            "truth": "unscorable",
+            "relation": "mixed_or_insufficient",
+            "side_truth": [
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 68
+              },
+              {
+                "instance": null,
+                "known": 0,
+                "support": 0,
+                "unknown": 65
+              }
+            ],
+            "whole_source_join_truth": null,
+            "exact_injected_fault": null
+          }
+        ]
+      }
+    },
+    "masks-sham-over": {
+      "prediction_sha256": "1e81057f0b431b2becf06b6262757a179619a66dae00ab22af6dcdbf61b6d0f2",
+      "detailed_grade_sha256": "50d4997d74da5140112812346a4acf59927a795eb35693463ecb9d43f8f760b5",
+      "opportunities": 70,
+      "unique_target_captures": 30,
+      "eligible_targets": 30,
+      "proposed": {},
+      "states": {},
+      "later_tests": {},
+      "applied": {},
+      "funnel": {
+        "regions_over_budget": 0,
+        "split_compared": 100699,
+        "split_dino": 14935,
+        "split_over_budget": 0,
+        "join_compared": 100699,
+        "join_dino": 14935,
+        "join_over_budget": 0,
+        "join_registered": 11,
+        "split_registered": 15
+      },
+      "proposal_kernel_ms": {
+        "median": 26.35720802936703,
+        "p95": 37.32062305789441
+      },
+      "score": {
+        "metrics": {
+          "before": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 1103,
+            "iou50": 345,
+            "pq50_matches": 346,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 100,
+            "neighbor_same_best_mask": 6,
+            "neighbor_clean_separate": 337,
+            "neighbor_distinct_mixed": 153,
+            "one_to_one_mean_iou": 0.7125283028115544,
+            "one_to_one_mean_boundary_f1": 0.6926102140425237,
+            "pq50": 0.3926373867115664
+          },
+          "after": {
+            "evaluated_frames": 30,
+            "eligible_instances": 477,
+            "predicted_masks": 1103,
+            "iou50": 345,
+            "pq50_matches": 346,
+            "image_neighbor_pairs": 596,
+            "neighbor_missing": 100,
+            "neighbor_same_best_mask": 6,
+            "neighbor_clean_separate": 337,
+            "neighbor_distinct_mixed": 153,
+            "one_to_one_mean_iou": 0.7125283028115544,
+            "one_to_one_mean_boundary_f1": 0.6926102140425237,
+            "pq50": 0.3926373867115664
+          }
+        },
+        "counts": {
+          "all_registered_targets": 30,
+          "evaluated_targets": 30,
+          "not_applicable_targets": 0,
+          "unchanged_targets": 30,
+          "applied": 0,
+          "injected_faults": 90,
+          "exact_injected_edits_selected": 0,
+          "exact_injected_edits_correct": 0,
+          "exact_injected_edits_wrong": 0
+        },
+        "relation_counts": {},
+        "hypotheses": []
+      }
+    }
+  }
+}

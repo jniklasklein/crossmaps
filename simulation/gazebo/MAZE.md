@@ -1,5 +1,22 @@
 # Switchback Works: three independent meetings
 
+The [source-local parent experiment](baselines/revisable-identities-20261207/LOCAL-PARENTS.md)
+is now an offline regression benchmark, not a live mode. See the
+[object recovery architecture and release decision](../../docs/object-recovery-architecture.md)
+for the replacement and what the benchmarks actually support.
+
+To try the experimental shared-map recovery, double-click
+[`start-recovery-maze.command`](start-recovery-maze.command). It opens the **same**
+maze benchmark and dashboard with encounter recovery, a bounded stronger visual
+recheck, the material-contradiction test, and measured local-part recall enabled.
+Recognizing a known local part does not cast a new shared-ID vote.
+For the separately tested local object layer, run `./simulation/gazebo/start-recovery-maze.command --local-object-recovery` from the repository root and select **Local objects (recovered)** in a camera. **Shared entity IDs** still shows only identities confirmed by the ordinary collaborative matcher.
+
+To try measured **local part arbitration** instead, run `./simulation/gazebo/start-recovery-maze.command --arbitrate-local-parts` and select that same recovered camera view. This implies local recovery. It can confirm or withhold a competing name at the exact measured sites; it does not fill the rest of a mask. The bounded `local_object_hypotheses.part_arbitration` status describes the current source capture, not shared objects or final scene graph nodes. Omit the flag for the original recovery; the physical-rover defaults, recorded ownership and cross-rover matcher do not change. Peer-assisted splits and joins are **not** enabled by this flag.
+Use [the usual stop script](stop-simulation.command) to stop it.
+[`start-benchmark.command`](start-benchmark.command) keeps the control settings.
+See the [whole-drive comparison, missed objects and twin-room control](baselines/revisable-identities-20261207/ENCOUNTER-REPAIR.md).
+
 The maze defaults to local RGB-D boundary checks, small-object tracks and
 calibrated floor tracking. In the dashboard select **Shared entity IDs** on
 each camera to compare confirmed owners. The local-ID view remains available.

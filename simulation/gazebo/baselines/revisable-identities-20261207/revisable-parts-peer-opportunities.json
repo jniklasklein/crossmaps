@@ -1,0 +1,967 @@
+{
+  "method": "Diagnostic on terminal active direct camera constraints, not new shared IDs or an online estimate.",
+  "prediction_sha256": "05c38a49724be8072fdcabe899da6b590e87ac90ccf97438d304b1aa1197b085",
+  "manifest_sha256": "3aab3256fe5e34b2dc00f9854f06ebfd1b7d0ff224a39179b6fe915c24a3c143",
+  "camera_pairs": 35,
+  "rasters_sha256": "dfefd3f795bab1e716cc81aba6d3aa536d0394f6f81efcda5b0bde16ed76b046",
+  "sensors_sha256": "35ba993bbe97a76b344d4765c3f357d345e0c6de8a404f545ba8a7fb6936adb6",
+  "transforms_sha256": "de10591e22bbb401e2a6ff8e3b477fce645d2bad2f302398e51c7d1938f2fcfb",
+  "results": {
+    "all_reciprocal": {
+      "counts": {
+        "agree": 7,
+        "ambiguous_or_unowned": 4
+      },
+      "distinct_objects": [
+        "pump_gallery/handwheel",
+        "pump_gallery/reservoir_2",
+        "reading_nook/book_1_2",
+        "reading_nook/lamp",
+        "tile_atrium/terracotta_1",
+        "tile_atrium/watering_can"
+      ],
+      "conflicts": []
+    },
+    "distinct_view": {
+      "counts": {
+        "agree": 5,
+        "ambiguous_or_unowned": 2
+      },
+      "distinct_objects": [
+        "pump_gallery/handwheel",
+        "reading_nook/book_1_2",
+        "reading_nook/lamp",
+        "tile_atrium/terracotta_1",
+        "tile_atrium/watering_can"
+      ],
+      "conflicts": []
+    },
+    "unique_and_corroborated": {
+      "counts": {
+        "agree": 5,
+        "ambiguous_or_unowned": 2
+      },
+      "distinct_objects": [
+        "pump_gallery/handwheel",
+        "reading_nook/book_1_2",
+        "reading_nook/lamp",
+        "tile_atrium/terracotta_1",
+        "tile_atrium/watering_can"
+      ],
+      "conflicts": []
+    },
+    "third_distinct_view": {
+      "counts": {
+        "agree": 1,
+        "ambiguous_or_unowned": 1
+      },
+      "distinct_objects": [
+        "tile_atrium/watering_can"
+      ],
+      "conflicts": []
+    }
+  },
+  "covisible_target_funnel": {
+    "architecture/floor/parquet": {
+      "visible_pairs": 35,
+      "both_pure_owner_pairs": 6,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        15,
+        15
+      ],
+      "distinct_pure_owner_a_b": [
+        11,
+        4
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "architecture/wall/east": {
+      "visible_pairs": 1,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        1,
+        1
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        1
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "architecture/wall/east_passage": {
+      "visible_pairs": 1,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        1,
+        1
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "architecture/wall/garden_baffle": {
+      "visible_pairs": 1,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        1,
+        1
+      ],
+      "distinct_pure_owner_a_b": [
+        1,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "architecture/wall/nook_back": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 8,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        5,
+        3
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "architecture/wall/north": {
+      "visible_pairs": 14,
+      "both_pure_owner_pairs": 5,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        6,
+        7
+      ],
+      "distinct_pure_owner_a_b": [
+        4,
+        3
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "architecture/wall/pump_back": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 10,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        5
+      ],
+      "distinct_pure_owner_a_b": [
+        5,
+        4
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "atrium_rubber_plant/potted_plant": {
+      "visible_pairs": 1,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        1,
+        1
+      ],
+      "distinct_pure_owner_a_b": [
+        1,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "pump_gallery/control_panel": {
+      "visible_pairs": 10,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        4,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        1,
+        2
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "pump_gallery/electric_motor": {
+      "visible_pairs": 10,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        4,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        3,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "pump_gallery/handwheel": {
+      "visible_pairs": 10,
+      "both_pure_owner_pairs": 5,
+      "reciprocal_pure_pairs": 5,
+      "distinct_visible_a_b": [
+        4,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        2,
+        3
+      ],
+      "distinct_reciprocal_a_b": [
+        2,
+        3
+      ]
+    },
+    "pump_gallery/reservoir_0": {
+      "visible_pairs": 10,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        4,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        1,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "pump_gallery/reservoir_1": {
+      "visible_pairs": 10,
+      "both_pure_owner_pairs": 2,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        4,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        1,
+        4
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "pump_gallery/reservoir_2": {
+      "visible_pairs": 10,
+      "both_pure_owner_pairs": 2,
+      "reciprocal_pure_pairs": 1,
+      "distinct_visible_a_b": [
+        4,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        1,
+        3
+      ],
+      "distinct_reciprocal_a_b": [
+        1,
+        1
+      ]
+    },
+    "pump_gallery/toolbox": {
+      "visible_pairs": 10,
+      "both_pure_owner_pairs": 2,
+      "reciprocal_pure_pairs": 2,
+      "distinct_visible_a_b": [
+        4,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        3,
+        1
+      ],
+      "distinct_reciprocal_a_b": [
+        2,
+        1
+      ]
+    },
+    "reading_nook/atlas": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        2,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_0_1": {
+      "visible_pairs": 7,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        2
+      ],
+      "distinct_pure_owner_a_b": [
+        3,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_0_10": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        3,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_0_11": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_0_12": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_0_2": {
+      "visible_pairs": 6,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        3,
+        3
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_0_3": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        3,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_0_4": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        4,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_0_5": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_0_6": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        1,
+        2
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_0_7": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        2
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_0_8": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_0_9": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_1_0": {
+      "visible_pairs": 7,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        2
+      ],
+      "distinct_pure_owner_a_b": [
+        2,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_1_1": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        3,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_1_10": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        4,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_1_11": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_1_12": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_1_2": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 4,
+      "reciprocal_pure_pairs": 4,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        5,
+        2
+      ],
+      "distinct_reciprocal_a_b": [
+        3,
+        2
+      ]
+    },
+    "reading_nook/book_1_3": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        4,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_1_4": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        4,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_1_5": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_1_6": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        2,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_1_7": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_1_8": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        1,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/book_1_9": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/bookcase": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 11,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        5,
+        4
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/journal": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/lamp": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 11,
+      "reciprocal_pure_pairs": 5,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        5,
+        4
+      ],
+      "distinct_reciprocal_a_b": [
+        3,
+        3
+      ]
+    },
+    "reading_nook/ottoman": {
+      "visible_pairs": 4,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        2,
+        3
+      ],
+      "distinct_pure_owner_a_b": [
+        1,
+        1
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/pamphlet": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "reading_nook/returns_table": {
+      "visible_pairs": 11,
+      "both_pure_owner_pairs": 5,
+      "reciprocal_pure_pairs": 3,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        4,
+        2
+      ],
+      "distinct_reciprocal_a_b": [
+        3,
+        2
+      ]
+    },
+    "tile_atrium/bench": {
+      "visible_pairs": 8,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        4
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        4
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "tile_atrium/potting_crate": {
+      "visible_pairs": 13,
+      "both_pure_owner_pairs": 2,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        6
+      ],
+      "distinct_pure_owner_a_b": [
+        1,
+        6
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "tile_atrium/terracotta_0": {
+      "visible_pairs": 13,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        6
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "tile_atrium/terracotta_1": {
+      "visible_pairs": 13,
+      "both_pure_owner_pairs": 6,
+      "reciprocal_pure_pairs": 6,
+      "distinct_visible_a_b": [
+        5,
+        6
+      ],
+      "distinct_pure_owner_a_b": [
+        2,
+        6
+      ],
+      "distinct_reciprocal_a_b": [
+        2,
+        4
+      ]
+    },
+    "tile_atrium/terracotta_2": {
+      "visible_pairs": 13,
+      "both_pure_owner_pairs": 0,
+      "reciprocal_pure_pairs": 0,
+      "distinct_visible_a_b": [
+        5,
+        6
+      ],
+      "distinct_pure_owner_a_b": [
+        0,
+        0
+      ],
+      "distinct_reciprocal_a_b": [
+        0,
+        0
+      ]
+    },
+    "tile_atrium/watering_can": {
+      "visible_pairs": 13,
+      "both_pure_owner_pairs": 13,
+      "reciprocal_pure_pairs": 13,
+      "distinct_visible_a_b": [
+        5,
+        6
+      ],
+      "distinct_pure_owner_a_b": [
+        5,
+        6
+      ],
+      "distinct_reciprocal_a_b": [
+        5,
+        6
+      ]
+    }
+  }
+}

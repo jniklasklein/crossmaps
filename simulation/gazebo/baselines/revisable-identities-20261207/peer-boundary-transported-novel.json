@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "kind": "offline_odometry_transport_not_graph_constraints",
+  "manifest_sha256": "3aab3256fe5e34b2dc00f9854f06ebfd1b7d0ff224a39179b6fe915c24a3c143",
+  "native_packet_sha256": "f99425f55e51ae9433fe2b13a61e7586e47c42ef77341b791dcd95145d0209a5",
+  "sensor_sha256": "35ba993bbe97a76b344d4765c3f357d345e0c6de8a404f545ba8a7fb6936adb6",
+  "config_sha256": "87c708db98c7ed8b2f048cf18a79f4654d88006ad49f7f9dfe7771de2d2fb275",
+  "parent_geometry_sha256": "de10591e22bbb401e2a6ff8e3b477fce645d2bad2f302398e51c7d1938f2fcfb",
+  "policy_sha256": "0da5f562b85f26a4ccf9f4b66461ff468de47326ea6e8b33ff4f8a13d532833c",
+  "direct_seed_count": 35,
+  "rule": "Unregistered endpoints only, same exposure time, later than both seed photos; max 45s / .75m sampled travel / 25deg sampled turn per source; source content, sessions and calibration bound. Fit no poses. Broad bidirectional depth including multi-normal support, reject pixel-identical direct pairs and deduplicate accepted pairs; prefer nearest seed in time, reject disagreeing passing seeds. Terminal seed availability is NOT proven online.",
+  "funnel": {
+    "synchronized_pairs": 99,
+    "within_bound_seed_hypotheses": 108,
+    "no_bounded_prior_seed": 57,
+    "already_direct_endpoint": 17,
+    "pairs_with_seed": 25,
+    "depth_tested_seed_hypotheses": 15,
+    "passing_seed_hypotheses": 6,
+    "repeated_direct_optical_pair": 21,
+    "no_bidirectional_depth": 2,
+    "retained_pairs": 2
+  },
+  "chosen_seed_counts": {
+    "3c2bc06b8f2235060ff9": 1,
+    "c87bfc3965c37f8c4500": 1
+  },
+  "transported_pairs": [
+    {
+      "id": "transported:75668000000",
+      "seed_id": "3c2bc06b8f2235060ff9",
+      "source": "rover_a/75668000000.npz",
+      "target": "rover_b/75668000000.npz",
+      "T": [
+        [
+          0.9693742814318522,
+          0.00032356404860320824,
+          0.245587861680473,
+          -0.8254805179350981
+        ],
+        [
+          -0.0005231101283071235,
+          0.9999995839559154,
+          0.0007472909674575581,
+          -0.0011356961680766553
+        ],
+        [
+          -0.24558751770860493,
+          -0.0008528741424342161,
+          0.9693740473890468,
+          0.04427541300501181
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "seed_max_age_s": 0.334,
+      "source_travel_m_deg": [
+        0.005624565243045332,
+        4.901348682594403
+      ],
+      "target_travel_m_deg": [
+        1.1457501614131615e-13,
+        0.0
+      ],
+      "source_new_rgbd": true,
+      "target_new_rgbd": false,
+      "agreeing_seed_count": 1,
+      "source_to_target": {
+        "ok": true,
+        "matched": 3432,
+        "testable": 4924,
+        "all_valid": 8160,
+        "agreement": 0.6969943135662063,
+        "source_support": 0.42058823529411765,
+        "source_tiles": 16,
+        "target_tiles": 18,
+        "second_normal_eigenvalue": 0.30996760381325317,
+        "depth_spread_m": 1.1669359983158487
+      },
+      "target_to_source": {
+        "ok": true,
+        "matched": 3791,
+        "testable": 5333,
+        "all_valid": 8160,
+        "agreement": 0.7108569285580348,
+        "source_support": 0.46458333333333335,
+        "source_tiles": 18,
+        "target_tiles": 17,
+        "second_normal_eigenvalue": 0.33273931899098075,
+        "depth_spread_m": 1.351478998332373
+      }
+    },
+    {
+      "id": "transported:91000000000",
+      "seed_id": "c87bfc3965c37f8c4500",
+      "source": "rover_a/91000000000.npz",
+      "target": "rover_b/91000000000.npz",
+      "T": [
+        [
+          0.9847439716830241,
+          -3.6984098031983996e-05,
+          0.1740095079762051,
+          -0.8274699372240706
+        ],
+        [
+          -4.4534845631204116e-05,
+          0.9999998910958955,
+          0.00046456952674421104,
+          -0.0007888967808685199
+        ],
+        [
+          -0.17400950620754,
+          -0.00046523152746547964,
+          0.984743862793282,
+          0.06466668606030779
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "seed_max_age_s": 0.666,
+      "source_travel_m_deg": [
+        0.015050637454374183,
+        1.3939464920643445
+      ],
+      "target_travel_m_deg": [
+        0.01526376571710486,
+        1.3513649403018348
+      ],
+      "source_new_rgbd": true,
+      "target_new_rgbd": true,
+      "agreeing_seed_count": 5,
+      "source_to_target": {
+        "ok": true,
+        "matched": 3317,
+        "testable": 4909,
+        "all_valid": 8160,
+        "agreement": 0.6756976981055205,
+        "source_support": 0.4064950980392157,
+        "source_tiles": 17,
+        "target_tiles": 17,
+        "second_normal_eigenvalue": 0.33993645694070146,
+        "depth_spread_m": 0.9615516771753456
+      },
+      "target_to_source": {
+        "ok": true,
+        "matched": 3484,
+        "testable": 4882,
+        "all_valid": 8160,
+        "agreement": 0.7136419500204834,
+        "source_support": 0.42696078431372547,
+        "source_tiles": 17,
+        "target_tiles": 17,
+        "second_normal_eigenvalue": 0.3152520124526218,
+        "depth_spread_m": 1.0604471317502318
+      }
+    }
+  ]
+}

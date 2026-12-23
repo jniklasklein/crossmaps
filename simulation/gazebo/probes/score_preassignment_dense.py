@@ -16,12 +16,50 @@ from compare_warp_camera_ids import assess,decode
 from compare_dense_frame_warp import quantiles
 
 
+def neighbor_views(gt, info, clean, names):
+    """Once per touching pair per image. Does not imply physical 3-D contact."""
+    valid={i for i in info if not names[i].startswith('architecture/')}
+    if len(valid)<2:return {}
+    pairs=set()
+    for a,b in ((gt[:-1],gt[1:]),(gt[:,:-1],gt[:,1:])):
+        edge=(a>0)&(b>0)&(a!=b)
+        if not edge.any(): continue
+        x,y=a[edge].astype(np.int64),b[edge].astype(np.int64)
+        scale=max(names)+1
+        pairs.update(divmod(int(k),scale) for k in np.unique(np.minimum(x,y)*scale+np.maximum(x,y)))
+    result={}
+    for a,b in pairs:
+        if a not in valid or b not in valid:continue
+        left,right=info[a]['owner'],info[b]['owner']
+        state=('missing_dominant_owner' if not (left and right) else 'same_dominant_owner' if left==right
+               else 'clean_separate' if clean[a] and clean[b] else 'distinct_but_impure')
+        result[tuple(sorted((names[a],names[b])))]=state
+    return result
+
+
+def neighbor_summary(by_pair):
+    from whole_route_scorecard import zone
+    by_zone=defaultdict(Counter)
+    def summary(c):
+        n=sum(c.values())
+        return dict(pair_views=n,**{k:c[k] for k in ('clean_separate','same_dominant_owner','distinct_but_impure',
+                                                     'missing_dominant_owner')},clean_separation_rate=c['clean_separate']/n if n else None)
+    for names,c in by_pair.items():
+        by_zone[' + '.join(sorted(set(map(zone,names))))].update(c)
+    return dict(scope='Distinct eligible furnishings (each >=12 known GT grid sites) whose GT masks share a horizontal/vertical boundary between neighboring samples. One count per unordered pair, per camera exposure. Screen adjacency/occlusion, not a 3-D contact test.',
+                global_views=summary(sum(by_pair.values(),Counter())),distinct_true_pairs=len(by_pair),
+                macro_pair_clean_separation=(sum(c['clean_separate']/sum(c.values()) for c in by_pair.values())/len(by_pair)
+                                              if by_pair else None),
+                by_object_zone={z:summary(c) for z,c in sorted(by_zone.items())},
+                by_object_pair=[dict(objects=list(ns),**summary(c)) for ns,c in sorted(by_pair.items())])
+
+
 def local(clip, arm, neighbor_prefix='tile_atrium/terracotta_'):
     m=json.loads((clip/'manifest.json').read_bytes())
     names={int(k):v for k,v in m['evaluation']['instances'].items()}
     pots={k for k,v in names.items() if v.startswith(neighbor_prefix)}
     ds=Counter(); mixing=Counter(); named=defaultdict(Counter); classes=defaultdict(Counter)
-    owner_vis=defaultdict(Counter);frame_rows=[];lifetime=defaultdict(Counter)
+    owner_vis=defaultdict(Counter);frame_rows=[];lifetime=defaultdict(Counter);touching=defaultdict(Counter)
     for r,rows in sorted(m['robots'].items()):
         table={}; prior={};last_stamp=-1; last_clean={}
         for row in rows:
@@ -91,6 +129,7 @@ def local(clip, arm, neighbor_prefix='tile_atrium/terracotta_'):
                 named[names[idx]].update(counts)
                 classes['all'].update(counts)
                 classes['furnishings' if not names[idx].startswith('architecture/') else 'architecture'].update(counts)
+            for pair,state in neighbor_views(gt,info,now,names).items(): touching[pair][state]+=1
             pp=list(visible_pots.values())
             n_pairs=len(pp)*(len(pp)-1)//2
             pairs=[(p,q) for i,p in enumerate(pp) for q in pp[:i]]
@@ -118,7 +157,16 @@ def local(clip, arm, neighbor_prefix='tile_atrium/terracotta_'):
                 a,b=(f['pots'][k] for k in (n,other))
                 series.update(visible_pot_pairs=1,distinct_and_lifetime_pure=int(
                     a in strict[n][f['robot']] and b in strict[other][f['robot']] and a!=b))
-    return dict(by_class={k:dict(v) for k,v in classes.items()},focus=names_focus,
+    # Keep the older neighbor micro-test for regression, but never use a
+    # room prefix to select objects for the whole-route camera-ID score.
+    from whole_route_scorecard import zone
+    zone_views=defaultdict(Counter)
+    for n,counts in named.items():
+        zone_views[zone(n)].update(counts)
+    return dict(by_class={k:dict(v) for k,v in classes.items()},
+                all_furnishing_image_neighbors=neighbor_summary(touching),
+                by_object_zone={z:dict(counts) for z,counts in sorted(zone_views.items())},
+                all_object_views={k:dict(v) for k,v in sorted(named.items())},focus=names_focus,
                 repeatable_clean_local_on_both=bilateral,repeatable_source_ids={
                     n:ids for n,ids in clean_repeat.items() if n in names_focus},
                 lifetime_pure_repeatable_on_both=[n for n,ids in strict.items() if all(ids.values())],

@@ -22,15 +22,19 @@ import numpy as np
 from collab_geometry import (depth_points, geometry_descriptor, nearest, optimize_pose_graph,
                              pose_delta, transform, valid_transform, verify_rgbd, voxel_sample)
 from collab_entity_recency import direct_entity_contradiction, recent_entity_support
+from collab_material_evidence import contradiction as material_contradiction
 from collab_object_certificates import object_certificates
 from collab_identity_inspector import inspect_link, render_witness
 from collab_membership import delayed_memberships, retained_surfaces
 from collab_part_appearance import CAPTURE_DINO_VERSION, MAX_CAPTURE_DINO_SURFACES, descriptor as capture_descriptor, retained_support
 from collab_provisional import derive_previews, quality_summary
 from collab_retrieval import VerificationSchedule, pair_key
+from collab_alignment_policy import AlignmentPolicy, RESEARCH_MODES
 from collab_rendezvous_registration import RendezvousRegistration
 import collab_camera_archive as camera_archive
 from collab_revision import decide_revision
+from collab_encounters import (certificate as encounter_certificate, corrected_seed as encounter_seed,
+                               recovery_certificate as encounter_recovery)
 
 
 # Display history, not graph constraints or an odometry product. Keep at most
@@ -44,7 +48,8 @@ DEFAULTS = dict(shadow_mode=True, provisional_enabled=True, perspective_checks=F
                 keyframe_rotation_deg=8., submap_translation=1., submap_rotation_deg=20.,
                 submap_seconds=90., submap_keyframes=10, stationary_bootstrap_keyframes=6,
                 max_keyframes=256, max_submaps=64, structural_walls=False, occluded_parent_shadow=False,
-                scene_identity_repairs=False, object_residual_guard=False,
+                scene_identity_repairs=False, object_residual_guard=False, encounter_local_constraints=False,
+                encounter_strict_retry=False, material_contradiction_veto=False,
                 max_store_bytes=2*1024**3, keyframe_points=2400, submap_points=5000,
                 snapshot_points=16000, candidate_top_k=3, verifications_per_keyframe=2,
                 min_visual_inliers=12, min_overlap=.25, max_registration_rmse=.065,
@@ -140,11 +145,13 @@ def validate_config(config):
     if unknown:
         raise ValueError(f"Unknown collaborative backend options: {', '.join(sorted(unknown))}")
     values = dict(DEFAULTS, **config)
-    if values['retrieval_mode'] not in ('multicue', 'geometry'):
-        raise ValueError('retrieval_mode must be multicue or geometry')
-    for key in ('shadow_mode', 'provisional_enabled', 'perspective_checks', 'witness_search', 'entity_view_diversity', 'object_rgbd_certificates', 'structural_floor', 'structural_walls', 'compact_part_links', 'registered_held_view', 'rendezvous_registration','occluded_parent_shadow','scene_identity_repairs','object_residual_guard'):
+    if values['retrieval_mode'] not in ('multicue', 'geometry', *RESEARCH_MODES):
+        raise ValueError('Unknown retrieval_mode')
+    for key in ('shadow_mode', 'provisional_enabled', 'perspective_checks', 'witness_search', 'entity_view_diversity', 'object_rgbd_certificates', 'structural_floor', 'structural_walls', 'compact_part_links', 'registered_held_view', 'rendezvous_registration','occluded_parent_shadow','scene_identity_repairs','object_residual_guard','encounter_local_constraints','encounter_strict_retry','material_contradiction_veto'):
         if type(values[key]) is not bool:
             raise ValueError(f'{key} must be a JSON boolean')
+    if values['encounter_strict_retry'] and not values['encounter_local_constraints']:
+        raise ValueError('encounter_strict_retry requires encounter_local_constraints')
     integers = dict(submap_keyframes=(1, 64), stationary_bootstrap_keyframes=(1, 32),
                     max_keyframes=(1, 512), max_submaps=(1, 256),
                     max_store_bytes=(1024, 64*1024**3), keyframe_points=(12, 10000),
@@ -192,6 +199,7 @@ class Backend:
         self.constraints = {}
         self.candidates = {}
         self.verification_schedule = VerificationSchedule()
+        self.alignment_policy = AlignmentPolicy()
         # One transient lead, not a graph edge. Losing it on restart is safe.
         self._deferred_witness = None
         self.entity_links = {}
@@ -777,6 +785,20 @@ class Backend:
         current = set(self.robots.values())
         if observation['source_id'] not in current:
             return
+        mode = self.config['retrieval_mode']
+        if mode in RESEARCH_MODES:
+            budget = self.config['verifications_per_keyframe']
+            ranked, jobs = self.alignment_policy.nominate(self, observation, mode, budget)
+            targets = dict(jobs)
+            targets.update(ranked[:self.config['candidate_top_k']])
+            for fid, score in targets.items():
+                candidate = self._proposal(observation, self.keyframes[fid], {mode:score}, mode)
+                self.candidates[candidate['id']] = candidate
+                if (fid, score) in jobs:
+                    self._check_candidate(candidate, mode)
+            while len(self.candidates) > 300:
+                self.candidates.pop(next(iter(self.candidates)))
+            return
         pool = []
         for target in self.keyframes.values():
             if (target['robot_id'] == observation['robot_id'] or target['source_id'] not in current
@@ -909,10 +931,14 @@ class Backend:
         # checked is persisted: dashboard polls, duplicates and replay do not
         # reset this budget. This changes neither the pair quota nor the gates.
         mode = 'perspective' if self.config['perspective_checks'] and len(schedule.checked) % 3 == 2 else 'auto'
-        verification = verify_rgbd(observation, target, min_inliers=self.config['min_visual_inliers'],
-                                   min_overlap=self.config['min_overlap'], max_rmse=self.config['max_registration_rmse'],
-                                   **({'matcher_mode': mode} if mode != 'auto' else {}))
+        verification = self._verify_pair(observation, target, mode)
         candidate['verification_mode'] = mode
+        if verification['ok'] and self.config['material_contradiction_veto']:
+            conflict = material_contradiction(target,observation,verification['T_target_source'])
+            verification = dict(verification,material_check='contradiction' if conflict else 'no_veto')
+            if conflict:
+                # Preserve the measured transform for inspection, not as a graph factor.
+                verification.update(ok=False,reason='cross_view_material_conflict',verification_stage='material_check')
         if self.match_events is not None:
             self.match_events.mark('checked', observation, target)
         schedule.mark(observation, target)
@@ -943,13 +969,18 @@ class Backend:
         self._corroborate(edge)
         return True
 
+    def _verify_pair(self, observation, target, mode):
+        return verify_rgbd(observation, target, min_inliers=self.config['min_visual_inliers'],
+                           min_overlap=self.config['min_overlap'], max_rmse=self.config['max_registration_rmse'],
+                           **({'matcher_mode': mode} if mode != 'auto' else {}))
+
     def backfill_one(self):
         """Spend at most one verifier call on current-session deferred evidence.
 
         The live owner may call this on its rate-limited idle path. Snapshots,
         ordinary replay reads and operator commands never run it implicitly.
         """
-        if not self.config['verifications_per_keyframe']:
+        if not self.config['verifications_per_keyframe'] or self.config['retrieval_mode'] in RESEARCH_MODES:
             return False
         c = self._next_backfill(set(self.robots.values()))
         if c is None or not self._check_candidate(c, 'historical_backfill'):
@@ -1071,7 +1102,39 @@ class Backend:
         old = {k for k, e in loops.items() if e.get('active')}
         if not old and not (prior and prior['hold']):
             return False  # First-time promotion is still handled by corroboration.
-        decision = decide_revision(self.keyframes, loops, sessions, prior)
+        comparison_frames = self.keyframes
+        if self.config['encounter_local_constraints'] and not old and prior and prior['hold']:
+            recovered=encounter_recovery(self,edge,loops,prior.get('suspended_encounter'))
+            if recovered:
+                # The original singleton challenger could not disambiguate
+                # drift from aliasing. Both sites now pass disjoint RGB-D
+                # cycles; reactivate only their four measured witnesses.
+                confirmed=(*recovered[0],*recovered[1])
+                self._accept_encounter(loops,confirmed,sessions,'prospective_encounter_recovery')
+                self._revision_pairs[key]=dict(prior,action='keep',hold=False,pending=None,
+                    suspended_encounter=None,reason='prospective_encounter_recovery',
+                    incumbent_witnesses=list(confirmed),selected=list(confirmed))
+                return True
+        if self.config['encounter_local_constraints'] and old and not (prior and prior['hold']):
+            if not self._alignment_compatible(edge):
+                pair = encounter_certificate(self, edge, loops)
+                if pair:
+                    self._accept_encounter(loops,pair,sessions,'independent_encounter_rgbd_cycle')
+                    return True
+            # Compare rivals against a piecewise trajectory once multiple
+            # encounters have supplied independent measurements. This changes
+            # only the coordinate convention of the test; operator holds and
+            # the original withdrawal/switch policy remain available.
+            seed = encounter_seed(self, loops)
+            if seed:
+                comparison_frames = {k:dict(self.keyframes[k],T_local_camera=v) for k,v in seed.items()}
+        decision = decide_revision(comparison_frames, loops, sessions, prior)
+        if self.config['encounter_local_constraints'] and decision['hold']:
+            if prior and prior.get('suspended_encounter'):
+                decision['suspended_encounter']=prior['suspended_encounter']
+            elif decision['action']=='withdraw' and 2<=len(old)<=32:
+                decision['suspended_encounter']=dict(edges=sorted(old),watermark={s:max(
+                    self.keyframes[k]['stamp_ns'] for k in self.sessions[s]['keyframe_ids']) for s in sessions})
         self._revision_pairs[key] = decision
         action = decision['action']
         if action == 'keep':
@@ -1100,6 +1163,19 @@ class Backend:
         self._preview_key = None
         return True  # Do not re-activate the losing family in this verification pass.
 
+    def _accept_encounter(self,loops,ids,sessions,reason):
+        for eid in ids:
+            w=loops[eid]
+            w.update(active=True,state='accepted',corroborations=max(2,w['corroborations']),
+                     reason=reason,encounter_witnesses=list(ids))
+            if eid in self.candidates:
+                self.candidates[eid].update(state='accepted',reason=reason)
+            if self.match_events is not None:
+                self.match_events.mark('auto_accepted',self.keyframes[w['source_frame']],
+                                       self.keyframes[w['target_frame']],w['T_targetcamera_sourcecamera'])
+        self._event('encounter_constraints','Accepted independently measured encounter constraints',
+                    sessions=sessions,edges=list(ids),reason=reason)
+
     def _revision_summary(self):
         if self._revision_view and self._revision_view[0] == self.revision:
             return self._revision_view[1]
@@ -1125,6 +1201,13 @@ class Backend:
         return summary
 
     def _alignment_compatible(self, edge):
+        if self.config['encounter_local_constraints']:
+            loops={k:e for k,e in self.constraints.items() if e['kind']=='loop'}
+            seed=encounter_seed(self,loops)
+            i,j=edge['target_frame'],edge['source_frame']
+            if i in seed and j in seed:
+                d,a=pose_delta(np.linalg.inv(seed[i])@seed[j],edge['T_targetcamera_sourcecamera'])
+                return d<=self.config['transform_agreement_translation'] and a<=math.radians(self.config['transform_agreement_rotation_deg'])
         for previous in self.constraints.values():
             if previous is edge or not previous.get('active') or previous.get('kind') != 'loop':
                 continue
@@ -1192,6 +1275,9 @@ class Backend:
             if before == len(known):
                 break
         relevant = [edge for edge in active if edge['source'] in known and edge['target'] in known]
+        if self.config['encounter_local_constraints']:
+            seed=encounter_seed(self,{k:e for k,e in self.constraints.items() if e['kind']=='loop'})
+            poses.update({k:v for k,v in seed.items() if k in known})
         optimized, self.graph_status = optimize_pose_graph(poses, relevant, fixed=[roots[0]], iterations=4)
         # A session-origin disagreement can be local trajectory drift. Re-test the
         # original measured loop against the *baseline* solve, not last update's
@@ -1688,6 +1774,13 @@ class Backend:
             edge.update(active=accept, state='accepted' if accept else 'rejected', operator_decision=True)
             if edge['id'] in self.candidates:
                 self.candidates[edge['id']]['state'] = edge['state']
+            if not accept:
+                for other in self.constraints.values():
+                    if (other.get('active') and not other.get('operator_decision') and
+                            edge['id'] in other.get('encounter_witnesses',())):
+                        other.update(active=False,state='verified',reason='encounter_witness_rejected')
+                        if other['id'] in self.candidates:
+                            self.candidates[other['id']].update(state='verified',reason=other['reason'])
             self._event('constraint', f'{action}: evidence remains available', constraint_id=edge['id'])
         elif action in ('accept_entity_link', 'unlink_entities'):
             link = self.entity_links.get(str(command['id']))

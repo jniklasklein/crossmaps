@@ -61,5 +61,16 @@ class WarpClipTest(unittest.TestCase):
                 self.assertTrue(all(0 <= v <= .16 and abs(w)<=.4 for v,w in trace))
         with self.assertRaises(ValueError): command('rover_a',0,'unknown')
 
+    def test_office_revisit_is_a_separate_world_and_stops(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'lab.sdf';out=Path(d)/'prepared.sdf'
+            path.write_text('<sdf><world><model name="room_architecture"/>'+''.join(
+                f'<model name="{r}"><pose>0 0 0 0 0 0</pose></model>' for r in STARTS)+'</world></sdf>')
+            with self.assertRaises(ValueError):prepare(path,out)
+            prepare(path,out,ROUTE_STARTS['office-revisit'],layout='office')
+            for r in STARTS:
+                self.assertEqual(command(r,12,'office-revisit'),(0.,0.))
+                self.assertLess(command(r,4,'office-revisit')[1]*command(r,8,'office-revisit')[1],0.)
+
 
 if __name__=='__main__': unittest.main()

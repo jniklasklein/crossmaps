@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 
-from object_truth import BACKGROUND, UNKNOWN, ObjectTruth, instance_key
+from object_truth import BACKGROUND, UNKNOWN, ObjectTruth, instance_key, office_instance_key
 from maze_world import build_maze
 
 
@@ -84,6 +84,27 @@ class ObjectTruthTests(unittest.TestCase):
             self.assertIn(UNKNOWN,scene.ids) # alpha-masked geometry is never called a true positive
             # Keep the insulation one-way: no evaluator read of estimator output.
             self.assertEqual(set(scene.instances),set(range(1,56)))
+
+    def test_office_physical_instances_do_not_group_neighbors_via_furniture_model(self):
+        office=office_instance_key
+        self.assertNotEqual(office('recycling_bins','bin0'),office('recycling_bins','bin1'))
+        self.assertEqual(office('workbench','monitor_neck'),office('workbench','screen'))
+        self.assertNotEqual(office('workbench','screen'),office('workbench','desktop'))
+        self.assertEqual(office('oak_bookshelf','book_2_0_pages'),office('oak_bookshelf','book_2_0_cover1'))
+        self.assertNotEqual(office('oak_bookshelf','book_2_0_spine'),office('oak_bookshelf','book_2_1_spine'))
+        self.assertEqual(office('room_architecture','right_skirting',True),office('room_architecture','right_wall',True))
+        self.assertEqual(office('room_architecture','right_wall'),BACKGROUND)
+        self.assertEqual(office('unexpected','bin0'),UNKNOWN)
+        with tempfile.TemporaryDirectory() as tmp:
+            from scene_geometry import build_room
+            root=ET.Element('sdf');world=ET.SubElement(root,'world',name='crossmaps_lab')
+            build_room(world,Path(tmp)/'assets',{})
+            path=Path(tmp)/'lab.sdf';ET.ElementTree(root).write(path)
+            with self.assertRaises(ValueError):ObjectTruth.from_sdf(path)
+            labels=ObjectTruth.from_sdf(path,layout='office',physical_surfaces=True)
+            self.assertIn('office/keyboard',labels.instances.values())
+            self.assertIn('architecture/floor/oak',labels.instances.values())
+            self.assertIn(UNKNOWN,labels.ids)  # transparent foliage remains unscorable
 
 
 if __name__=='__main__':

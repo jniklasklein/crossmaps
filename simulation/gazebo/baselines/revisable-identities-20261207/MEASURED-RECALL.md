@@ -1,0 +1,46 @@
+# Recognize a certified part even when its neighbor is occluded
+
+The original contrast policy required independently measuring a pair of neighboring surfaces from a second viewpoint to establish two local part IDs. It then required recognizing **both parts again** to report **either** one. This missed valid fresh observations, even when a part had an excellent independent image mask, DINO match and registered depth. A source-local part ID is evidence for an object, not automatically a whole object or a cross-rover identity.
+
+The experimental policy separates **establishing** a part from **reobserving** it. It keeps at most 32 two-view certificates per source session. A solo observation must match independently measured current pixels, appearance and metric shape against both certificate endpoints, be clearly better than all competing masks and remembered IDs, and fit in the original six-output cap. A foreground occlusion is allowed; clear depth measured through the old surface retires the certificate. Solo hits do not extend its 45-second lifetime. Calibration changes, rejected mapping poses or a large pose discontinuity clear the memory. No previous masks are painted onto the current image and no new model is invoked.
+
+**Final design:** a solo reacquisition can paint its established local ID, or look up a shared ID that has already been confirmed. It **does not cast another vote** to establish a cross-rover identity. Keeping the two evidence channels separate avoids the confirmed book losses seen below when solo measurements were allowed to compete again. A new independently seen *pair* still votes normally. The negative-control voting option is available only in the replay tool.
+
+## Identical full-maze inputs
+
+One completed 480.7 s drive, 198 camera exposures, both sources, systematic bursts spanning the entire itinerary. Ground-truth visible-instance rasters and world poses were unavailable to the predictor. Two frozen local policies and the ordinary shared mapper started empty. The 2,059 eligible local object-views and 1,727 eligible online shared object-views have **different denominators** (the latter requires prior peer visibility). [Inputs and limitations](WHOLE-MAZE-INPUTS.md) · [machine-readable results, including per-object changes and transfer controls](whole-measured-recall.json)
+
+| Full-drive measure | Stock (no contrast) | Paired-only contrast | Contrast + measured recall |
+|---|---:|---:|---:|
+| Clean local object-views / 2,059 | 502 | 532 | 545 |
+| Local views with mask IoU ≥ .5 | 461 | 490 | 503 |
+| Two adjacent furnishings with clean separate IDs / 2,013 image pair-views | 33 | 49 | 58 |
+| Adjacent furnishings with the same dominant ID | 71 | 72 | 60 |
+| Clean-to-clean repeats retaining their ID | 384 | 392 | 402 |
+| Clean-to-clean repeats that switch ID | 9 | 11 | 11 |
+
+- **Audit of the newly exported measurements:** all 39 added local rows matched the same independently named Gazebo object as an earlier two-view certificate. No previous surface was removed or relabeled. They covered 10 distinct furnishings across the pump gallery, reading nook and atrium. Individually clean image coverage increased on three books (+4 views) and one terracotta pot (+9). The other six objects gained a measurement without crossing that image-level cleanliness threshold. When two pots were simultaneously visible, the lifetime-purity check was still 0/102 in all three arms. Do not equate 39 additional part observations with 39 new, stable object identities.
+- **Transfer controls:** on the 48-frame curved and 48-frame oblique atrium clips, each gained one clean view and one cleanly separated neighboring pair-view, with no new clean switches. For the 14 new curved-path rows, 13 matched their prior named object, one was unjudgeable. For 12 new oblique rows, eight matched, two had unknown support, and two measured generic structure without a previously named object; do not score these four as correct. The separate 28-frame pump trial had no recall opportunity and did not change.
+- **Where the extra evidence went in the voting ablation:** 22 of 39 new measurements fell between retained keyframes. For each of the ten objects, added retained measurements came from only one rover. But this is **not** absence of peer observations. Depth-checking the same physical patch with held-out Gazebo poses/labels showed that the other rover eventually saw all 39 patches, and had an existing named local surface on every one of the ten objects. One of its named surfaces actually covered the same patch for 33/39, and did so in a retained frame for 27/39 (17/39 by source capture time). Restricting to the 17 retained sources gives **13/17** with a matching retained peer patch at some time; **9/17** by source capture. For the crate and middle pot, retained peer patch opportunities existed for all 3 and 9 respective source observations. These are geometric *opportunities*, not claims the live system knew those patches corresponded. [Full per-object peer audit and thresholds](whole-measured-peer-opportunity.json)
+- **Why not allow solo spots to influence shared identity?** With the original geometry backend, voting made 92 → **91** clean online shared views of 1,727, terminal **0/62** in both. With encounter recovery enabled, the original contrast inputs retained **17/62** correct terminal objects and **113** correct online views. Letting solo measurements vote yielded **15/62** and **112**; two previously correct reading-nook books were lost. The local-only policy now produces **byte-identical ownership rasters to the stronger local arm for all 198 exposures**, and **byte-identical estimator inputs to the original contrast arm for all 198**. Its safety does not depend on recognizing a book, pot or any named object. Archive-rendered ownership can differ; it is not matcher input.
+- **Compute:** two same-capture timings alternated order *within each rover* with the starting order reversed. Median paired cost of adding recall was +0.04 and +0.01 ms; p95 paired cost +2.76 and +3.04 ms. Both arms spend ~12 ms median in this sparse CPU component. This excludes neural inference, I/O, full-resolution display and the shared backend; it is not an end-to-end speed claim.
+
+**Two missed real correspondences, traced on the estimated terminal map.** Among same-object local-ID combinations involving a mask (the compact linker's domain), 12 of 23 crate combinations had insufficient compact-view support, eight overlapped an existing claimed footprint, and three had an occupied endpoint. No eligible crate combination appeared in the required directly registered capture pairs. For the middle pot, 41 of 42 ID combinations lacked eligible repeated compact measurements. The one remaining pair had estimated centers at least 16.9 cm apart, no coarse geometric/appearance candidate, and no registered certificate despite five directly linked frame pairs. We used majority-named measured owners only to select these examples *after* freezing decisions. This is a terminal trace of the compact/registered part pipelines, not a funnel covering every solver or every time step. [Per-source owner support and trace](whole-measured-terminal-gates.json)
+
+**Final profile replay:** the separated camera policy, encounter recovery and material-contradiction veto together recovered 17/62 correct terminal instances and 113/1,727 clean online object-views, with 4 conflicting and 62 unjudgeable views. All 16 terminal active camera constraints, and all 25 that were ever active, passed the 10 cm / 5° GT check. The veto did not abstain on any of the 39 checked pairs here. Terminal base translation RMSE was still 0.900 m; this result does not make the entire shared map accurate. [Actual combined replay, same-code negative control, pose and input digests](whole-measured-final-profile.json)
+
+## Reproduce / try separately
+
+Given the same original full-drive clip, frozen stock masks/DINO tokens and source rasters used in the [whole-maze replay](WHOLE-MAZE.md):
+
+```sh
+python simulation/gazebo/probes/replay_contrast_witness.py "$CLIP" "$STOCK" "$RECALL_ARM" --config "$CONFIG" --measured-recall --generate-only
+python simulation/gazebo/probes/replay_contrast_witness.py "$CLIP" "$STOCK" "$VOTING_ARM" --config "$CONFIG" --measured-recall --allow-recalled-votes --generate-only
+python simulation/gazebo/probes/replay_contrast_witness.py "$CLIP" "$STOCK" "$RECALL_ARM" --config "$CONFIG" --measured-recall --generate-only --verify-separated-with "$ORIGINAL_CONTRAST_ARM" "$VOTING_ARM"
+python simulation/gazebo/probes/grade_measured_recall.py "$CLIP" "$ORIGINAL_CONTRAST_ARM" "$VOTING_ARM" "$REPORT"
+python simulation/gazebo/probes/grade_peer_patch_opportunity.py "$CLIP" "$ORIGINAL_CONTRAST_ARM" "$VOTING_ARM" "$SHARED_SCORE_JSON" "$PEER_REPORT"
+python simulation/gazebo/probes/time_measured_recall.py "$CLIP" "$STOCK" "$TIMING_REPORT"
+python simulation/gazebo/probes/time_measured_recall.py "$CLIP" "$STOCK" "$REVERSED_TIMING_REPORT" --reverse-first
+```
+
+In the simulator, `start-benchmark.command --measured-part-recall` enables both contrast discovery and measured recall. Their switches are recorded separately. No production or physical-rover defaults changed.

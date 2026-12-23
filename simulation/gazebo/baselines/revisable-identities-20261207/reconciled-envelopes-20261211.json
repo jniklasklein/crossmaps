@@ -1,0 +1,439 @@
+{
+  "schema": 1,
+  "policy": "One preregistered source-local offline arm. Reconcile only the prior guarded-unclaimed substrate, never a native positive or tentative site. Use earlier strongly localized native-positive anchor(s) of the same compact shape and color under estimated camera motion. Reject rivals, reused source IDs elsewhere, or unsupported local assignments. No future inputs or GT in prediction.",
+  "baseline": "Native -> fixed guarded-unclaimed -> reconciled. This experiment supplies no new cross-rover inputs and scores no shared-ID gains.",
+  "timing": "Additional CPU work on top of frozen guarded envelopes, not total perception throughput. Timings descriptive only. No neural inference.",
+  "judge_sha256": "d8fc9bac35f778e70d6ce68a872c510688fcc1f68b989853e294935eec495fff",
+  "fixtures": {
+    "whole": {
+      "receipt": {
+        "manifest_sha256": "3aab3256fe5e34b2dc00f9854f06ebfd1b7d0ff224a39179b6fe915c24a3c143",
+        "digests": {
+          "native_shared_input": "f99425f55e51ae9433fe2b13a61e7586e47c42ef77341b791dcd95145d0209a5",
+          "native_raster": "2961df3335e952625d3a31240d2ac26ac2f1a817c9ee3a943ec0b56126dd756a",
+          "proposals": "11631a6b9baacc409ddd6ea787a3e37334b617fd5d13577bc38691395d2c4d03",
+          "guarded_raster": "a954aa773cfbeb4f5ff6a093421fa173c5f9c865fff2c72724ba6493c48ca109",
+          "prediction": "50daa173aa2e611b27aa5922a7bee9b39585722644fa14338cc6ff0a4d208006"
+        },
+        "predictor_sha256": "715cb5f6e7d9dba27418d978ee1df2a3d6e086879824fecec44161de380bc76b",
+        "counts": {
+          "native_anchors": 122,
+          "new_components": 225,
+          "new_sites": 70571,
+          "abstain_components": 42,
+          "abstain_sites": 12102,
+          "reuse_components": 27,
+          "reuse_sites": 7182
+        },
+        "additional_kernel_ms": {
+          "n": 198,
+          "median": 10.359916952438653,
+          "p95": 25.457222247496244
+        }
+      },
+      "score_hash_sha256": "a732a7f2d16e42c6ef5951d9f32c8685ca6363a27d83d91e68a7d9c4df6ad9b7",
+      "paired_score_hash_sha256": "c70cf91e5a8a29efac12a4a7dd8b1d30eb5fbe7af047ae61f7bd9b271dbf4a73",
+      "guarded_input_receipt_sha256": "b740f81211b5120f26cf572ae34e583e29207ad688b6e2c151ff9a8d9ddd3895",
+      "native": {
+        "furniture_clean": 269,
+        "visible_furniture": 1462,
+        "furniture_iou50": 246,
+        "same_clean": 79,
+        "different_clean": 10,
+        "unscored_clean": 422,
+        "eligible_transitions": 511,
+        "pot_pairs": {
+          "distinct_and_lifetime_pure": 0,
+          "visible_pot_pairs": 102
+        },
+        "touching": {
+          "clean_separate": 58,
+          "clean_separation_rate": 0.028812717337307503,
+          "distinct_but_impure": 53,
+          "missing_dominant_owner": 1842,
+          "pair_views": 2013,
+          "same_dominant_owner": 60
+        },
+        "created_same_owner_and_objects": [],
+        "paired_changed_view_outcomes": {}
+      },
+      "guarded": {
+        "furniture_clean": 434,
+        "visible_furniture": 1462,
+        "furniture_iou50": 415,
+        "same_clean": 86,
+        "different_clean": 19,
+        "unscored_clean": 406,
+        "eligible_transitions": 511,
+        "pot_pairs": {
+          "distinct_and_lifetime_pure": 6,
+          "visible_pot_pairs": 102
+        },
+        "touching": {
+          "clean_separate": 142,
+          "clean_separation_rate": 0.07054148037754596,
+          "distinct_but_impure": 63,
+          "missing_dominant_owner": 1747,
+          "pair_views": 2013,
+          "same_dominant_owner": 61
+        },
+        "created_same_owner_and_objects": [],
+        "paired_changed_view_outcomes": {}
+      },
+      "reconciled": {
+        "furniture_clean": 398,
+        "visible_furniture": 1462,
+        "furniture_iou50": 379,
+        "same_clean": 85,
+        "different_clean": 14,
+        "unscored_clean": 412,
+        "eligible_transitions": 511,
+        "pot_pairs": {
+          "distinct_and_lifetime_pure": 6,
+          "visible_pot_pairs": 102
+        },
+        "touching": {
+          "clean_separate": 128,
+          "clean_separation_rate": 0.06358668653750621,
+          "distinct_but_impure": 60,
+          "missing_dominant_owner": 1764,
+          "pair_views": 2013,
+          "same_dominant_owner": 61
+        },
+        "created_same_owner_and_objects": [
+          {
+            "now": "same_dominant_owner",
+            "objects": [
+              "reading_nook/atlas",
+              "reading_nook/pamphlet"
+            ],
+            "robot": "rover_a",
+            "stamp_ns": 75668000000,
+            "was": "missing_dominant_owner"
+          }
+        ],
+        "paired_changed_view_outcomes": {
+          "same_clean_id -> unscored_ownership": 2,
+          "unscored_ownership -> different_clean_id": 4,
+          "unscored_ownership -> same_clean_id": 8
+        }
+      },
+      "paired_changed_view_vs_guarded": {
+        "different_clean_id -> same_clean_id": 2,
+        "different_clean_id -> unscored_ownership": 3,
+        "same_clean_id -> unscored_ownership": 3
+      }
+    },
+    "calibration": {
+      "receipt": {
+        "manifest_sha256": "3bf92eb13d7d4b0645d1d376a37ac06bea214d63df5442d8a3a8804b33e07d93",
+        "digests": {
+          "native_shared_input": "d24ef97a27fc6a527b40a88fd7d3a62c5cf62225ec9f258004ce74ee551c6044",
+          "native_raster": "631f87244878c4bd1de4c2506b73a639e0cc55138a32ed54ca6a3a6d3da443d2",
+          "proposals": "7cbec7eba9db1b5b3cd767d58793006b177a4141378e545db8c2790e84c33e0b",
+          "guarded_raster": "36580034b7686a672eca86d4c919e0ab07e225c490c3246ffe17d170017a65e4",
+          "prediction": "f8bc720cfeebbcfcfcc1333488d09a40b6aa50c97fd5a1dcbe203e8973bff047"
+        },
+        "predictor_sha256": "715cb5f6e7d9dba27418d978ee1df2a3d6e086879824fecec44161de380bc76b",
+        "counts": {
+          "native_anchors": 138,
+          "new_components": 47,
+          "new_sites": 3018,
+          "abstain_components": 30,
+          "abstain_sites": 4131,
+          "reuse_components": 16,
+          "reuse_sites": 1185
+        },
+        "additional_kernel_ms": {
+          "n": 48,
+          "median": 15.18574997317046,
+          "p95": 20.690378930885345
+        }
+      },
+      "score_hash_sha256": "224645c3d4bbf7903fd20841f05d27f95c3a73aba9b6d66093412dc1080b69e3",
+      "paired_score_hash_sha256": "3492e1161eb4b2f819f0a929c3888c748e42fc464f96dfe252fcd8f41ffe03d1",
+      "guarded_input_receipt_sha256": "fa10031cd9554039a5e4fb363ac8d4373ee29098e0de95956b57b238bffaae68",
+      "native": {
+        "furniture_clean": 160,
+        "visible_furniture": 302,
+        "furniture_iou50": 149,
+        "same_clean": 34,
+        "different_clean": 2,
+        "unscored_clean": 64,
+        "eligible_transitions": 100,
+        "pot_pairs": {
+          "distinct_and_lifetime_pure": 11,
+          "visible_pot_pairs": 140
+        },
+        "touching": {
+          "clean_separate": 49,
+          "clean_separation_rate": 0.2620320855614973,
+          "distinct_but_impure": 19,
+          "missing_dominant_owner": 92,
+          "pair_views": 187,
+          "same_dominant_owner": 27
+        },
+        "created_same_owner_and_objects": [],
+        "paired_changed_view_outcomes": {}
+      },
+      "guarded": {
+        "furniture_clean": 186,
+        "visible_furniture": 302,
+        "furniture_iou50": 187,
+        "same_clean": 39,
+        "different_clean": 6,
+        "unscored_clean": 55,
+        "eligible_transitions": 100,
+        "pot_pairs": {
+          "distinct_and_lifetime_pure": 39,
+          "visible_pot_pairs": 140
+        },
+        "touching": {
+          "clean_separate": 75,
+          "clean_separation_rate": 0.40106951871657753,
+          "distinct_but_impure": 19,
+          "missing_dominant_owner": 67,
+          "pair_views": 187,
+          "same_dominant_owner": 26
+        },
+        "created_same_owner_and_objects": [],
+        "paired_changed_view_outcomes": {}
+      },
+      "reconciled": {
+        "furniture_clean": 179,
+        "visible_furniture": 302,
+        "furniture_iou50": 163,
+        "same_clean": 36,
+        "different_clean": 4,
+        "unscored_clean": 60,
+        "eligible_transitions": 100,
+        "pot_pairs": {
+          "distinct_and_lifetime_pure": 29,
+          "visible_pot_pairs": 140
+        },
+        "touching": {
+          "clean_separate": 68,
+          "clean_separation_rate": 0.36363636363636365,
+          "distinct_but_impure": 19,
+          "missing_dominant_owner": 74,
+          "pair_views": 187,
+          "same_dominant_owner": 26
+        },
+        "created_same_owner_and_objects": [],
+        "paired_changed_view_outcomes": {
+          "unscored_ownership -> different_clean_id": 2,
+          "unscored_ownership -> same_clean_id": 2
+        }
+      },
+      "paired_changed_view_vs_guarded": {
+        "different_clean_id -> same_clean_id": 2,
+        "same_clean_id -> unscored_ownership": 5
+      }
+    },
+    "holdout": {
+      "receipt": {
+        "manifest_sha256": "06b364a85155a487a1457d9452f08a9b7579903c287df58774265bf1d2febb9c",
+        "digests": {
+          "native_shared_input": "c8c0b701423201632c5deb126288124452d6402c8cc6a2354ada2be05f3d67da",
+          "native_raster": "092e4222ad2acecdece083d94eb50bd67a2763d50119c240e6d32dacdcd6f1d0",
+          "proposals": "da93a2b01dc0e7f0f566eb45049fdfe6597eff4f573a54d7ed5992dae0d2d339",
+          "guarded_raster": "381e277401492e53f2c685f6d27e38e0b222f8f78b812882a6b29b469d60f77b",
+          "prediction": "8bb24606b85602bd1225534baf20c28592dd54307252e88e3dc8b73000149f73"
+        },
+        "predictor_sha256": "715cb5f6e7d9dba27418d978ee1df2a3d6e086879824fecec44161de380bc76b",
+        "counts": {
+          "native_anchors": 135,
+          "new_components": 62,
+          "new_sites": 4931,
+          "abstain_components": 22,
+          "abstain_sites": 4214,
+          "reuse_components": 15,
+          "reuse_sites": 1702
+        },
+        "additional_kernel_ms": {
+          "n": 48,
+          "median": 15.035604010336101,
+          "p95": 25.422323134262115
+        }
+      },
+      "score_hash_sha256": "21577caa448b33a5deec78121e856d7a74ace55218436765e8f9ef437bc603df",
+      "paired_score_hash_sha256": "34463cd739966e522ca86e76ced626d59306cb279deea7b4231b21f44c73a67a",
+      "guarded_input_receipt_sha256": "c1a0b37ca4c716a459f238a689172e032f24646e0713335c15d23261ed4da088",
+      "native": {
+        "furniture_clean": 136,
+        "visible_furniture": 292,
+        "furniture_iou50": 132,
+        "same_clean": 58,
+        "different_clean": 3,
+        "unscored_clean": 86,
+        "eligible_transitions": 147,
+        "pot_pairs": {
+          "distinct_and_lifetime_pure": 22,
+          "visible_pot_pairs": 127
+        },
+        "touching": {
+          "clean_separate": 37,
+          "clean_separation_rate": 0.2032967032967033,
+          "distinct_but_impure": 17,
+          "missing_dominant_owner": 107,
+          "pair_views": 182,
+          "same_dominant_owner": 21
+        },
+        "created_same_owner_and_objects": [],
+        "paired_changed_view_outcomes": {}
+      },
+      "guarded": {
+        "furniture_clean": 156,
+        "visible_furniture": 292,
+        "furniture_iou50": 168,
+        "same_clean": 60,
+        "different_clean": 8,
+        "unscored_clean": 79,
+        "eligible_transitions": 147,
+        "pot_pairs": {
+          "distinct_and_lifetime_pure": 34,
+          "visible_pot_pairs": 127
+        },
+        "touching": {
+          "clean_separate": 58,
+          "clean_separation_rate": 0.31868131868131866,
+          "distinct_but_impure": 18,
+          "missing_dominant_owner": 87,
+          "pair_views": 182,
+          "same_dominant_owner": 19
+        },
+        "created_same_owner_and_objects": [],
+        "paired_changed_view_outcomes": {}
+      },
+      "reconciled": {
+        "furniture_clean": 157,
+        "visible_furniture": 292,
+        "furniture_iou50": 149,
+        "same_clean": 63,
+        "different_clean": 5,
+        "unscored_clean": 79,
+        "eligible_transitions": 147,
+        "pot_pairs": {
+          "distinct_and_lifetime_pure": 38,
+          "visible_pot_pairs": 127
+        },
+        "touching": {
+          "clean_separate": 59,
+          "clean_separation_rate": 0.3241758241758242,
+          "distinct_but_impure": 18,
+          "missing_dominant_owner": 84,
+          "pair_views": 182,
+          "same_dominant_owner": 21
+        },
+        "created_same_owner_and_objects": [],
+        "paired_changed_view_outcomes": {
+          "different_clean_id -> same_clean_id": 1,
+          "same_clean_id -> different_clean_id": 1,
+          "same_clean_id -> unscored_ownership": 1,
+          "unscored_ownership -> different_clean_id": 2,
+          "unscored_ownership -> same_clean_id": 6
+        }
+      },
+      "paired_changed_view_vs_guarded": {
+        "different_clean_id -> same_clean_id": 3,
+        "different_clean_id -> unscored_ownership": 1,
+        "same_clean_id -> different_clean_id": 1,
+        "unscored_ownership -> same_clean_id": 1
+      }
+    },
+    "pump": {
+      "receipt": {
+        "manifest_sha256": "9ac658f58ad665702ff96b2a4eb0b0345ab8c2a9d6074df09828888ab2b0f7e8",
+        "digests": {
+          "native_shared_input": "1995a3fd632ba1ded870aa0786db993ef013d1715c60f8b18af9583bfa8f0b0d",
+          "native_raster": "428c21fb363ac29f851b19f9e980721803c2fbc90814de05dff2eecd97e3c420",
+          "proposals": "68a3c5c4aee71fee4af944ca09631517894b468eb98882612e5da6d8d025ff86",
+          "guarded_raster": "e080af462d62bda472668f61bdcf3cefe6866521e846e4a270a354a1d73994a8",
+          "prediction": "5b9e4bb1600bce2470de1443eef2d0604173a4c3c27a71c64ef19000dae42bb5"
+        },
+        "predictor_sha256": "715cb5f6e7d9dba27418d978ee1df2a3d6e086879824fecec44161de380bc76b",
+        "counts": {
+          "native_anchors": 71,
+          "new_components": 84,
+          "new_sites": 14735,
+          "abstain_components": 12,
+          "abstain_sites": 548,
+          "reuse_components": 2,
+          "reuse_sites": 391
+        },
+        "additional_kernel_ms": {
+          "n": 28,
+          "median": 21.11525007057935,
+          "p95": 29.893579520285126
+        }
+      },
+      "score_hash_sha256": "720797f7446d9cd71f580f6720a8081af8b1b6652b8c11aba13249f78817020d",
+      "paired_score_hash_sha256": "512bd2e4eee205ff111e3397b0ce4b51171dadf2ad05df828ba1c92df49c7f62",
+      "guarded_input_receipt_sha256": "deed5001c31ecced6b0f4c26f8654eaddbe4737fa70295bdb441c0e06c591362",
+      "native": {
+        "furniture_clean": 76,
+        "visible_furniture": 182,
+        "furniture_iou50": 62,
+        "same_clean": 37,
+        "different_clean": 0,
+        "unscored_clean": 48,
+        "eligible_transitions": 85,
+        "pot_pairs": {},
+        "touching": {
+          "clean_separate": 39,
+          "clean_separation_rate": 0.30952380952380953,
+          "distinct_but_impure": 5,
+          "missing_dominant_owner": 80,
+          "pair_views": 126,
+          "same_dominant_owner": 2
+        },
+        "created_same_owner_and_objects": [],
+        "paired_changed_view_outcomes": {}
+      },
+      "guarded": {
+        "furniture_clean": 72,
+        "visible_furniture": 182,
+        "furniture_iou50": 63,
+        "same_clean": 35,
+        "different_clean": 1,
+        "unscored_clean": 49,
+        "eligible_transitions": 85,
+        "pot_pairs": {},
+        "touching": {
+          "clean_separate": 32,
+          "clean_separation_rate": 0.25396825396825395,
+          "distinct_but_impure": 5,
+          "missing_dominant_owner": 87,
+          "pair_views": 126,
+          "same_dominant_owner": 2
+        },
+        "created_same_owner_and_objects": [],
+        "paired_changed_view_outcomes": {}
+      },
+      "reconciled": {
+        "furniture_clean": 72,
+        "visible_furniture": 182,
+        "furniture_iou50": 63,
+        "same_clean": 35,
+        "different_clean": 1,
+        "unscored_clean": 49,
+        "eligible_transitions": 85,
+        "pot_pairs": {},
+        "touching": {
+          "clean_separate": 32,
+          "clean_separation_rate": 0.25396825396825395,
+          "distinct_but_impure": 5,
+          "missing_dominant_owner": 87,
+          "pair_views": 126,
+          "same_dominant_owner": 2
+        },
+        "created_same_owner_and_objects": [],
+        "paired_changed_view_outcomes": {
+          "same_clean_id -> unscored_ownership": 2,
+          "unscored_ownership -> different_clean_id": 1
+        }
+      },
+      "paired_changed_view_vs_guarded": {}
+    }
+  }
+}

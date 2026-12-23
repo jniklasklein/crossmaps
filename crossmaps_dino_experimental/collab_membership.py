@@ -29,6 +29,24 @@ def retained_surfaces(surfaces):
     return (native + floor + compact + walls)[:256]
 
 
+def evidence_and_current_owners(rows, *, allow_recognition_votes=False):
+    """Split 'I see that known local part' from 'new proof these owners coincide'.
+
+    The fresh mask can display an already-established name (including an
+    already confirmed shared name) without adding its points to the shared
+    identity estimator / candidate competition. Give each channel its own
+    original surface caps; render-only rows cannot evict other graph evidence.
+    The override is only for a labeled negative-control replay, never live.
+    """
+    if not isinstance(rows,(list,tuple)):rows=list(rows)
+    renderable=retained_surfaces(rows)
+    if not allow_recognition_votes and any(s.get('recognition_only') for s in renderable):
+        evidential=retained_surfaces(s for s in rows if not s.get('recognition_only'))
+    else:
+        evidential=renderable
+    return evidential,{r.get('entity_id') for r in renderable}
+
+
 def delayed_memberships(frames):
     tracks = defaultdict(list)
     for frame in frames:

@@ -97,7 +97,7 @@ def clip_order(manifest):
     return sorted(rows)
 
 
-def predict(clip, manifest, directory, config, extra_every=0, mask_reference=None):
+def predict(clip, manifest, directory, config, extra_every=0, mask_reference=None, await_capture=None, observe_ingest=None):
     from collab_backend import Backend, identifier
     from collab_shared_ids import effective_shared_roster
     if extra_every not in (0,4):raise ValueError('Only the stated native/4th-input policy is supported')
@@ -111,6 +111,8 @@ def predict(clip, manifest, directory, config, extra_every=0, mask_reference=Non
     old={}; ledger=[]; headers=[]; latency=[]; cpu=[]
     import time
     for stamp,r,rel in clip_order(manifest):
+        if await_capture is not None:
+            await_capture(r,stamp,rel)  # producer synchronization, never timed as inference
         with np.load(clip/rel,allow_pickle=False) as sensor:
             f=load_capture(directory,r,stamp,sensor,mask_reference)
         fid=identifier('keyframe',r,f['session_id'],f['seq'])
@@ -125,6 +127,8 @@ def predict(clip, manifest, directory, config, extra_every=0, mask_reference=Non
         headers.append(dict(id=fid,robot=r,stamp=stamp,session=f['session_id'],rel=rel,kept=fid in b.keyframes,
                             seq=f['seq'],surface_count=len(f['surfaces']),feature_space=f.get('feature_space_id')))
         old=cur
+        if observe_ingest is not None:
+            observe_ingest(b, headers[-1])
     return b,ledger,headers,latency,cpu
 
 
@@ -213,11 +217,14 @@ def grade(clip,manifest,directory,b,ledger,headers,latency,cpu,mask_reference=No
     from collab_evaluation import error,rmse
     names={int(k):v for k,v in manifest['evaluation']['instances'].items()}
     stride=manifest['evaluation']['stride']
-    vis=defaultdict(dict); votes={}; by_capture={}; order=[]; poses=defaultdict(list)
+    from score_entities import POLICY
+    vis=defaultdict(dict); prominent=defaultdict(dict); votes={}; by_capture={}; order=[]; poses=defaultdict(list)
     for h in headers:
         r,fid=h['robot'],h['id'];order.append(fid);by_capture[fid]=r
         with np.load(clip/'evaluation'/h['rel'],allow_pickle=False) as d:
             labels=d['labels']
+            ids,counts=np.unique(labels[labels>0],return_counts=True)
+            prominent[r][fid]={names[int(i)] for i,c in zip(ids,counts) if c>=POLICY['prominent_fraction']*labels.size}
             if fid in b.keyframes:
                 retained=b.keyframes[fid]; sm=b.submaps[retained['submap_id']]
                 if sm['aligned']:
@@ -244,6 +251,14 @@ def grade(clip,manifest,directory,b,ledger,headers,latency,cpu,mask_reference=No
                     ever_correct_shared=c['ever_shared'],losses=c['losses_while_both_local'],
                     objects={n:{k:v for k,v in row.items() if k in ('first_both_local','first_shared','final_state','final_owners','final_shared_ids')}
                              for n,row in c['objects'].items()})
+    # Judge the actual post-capture publication; importing here keeps scoring
+    # and room labels out of both the local predictor and the shared backend.
+    from whole_route_scorecard import grade as grade_whole_route, scoring_route_manifest
+    roster=classify_roster(order,retained_votes,ledger,by_capture)
+    stamps={r:[h['stamp'] for h in headers if h['robot']==r] for r in vis}
+    route_score=grade_whole_route(order,by_capture,vis,votes,retained_votes,ledger,persisted,roster,
+                                 scoring_route_manifest(clip,manifest),stamps,
+                                 prominent=prominent,modeled=len(names))
     return dict(captures=len(headers),retained=len(b.keyframes),submaps=len(b.submaps),
                 encoded_evidence_bytes_estimate=b.store_bytes,
                 retained_by_robot=dict(Counter(h['robot'] for h in headers if h['kept'])),
@@ -254,14 +269,14 @@ def grade(clip,manifest,directory,b,ledger,headers,latency,cpu,mask_reference=No
                     translation_rmse_m=rmse([x[0] for x in relative]),rotation_rmse_deg=rmse([x[1] for x in relative])),
                 strict_on_retained=summary(persisted),strict_on_all_sensor_observations=summary(all_shared),
                 correct_published_members=published_owner_types(b,retained_votes,persisted),
-                final_roster_grade=classify_roster(order,retained_votes,ledger,by_capture),
+                final_roster_grade=roster,whole_route=route_score,
                 backend_ingest_ms=dict(median=float(np.median(latency)),p95=float(np.percentile(latency,95)),
                                        total_s=sum(latency)/1000),
                 backend_ingest_cpu_seconds=sum(cpu),
                 surface_count=sum(h['surface_count'] for h in headers),feature_spaces=sorted({h['feature_space'] for h in headers}))
 
 
-def run(clip,directory,config,extra_every=0,mask_reference=None):
+def run(clip,directory,config,extra_every=0,mask_reference=None,await_capture=None):
     from collab_config import load_config
     m=json.loads((clip/'manifest.json').read_bytes())
     settings=load_config(config)
@@ -269,7 +284,7 @@ def run(clip,directory,config,extra_every=0,mask_reference=None):
     # No GT masks and no GT poses in predict(). It only consumes the robot
     # sensor manifest and reads the estimator's outputs. Grade after the two
     # streams have finished. The same sorted clock resolves equal timestamps.
-    b,steps,heads,ms,cpu=predict(clip,{'robots':m['robots']},directory,settings['backend'],extra_every,mask_reference)
+    b,steps,heads,ms,cpu=predict(clip,{'robots':m['robots']},directory,settings['backend'],extra_every,mask_reference,await_capture)
     result=grade(clip,m,directory,b,steps,heads,ms,cpu,mask_reference)
     return dict(schema=1,mask_channel='native' if mask_reference is None else 'counterfactual: replace all mask:/mask:part: rows with same-capture control rows (never union); preserve primary and structural channels; no new capture or GT input',
                 retention_policy='unmodified' if not extra_every else 'native admission plus every fourth pose-admissible input sequence; extra measurements may change induced future admission',

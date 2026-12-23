@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "cohort": "separate_room_transfer",
+  "scope": "Cold sensor-only prediction; fixed chronological input and separate post-hoc grading. One trajectory per cohort; do not pool across cohorts or call this live speed.",
+  "matched": {
+    "flag": "encounter_local_constraints",
+    "config_sha256": "87c708db98c7ed8b2f048cf18a79f4654d88006ad49f7f9dfe7771de2d2fb275",
+    "captures": 86,
+    "retained": 86,
+    "recording": "20261124-144154-6906",
+    "sensor_measurement_digest": "52e8fce7002de24ed3a0e98b0637677c2ca0dbee946443b4c928934d856f16ad"
+  },
+  "arms": {
+    "stock": {
+      "receipt_sha256": "46566ad8f5fa6544b8d780db0bf3d42db5126bae6717ab22559f426de5858479",
+      "encounter_enabled": false,
+      "material_veto_enabled": false,
+      "backend_receipt": {
+        "collab_backend.py": "c0abb0f733f7d36a17cf617a68664407f7ee263db4d672b3bf0840e1b1652fb4",
+        "collab_config.py": "a80122b860fac09d1bacc2807f4be92af3244cafa55f7071cf01bf5487bd67e3",
+        "collab_encounters.py": "0268a2bbcc0dd9cc90b59d0902307187bc9f712652603a9bf16be9cce668f140",
+        "collab_material_evidence.py": "0b718609ae3b8eae0f83b52a58be84c51a3d5f743aadddffa259099bed1e6303"
+      },
+      "material_checks": {},
+      "retained_material_veto_rejections": 0,
+      "negative": {
+        "captures": 8,
+        "published_cross_alignment": 0,
+        "published_shared_groups": 0,
+        "largest_active_edge_count": 0
+      },
+      "final_return": {
+        "captures": 6,
+        "published_cross_alignment": 6,
+        "published_shared_groups": 0,
+        "largest_active_edge_count": 2
+      },
+      "terminal_truth_scope": "saved_rolling_tail_only",
+      "terminal_truth_frames": 4,
+      "terminal_return_poses": {
+        "pairs": 1,
+        "translation_rmse_m": 9.717872491166291,
+        "rotation_rmse_deg": 9.469984958204565
+      },
+      "terminal_cross_constraint_states": {
+        "verified": 20,
+        "accepted": 2,
+        "conflicting": 10
+      },
+      "first_activation_sim_s": 57.334,
+      "ever_accepted_before_first_meeting": 2,
+      "before_first_meeting_matches_original_wrong": 2,
+      "final_matches_original_wrong": 2,
+      "minimum_camera_range_early_false_m": 0.04529180805721191,
+      "max_stationary_pair_lower_bound_error_m": null
+    },
+    "recovery": {
+      "receipt_sha256": "792ac78a8956e83059951173261e0c31aa0e46daf617aab60a416323019bbca3",
+      "encounter_enabled": true,
+      "material_veto_enabled": false,
+      "backend_receipt": {
+        "collab_backend.py": "c0abb0f733f7d36a17cf617a68664407f7ee263db4d672b3bf0840e1b1652fb4",
+        "collab_config.py": "a80122b860fac09d1bacc2807f4be92af3244cafa55f7071cf01bf5487bd67e3",
+        "collab_encounters.py": "0268a2bbcc0dd9cc90b59d0902307187bc9f712652603a9bf16be9cce668f140",
+        "collab_material_evidence.py": "0b718609ae3b8eae0f83b52a58be84c51a3d5f743aadddffa259099bed1e6303"
+      },
+      "material_checks": {},
+      "retained_material_veto_rejections": 0,
+      "negative": {
+        "captures": 8,
+        "published_cross_alignment": 0,
+        "published_shared_groups": 0,
+        "largest_active_edge_count": 0
+      },
+      "final_return": {
+        "captures": 6,
+        "published_cross_alignment": 6,
+        "published_shared_groups": 0,
+        "largest_active_edge_count": 2
+      },
+      "terminal_truth_scope": "saved_rolling_tail_only",
+      "terminal_truth_frames": 4,
+      "terminal_return_poses": {
+        "pairs": 1,
+        "translation_rmse_m": 9.717872491166291,
+        "rotation_rmse_deg": 9.469984958204565
+      },
+      "terminal_cross_constraint_states": {
+        "verified": 20,
+        "accepted": 2,
+        "conflicting": 10
+      },
+      "first_activation_sim_s": 57.334,
+      "ever_accepted_before_first_meeting": 2,
+      "before_first_meeting_matches_original_wrong": 2,
+      "final_matches_original_wrong": 2,
+      "minimum_camera_range_early_false_m": 0.04529180805721191,
+      "max_stationary_pair_lower_bound_error_m": null
+    },
+    "recovery_and_material": {
+      "receipt_sha256": "c040cb19f6823f02de8ffddad6a2b5344771ea4be53b7a888530b51669038f07",
+      "encounter_enabled": true,
+      "material_veto_enabled": true,
+      "backend_receipt": {
+        "collab_backend.py": "c0abb0f733f7d36a17cf617a68664407f7ee263db4d672b3bf0840e1b1652fb4",
+        "collab_config.py": "a80122b860fac09d1bacc2807f4be92af3244cafa55f7071cf01bf5487bd67e3",
+        "collab_encounters.py": "0268a2bbcc0dd9cc90b59d0902307187bc9f712652603a9bf16be9cce668f140",
+        "collab_material_evidence.py": "0b718609ae3b8eae0f83b52a58be84c51a3d5f743aadddffa259099bed1e6303"
+      },
+      "material_checks": {
+        "no_veto": 32
+      },
+      "retained_material_veto_rejections": 0,
+      "negative": {
+        "captures": 8,
+        "published_cross_alignment": 0,
+        "published_shared_groups": 0,
+        "largest_active_edge_count": 0
+      },
+      "final_return": {
+        "captures": 6,
+        "published_cross_alignment": 6,
+        "published_shared_groups": 0,
+        "largest_active_edge_count": 2
+      },
+      "terminal_truth_scope": "saved_rolling_tail_only",
+      "terminal_truth_frames": 4,
+      "terminal_return_poses": {
+        "pairs": 1,
+        "translation_rmse_m": 9.717872491166291,
+        "rotation_rmse_deg": 9.469984958204565
+      },
+      "terminal_cross_constraint_states": {
+        "verified": 20,
+        "accepted": 2,
+        "conflicting": 10
+      },
+      "first_activation_sim_s": 57.334,
+      "ever_accepted_before_first_meeting": 2,
+      "before_first_meeting_matches_original_wrong": 2,
+      "final_matches_original_wrong": 2,
+      "minimum_camera_range_early_false_m": 0.04529180805721191,
+      "max_stationary_pair_lower_bound_error_m": null
+    }
+  }
+}

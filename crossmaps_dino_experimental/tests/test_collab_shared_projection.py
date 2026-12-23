@@ -14,6 +14,19 @@ from collab_shared_projection import (LOCAL_BGR, UNKNOWN_BGR, add_mask_tracks, p
 CANONICAL='803cd89b4a1342e34fb1'
 
 
+def test_arbitration_only_sets_measured_grid_samples_and_preserves_every_source_pixel():
+    from collab_shared_projection import SharedProjection,arbitrated_measured_frame
+    owners=np.full((17,23),-13,np.int32);owners[1,2]=31
+    frame=SharedProjection('a','sess',1,1.,np.zeros((*owners.shape,3),np.uint8),owners,())
+    fixed=owners[::3,::3].copy();pred=fixed.copy();pred[1:3,2:4]=1
+    d=np.ones(owners.shape,np.float32);out=arbitrated_measured_frame(frame,fixed,pred,('new',),d,1,3)
+    edited=np.zeros(owners.shape,bool);edited[::3,::3]=pred==1
+    assert np.array_equal(out.owners==out.local_ids.index('new')+1,edited)
+    assert out.owners[1,2]==out.local_ids.index('31')+1
+    assert (out.owners[~edited&(owners<0)]==-(out.local_ids.index('12')+2)).all()
+    assert (frame.owners[edited]==-13).all() and not out.owners.flags.writeable
+
+
 def live_frame(robot, eid, *, dominant=False, guessed=False):
     bgr=np.full((80,350,3),85,np.uint8)
     ids=np.zeros((80,350),np.int32);ids[10:70,15:150]=21
@@ -37,6 +50,25 @@ def render_labels(frame,confirmed):
 
 
 class SharedProjectionTests(unittest.TestCase):
+    def test_recovery_overlay_only_lifts_matches_with_same_owner_and_depth(self):
+        from collab_shared_projection import recovered_camera_frame,render_recovered_camera
+        f,_,_=live_frame('A',1)
+        raw=np.full((4,8),-1,np.int32);raw[0,4]=-8;raw[1,5]=77;raw[2,5]=-11
+        f=replace(f,owners=raw,bgr=np.zeros((4,8,3),np.uint8),local_ids=())
+        z=np.ones(raw.shape,np.float32);z[1,1]=2.
+        # Source-free grid palette; E77 and tentative E10 never appeared on its four-pixel sampling grid.
+        names=tuple(str(n) for n in range(1,8))+('object:local:1',)
+        derived=recovered_camera_frame(f,np.array([[8,8]],np.int32),names,z,1,4)
+        own,ids=derived.owners,derived.local_ids
+        self.assertEqual(ids[own[0,0]-1],'object:local:1')
+        self.assertEqual(own[1,1],-1)
+        self.assertEqual(ids[own[1,5]-1],'77')
+        self.assertEqual(ids[-own[2,5]-2],'10')
+        self.assertEqual(own[1,6],-1)
+        self.assertFalse(own.flags.writeable)
+        self.assertEqual(f.owners[0,0],-1);self.assertEqual(f.local_ids,())
+        self.assertTrue(render_recovered_camera(derived).startswith(b'\xff\xd8'))
+
     def test_visible_ids_are_this_rasters_confirmed_owners_even_without_room_for_text(self):
         f,_,_=live_frame('a',7)
         f=replace(f,bgr=np.zeros((1,6,3),np.uint8),owners=np.array([[0,-1,-10,7,8,11]],np.int32))

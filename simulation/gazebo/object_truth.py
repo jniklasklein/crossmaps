@@ -1,4 +1,4 @@
-"""Evaluation-only instance labels for retained captures of the rendezvous maze.
+"""Evaluation-only instance labels for the generated maze and furnished office.
 
 Render the *static visuals* of this trial's SDF in the calibrated optical
 frame. A pixel is scoreable only if its measured axial depth agrees with the
@@ -36,6 +36,33 @@ def physical_instance_key(model, visual):
         if wall in MAZE_WALLS:
             return 'architecture/wall/' + wall
     return instance_key(model, visual)
+
+
+def office_instance_key(model, visual, physical_surfaces=False):
+    """Ground truth from build_room's construction, never its estimated segment IDs."""
+    if model=='room_architecture':
+        if visual=='oak_floor':
+            return 'architecture/floor/oak' if physical_surfaces else BACKGROUND
+        m=re.fullmatch(r'(back|front|left|right)_(wall|skirting)',visual)
+        if m:return 'architecture/wall/'+m[1] if physical_surfaces else BACKGROUND
+    elif model=='recycling_bins':
+        if visual in ('bin0','bin1'):return 'office/'+visual
+    elif model=='oak_bookshelf':
+        m=re.match(r'(book_\d+_\d+)_',visual)
+        if m:return 'office/'+m[1]
+        m=re.fullmatch(r'archive_(?:box|handle)(\d+)',visual)
+        if m:return 'office/archive_box'+m[1]
+        if visual.startswith(('back','side','shelf')):return 'office/bookshelf'
+    elif model=='workbench':
+        if visual.startswith(('monitor_','screen')):return 'office/monitor'
+        if visual.startswith(('keyboard','key_')):return 'office/keyboard'
+        if visual.startswith(('coffee','cup_handle')):return 'office/cup'
+        if visual.startswith(('notebook','mouse')):return 'office/'+visual
+        if visual.startswith(('desktop','leg_','foot_','crossbar','cable_tray')):return 'office/workbench'
+    elif model in ('office_chair','upholstered_stool','cardboard_carton_0','cardboard_carton_1',
+                   'side_window','radiator','oak_door','potted_rubber_plant','wall_power_0','wall_power_1'):
+        return 'office/'+model
+    return UNKNOWN
 
 
 def instance_key(model, visual):
@@ -238,11 +265,14 @@ class ObjectTruth:
         self.instances = dict(instances)
 
     @classmethod
-    def from_sdf(cls, path, *, physical_surfaces=False):
+    def from_sdf(cls, path, *, physical_surfaces=False, layout='maze'):
         path=Path(path)
         world=ET.parse(path).getroot().find('world')
-        if world is None or world.find('model[@name="maze_architecture"]') is None:
-            raise ValueError('Only the generated rendezvous maze has an instance ontology')
+        marker={'maze':'maze_architecture','office':'room_architecture'}.get(layout)
+        if not marker or world is None or world.find(f'model[@name="{marker}"]') is None:
+            raise ValueError(f'Expected the generated {layout} layout for instance scoring')
+        identify=((lambda m,v:office_instance_key(m,v,physical_surfaces)) if layout=='office'
+                  else physical_instance_key if physical_surfaces else instance_key)
         blocks=[]
         for model in world.findall('model'):
             if model.findtext('static','false').strip().lower()!='true':
@@ -250,7 +280,7 @@ class ObjectTruth:
             for link in model.findall('link'):
                 base=_pose(model) @ _pose(link)
                 for vis in link.findall('visual'):
-                    key=(physical_instance_key if physical_surfaces else instance_key)(model.get('name'),vis.get('name'))
+                    key=identify(model.get('name'),vis.get('name'))
                     T=base@_pose(vis)
                     geom=vis.find('geometry')
                     mesh=geom.find('mesh')

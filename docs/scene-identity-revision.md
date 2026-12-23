@@ -4,10 +4,18 @@
 
 ## What problem are we actually solving?
 
+**Implementation update, 11 December:** the [object architecture and release decision](object-recovery-architecture.md) separates the tested source-local recovery layer from the unchanged shared matcher and the offline peer experiment. The proposals below are the original plan, not a list of enabled features.
+
 **Implementation update:** the [first redesign trials](../simulation/gazebo/baselines/revisable-identities-20261207/RESULTS.md)
 separate measured neighbor discovery, source ownership, keyframe selection, a between-keyframe object bank, and performance.
 The branch exposes only the local witness and exact crop-preparation modes in the benchmark launcher; the alternative
 capture policy and collaborative bank are offline experiments, not published identities.
+
+**Evaluation scope:** the [whole-maze benchmark](../simulation/gazebo/baselines/revisable-identities-20261207/WHOLE-MAZE.md)
+is now the primary identity endpoint at every stage. The atrium/can/pots and pump micro-routes below
+remain useful failure reproductions, not promotion tests. Include separate starts, travel, all three
+meetings and the revisit before scoring a route; report both distinct shared objects and what the
+rovers can actually name at the time of each observation.
 
 A visitor points to a watering can. We want to know whether the two rovers saw **this can**, which measured surfaces belong to it, whether the pot next to it is separate, and whether that answer will survive a revisit. A useful answer can also be “I know both robots saw this patch; I cannot yet identify the whole object.” A smoother mask, a better text heatmap, or a more accurate robot pose is not the same result.
 

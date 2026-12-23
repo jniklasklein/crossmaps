@@ -1,0 +1,3390 @@
+{
+  "schema": 1,
+  "cohort": "systematic",
+  "scope": "Cold sensor-only prediction; fixed chronological input and separate post-hoc grading. One trajectory per cohort; do not pool across cohorts or call this live speed.",
+  "matched": {
+    "flag": "encounter_local_constraints",
+    "config_sha256": "87c708db98c7ed8b2f048cf18a79f4654d88006ad49f7f9dfe7771de2d2fb275",
+    "captures": 198,
+    "retained": 91,
+    "manifest_sha256": "3aab3256fe5e34b2dc00f9854f06ebfd1b7d0ff224a39179b6fe915c24a3c143",
+    "input_digest": "2ac8500cd4c6206b9ed44812a3f14ce77ccc10b696968a73b28d1d2f63ba0522",
+    "retained_by_robot": {
+      "rover_a": 43,
+      "rover_b": 48
+    }
+  },
+  "arms": {
+    "stock": {
+      "receipt_sha256": "414b66f00070b6357e91d931b16917d4fe06848ac1f2fa6d433c0f43e92485d3",
+      "encounter_enabled": false,
+      "material_veto_enabled": false,
+      "backend_receipt": null,
+      "material_checks": null,
+      "retained_material_veto_rejections": 0,
+      "score": {
+        "jointly_visible": 62,
+        "bilateral_local": 38,
+        "clean_shared": 0,
+        "conflicting_common_group": 0,
+        "without_common_group": 62,
+        "neither_local": 8,
+        "one_local": 16,
+        "bilateral_local_without_common_group": 38,
+        "shared_recall": 0.0,
+        "local_recall": 0.6129032258064516,
+        "shared_given_bilateral_local": 0.0
+      },
+      "camera": {
+        "eligible_instance_views": 1727,
+        "clean_shared": 92,
+        "conflicting_published_support": 0,
+        "unknown_published_support": 24,
+        "local_only": 1249,
+        "no_named_measurement": 362,
+        "coverage": 0.05327156919513607
+      },
+      "shared_groups": {
+        "agreeing": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "judged_precision": null
+      },
+      "shared_objects": [],
+      "ever_shared": 13,
+      "losses_while_both_local": 13,
+      "states": {
+        "conflicting": 11,
+        "verified": 28
+      },
+      "closure_geometry": {
+        "all": {
+          "total": 39,
+          "within": 35,
+          "wrong": [
+            "f076428bfa2324ada179",
+            "0aaf2158d7d2f5874f9f",
+            "e615a1041401ff7b2aaa",
+            "dd2c54767d010e9350cf"
+          ]
+        },
+        "active": {
+          "total": 0,
+          "within": 0,
+          "wrong": []
+        },
+        "ever_active": {
+          "total": 11,
+          "within": 11,
+          "wrong": []
+        }
+      },
+      "backend_ms": {
+        "median": 79.8321251058951,
+        "p95": 1799.0186026087028,
+        "total_s": 109.16450788034126
+      },
+      "cpu_s": 154.60782400000008,
+      "evidence_bytes": 49713808,
+      "alignment_changes": [
+        {
+          "stamp_ns": 76000000000,
+          "active": 2
+        },
+        {
+          "stamp_ns": 360334000000,
+          "active": 0
+        }
+      ],
+      "zone_end": {
+        "architecture/floor": 0,
+        "architecture/wall": 0,
+        "east_dispatch_dock": 0,
+        "pump_gallery": 0,
+        "reading_nook": 0,
+        "south_archive_counter": 0,
+        "tile_atrium": 0
+      },
+      "causal_by_phase": {
+        "drive_to/separate_starts": {
+          "eligible_instance_views": 1,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/separate_starts": {
+          "eligible_instance_views": 10,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/through_stack_and_loading_bays": {
+          "eligible_instance_views": 39,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/through_stack_and_loading_bays": {
+          "eligible_instance_views": 88,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/reading_nook_approach": {
+          "eligible_instance_views": 179,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/reading_nook_approach": {
+          "eligible_instance_views": 64,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "drive_to/reading_nook": {
+          "eligible_instance_views": 128,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 4
+        },
+        "dwell/reading_nook": {
+          "eligible_instance_views": 378,
+          "clean_shared": 92,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 19
+        },
+        "drive_to/service_chicanes": {
+          "eligible_instance_views": 128,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/pump_gallery_approach": {
+          "eligible_instance_views": 30,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/pump_gallery_approach": {
+          "eligible_instance_views": 54,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/pump_gallery": {
+          "eligible_instance_views": 108,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/through_winter_garden_doors": {
+          "eligible_instance_views": 163,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/through_winter_garden_doors": {
+          "eligible_instance_views": 15,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/tile_atrium_approach": {
+          "eligible_instance_views": 33,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium_approach": {
+          "eligible_instance_views": 51,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium": {
+          "eligible_instance_views": 96,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/atrium_face_away": {
+          "eligible_instance_views": 4,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/atrium_face_away": {
+          "eligible_instance_views": 20,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/atrium_away_baseline": {
+          "eligible_instance_views": 12,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/atrium_return": {
+          "eligible_instance_views": 30,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/atrium_return": {
+          "eligible_instance_views": 96,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        }
+      },
+      "same_time_relative_base_pose": {
+        "online": {
+          "pairs": 99,
+          "estimated": 55,
+          "unavailable": 44,
+          "translation_rmse_m": 1.8681500891282707,
+          "rotation_rmse_deg": 26.702358195185578,
+          "median_translation_m": 0.5873024427906487,
+          "max_translation_m": 3.868520830465732,
+          "within_10cm_5deg": 14,
+          "within_25cm_10deg": 16,
+          "above_50cm": 36
+        },
+        "terminal": {
+          "pairs": 99,
+          "estimated": 0,
+          "unavailable": 99,
+          "translation_rmse_m": null,
+          "rotation_rmse_deg": null,
+          "median_translation_m": null,
+          "max_translation_m": null,
+          "within_10cm_5deg": 0,
+          "within_25cm_10deg": 0,
+          "above_50cm": 0
+        }
+      },
+      "same_time_relative_base_pose_by_phase": {
+        "drive_to/separate_starts": {
+          "online": {
+            "pairs": 1,
+            "estimated": 0,
+            "unavailable": 1,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 0,
+            "unavailable": 1,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/separate_starts": {
+          "online": {
+            "pairs": 5,
+            "estimated": 0,
+            "unavailable": 5,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 5,
+            "estimated": 0,
+            "unavailable": 5,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/through_stack_and_loading_bays": {
+          "online": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/through_stack_and_loading_bays": {
+          "online": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/reading_nook_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 1,
+            "unavailable": 2,
+            "translation_rmse_m": 0.0032411244976709203,
+            "rotation_rmse_deg": 0.038659093287895095,
+            "median_translation_m": 0.0032411244976709203,
+            "max_translation_m": 0.0032411244976709203,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/reading_nook_approach": {
+          "online": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 0.002716779097965467,
+            "rotation_rmse_deg": 0.027335154759474147,
+            "median_translation_m": 0.002716779097965467,
+            "max_translation_m": 0.002716779097965467,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 0,
+            "unavailable": 1,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/reading_nook": {
+          "online": {
+            "pairs": 2,
+            "estimated": 2,
+            "unavailable": 0,
+            "translation_rmse_m": 0.0031919926428130856,
+            "rotation_rmse_deg": 0.02820421920408791,
+            "median_translation_m": 0.00316093950636466,
+            "max_translation_m": 0.0036050999153117032,
+            "within_10cm_5deg": 2,
+            "within_25cm_10deg": 2,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 2,
+            "estimated": 0,
+            "unavailable": 2,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/reading_nook": {
+          "online": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.0047043525855578585,
+            "rotation_rmse_deg": 0.026980624127294562,
+            "median_translation_m": 0.004254326139381094,
+            "max_translation_m": 0.006262221144047292,
+            "within_10cm_5deg": 6,
+            "within_25cm_10deg": 6,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/service_chicanes": {
+          "online": {
+            "pairs": 12,
+            "estimated": 12,
+            "unavailable": 0,
+            "translation_rmse_m": 0.32929599944716453,
+            "rotation_rmse_deg": 3.4239574649224656,
+            "median_translation_m": 0.23488626111412908,
+            "max_translation_m": 0.5406062345184812,
+            "within_10cm_5deg": 4,
+            "within_25cm_10deg": 6,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 12,
+            "estimated": 0,
+            "unavailable": 12,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/pump_gallery_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.5178449181838903,
+            "rotation_rmse_deg": 1.0375477481981308,
+            "median_translation_m": 0.5178814607339647,
+            "max_translation_m": 0.5185763400429684,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/pump_gallery_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.6602054387768816,
+            "rotation_rmse_deg": 38.96369625932222,
+            "median_translation_m": 0.6602054387768812,
+            "max_translation_m": 0.6602054387768826,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/pump_gallery": {
+          "online": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.5878056313225173,
+            "rotation_rmse_deg": 34.85654115874589,
+            "median_translation_m": 0.5878054161304425,
+            "max_translation_m": 0.5883083894702369,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 6
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/through_winter_garden_doors": {
+          "online": {
+            "pairs": 17,
+            "estimated": 17,
+            "unavailable": 0,
+            "translation_rmse_m": 2.9691114268895986,
+            "rotation_rmse_deg": 35.98677972900828,
+            "median_translation_m": 3.0750297791815475,
+            "max_translation_m": 3.868520830465732,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 17
+          },
+          "terminal": {
+            "pairs": 17,
+            "estimated": 0,
+            "unavailable": 17,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/through_winter_garden_doors": {
+          "online": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 3.5909913135696256,
+            "rotation_rmse_deg": 36.03087973561986,
+            "median_translation_m": 3.5909913135696256,
+            "max_translation_m": 3.5909913135696256,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 1
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 0,
+            "unavailable": 1,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/tile_atrium_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 2.8107982148427,
+            "rotation_rmse_deg": 36.118007928487366,
+            "median_translation_m": 2.810683073461633,
+            "max_translation_m": 2.8113253808665184,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/tile_atrium_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/tile_atrium": {
+          "online": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/atrium_face_away": {
+          "online": {
+            "pairs": 1,
+            "estimated": 0,
+            "unavailable": 1,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 0,
+            "unavailable": 1,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/atrium_face_away": {
+          "online": {
+            "pairs": 5,
+            "estimated": 0,
+            "unavailable": 5,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 5,
+            "estimated": 0,
+            "unavailable": 5,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/atrium_away_baseline": {
+          "online": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/atrium_return": {
+          "online": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/atrium_return": {
+          "online": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        }
+      }
+    },
+    "immediate_only": {
+      "receipt_sha256": "80a5173a8d4d47f71ad1fd667ff98b54a3f936340a83268580c726fddf9456b6",
+      "encounter_enabled": true,
+      "material_veto_enabled": false,
+      "backend_receipt": null,
+      "material_checks": null,
+      "retained_material_veto_rejections": 0,
+      "score": {
+        "jointly_visible": 62,
+        "bilateral_local": 38,
+        "clean_shared": 0,
+        "conflicting_common_group": 0,
+        "without_common_group": 62,
+        "neither_local": 8,
+        "one_local": 16,
+        "bilateral_local_without_common_group": 38,
+        "shared_recall": 0.0,
+        "local_recall": 0.6129032258064516,
+        "shared_given_bilateral_local": 0.0
+      },
+      "camera": {
+        "eligible_instance_views": 1727,
+        "clean_shared": 92,
+        "conflicting_published_support": 0,
+        "unknown_published_support": 24,
+        "local_only": 1249,
+        "no_named_measurement": 362,
+        "coverage": 0.05327156919513607
+      },
+      "shared_groups": {
+        "agreeing": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "judged_precision": null
+      },
+      "shared_objects": [],
+      "ever_shared": 13,
+      "losses_while_both_local": 13,
+      "states": {
+        "conflicting": 11,
+        "verified": 28
+      },
+      "closure_geometry": {
+        "all": {
+          "total": 39,
+          "within": 35,
+          "wrong": [
+            "f076428bfa2324ada179",
+            "0aaf2158d7d2f5874f9f",
+            "e615a1041401ff7b2aaa",
+            "dd2c54767d010e9350cf"
+          ]
+        },
+        "active": {
+          "total": 0,
+          "within": 0,
+          "wrong": []
+        },
+        "ever_active": {
+          "total": 11,
+          "within": 11,
+          "wrong": []
+        }
+      },
+      "backend_ms": {
+        "median": 82.4840625282377,
+        "p95": 1646.2442018790164,
+        "total_s": 107.76298784278333
+      },
+      "cpu_s": 152.05968100000004,
+      "evidence_bytes": 49713808,
+      "alignment_changes": [
+        {
+          "stamp_ns": 76000000000,
+          "active": 2
+        },
+        {
+          "stamp_ns": 360334000000,
+          "active": 0
+        }
+      ],
+      "zone_end": {
+        "architecture/floor": 0,
+        "architecture/wall": 0,
+        "east_dispatch_dock": 0,
+        "pump_gallery": 0,
+        "reading_nook": 0,
+        "south_archive_counter": 0,
+        "tile_atrium": 0
+      },
+      "causal_by_phase": {
+        "drive_to/separate_starts": {
+          "eligible_instance_views": 1,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/separate_starts": {
+          "eligible_instance_views": 10,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/through_stack_and_loading_bays": {
+          "eligible_instance_views": 39,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/through_stack_and_loading_bays": {
+          "eligible_instance_views": 88,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/reading_nook_approach": {
+          "eligible_instance_views": 179,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/reading_nook_approach": {
+          "eligible_instance_views": 64,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "drive_to/reading_nook": {
+          "eligible_instance_views": 128,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 4
+        },
+        "dwell/reading_nook": {
+          "eligible_instance_views": 378,
+          "clean_shared": 92,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 19
+        },
+        "drive_to/service_chicanes": {
+          "eligible_instance_views": 128,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/pump_gallery_approach": {
+          "eligible_instance_views": 30,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/pump_gallery_approach": {
+          "eligible_instance_views": 54,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/pump_gallery": {
+          "eligible_instance_views": 108,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/through_winter_garden_doors": {
+          "eligible_instance_views": 163,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/through_winter_garden_doors": {
+          "eligible_instance_views": 15,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/tile_atrium_approach": {
+          "eligible_instance_views": 33,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium_approach": {
+          "eligible_instance_views": 51,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium": {
+          "eligible_instance_views": 96,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/atrium_face_away": {
+          "eligible_instance_views": 4,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/atrium_face_away": {
+          "eligible_instance_views": 20,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/atrium_away_baseline": {
+          "eligible_instance_views": 12,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/atrium_return": {
+          "eligible_instance_views": 30,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/atrium_return": {
+          "eligible_instance_views": 96,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        }
+      },
+      "same_time_relative_base_pose": {
+        "online": {
+          "pairs": 99,
+          "estimated": 55,
+          "unavailable": 44,
+          "translation_rmse_m": 1.8681500891282707,
+          "rotation_rmse_deg": 26.702358195185578,
+          "median_translation_m": 0.5873024427906487,
+          "max_translation_m": 3.868520830465732,
+          "within_10cm_5deg": 14,
+          "within_25cm_10deg": 16,
+          "above_50cm": 36
+        },
+        "terminal": {
+          "pairs": 99,
+          "estimated": 0,
+          "unavailable": 99,
+          "translation_rmse_m": null,
+          "rotation_rmse_deg": null,
+          "median_translation_m": null,
+          "max_translation_m": null,
+          "within_10cm_5deg": 0,
+          "within_25cm_10deg": 0,
+          "above_50cm": 0
+        }
+      },
+      "same_time_relative_base_pose_by_phase": {
+        "drive_to/separate_starts": {
+          "online": {
+            "pairs": 1,
+            "estimated": 0,
+            "unavailable": 1,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 0,
+            "unavailable": 1,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/separate_starts": {
+          "online": {
+            "pairs": 5,
+            "estimated": 0,
+            "unavailable": 5,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 5,
+            "estimated": 0,
+            "unavailable": 5,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/through_stack_and_loading_bays": {
+          "online": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/through_stack_and_loading_bays": {
+          "online": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/reading_nook_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 1,
+            "unavailable": 2,
+            "translation_rmse_m": 0.0032411244976709203,
+            "rotation_rmse_deg": 0.038659093287895095,
+            "median_translation_m": 0.0032411244976709203,
+            "max_translation_m": 0.0032411244976709203,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/reading_nook_approach": {
+          "online": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 0.002716779097965467,
+            "rotation_rmse_deg": 0.027335154759474147,
+            "median_translation_m": 0.002716779097965467,
+            "max_translation_m": 0.002716779097965467,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 0,
+            "unavailable": 1,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/reading_nook": {
+          "online": {
+            "pairs": 2,
+            "estimated": 2,
+            "unavailable": 0,
+            "translation_rmse_m": 0.0031919926428130856,
+            "rotation_rmse_deg": 0.02820421920408791,
+            "median_translation_m": 0.00316093950636466,
+            "max_translation_m": 0.0036050999153117032,
+            "within_10cm_5deg": 2,
+            "within_25cm_10deg": 2,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 2,
+            "estimated": 0,
+            "unavailable": 2,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/reading_nook": {
+          "online": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.0047043525855578585,
+            "rotation_rmse_deg": 0.026980624127294562,
+            "median_translation_m": 0.004254326139381094,
+            "max_translation_m": 0.006262221144047292,
+            "within_10cm_5deg": 6,
+            "within_25cm_10deg": 6,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/service_chicanes": {
+          "online": {
+            "pairs": 12,
+            "estimated": 12,
+            "unavailable": 0,
+            "translation_rmse_m": 0.32929599944716453,
+            "rotation_rmse_deg": 3.4239574649224656,
+            "median_translation_m": 0.23488626111412908,
+            "max_translation_m": 0.5406062345184812,
+            "within_10cm_5deg": 4,
+            "within_25cm_10deg": 6,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 12,
+            "estimated": 0,
+            "unavailable": 12,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/pump_gallery_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.5178449181838903,
+            "rotation_rmse_deg": 1.0375477481981308,
+            "median_translation_m": 0.5178814607339647,
+            "max_translation_m": 0.5185763400429684,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/pump_gallery_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.6602054387768816,
+            "rotation_rmse_deg": 38.96369625932222,
+            "median_translation_m": 0.6602054387768812,
+            "max_translation_m": 0.6602054387768826,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/pump_gallery": {
+          "online": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.5878056313225173,
+            "rotation_rmse_deg": 34.85654115874589,
+            "median_translation_m": 0.5878054161304425,
+            "max_translation_m": 0.5883083894702369,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 6
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/through_winter_garden_doors": {
+          "online": {
+            "pairs": 17,
+            "estimated": 17,
+            "unavailable": 0,
+            "translation_rmse_m": 2.9691114268895986,
+            "rotation_rmse_deg": 35.98677972900828,
+            "median_translation_m": 3.0750297791815475,
+            "max_translation_m": 3.868520830465732,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 17
+          },
+          "terminal": {
+            "pairs": 17,
+            "estimated": 0,
+            "unavailable": 17,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/through_winter_garden_doors": {
+          "online": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 3.5909913135696256,
+            "rotation_rmse_deg": 36.03087973561986,
+            "median_translation_m": 3.5909913135696256,
+            "max_translation_m": 3.5909913135696256,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 1
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 0,
+            "unavailable": 1,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/tile_atrium_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 2.8107982148427,
+            "rotation_rmse_deg": 36.118007928487366,
+            "median_translation_m": 2.810683073461633,
+            "max_translation_m": 2.8113253808665184,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/tile_atrium_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/tile_atrium": {
+          "online": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/atrium_face_away": {
+          "online": {
+            "pairs": 1,
+            "estimated": 0,
+            "unavailable": 1,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 0,
+            "unavailable": 1,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/atrium_face_away": {
+          "online": {
+            "pairs": 5,
+            "estimated": 0,
+            "unavailable": 5,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 5,
+            "estimated": 0,
+            "unavailable": 5,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/atrium_away_baseline": {
+          "online": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/atrium_return": {
+          "online": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        },
+        "dwell/atrium_return": {
+          "online": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          }
+        }
+      }
+    },
+    "recovery": {
+      "receipt_sha256": "5babdd9b50826477d05dcb881eb814481ae2d805d47bdd76a5ac0697fd095518",
+      "encounter_enabled": true,
+      "material_veto_enabled": false,
+      "backend_receipt": {
+        "collab_backend.py": "60309adb4ea3d782c2f6718a3b04e633cb988497a95e9e30e906fca32d95887a",
+        "collab_config.py": "a80122b860fac09d1bacc2807f4be92af3244cafa55f7071cf01bf5487bd67e3",
+        "collab_encounters.py": "0268a2bbcc0dd9cc90b59d0902307187bc9f712652603a9bf16be9cce668f140"
+      },
+      "material_checks": null,
+      "retained_material_veto_rejections": 0,
+      "score": {
+        "jointly_visible": 62,
+        "bilateral_local": 38,
+        "clean_shared": 17,
+        "conflicting_common_group": 0,
+        "without_common_group": 45,
+        "neither_local": 8,
+        "one_local": 16,
+        "bilateral_local_without_common_group": 21,
+        "shared_recall": 0.27419354838709675,
+        "local_recall": 0.6129032258064516,
+        "shared_given_bilateral_local": 0.4473684210526316
+      },
+      "camera": {
+        "eligible_instance_views": 1727,
+        "clean_shared": 113,
+        "conflicting_published_support": 4,
+        "unknown_published_support": 62,
+        "local_only": 1186,
+        "no_named_measurement": 362,
+        "coverage": 0.06543138390272148
+      },
+      "shared_groups": {
+        "agreeing": 19,
+        "wrong": 0,
+        "unknown": 8,
+        "judged_precision": 1.0
+      },
+      "shared_objects": [
+        "reading_nook/book_0_11",
+        "reading_nook/book_0_12",
+        "reading_nook/book_0_4",
+        "reading_nook/book_0_9",
+        "reading_nook/book_1_1",
+        "reading_nook/book_1_10",
+        "reading_nook/book_1_11",
+        "reading_nook/book_1_12",
+        "reading_nook/book_1_2",
+        "reading_nook/book_1_4",
+        "reading_nook/book_1_5",
+        "reading_nook/book_1_6",
+        "reading_nook/book_1_7",
+        "reading_nook/book_1_9",
+        "reading_nook/bookcase",
+        "reading_nook/lamp",
+        "tile_atrium/watering_can"
+      ],
+      "ever_shared": 20,
+      "losses_while_both_local": 19,
+      "states": {
+        "conflicting": 21,
+        "accepted": 16,
+        "verified": 2
+      },
+      "closure_geometry": {
+        "all": {
+          "total": 39,
+          "within": 35,
+          "wrong": [
+            "f076428bfa2324ada179",
+            "0aaf2158d7d2f5874f9f",
+            "e615a1041401ff7b2aaa",
+            "dd2c54767d010e9350cf"
+          ]
+        },
+        "active": {
+          "total": 16,
+          "within": 16,
+          "wrong": []
+        },
+        "ever_active": {
+          "total": 25,
+          "within": 25,
+          "wrong": []
+        }
+      },
+      "retained_relative_camera_pairs": {
+        "nearest_B_for_each_retained_A": 43,
+        "translation_rmse_m": 0.8366791997451484,
+        "rotation_rmse_deg": 8.239792047736398
+      },
+      "backend_ms": {
+        "median": 221.15722903981805,
+        "p95": 3779.295397538224,
+        "total_s": 204.70780505542643
+      },
+      "cpu_s": 196.66584799999995,
+      "evidence_bytes": 49713808,
+      "alignment_changes": [
+        {
+          "stamp_ns": 76000000000,
+          "active": 2
+        },
+        {
+          "stamp_ns": 360334000000,
+          "active": 0
+        },
+        {
+          "stamp_ns": 375334000000,
+          "active": 4
+        }
+      ],
+      "zone_end": {
+        "architecture/floor": 0,
+        "architecture/wall": 0,
+        "east_dispatch_dock": 0,
+        "pump_gallery": 0,
+        "reading_nook": 16,
+        "south_archive_counter": 0,
+        "tile_atrium": 1
+      },
+      "causal_by_phase": {
+        "drive_to/separate_starts": {
+          "eligible_instance_views": 1,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/separate_starts": {
+          "eligible_instance_views": 10,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/through_stack_and_loading_bays": {
+          "eligible_instance_views": 39,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/through_stack_and_loading_bays": {
+          "eligible_instance_views": 88,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/reading_nook_approach": {
+          "eligible_instance_views": 179,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/reading_nook_approach": {
+          "eligible_instance_views": 64,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "drive_to/reading_nook": {
+          "eligible_instance_views": 128,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 4
+        },
+        "dwell/reading_nook": {
+          "eligible_instance_views": 378,
+          "clean_shared": 92,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 19
+        },
+        "drive_to/service_chicanes": {
+          "eligible_instance_views": 128,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/pump_gallery_approach": {
+          "eligible_instance_views": 30,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/pump_gallery_approach": {
+          "eligible_instance_views": 54,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/pump_gallery": {
+          "eligible_instance_views": 108,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/through_winter_garden_doors": {
+          "eligible_instance_views": 163,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/through_winter_garden_doors": {
+          "eligible_instance_views": 15,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/tile_atrium_approach": {
+          "eligible_instance_views": 33,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium_approach": {
+          "eligible_instance_views": 51,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium": {
+          "eligible_instance_views": 96,
+          "clean_shared": 12,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 12
+        },
+        "drive_to/atrium_face_away": {
+          "eligible_instance_views": 4,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/atrium_face_away": {
+          "eligible_instance_views": 20,
+          "clean_shared": 3,
+          "conflicting_published_support": 3,
+          "unknown_published_support": 5
+        },
+        "dwell/atrium_away_baseline": {
+          "eligible_instance_views": 12,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 3
+        },
+        "drive_to/atrium_return": {
+          "eligible_instance_views": 30,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/atrium_return": {
+          "eligible_instance_views": 96,
+          "clean_shared": 6,
+          "conflicting_published_support": 1,
+          "unknown_published_support": 17
+        }
+      },
+      "same_time_relative_base_pose": {
+        "online": {
+          "pairs": 99,
+          "estimated": 79,
+          "unavailable": 20,
+          "translation_rmse_m": 1.558783047317173,
+          "rotation_rmse_deg": 22.28152768613546,
+          "median_translation_m": 0.11192907754424843,
+          "max_translation_m": 3.868520830465732,
+          "within_10cm_5deg": 38,
+          "within_25cm_10deg": 40,
+          "above_50cm": 36
+        },
+        "terminal": {
+          "pairs": 99,
+          "estimated": 99,
+          "unavailable": 0,
+          "translation_rmse_m": 0.8995641699913629,
+          "rotation_rmse_deg": 8.53854723156864,
+          "median_translation_m": 0.16628783821484694,
+          "max_translation_m": 3.0941925240728763,
+          "within_10cm_5deg": 45,
+          "within_25cm_10deg": 54,
+          "above_50cm": 41
+        }
+      },
+      "same_time_relative_base_pose_by_phase": {
+        "drive_to/separate_starts": {
+          "online": {
+            "pairs": 1,
+            "estimated": 0,
+            "unavailable": 1,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 3.0941925168196147,
+            "rotation_rmse_deg": 17.80967904710622,
+            "median_translation_m": 3.0941925168196147,
+            "max_translation_m": 3.0941925168196147,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 1
+          }
+        },
+        "dwell/separate_starts": {
+          "online": {
+            "pairs": 5,
+            "estimated": 0,
+            "unavailable": 5,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 5,
+            "estimated": 5,
+            "unavailable": 0,
+            "translation_rmse_m": 3.0887643350222977,
+            "rotation_rmse_deg": 17.778868292912897,
+            "median_translation_m": 3.085140237797862,
+            "max_translation_m": 3.0941925240728763,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 5
+          }
+        },
+        "drive_to/through_stack_and_loading_bays": {
+          "online": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.6962285036544542,
+            "rotation_rmse_deg": 5.7896745604443405,
+            "median_translation_m": 0.6387451255962411,
+            "max_translation_m": 0.9187698097952918,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          }
+        },
+        "dwell/through_stack_and_loading_bays": {
+          "online": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.16628783821479606,
+            "rotation_rmse_deg": 3.0990002476285596,
+            "median_translation_m": 0.16628783821480497,
+            "max_translation_m": 0.16628783821484694,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/reading_nook_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 1,
+            "unavailable": 2,
+            "translation_rmse_m": 0.0032411244976709203,
+            "rotation_rmse_deg": 0.038659093287895095,
+            "median_translation_m": 0.0032411244976709203,
+            "max_translation_m": 0.0032411244976709203,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.004812091127967117,
+            "rotation_rmse_deg": 0.18157332142564692,
+            "median_translation_m": 0.004922092771254821,
+            "max_translation_m": 0.0049811779193658715,
+            "within_10cm_5deg": 3,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          }
+        },
+        "dwell/reading_nook_approach": {
+          "online": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 0.002716779097965467,
+            "rotation_rmse_deg": 0.027335154759474147,
+            "median_translation_m": 0.002716779097965467,
+            "max_translation_m": 0.002716779097965467,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 0.004065825181988768,
+            "rotation_rmse_deg": 0.13647233723838115,
+            "median_translation_m": 0.004065825181988768,
+            "max_translation_m": 0.004065825181988768,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/reading_nook": {
+          "online": {
+            "pairs": 2,
+            "estimated": 2,
+            "unavailable": 0,
+            "translation_rmse_m": 0.0031919926428130856,
+            "rotation_rmse_deg": 0.02820421920408791,
+            "median_translation_m": 0.00316093950636466,
+            "max_translation_m": 0.0036050999153117032,
+            "within_10cm_5deg": 2,
+            "within_25cm_10deg": 2,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 2,
+            "estimated": 2,
+            "unavailable": 0,
+            "translation_rmse_m": 0.0036976308011067503,
+            "rotation_rmse_deg": 0.13784322507853874,
+            "median_translation_m": 0.003677145898088168,
+            "max_translation_m": 0.004065825181645586,
+            "within_10cm_5deg": 2,
+            "within_25cm_10deg": 2,
+            "above_50cm": 0
+          }
+        },
+        "dwell/reading_nook": {
+          "online": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.0047043525855578585,
+            "rotation_rmse_deg": 0.026980624127294562,
+            "median_translation_m": 0.004254326139381094,
+            "max_translation_m": 0.006262221144047292,
+            "within_10cm_5deg": 6,
+            "within_25cm_10deg": 6,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.005051516327509966,
+            "rotation_rmse_deg": 0.27240438165718606,
+            "median_translation_m": 0.0050448432626304445,
+            "max_translation_m": 0.005304407634577833,
+            "within_10cm_5deg": 6,
+            "within_25cm_10deg": 6,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/service_chicanes": {
+          "online": {
+            "pairs": 12,
+            "estimated": 12,
+            "unavailable": 0,
+            "translation_rmse_m": 0.32929599944716453,
+            "rotation_rmse_deg": 3.4239574649224656,
+            "median_translation_m": 0.23488626111412908,
+            "max_translation_m": 0.5406062345184812,
+            "within_10cm_5deg": 4,
+            "within_25cm_10deg": 6,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 12,
+            "estimated": 12,
+            "unavailable": 0,
+            "translation_rmse_m": 0.7814886765626795,
+            "rotation_rmse_deg": 11.68863242825479,
+            "median_translation_m": 0.7246134893898178,
+            "max_translation_m": 1.1430144105172264,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 3,
+            "above_50cm": 9
+          }
+        },
+        "drive_to/pump_gallery_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.5178449181838903,
+            "rotation_rmse_deg": 1.0375477481981308,
+            "median_translation_m": 0.5178814607339647,
+            "max_translation_m": 0.5185763400429684,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.7482292783128052,
+            "rotation_rmse_deg": 15.521178731937388,
+            "median_translation_m": 0.7480269118917241,
+            "max_translation_m": 0.7558043662367107,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          }
+        },
+        "dwell/pump_gallery_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.6602054387768816,
+            "rotation_rmse_deg": 38.96369625932222,
+            "median_translation_m": 0.6602054387768812,
+            "max_translation_m": 0.6602054387768826,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.7324954082397335,
+            "rotation_rmse_deg": 16.497783462809295,
+            "median_translation_m": 0.732495408239733,
+            "max_translation_m": 0.7324954082397344,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          }
+        },
+        "dwell/pump_gallery": {
+          "online": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.5878056313225173,
+            "rotation_rmse_deg": 34.85654115874589,
+            "median_translation_m": 0.5878054161304425,
+            "max_translation_m": 0.5883083894702369,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 6
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.652940445755058,
+            "rotation_rmse_deg": 12.17976753470463,
+            "median_translation_m": 0.65294035679129,
+            "max_translation_m": 0.6532812029102897,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 6
+          }
+        },
+        "drive_to/through_winter_garden_doors": {
+          "online": {
+            "pairs": 17,
+            "estimated": 17,
+            "unavailable": 0,
+            "translation_rmse_m": 2.9691114268895986,
+            "rotation_rmse_deg": 35.98677972900828,
+            "median_translation_m": 3.0750297791815475,
+            "max_translation_m": 3.868520830465732,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 17
+          },
+          "terminal": {
+            "pairs": 17,
+            "estimated": 17,
+            "unavailable": 0,
+            "translation_rmse_m": 0.6253266936405107,
+            "rotation_rmse_deg": 7.614081796414707,
+            "median_translation_m": 0.6442430790769855,
+            "max_translation_m": 1.0013032549712226,
+            "within_10cm_5deg": 2,
+            "within_25cm_10deg": 5,
+            "above_50cm": 11
+          }
+        },
+        "dwell/through_winter_garden_doors": {
+          "online": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 3.5909913135696256,
+            "rotation_rmse_deg": 36.03087973561986,
+            "median_translation_m": 3.5909913135696256,
+            "max_translation_m": 3.5909913135696256,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 1
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 0.0494628611830913,
+            "rotation_rmse_deg": 1.018731198871751,
+            "median_translation_m": 0.0494628611830913,
+            "max_translation_m": 0.0494628611830913,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/tile_atrium_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 2.8107982148427,
+            "rotation_rmse_deg": 36.118007928487366,
+            "median_translation_m": 2.810683073461633,
+            "max_translation_m": 2.8113253808665184,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.005841990300894045,
+            "rotation_rmse_deg": 1.2945330534279789,
+            "median_translation_m": 0.005566301636425339,
+            "max_translation_m": 0.006421981031557804,
+            "within_10cm_5deg": 3,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          }
+        },
+        "dwell/tile_atrium_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.003971393856567255,
+            "rotation_rmse_deg": 0.24413568346697587,
+            "median_translation_m": 0.003971393856567255,
+            "max_translation_m": 0.003971393856567255,
+            "within_10cm_5deg": 3,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          }
+        },
+        "dwell/tile_atrium": {
+          "online": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.0035830911577858743,
+            "rotation_rmse_deg": 0.04252341539524093,
+            "median_translation_m": 0.0033390466116949265,
+            "max_translation_m": 0.004638781188419062,
+            "within_10cm_5deg": 6,
+            "within_25cm_10deg": 6,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.003784901817430673,
+            "rotation_rmse_deg": 0.11610236773110139,
+            "median_translation_m": 0.0037508439349509693,
+            "max_translation_m": 0.004257451814115904,
+            "within_10cm_5deg": 6,
+            "within_25cm_10deg": 6,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/atrium_face_away": {
+          "online": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 0.011531050497923632,
+            "rotation_rmse_deg": 0.15857769918588666,
+            "median_translation_m": 0.011531050497923632,
+            "max_translation_m": 0.011531050497923632,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 0.015529516523354176,
+            "rotation_rmse_deg": 0.09122847153016643,
+            "median_translation_m": 0.015529516523354176,
+            "max_translation_m": 0.015529516523354176,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          }
+        },
+        "dwell/atrium_face_away": {
+          "online": {
+            "pairs": 5,
+            "estimated": 5,
+            "unavailable": 0,
+            "translation_rmse_m": 0.006841378703074316,
+            "rotation_rmse_deg": 0.15391563928285917,
+            "median_translation_m": 0.0070589074815492914,
+            "max_translation_m": 0.0070589074815492914,
+            "within_10cm_5deg": 5,
+            "within_25cm_10deg": 5,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 5,
+            "estimated": 5,
+            "unavailable": 0,
+            "translation_rmse_m": 0.012817794103393254,
+            "rotation_rmse_deg": 1.097513865109358,
+            "median_translation_m": 0.013611946421525647,
+            "max_translation_m": 0.013611946421525647,
+            "within_10cm_5deg": 5,
+            "within_25cm_10deg": 5,
+            "above_50cm": 0
+          }
+        },
+        "dwell/atrium_away_baseline": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.02542394345000153,
+            "rotation_rmse_deg": 0.2544905762840033,
+            "median_translation_m": 0.025423943450001565,
+            "max_translation_m": 0.025423943450001565,
+            "within_10cm_5deg": 3,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.050503368436186115,
+            "rotation_rmse_deg": 2.3262468472055158,
+            "median_translation_m": 0.05050336843618613,
+            "max_translation_m": 0.05050336843618613,
+            "within_10cm_5deg": 3,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/atrium_return": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.014101055790526243,
+            "rotation_rmse_deg": 0.9488842164229402,
+            "median_translation_m": 0.010988448850379409,
+            "max_translation_m": 0.019153141437642674,
+            "within_10cm_5deg": 3,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.04889988276171759,
+            "rotation_rmse_deg": 1.2564339838534586,
+            "median_translation_m": 0.042214532571546656,
+            "max_translation_m": 0.06361868447639318,
+            "within_10cm_5deg": 3,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          }
+        },
+        "dwell/atrium_return": {
+          "online": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.020088462297054372,
+            "rotation_rmse_deg": 0.5664795543959772,
+            "median_translation_m": 0.01658602104523492,
+            "max_translation_m": 0.027919609327293864,
+            "within_10cm_5deg": 6,
+            "within_25cm_10deg": 6,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.019848677193491246,
+            "rotation_rmse_deg": 0.5631409249671897,
+            "median_translation_m": 0.015411991607034077,
+            "max_translation_m": 0.027919609327293864,
+            "within_10cm_5deg": 6,
+            "within_25cm_10deg": 6,
+            "above_50cm": 0
+          }
+        }
+      }
+    },
+    "recovery_and_material": {
+      "receipt_sha256": "4c42b5eb4581d1f61b3d7f7b5b562e1cef8ea488f303650399be6ab8de3cd594",
+      "encounter_enabled": true,
+      "material_veto_enabled": true,
+      "backend_receipt": {
+        "collab_backend.py": "c0abb0f733f7d36a17cf617a68664407f7ee263db4d672b3bf0840e1b1652fb4",
+        "collab_config.py": "a80122b860fac09d1bacc2807f4be92af3244cafa55f7071cf01bf5487bd67e3",
+        "collab_encounters.py": "0268a2bbcc0dd9cc90b59d0902307187bc9f712652603a9bf16be9cce668f140",
+        "collab_material_evidence.py": "0b718609ae3b8eae0f83b52a58be84c51a3d5f743aadddffa259099bed1e6303"
+      },
+      "material_checks": {
+        "no_veto": 39
+      },
+      "retained_material_veto_rejections": 0,
+      "score": {
+        "jointly_visible": 62,
+        "bilateral_local": 38,
+        "clean_shared": 17,
+        "conflicting_common_group": 0,
+        "without_common_group": 45,
+        "neither_local": 8,
+        "one_local": 16,
+        "bilateral_local_without_common_group": 21,
+        "shared_recall": 0.27419354838709675,
+        "local_recall": 0.6129032258064516,
+        "shared_given_bilateral_local": 0.4473684210526316
+      },
+      "camera": {
+        "eligible_instance_views": 1727,
+        "clean_shared": 113,
+        "conflicting_published_support": 4,
+        "unknown_published_support": 62,
+        "local_only": 1186,
+        "no_named_measurement": 362,
+        "coverage": 0.06543138390272148
+      },
+      "online_conflicting_by_object": {
+        "architecture/wall/pump_back": 3,
+        "tile_atrium/bench": 1
+      },
+      "shared_groups": {
+        "agreeing": 19,
+        "wrong": 0,
+        "unknown": 8,
+        "judged_precision": 1.0
+      },
+      "shared_objects": [
+        "reading_nook/book_0_11",
+        "reading_nook/book_0_12",
+        "reading_nook/book_0_4",
+        "reading_nook/book_0_9",
+        "reading_nook/book_1_1",
+        "reading_nook/book_1_10",
+        "reading_nook/book_1_11",
+        "reading_nook/book_1_12",
+        "reading_nook/book_1_2",
+        "reading_nook/book_1_4",
+        "reading_nook/book_1_5",
+        "reading_nook/book_1_6",
+        "reading_nook/book_1_7",
+        "reading_nook/book_1_9",
+        "reading_nook/bookcase",
+        "reading_nook/lamp",
+        "tile_atrium/watering_can"
+      ],
+      "ever_shared": 20,
+      "losses_while_both_local": 19,
+      "states": {
+        "conflicting": 21,
+        "accepted": 16,
+        "verified": 2
+      },
+      "closure_geometry": {
+        "all": {
+          "total": 39,
+          "within": 35,
+          "wrong": [
+            "f076428bfa2324ada179",
+            "0aaf2158d7d2f5874f9f",
+            "e615a1041401ff7b2aaa",
+            "dd2c54767d010e9350cf"
+          ]
+        },
+        "active": {
+          "total": 16,
+          "within": 16,
+          "wrong": []
+        },
+        "ever_active": {
+          "total": 25,
+          "within": 25,
+          "wrong": []
+        }
+      },
+      "retained_relative_camera_pairs": {
+        "nearest_B_for_each_retained_A": 43,
+        "translation_rmse_m": 0.8366791997451484,
+        "rotation_rmse_deg": 8.239792047736398
+      },
+      "backend_ms": {
+        "median": 96.66733350604773,
+        "p95": 1896.7870187945664,
+        "total_s": 133.42603811901063
+      },
+      "cpu_s": 174.26437900000025,
+      "evidence_bytes": 49713808,
+      "alignment_changes": [
+        {
+          "stamp_ns": 76000000000,
+          "active": 2
+        },
+        {
+          "stamp_ns": 360334000000,
+          "active": 0
+        },
+        {
+          "stamp_ns": 375334000000,
+          "active": 4
+        }
+      ],
+      "zone_end": {
+        "architecture/floor": 0,
+        "architecture/wall": 0,
+        "east_dispatch_dock": 0,
+        "pump_gallery": 0,
+        "reading_nook": 16,
+        "south_archive_counter": 0,
+        "tile_atrium": 1
+      },
+      "causal_by_phase": {
+        "drive_to/separate_starts": {
+          "eligible_instance_views": 1,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/separate_starts": {
+          "eligible_instance_views": 10,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/through_stack_and_loading_bays": {
+          "eligible_instance_views": 39,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/through_stack_and_loading_bays": {
+          "eligible_instance_views": 88,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/reading_nook_approach": {
+          "eligible_instance_views": 179,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/reading_nook_approach": {
+          "eligible_instance_views": 64,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "drive_to/reading_nook": {
+          "eligible_instance_views": 128,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 4
+        },
+        "dwell/reading_nook": {
+          "eligible_instance_views": 378,
+          "clean_shared": 92,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 19
+        },
+        "drive_to/service_chicanes": {
+          "eligible_instance_views": 128,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/pump_gallery_approach": {
+          "eligible_instance_views": 30,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/pump_gallery_approach": {
+          "eligible_instance_views": 54,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/pump_gallery": {
+          "eligible_instance_views": 108,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/through_winter_garden_doors": {
+          "eligible_instance_views": 163,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/through_winter_garden_doors": {
+          "eligible_instance_views": 15,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/tile_atrium_approach": {
+          "eligible_instance_views": 33,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium_approach": {
+          "eligible_instance_views": 51,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium": {
+          "eligible_instance_views": 96,
+          "clean_shared": 12,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 12
+        },
+        "drive_to/atrium_face_away": {
+          "eligible_instance_views": 4,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/atrium_face_away": {
+          "eligible_instance_views": 20,
+          "clean_shared": 3,
+          "conflicting_published_support": 3,
+          "unknown_published_support": 5
+        },
+        "dwell/atrium_away_baseline": {
+          "eligible_instance_views": 12,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 3
+        },
+        "drive_to/atrium_return": {
+          "eligible_instance_views": 30,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/atrium_return": {
+          "eligible_instance_views": 96,
+          "clean_shared": 6,
+          "conflicting_published_support": 1,
+          "unknown_published_support": 17
+        }
+      },
+      "same_time_relative_base_pose": {
+        "online": {
+          "pairs": 99,
+          "estimated": 79,
+          "unavailable": 20,
+          "translation_rmse_m": 1.558783047317173,
+          "rotation_rmse_deg": 22.28152768613546,
+          "median_translation_m": 0.11192907754424843,
+          "max_translation_m": 3.868520830465732,
+          "within_10cm_5deg": 38,
+          "within_25cm_10deg": 40,
+          "above_50cm": 36
+        },
+        "terminal": {
+          "pairs": 99,
+          "estimated": 99,
+          "unavailable": 0,
+          "translation_rmse_m": 0.8995641699913629,
+          "rotation_rmse_deg": 8.53854723156864,
+          "median_translation_m": 0.16628783821484694,
+          "max_translation_m": 3.0941925240728763,
+          "within_10cm_5deg": 45,
+          "within_25cm_10deg": 54,
+          "above_50cm": 41
+        }
+      },
+      "same_time_relative_base_pose_by_phase": {
+        "drive_to/separate_starts": {
+          "online": {
+            "pairs": 1,
+            "estimated": 0,
+            "unavailable": 1,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 3.0941925168196147,
+            "rotation_rmse_deg": 17.80967904710622,
+            "median_translation_m": 3.0941925168196147,
+            "max_translation_m": 3.0941925168196147,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 1
+          }
+        },
+        "dwell/separate_starts": {
+          "online": {
+            "pairs": 5,
+            "estimated": 0,
+            "unavailable": 5,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 5,
+            "estimated": 5,
+            "unavailable": 0,
+            "translation_rmse_m": 3.0887643350222977,
+            "rotation_rmse_deg": 17.778868292912897,
+            "median_translation_m": 3.085140237797862,
+            "max_translation_m": 3.0941925240728763,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 5
+          }
+        },
+        "drive_to/through_stack_and_loading_bays": {
+          "online": {
+            "pairs": 6,
+            "estimated": 0,
+            "unavailable": 6,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.6962285036544542,
+            "rotation_rmse_deg": 5.7896745604443405,
+            "median_translation_m": 0.6387451255962411,
+            "max_translation_m": 0.9187698097952918,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          }
+        },
+        "dwell/through_stack_and_loading_bays": {
+          "online": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.16628783821479606,
+            "rotation_rmse_deg": 3.0990002476285596,
+            "median_translation_m": 0.16628783821480497,
+            "max_translation_m": 0.16628783821484694,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/reading_nook_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 1,
+            "unavailable": 2,
+            "translation_rmse_m": 0.0032411244976709203,
+            "rotation_rmse_deg": 0.038659093287895095,
+            "median_translation_m": 0.0032411244976709203,
+            "max_translation_m": 0.0032411244976709203,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.004812091127967117,
+            "rotation_rmse_deg": 0.18157332142564692,
+            "median_translation_m": 0.004922092771254821,
+            "max_translation_m": 0.0049811779193658715,
+            "within_10cm_5deg": 3,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          }
+        },
+        "dwell/reading_nook_approach": {
+          "online": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 0.002716779097965467,
+            "rotation_rmse_deg": 0.027335154759474147,
+            "median_translation_m": 0.002716779097965467,
+            "max_translation_m": 0.002716779097965467,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 0.004065825181988768,
+            "rotation_rmse_deg": 0.13647233723838115,
+            "median_translation_m": 0.004065825181988768,
+            "max_translation_m": 0.004065825181988768,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/reading_nook": {
+          "online": {
+            "pairs": 2,
+            "estimated": 2,
+            "unavailable": 0,
+            "translation_rmse_m": 0.0031919926428130856,
+            "rotation_rmse_deg": 0.02820421920408791,
+            "median_translation_m": 0.00316093950636466,
+            "max_translation_m": 0.0036050999153117032,
+            "within_10cm_5deg": 2,
+            "within_25cm_10deg": 2,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 2,
+            "estimated": 2,
+            "unavailable": 0,
+            "translation_rmse_m": 0.0036976308011067503,
+            "rotation_rmse_deg": 0.13784322507853874,
+            "median_translation_m": 0.003677145898088168,
+            "max_translation_m": 0.004065825181645586,
+            "within_10cm_5deg": 2,
+            "within_25cm_10deg": 2,
+            "above_50cm": 0
+          }
+        },
+        "dwell/reading_nook": {
+          "online": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.0047043525855578585,
+            "rotation_rmse_deg": 0.026980624127294562,
+            "median_translation_m": 0.004254326139381094,
+            "max_translation_m": 0.006262221144047292,
+            "within_10cm_5deg": 6,
+            "within_25cm_10deg": 6,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.005051516327509966,
+            "rotation_rmse_deg": 0.27240438165718606,
+            "median_translation_m": 0.0050448432626304445,
+            "max_translation_m": 0.005304407634577833,
+            "within_10cm_5deg": 6,
+            "within_25cm_10deg": 6,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/service_chicanes": {
+          "online": {
+            "pairs": 12,
+            "estimated": 12,
+            "unavailable": 0,
+            "translation_rmse_m": 0.32929599944716453,
+            "rotation_rmse_deg": 3.4239574649224656,
+            "median_translation_m": 0.23488626111412908,
+            "max_translation_m": 0.5406062345184812,
+            "within_10cm_5deg": 4,
+            "within_25cm_10deg": 6,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 12,
+            "estimated": 12,
+            "unavailable": 0,
+            "translation_rmse_m": 0.7814886765626795,
+            "rotation_rmse_deg": 11.68863242825479,
+            "median_translation_m": 0.7246134893898178,
+            "max_translation_m": 1.1430144105172264,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 3,
+            "above_50cm": 9
+          }
+        },
+        "drive_to/pump_gallery_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.5178449181838903,
+            "rotation_rmse_deg": 1.0375477481981308,
+            "median_translation_m": 0.5178814607339647,
+            "max_translation_m": 0.5185763400429684,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.7482292783128052,
+            "rotation_rmse_deg": 15.521178731937388,
+            "median_translation_m": 0.7480269118917241,
+            "max_translation_m": 0.7558043662367107,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          }
+        },
+        "dwell/pump_gallery_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.6602054387768816,
+            "rotation_rmse_deg": 38.96369625932222,
+            "median_translation_m": 0.6602054387768812,
+            "max_translation_m": 0.6602054387768826,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.7324954082397335,
+            "rotation_rmse_deg": 16.497783462809295,
+            "median_translation_m": 0.732495408239733,
+            "max_translation_m": 0.7324954082397344,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          }
+        },
+        "dwell/pump_gallery": {
+          "online": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.5878056313225173,
+            "rotation_rmse_deg": 34.85654115874589,
+            "median_translation_m": 0.5878054161304425,
+            "max_translation_m": 0.5883083894702369,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 6
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.652940445755058,
+            "rotation_rmse_deg": 12.17976753470463,
+            "median_translation_m": 0.65294035679129,
+            "max_translation_m": 0.6532812029102897,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 6
+          }
+        },
+        "drive_to/through_winter_garden_doors": {
+          "online": {
+            "pairs": 17,
+            "estimated": 17,
+            "unavailable": 0,
+            "translation_rmse_m": 2.9691114268895986,
+            "rotation_rmse_deg": 35.98677972900828,
+            "median_translation_m": 3.0750297791815475,
+            "max_translation_m": 3.868520830465732,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 17
+          },
+          "terminal": {
+            "pairs": 17,
+            "estimated": 17,
+            "unavailable": 0,
+            "translation_rmse_m": 0.6253266936405107,
+            "rotation_rmse_deg": 7.614081796414707,
+            "median_translation_m": 0.6442430790769855,
+            "max_translation_m": 1.0013032549712226,
+            "within_10cm_5deg": 2,
+            "within_25cm_10deg": 5,
+            "above_50cm": 11
+          }
+        },
+        "dwell/through_winter_garden_doors": {
+          "online": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 3.5909913135696256,
+            "rotation_rmse_deg": 36.03087973561986,
+            "median_translation_m": 3.5909913135696256,
+            "max_translation_m": 3.5909913135696256,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 1
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 0.0494628611830913,
+            "rotation_rmse_deg": 1.018731198871751,
+            "median_translation_m": 0.0494628611830913,
+            "max_translation_m": 0.0494628611830913,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/tile_atrium_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 2.8107982148427,
+            "rotation_rmse_deg": 36.118007928487366,
+            "median_translation_m": 2.810683073461633,
+            "max_translation_m": 2.8113253808665184,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 3
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.005841990300894045,
+            "rotation_rmse_deg": 1.2945330534279789,
+            "median_translation_m": 0.005566301636425339,
+            "max_translation_m": 0.006421981031557804,
+            "within_10cm_5deg": 3,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          }
+        },
+        "dwell/tile_atrium_approach": {
+          "online": {
+            "pairs": 3,
+            "estimated": 0,
+            "unavailable": 3,
+            "translation_rmse_m": null,
+            "rotation_rmse_deg": null,
+            "median_translation_m": null,
+            "max_translation_m": null,
+            "within_10cm_5deg": 0,
+            "within_25cm_10deg": 0,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.003971393856567255,
+            "rotation_rmse_deg": 0.24413568346697587,
+            "median_translation_m": 0.003971393856567255,
+            "max_translation_m": 0.003971393856567255,
+            "within_10cm_5deg": 3,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          }
+        },
+        "dwell/tile_atrium": {
+          "online": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.0035830911577858743,
+            "rotation_rmse_deg": 0.04252341539524093,
+            "median_translation_m": 0.0033390466116949265,
+            "max_translation_m": 0.004638781188419062,
+            "within_10cm_5deg": 6,
+            "within_25cm_10deg": 6,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.003784901817430673,
+            "rotation_rmse_deg": 0.11610236773110139,
+            "median_translation_m": 0.0037508439349509693,
+            "max_translation_m": 0.004257451814115904,
+            "within_10cm_5deg": 6,
+            "within_25cm_10deg": 6,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/atrium_face_away": {
+          "online": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 0.011531050497923632,
+            "rotation_rmse_deg": 0.15857769918588666,
+            "median_translation_m": 0.011531050497923632,
+            "max_translation_m": 0.011531050497923632,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 1,
+            "estimated": 1,
+            "unavailable": 0,
+            "translation_rmse_m": 0.015529516523354176,
+            "rotation_rmse_deg": 0.09122847153016643,
+            "median_translation_m": 0.015529516523354176,
+            "max_translation_m": 0.015529516523354176,
+            "within_10cm_5deg": 1,
+            "within_25cm_10deg": 1,
+            "above_50cm": 0
+          }
+        },
+        "dwell/atrium_face_away": {
+          "online": {
+            "pairs": 5,
+            "estimated": 5,
+            "unavailable": 0,
+            "translation_rmse_m": 0.006841378703074316,
+            "rotation_rmse_deg": 0.15391563928285917,
+            "median_translation_m": 0.0070589074815492914,
+            "max_translation_m": 0.0070589074815492914,
+            "within_10cm_5deg": 5,
+            "within_25cm_10deg": 5,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 5,
+            "estimated": 5,
+            "unavailable": 0,
+            "translation_rmse_m": 0.012817794103393254,
+            "rotation_rmse_deg": 1.097513865109358,
+            "median_translation_m": 0.013611946421525647,
+            "max_translation_m": 0.013611946421525647,
+            "within_10cm_5deg": 5,
+            "within_25cm_10deg": 5,
+            "above_50cm": 0
+          }
+        },
+        "dwell/atrium_away_baseline": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.02542394345000153,
+            "rotation_rmse_deg": 0.2544905762840033,
+            "median_translation_m": 0.025423943450001565,
+            "max_translation_m": 0.025423943450001565,
+            "within_10cm_5deg": 3,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.050503368436186115,
+            "rotation_rmse_deg": 2.3262468472055158,
+            "median_translation_m": 0.05050336843618613,
+            "max_translation_m": 0.05050336843618613,
+            "within_10cm_5deg": 3,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          }
+        },
+        "drive_to/atrium_return": {
+          "online": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.014101055790526243,
+            "rotation_rmse_deg": 0.9488842164229402,
+            "median_translation_m": 0.010988448850379409,
+            "max_translation_m": 0.019153141437642674,
+            "within_10cm_5deg": 3,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 3,
+            "estimated": 3,
+            "unavailable": 0,
+            "translation_rmse_m": 0.04889988276171759,
+            "rotation_rmse_deg": 1.2564339838534586,
+            "median_translation_m": 0.042214532571546656,
+            "max_translation_m": 0.06361868447639318,
+            "within_10cm_5deg": 3,
+            "within_25cm_10deg": 3,
+            "above_50cm": 0
+          }
+        },
+        "dwell/atrium_return": {
+          "online": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.020088462297054372,
+            "rotation_rmse_deg": 0.5664795543959772,
+            "median_translation_m": 0.01658602104523492,
+            "max_translation_m": 0.027919609327293864,
+            "within_10cm_5deg": 6,
+            "within_25cm_10deg": 6,
+            "above_50cm": 0
+          },
+          "terminal": {
+            "pairs": 6,
+            "estimated": 6,
+            "unavailable": 0,
+            "translation_rmse_m": 0.019848677193491246,
+            "rotation_rmse_deg": 0.5631409249671897,
+            "median_translation_m": 0.015411991607034077,
+            "max_translation_m": 0.027919609327293864,
+            "within_10cm_5deg": 6,
+            "within_25cm_10deg": 6,
+            "above_50cm": 0
+          }
+        }
+      }
+    }
+  }
+}

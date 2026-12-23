@@ -1,0 +1,443 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "experiment": "Frozen transfer of local compact mask-first envelopes; local ownership outputs only. Native cross-rover inputs unchanged; no shared-ID gains measured.",
+  "prediction_sha256": "c810c9f6f72bbac38759f4b6802e3ad3374e621d0d4cd1b417ee687ce3f4eb40",
+  "local_geometry_sha256": "8c594252e18f3ea3e663d59cc9e6ef9cecb4c8e0922e48f40bc59a56a0fe5056",
+  "judge_sha256": "d8fc9bac35f778e70d6ce68a872c510688fcc1f68b989853e294935eec495fff",
+  "notes": [
+    "Both rovers. Offline native poses, RGB-D and eSAM masks; no simulator labels read by prediction. Counts are camera/object occurrences, not independent trials or unique objects.",
+    "Kernel times are combined guarded and unguarded prediction microbenchmarks with concurrent jobs, not production throughput.",
+    "Changed views: same_clean + different_clean + unscored = eligible GT transitions. New false joins relative to the native camera raster; zero new joins does not mean zero pre-existing joins."
+  ],
+  "paired_changed_view_outcomes": {
+    "calibration": {
+      "guarded_including_tentative": {
+        "unscored_ownership -> different_clean_id": 4,
+        "unscored_ownership -> same_clean_id": 5
+      },
+      "guarded_unclaimed": {
+        "unscored_ownership -> different_clean_id": 4,
+        "unscored_ownership -> same_clean_id": 5
+      },
+      "including_tentative": {
+        "unscored_ownership -> different_clean_id": 4,
+        "unscored_ownership -> same_clean_id": 5
+      },
+      "unclaimed_only": {
+        "unscored_ownership -> different_clean_id": 4,
+        "unscored_ownership -> same_clean_id": 5
+      }
+    },
+    "holdout": {
+      "guarded_including_tentative": {
+        "same_clean_id -> unscored_ownership": 1,
+        "unscored_ownership -> different_clean_id": 5,
+        "unscored_ownership -> same_clean_id": 9
+      },
+      "guarded_unclaimed": {
+        "same_clean_id -> unscored_ownership": 1,
+        "unscored_ownership -> different_clean_id": 5,
+        "unscored_ownership -> same_clean_id": 3
+      },
+      "including_tentative": {
+        "same_clean_id -> unscored_ownership": 1,
+        "unscored_ownership -> different_clean_id": 5,
+        "unscored_ownership -> same_clean_id": 9
+      },
+      "unclaimed_only": {
+        "same_clean_id -> unscored_ownership": 1,
+        "unscored_ownership -> different_clean_id": 5,
+        "unscored_ownership -> same_clean_id": 3
+      }
+    },
+    "pump": {
+      "guarded_including_tentative": {
+        "same_clean_id -> unscored_ownership": 2,
+        "unscored_ownership -> different_clean_id": 3,
+        "unscored_ownership -> same_clean_id": 1
+      },
+      "guarded_unclaimed": {
+        "same_clean_id -> unscored_ownership": 2,
+        "unscored_ownership -> different_clean_id": 1
+      },
+      "including_tentative": {
+        "same_clean_id -> unscored_ownership": 5,
+        "unscored_ownership -> different_clean_id": 3,
+        "unscored_ownership -> same_clean_id": 4
+      },
+      "unclaimed_only": {
+        "same_clean_id -> unscored_ownership": 5,
+        "unscored_ownership -> different_clean_id": 1
+      }
+    }
+  },
+  "routes": {
+    "calibration": {
+      "profile": "redesign-approach",
+      "manifest_sha256": "3bf92eb13d7d4b0645d1d376a37ac06bea214d63df5442d8a3a8804b33e07d93",
+      "shared_payloads_sha256": "d24ef97a27fc6a527b40a88fd7d3a62c5cf62225ec9f258004ce74ee551c6044",
+      "arm_counts": {
+        "unclaimed_only": {
+          "extra_sites": 8782,
+          "frames_touched": 37,
+          "from_untouched": 0,
+          "from_explicitly_unassigned": 8782,
+          "from_tentative": 0
+        },
+        "including_tentative": {
+          "extra_sites": 9816,
+          "frames_touched": 38,
+          "from_untouched": 0,
+          "from_explicitly_unassigned": 8782,
+          "from_tentative": 1034
+        },
+        "guarded_unclaimed": {
+          "extra_sites": 8334,
+          "frames_touched": 37,
+          "from_untouched": 0,
+          "from_explicitly_unassigned": 8334,
+          "from_tentative": 0
+        },
+        "guarded_including_tentative": {
+          "extra_sites": 9144,
+          "frames_touched": 38,
+          "from_untouched": 0,
+          "from_explicitly_unassigned": 8334,
+          "from_tentative": 810
+        }
+      },
+      "kernel_ms": {
+        "n": 48,
+        "median": 13.322937535122037,
+        "p95": 16.914917121175677
+      },
+      "arms": {
+        "control": {
+          "furniture_clean": 160,
+          "furniture_visible": 302,
+          "furniture_iou50": 149,
+          "same_clean": 34,
+          "different_clean": 2,
+          "unscored": 64,
+          "changed_view_total": 100,
+          "furniture_adjacent_clean_switches": 8,
+          "touching_clean_separate": 49,
+          "touching_same_owner": 27,
+          "touching_pair_views": 187,
+          "new_touching_same_owner": 0,
+          "pot_lifetime_pure_separate": 11,
+          "pot_pair_views": 140
+        },
+        "guarded_including_tentative": {
+          "furniture_clean": 187,
+          "furniture_visible": 302,
+          "furniture_iou50": 188,
+          "same_clean": 39,
+          "different_clean": 6,
+          "unscored": 55,
+          "changed_view_total": 100,
+          "furniture_adjacent_clean_switches": 22,
+          "touching_clean_separate": 76,
+          "touching_same_owner": 26,
+          "touching_pair_views": 187,
+          "new_touching_same_owner": 0,
+          "pot_lifetime_pure_separate": 41,
+          "pot_pair_views": 140
+        },
+        "guarded_unclaimed": {
+          "furniture_clean": 186,
+          "furniture_visible": 302,
+          "furniture_iou50": 187,
+          "same_clean": 39,
+          "different_clean": 6,
+          "unscored": 55,
+          "changed_view_total": 100,
+          "furniture_adjacent_clean_switches": 21,
+          "touching_clean_separate": 75,
+          "touching_same_owner": 26,
+          "touching_pair_views": 187,
+          "new_touching_same_owner": 0,
+          "pot_lifetime_pure_separate": 39,
+          "pot_pair_views": 140
+        },
+        "including_tentative": {
+          "furniture_clean": 187,
+          "furniture_visible": 302,
+          "furniture_iou50": 188,
+          "same_clean": 39,
+          "different_clean": 6,
+          "unscored": 55,
+          "changed_view_total": 100,
+          "furniture_adjacent_clean_switches": 22,
+          "touching_clean_separate": 76,
+          "touching_same_owner": 26,
+          "touching_pair_views": 187,
+          "new_touching_same_owner": 0,
+          "pot_lifetime_pure_separate": 41,
+          "pot_pair_views": 140
+        },
+        "unclaimed_only": {
+          "furniture_clean": 186,
+          "furniture_visible": 302,
+          "furniture_iou50": 187,
+          "same_clean": 39,
+          "different_clean": 6,
+          "unscored": 55,
+          "changed_view_total": 100,
+          "furniture_adjacent_clean_switches": 21,
+          "touching_clean_separate": 75,
+          "touching_same_owner": 26,
+          "touching_pair_views": 187,
+          "new_touching_same_owner": 0,
+          "pot_lifetime_pure_separate": 39,
+          "pot_pair_views": 140
+        }
+      }
+    },
+    "holdout": {
+      "profile": "redesign-oblique",
+      "manifest_sha256": "06b364a85155a487a1457d9452f08a9b7579903c287df58774265bf1d2febb9c",
+      "shared_payloads_sha256": "c8c0b701423201632c5deb126288124452d6402c8cc6a2354ada2be05f3d67da",
+      "arm_counts": {
+        "unclaimed_only": {
+          "extra_sites": 11441,
+          "frames_touched": 31,
+          "from_untouched": 0,
+          "from_explicitly_unassigned": 11441,
+          "from_tentative": 0
+        },
+        "including_tentative": {
+          "extra_sites": 31347,
+          "frames_touched": 39,
+          "from_untouched": 0,
+          "from_explicitly_unassigned": 11441,
+          "from_tentative": 19906
+        },
+        "guarded_unclaimed": {
+          "extra_sites": 10847,
+          "frames_touched": 31,
+          "from_untouched": 0,
+          "from_explicitly_unassigned": 10847,
+          "from_tentative": 0
+        },
+        "guarded_including_tentative": {
+          "extra_sites": 30550,
+          "frames_touched": 39,
+          "from_untouched": 0,
+          "from_explicitly_unassigned": 10847,
+          "from_tentative": 19703
+        }
+      },
+      "kernel_ms": {
+        "n": 48,
+        "median": 13.68760410696268,
+        "p95": 21.912626782432195
+      },
+      "arms": {
+        "control": {
+          "furniture_clean": 136,
+          "furniture_visible": 292,
+          "furniture_iou50": 132,
+          "same_clean": 58,
+          "different_clean": 3,
+          "unscored": 86,
+          "changed_view_total": 147,
+          "furniture_adjacent_clean_switches": 10,
+          "touching_clean_separate": 37,
+          "touching_same_owner": 21,
+          "touching_pair_views": 182,
+          "new_touching_same_owner": 0,
+          "pot_lifetime_pure_separate": 22,
+          "pot_pair_views": 127
+        },
+        "guarded_including_tentative": {
+          "furniture_clean": 171,
+          "furniture_visible": 292,
+          "furniture_iou50": 185,
+          "same_clean": 66,
+          "different_clean": 8,
+          "unscored": 73,
+          "changed_view_total": 147,
+          "furniture_adjacent_clean_switches": 19,
+          "touching_clean_separate": 63,
+          "touching_same_owner": 19,
+          "touching_pair_views": 182,
+          "new_touching_same_owner": 0,
+          "pot_lifetime_pure_separate": 33,
+          "pot_pair_views": 127
+        },
+        "guarded_unclaimed": {
+          "furniture_clean": 156,
+          "furniture_visible": 292,
+          "furniture_iou50": 168,
+          "same_clean": 60,
+          "different_clean": 8,
+          "unscored": 79,
+          "changed_view_total": 147,
+          "furniture_adjacent_clean_switches": 18,
+          "touching_clean_separate": 58,
+          "touching_same_owner": 19,
+          "touching_pair_views": 182,
+          "new_touching_same_owner": 0,
+          "pot_lifetime_pure_separate": 34,
+          "pot_pair_views": 127
+        },
+        "including_tentative": {
+          "furniture_clean": 171,
+          "furniture_visible": 292,
+          "furniture_iou50": 185,
+          "same_clean": 66,
+          "different_clean": 8,
+          "unscored": 73,
+          "changed_view_total": 147,
+          "furniture_adjacent_clean_switches": 19,
+          "touching_clean_separate": 63,
+          "touching_same_owner": 19,
+          "touching_pair_views": 182,
+          "new_touching_same_owner": 0,
+          "pot_lifetime_pure_separate": 33,
+          "pot_pair_views": 127
+        },
+        "unclaimed_only": {
+          "furniture_clean": 156,
+          "furniture_visible": 292,
+          "furniture_iou50": 168,
+          "same_clean": 60,
+          "different_clean": 8,
+          "unscored": 79,
+          "changed_view_total": 147,
+          "furniture_adjacent_clean_switches": 18,
+          "touching_clean_separate": 58,
+          "touching_same_owner": 19,
+          "touching_pair_views": 182,
+          "new_touching_same_owner": 0,
+          "pot_lifetime_pure_separate": 34,
+          "pot_pair_views": 127
+        }
+      }
+    },
+    "pump": {
+      "profile": "redesign-pump",
+      "manifest_sha256": "9ac658f58ad665702ff96b2a4eb0b0345ab8c2a9d6074df09828888ab2b0f7e8",
+      "shared_payloads_sha256": "1995a3fd632ba1ded870aa0786db993ef013d1715c60f8b18af9583bfa8f0b0d",
+      "arm_counts": {
+        "unclaimed_only": {
+          "extra_sites": 24795,
+          "frames_touched": 21,
+          "from_untouched": 0,
+          "from_explicitly_unassigned": 24795,
+          "from_tentative": 0
+        },
+        "including_tentative": {
+          "extra_sites": 58037,
+          "frames_touched": 21,
+          "from_untouched": 0,
+          "from_explicitly_unassigned": 24795,
+          "from_tentative": 33242
+        },
+        "guarded_unclaimed": {
+          "extra_sites": 15674,
+          "frames_touched": 21,
+          "from_untouched": 0,
+          "from_explicitly_unassigned": 15674,
+          "from_tentative": 0
+        },
+        "guarded_including_tentative": {
+          "extra_sites": 46485,
+          "frames_touched": 21,
+          "from_untouched": 0,
+          "from_explicitly_unassigned": 15674,
+          "from_tentative": 30811
+        }
+      },
+      "kernel_ms": {
+        "n": 28,
+        "median": 19.094208488240838,
+        "p95": 33.745925605762736
+      },
+      "arms": {
+        "control": {
+          "furniture_clean": 76,
+          "furniture_visible": 182,
+          "furniture_iou50": 62,
+          "same_clean": 37,
+          "different_clean": 0,
+          "unscored": 48,
+          "changed_view_total": 85,
+          "furniture_adjacent_clean_switches": 3,
+          "touching_clean_separate": 39,
+          "touching_same_owner": 2,
+          "touching_pair_views": 126,
+          "new_touching_same_owner": 0,
+          "pot_lifetime_pure_separate": null,
+          "pot_pair_views": null
+        },
+        "guarded_including_tentative": {
+          "furniture_clean": 81,
+          "furniture_visible": 182,
+          "furniture_iou50": 71,
+          "same_clean": 36,
+          "different_clean": 3,
+          "unscored": 46,
+          "changed_view_total": 85,
+          "furniture_adjacent_clean_switches": 9,
+          "touching_clean_separate": 37,
+          "touching_same_owner": 2,
+          "touching_pair_views": 126,
+          "new_touching_same_owner": 0,
+          "pot_lifetime_pure_separate": null,
+          "pot_pair_views": null
+        },
+        "guarded_unclaimed": {
+          "furniture_clean": 72,
+          "furniture_visible": 182,
+          "furniture_iou50": 63,
+          "same_clean": 35,
+          "different_clean": 1,
+          "unscored": 49,
+          "changed_view_total": 85,
+          "furniture_adjacent_clean_switches": 3,
+          "touching_clean_separate": 32,
+          "touching_same_owner": 2,
+          "touching_pair_views": 126,
+          "new_touching_same_owner": 0,
+          "pot_lifetime_pure_separate": null,
+          "pot_pair_views": null
+        },
+        "including_tentative": {
+          "furniture_clean": 86,
+          "furniture_visible": 182,
+          "furniture_iou50": 78,
+          "same_clean": 36,
+          "different_clean": 3,
+          "unscored": 46,
+          "changed_view_total": 85,
+          "furniture_adjacent_clean_switches": 12,
+          "touching_clean_separate": 34,
+          "touching_same_owner": 2,
+          "touching_pair_views": 126,
+          "new_touching_same_owner": 0,
+          "pot_lifetime_pure_separate": null,
+          "pot_pair_views": null
+        },
+        "unclaimed_only": {
+          "furniture_clean": 70,
+          "furniture_visible": 182,
+          "furniture_iou50": 65,
+          "same_clean": 32,
+          "different_clean": 1,
+          "unscored": 52,
+          "changed_view_total": 85,
+          "furniture_adjacent_clean_switches": 4,
+          "touching_clean_separate": 28,
+          "touching_same_owner": 2,
+          "touching_pair_views": 126,
+          "new_touching_same_owner": 0,
+          "pot_lifetime_pure_separate": null,
+          "pot_pair_views": null
+        }
+      }
+    }
+  }
+}

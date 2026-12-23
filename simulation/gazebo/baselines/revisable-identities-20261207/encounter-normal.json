@@ -1,0 +1,1063 @@
+{
+  "schema": 1,
+  "cohort": "archived_normal",
+  "scope": "Cold sensor-only prediction; fixed chronological input and separate post-hoc grading. One trajectory per cohort; do not pool across cohorts or call this live speed.",
+  "matched": {
+    "flag": "encounter_local_constraints",
+    "config_sha256": "87c708db98c7ed8b2f048cf18a79f4654d88006ad49f7f9dfe7771de2d2fb275",
+    "captures": 110,
+    "retained": 110,
+    "manifest_sha256": "18b375404f6fd8a867f6ce3f534570d4692b16b84ac4c5f480ef611efb21db5e",
+    "input_digest": "ecc7c9ef3fa280ea34c1745289a1a6b5804cd6900278fe5d658027bfcbf7a2b2",
+    "retained_by_robot": {
+      "rover_a": 56,
+      "rover_b": 54
+    }
+  },
+  "arms": {
+    "stock": {
+      "receipt_sha256": "cb40639c40d8ac1287209d19291ef9ead3242feab5f8a8114be268c0efcef225",
+      "encounter_enabled": false,
+      "material_veto_enabled": false,
+      "backend_receipt": null,
+      "material_checks": null,
+      "retained_material_veto_rejections": 0,
+      "score": {
+        "jointly_visible": 65,
+        "bilateral_local": 40,
+        "clean_shared": 23,
+        "conflicting_common_group": 0,
+        "without_common_group": 42,
+        "neither_local": 6,
+        "one_local": 19,
+        "bilateral_local_without_common_group": 17,
+        "shared_recall": 0.35384615384615387,
+        "local_recall": 0.6153846153846154,
+        "shared_given_bilateral_local": 0.575
+      },
+      "camera": {
+        "eligible_instance_views": 894,
+        "clean_shared": 86,
+        "conflicting_published_support": 0,
+        "unknown_published_support": 53,
+        "local_only": 464,
+        "no_named_measurement": 291,
+        "coverage": 0.09619686800894854
+      },
+      "shared_groups": {
+        "agreeing": 24,
+        "wrong": 0,
+        "unknown": 11,
+        "judged_precision": 1.0
+      },
+      "shared_objects": [
+        "architecture/wall/east_loading_door",
+        "architecture/wall/loading_bay_return",
+        "architecture/wall/nook_back",
+        "architecture/wall/north",
+        "architecture/wall/pump_back",
+        "pump_gallery/control_panel",
+        "pump_gallery/electric_motor",
+        "pump_gallery/reservoir_2",
+        "pump_gallery/toolbox",
+        "reading_nook/book_0_10",
+        "reading_nook/book_0_4",
+        "reading_nook/book_0_9",
+        "reading_nook/book_1_10",
+        "reading_nook/book_1_2",
+        "reading_nook/book_1_4",
+        "reading_nook/book_1_5",
+        "reading_nook/book_1_6",
+        "reading_nook/book_1_7",
+        "reading_nook/book_1_8",
+        "reading_nook/book_1_9",
+        "reading_nook/lamp",
+        "tile_atrium/potting_crate",
+        "tile_atrium/watering_can"
+      ],
+      "ever_shared": 24,
+      "losses_while_both_local": 23,
+      "states": {
+        "accepted": 23,
+        "conflicting": 22,
+        "verified": 1
+      },
+      "closure_geometry": {
+        "all": {
+          "total": 46,
+          "within": 41,
+          "wrong": [
+            "c044d3a363da21977ca8",
+            "6e4e5c7db85848277a72",
+            "7a289b25bc69c7065fce",
+            "1eb2b830bc7621af8a40",
+            "948b9b30f3d77449df0c"
+          ]
+        },
+        "active": {
+          "total": 23,
+          "within": 23,
+          "wrong": []
+        },
+        "ever_active": {
+          "total": 23,
+          "within": 23,
+          "wrong": []
+        }
+      },
+      "retained_relative_camera_pairs": {
+        "nearest_B_for_each_retained_A": 56,
+        "translation_rmse_m": 0.09524222764447086,
+        "rotation_rmse_deg": 1.050438279974551
+      },
+      "backend_ms": {
+        "median": 1454.5500000240281,
+        "p95": 2716.489275009371,
+        "total_s": 165.101846127538
+      },
+      "cpu_s": 219.634154,
+      "evidence_bytes": 59855407,
+      "alignment_changes": [
+        {
+          "stamp_ns": 95000000000,
+          "active": 5
+        }
+      ],
+      "zone_end": {
+        "architecture/floor": 0,
+        "architecture/wall": 5,
+        "east_dispatch_dock": 0,
+        "pump_gallery": 4,
+        "reading_nook": 12,
+        "south_archive_counter": 0,
+        "tile_atrium": 2
+      },
+      "causal_by_phase": {
+        "drive_to/separate_starts": {
+          "eligible_instance_views": 0,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/separate_starts": {
+          "eligible_instance_views": 4,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/through_stack_and_loading_bays": {
+          "eligible_instance_views": 113,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/reading_nook_approach": {
+          "eligible_instance_views": 67,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/reading_nook_approach": {
+          "eligible_instance_views": 91,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/reading_nook": {
+          "eligible_instance_views": 30,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 5
+        },
+        "dwell/reading_nook": {
+          "eligible_instance_views": 180,
+          "clean_shared": 46,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 10
+        },
+        "drive_to/service_chicanes": {
+          "eligible_instance_views": 86,
+          "clean_shared": 4,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 6
+        },
+        "drive_to/pump_gallery_approach": {
+          "eligible_instance_views": 30,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/pump_gallery_approach": {
+          "eligible_instance_views": 27,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/pump_gallery": {
+          "eligible_instance_views": 9,
+          "clean_shared": 2,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/pump_gallery": {
+          "eligible_instance_views": 45,
+          "clean_shared": 13,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 8
+        },
+        "drive_to/through_winter_garden_doors": {
+          "eligible_instance_views": 61,
+          "clean_shared": 2,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 3
+        },
+        "dwell/through_winter_garden_doors": {
+          "eligible_instance_views": 8,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/tile_atrium_approach": {
+          "eligible_instance_views": 18,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium_approach": {
+          "eligible_instance_views": 21,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium": {
+          "eligible_instance_views": 48,
+          "clean_shared": 5,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 6
+        },
+        "drive_to/atrium_face_away": {
+          "eligible_instance_views": 3,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/atrium_face_away": {
+          "eligible_instance_views": 8,
+          "clean_shared": 4,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 4
+        },
+        "drive_to/atrium_away_baseline": {
+          "eligible_instance_views": 2,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/atrium_away_baseline": {
+          "eligible_instance_views": 8,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 4
+        },
+        "drive_to/atrium_return": {
+          "eligible_instance_views": 13,
+          "clean_shared": 2,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/atrium_return": {
+          "eligible_instance_views": 22,
+          "clean_shared": 4,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 3
+        }
+      }
+    },
+    "immediate_only": {
+      "receipt_sha256": "b79b4829176ad667e86d53efc13d7f38dfc110fa60dc8f3fed52c965537f5093",
+      "encounter_enabled": true,
+      "material_veto_enabled": false,
+      "backend_receipt": null,
+      "material_checks": null,
+      "retained_material_veto_rejections": 0,
+      "score": {
+        "jointly_visible": 65,
+        "bilateral_local": 40,
+        "clean_shared": 23,
+        "conflicting_common_group": 0,
+        "without_common_group": 42,
+        "neither_local": 6,
+        "one_local": 19,
+        "bilateral_local_without_common_group": 17,
+        "shared_recall": 0.35384615384615387,
+        "local_recall": 0.6153846153846154,
+        "shared_given_bilateral_local": 0.575
+      },
+      "camera": {
+        "eligible_instance_views": 894,
+        "clean_shared": 96,
+        "conflicting_published_support": 0,
+        "unknown_published_support": 53,
+        "local_only": 454,
+        "no_named_measurement": 291,
+        "coverage": 0.10738255033557047
+      },
+      "shared_groups": {
+        "agreeing": 24,
+        "wrong": 0,
+        "unknown": 11,
+        "judged_precision": 1.0
+      },
+      "shared_objects": [
+        "architecture/wall/east_loading_door",
+        "architecture/wall/loading_bay_return",
+        "architecture/wall/nook_back",
+        "architecture/wall/north",
+        "architecture/wall/pump_back",
+        "pump_gallery/control_panel",
+        "pump_gallery/electric_motor",
+        "pump_gallery/reservoir_2",
+        "pump_gallery/toolbox",
+        "reading_nook/book_0_10",
+        "reading_nook/book_0_4",
+        "reading_nook/book_0_9",
+        "reading_nook/book_1_10",
+        "reading_nook/book_1_2",
+        "reading_nook/book_1_4",
+        "reading_nook/book_1_5",
+        "reading_nook/book_1_6",
+        "reading_nook/book_1_7",
+        "reading_nook/book_1_8",
+        "reading_nook/book_1_9",
+        "reading_nook/lamp",
+        "tile_atrium/potting_crate",
+        "tile_atrium/watering_can"
+      ],
+      "ever_shared": 24,
+      "losses_while_both_local": 18,
+      "states": {
+        "accepted": 40,
+        "conflicting": 5,
+        "verified": 1
+      },
+      "closure_geometry": {
+        "all": {
+          "total": 46,
+          "within": 41,
+          "wrong": [
+            "c044d3a363da21977ca8",
+            "6e4e5c7db85848277a72",
+            "7a289b25bc69c7065fce",
+            "1eb2b830bc7621af8a40",
+            "948b9b30f3d77449df0c"
+          ]
+        },
+        "active": {
+          "total": 40,
+          "within": 40,
+          "wrong": []
+        },
+        "ever_active": {
+          "total": 40,
+          "within": 40,
+          "wrong": []
+        }
+      },
+      "retained_relative_camera_pairs": {
+        "nearest_B_for_each_retained_A": 56,
+        "translation_rmse_m": 0.09131267135369717,
+        "rotation_rmse_deg": 0.7274343824454502
+      },
+      "backend_ms": {
+        "median": 1490.5132709536701,
+        "p95": 2810.317314218264,
+        "total_s": 167.91704953927547
+      },
+      "cpu_s": 221.17213300000003,
+      "evidence_bytes": 59855407,
+      "alignment_changes": [
+        {
+          "stamp_ns": 95000000000,
+          "active": 5
+        }
+      ],
+      "zone_end": {
+        "architecture/floor": 0,
+        "architecture/wall": 5,
+        "east_dispatch_dock": 0,
+        "pump_gallery": 4,
+        "reading_nook": 12,
+        "south_archive_counter": 0,
+        "tile_atrium": 2
+      },
+      "causal_by_phase": {
+        "drive_to/separate_starts": {
+          "eligible_instance_views": 0,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/separate_starts": {
+          "eligible_instance_views": 4,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/through_stack_and_loading_bays": {
+          "eligible_instance_views": 113,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/reading_nook_approach": {
+          "eligible_instance_views": 67,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/reading_nook_approach": {
+          "eligible_instance_views": 91,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/reading_nook": {
+          "eligible_instance_views": 30,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 5
+        },
+        "dwell/reading_nook": {
+          "eligible_instance_views": 180,
+          "clean_shared": 46,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 10
+        },
+        "drive_to/service_chicanes": {
+          "eligible_instance_views": 86,
+          "clean_shared": 4,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 6
+        },
+        "drive_to/pump_gallery_approach": {
+          "eligible_instance_views": 30,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/pump_gallery_approach": {
+          "eligible_instance_views": 27,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/pump_gallery": {
+          "eligible_instance_views": 9,
+          "clean_shared": 2,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/pump_gallery": {
+          "eligible_instance_views": 45,
+          "clean_shared": 13,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 8
+        },
+        "drive_to/through_winter_garden_doors": {
+          "eligible_instance_views": 61,
+          "clean_shared": 2,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 3
+        },
+        "dwell/through_winter_garden_doors": {
+          "eligible_instance_views": 8,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/tile_atrium_approach": {
+          "eligible_instance_views": 18,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium_approach": {
+          "eligible_instance_views": 21,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium": {
+          "eligible_instance_views": 48,
+          "clean_shared": 11,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 6
+        },
+        "drive_to/atrium_face_away": {
+          "eligible_instance_views": 3,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/atrium_face_away": {
+          "eligible_instance_views": 8,
+          "clean_shared": 3,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 4
+        },
+        "drive_to/atrium_away_baseline": {
+          "eligible_instance_views": 2,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/atrium_away_baseline": {
+          "eligible_instance_views": 8,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 4
+        },
+        "drive_to/atrium_return": {
+          "eligible_instance_views": 13,
+          "clean_shared": 3,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/atrium_return": {
+          "eligible_instance_views": 22,
+          "clean_shared": 8,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 3
+        }
+      }
+    },
+    "recovery": {
+      "receipt_sha256": "add5d1885a3b65a27984ff3b59640e5280bb0a42447b3d935ae4b068d373dc21",
+      "encounter_enabled": true,
+      "material_veto_enabled": false,
+      "backend_receipt": {
+        "collab_backend.py": "60309adb4ea3d782c2f6718a3b04e633cb988497a95e9e30e906fca32d95887a",
+        "collab_config.py": "a80122b860fac09d1bacc2807f4be92af3244cafa55f7071cf01bf5487bd67e3",
+        "collab_encounters.py": "0268a2bbcc0dd9cc90b59d0902307187bc9f712652603a9bf16be9cce668f140"
+      },
+      "material_checks": null,
+      "retained_material_veto_rejections": 0,
+      "score": {
+        "jointly_visible": 65,
+        "bilateral_local": 40,
+        "clean_shared": 23,
+        "conflicting_common_group": 0,
+        "without_common_group": 42,
+        "neither_local": 6,
+        "one_local": 19,
+        "bilateral_local_without_common_group": 17,
+        "shared_recall": 0.35384615384615387,
+        "local_recall": 0.6153846153846154,
+        "shared_given_bilateral_local": 0.575
+      },
+      "camera": {
+        "eligible_instance_views": 894,
+        "clean_shared": 96,
+        "conflicting_published_support": 0,
+        "unknown_published_support": 53,
+        "local_only": 454,
+        "no_named_measurement": 291,
+        "coverage": 0.10738255033557047
+      },
+      "shared_groups": {
+        "agreeing": 24,
+        "wrong": 0,
+        "unknown": 11,
+        "judged_precision": 1.0
+      },
+      "shared_objects": [
+        "architecture/wall/east_loading_door",
+        "architecture/wall/loading_bay_return",
+        "architecture/wall/nook_back",
+        "architecture/wall/north",
+        "architecture/wall/pump_back",
+        "pump_gallery/control_panel",
+        "pump_gallery/electric_motor",
+        "pump_gallery/reservoir_2",
+        "pump_gallery/toolbox",
+        "reading_nook/book_0_10",
+        "reading_nook/book_0_4",
+        "reading_nook/book_0_9",
+        "reading_nook/book_1_10",
+        "reading_nook/book_1_2",
+        "reading_nook/book_1_4",
+        "reading_nook/book_1_5",
+        "reading_nook/book_1_6",
+        "reading_nook/book_1_7",
+        "reading_nook/book_1_8",
+        "reading_nook/book_1_9",
+        "reading_nook/lamp",
+        "tile_atrium/potting_crate",
+        "tile_atrium/watering_can"
+      ],
+      "ever_shared": 24,
+      "losses_while_both_local": 18,
+      "states": {
+        "accepted": 40,
+        "conflicting": 5,
+        "verified": 1
+      },
+      "closure_geometry": {
+        "all": {
+          "total": 46,
+          "within": 41,
+          "wrong": [
+            "c044d3a363da21977ca8",
+            "6e4e5c7db85848277a72",
+            "7a289b25bc69c7065fce",
+            "1eb2b830bc7621af8a40",
+            "948b9b30f3d77449df0c"
+          ]
+        },
+        "active": {
+          "total": 40,
+          "within": 40,
+          "wrong": []
+        },
+        "ever_active": {
+          "total": 40,
+          "within": 40,
+          "wrong": []
+        }
+      },
+      "retained_relative_camera_pairs": {
+        "nearest_B_for_each_retained_A": 56,
+        "translation_rmse_m": 0.09131267135369717,
+        "rotation_rmse_deg": 0.7274343824454502
+      },
+      "backend_ms": {
+        "median": 2203.815999440849,
+        "p95": 3652.417729329318,
+        "total_s": 226.2419607131742
+      },
+      "cpu_s": 232.59444000000005,
+      "evidence_bytes": 59855407,
+      "alignment_changes": [
+        {
+          "stamp_ns": 95000000000,
+          "active": 5
+        }
+      ],
+      "zone_end": {
+        "architecture/floor": 0,
+        "architecture/wall": 5,
+        "east_dispatch_dock": 0,
+        "pump_gallery": 4,
+        "reading_nook": 12,
+        "south_archive_counter": 0,
+        "tile_atrium": 2
+      },
+      "causal_by_phase": {
+        "drive_to/separate_starts": {
+          "eligible_instance_views": 0,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/separate_starts": {
+          "eligible_instance_views": 4,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/through_stack_and_loading_bays": {
+          "eligible_instance_views": 113,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/reading_nook_approach": {
+          "eligible_instance_views": 67,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/reading_nook_approach": {
+          "eligible_instance_views": 91,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/reading_nook": {
+          "eligible_instance_views": 30,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 5
+        },
+        "dwell/reading_nook": {
+          "eligible_instance_views": 180,
+          "clean_shared": 46,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 10
+        },
+        "drive_to/service_chicanes": {
+          "eligible_instance_views": 86,
+          "clean_shared": 4,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 6
+        },
+        "drive_to/pump_gallery_approach": {
+          "eligible_instance_views": 30,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/pump_gallery_approach": {
+          "eligible_instance_views": 27,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/pump_gallery": {
+          "eligible_instance_views": 9,
+          "clean_shared": 2,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/pump_gallery": {
+          "eligible_instance_views": 45,
+          "clean_shared": 13,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 8
+        },
+        "drive_to/through_winter_garden_doors": {
+          "eligible_instance_views": 61,
+          "clean_shared": 2,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 3
+        },
+        "dwell/through_winter_garden_doors": {
+          "eligible_instance_views": 8,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/tile_atrium_approach": {
+          "eligible_instance_views": 18,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium_approach": {
+          "eligible_instance_views": 21,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium": {
+          "eligible_instance_views": 48,
+          "clean_shared": 11,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 6
+        },
+        "drive_to/atrium_face_away": {
+          "eligible_instance_views": 3,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/atrium_face_away": {
+          "eligible_instance_views": 8,
+          "clean_shared": 3,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 4
+        },
+        "drive_to/atrium_away_baseline": {
+          "eligible_instance_views": 2,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/atrium_away_baseline": {
+          "eligible_instance_views": 8,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 4
+        },
+        "drive_to/atrium_return": {
+          "eligible_instance_views": 13,
+          "clean_shared": 3,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/atrium_return": {
+          "eligible_instance_views": 22,
+          "clean_shared": 8,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 3
+        }
+      }
+    },
+    "recovery_and_material": {
+      "receipt_sha256": "4ed7192664731a1a555de306a99638f3278fd6589a6c19068b470a451653ccc6",
+      "encounter_enabled": true,
+      "material_veto_enabled": true,
+      "backend_receipt": {
+        "collab_backend.py": "c0abb0f733f7d36a17cf617a68664407f7ee263db4d672b3bf0840e1b1652fb4",
+        "collab_config.py": "a80122b860fac09d1bacc2807f4be92af3244cafa55f7071cf01bf5487bd67e3",
+        "collab_encounters.py": "0268a2bbcc0dd9cc90b59d0902307187bc9f712652603a9bf16be9cce668f140",
+        "collab_material_evidence.py": "0b718609ae3b8eae0f83b52a58be84c51a3d5f743aadddffa259099bed1e6303"
+      },
+      "material_checks": {
+        "no_veto": 46
+      },
+      "retained_material_veto_rejections": 0,
+      "score": {
+        "jointly_visible": 65,
+        "bilateral_local": 40,
+        "clean_shared": 23,
+        "conflicting_common_group": 0,
+        "without_common_group": 42,
+        "neither_local": 6,
+        "one_local": 19,
+        "bilateral_local_without_common_group": 17,
+        "shared_recall": 0.35384615384615387,
+        "local_recall": 0.6153846153846154,
+        "shared_given_bilateral_local": 0.575
+      },
+      "camera": {
+        "eligible_instance_views": 894,
+        "clean_shared": 96,
+        "conflicting_published_support": 0,
+        "unknown_published_support": 53,
+        "local_only": 454,
+        "no_named_measurement": 291,
+        "coverage": 0.10738255033557047
+      },
+      "online_conflicting_by_object": {},
+      "shared_groups": {
+        "agreeing": 24,
+        "wrong": 0,
+        "unknown": 11,
+        "judged_precision": 1.0
+      },
+      "shared_objects": [
+        "architecture/wall/east_loading_door",
+        "architecture/wall/loading_bay_return",
+        "architecture/wall/nook_back",
+        "architecture/wall/north",
+        "architecture/wall/pump_back",
+        "pump_gallery/control_panel",
+        "pump_gallery/electric_motor",
+        "pump_gallery/reservoir_2",
+        "pump_gallery/toolbox",
+        "reading_nook/book_0_10",
+        "reading_nook/book_0_4",
+        "reading_nook/book_0_9",
+        "reading_nook/book_1_10",
+        "reading_nook/book_1_2",
+        "reading_nook/book_1_4",
+        "reading_nook/book_1_5",
+        "reading_nook/book_1_6",
+        "reading_nook/book_1_7",
+        "reading_nook/book_1_8",
+        "reading_nook/book_1_9",
+        "reading_nook/lamp",
+        "tile_atrium/potting_crate",
+        "tile_atrium/watering_can"
+      ],
+      "ever_shared": 24,
+      "losses_while_both_local": 18,
+      "states": {
+        "accepted": 40,
+        "conflicting": 5,
+        "verified": 1
+      },
+      "closure_geometry": {
+        "all": {
+          "total": 46,
+          "within": 41,
+          "wrong": [
+            "c044d3a363da21977ca8",
+            "6e4e5c7db85848277a72",
+            "7a289b25bc69c7065fce",
+            "1eb2b830bc7621af8a40",
+            "948b9b30f3d77449df0c"
+          ]
+        },
+        "active": {
+          "total": 40,
+          "within": 40,
+          "wrong": []
+        },
+        "ever_active": {
+          "total": 40,
+          "within": 40,
+          "wrong": []
+        }
+      },
+      "retained_relative_camera_pairs": {
+        "nearest_B_for_each_retained_A": 56,
+        "translation_rmse_m": 0.09131267135369717,
+        "rotation_rmse_deg": 0.7274343824454502
+      },
+      "backend_ms": {
+        "median": 1569.8968750657514,
+        "p95": 3247.5822651409544,
+        "total_s": 178.07955032982863
+      },
+      "cpu_s": 219.08669800000013,
+      "evidence_bytes": 59855407,
+      "alignment_changes": [
+        {
+          "stamp_ns": 95000000000,
+          "active": 5
+        }
+      ],
+      "zone_end": {
+        "architecture/floor": 0,
+        "architecture/wall": 5,
+        "east_dispatch_dock": 0,
+        "pump_gallery": 4,
+        "reading_nook": 12,
+        "south_archive_counter": 0,
+        "tile_atrium": 2
+      },
+      "causal_by_phase": {
+        "drive_to/separate_starts": {
+          "eligible_instance_views": 0,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/separate_starts": {
+          "eligible_instance_views": 4,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/through_stack_and_loading_bays": {
+          "eligible_instance_views": 113,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/reading_nook_approach": {
+          "eligible_instance_views": 67,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/reading_nook_approach": {
+          "eligible_instance_views": 91,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/reading_nook": {
+          "eligible_instance_views": 30,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 5
+        },
+        "dwell/reading_nook": {
+          "eligible_instance_views": 180,
+          "clean_shared": 46,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 10
+        },
+        "drive_to/service_chicanes": {
+          "eligible_instance_views": 86,
+          "clean_shared": 4,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 6
+        },
+        "drive_to/pump_gallery_approach": {
+          "eligible_instance_views": 30,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/pump_gallery_approach": {
+          "eligible_instance_views": 27,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/pump_gallery": {
+          "eligible_instance_views": 9,
+          "clean_shared": 2,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/pump_gallery": {
+          "eligible_instance_views": 45,
+          "clean_shared": 13,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 8
+        },
+        "drive_to/through_winter_garden_doors": {
+          "eligible_instance_views": 61,
+          "clean_shared": 2,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 3
+        },
+        "dwell/through_winter_garden_doors": {
+          "eligible_instance_views": 8,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "drive_to/tile_atrium_approach": {
+          "eligible_instance_views": 18,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium_approach": {
+          "eligible_instance_views": 21,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/tile_atrium": {
+          "eligible_instance_views": 48,
+          "clean_shared": 11,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 6
+        },
+        "drive_to/atrium_face_away": {
+          "eligible_instance_views": 3,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 0
+        },
+        "dwell/atrium_face_away": {
+          "eligible_instance_views": 8,
+          "clean_shared": 3,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 4
+        },
+        "drive_to/atrium_away_baseline": {
+          "eligible_instance_views": 2,
+          "clean_shared": 1,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/atrium_away_baseline": {
+          "eligible_instance_views": 8,
+          "clean_shared": 0,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 4
+        },
+        "drive_to/atrium_return": {
+          "eligible_instance_views": 13,
+          "clean_shared": 3,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 1
+        },
+        "dwell/atrium_return": {
+          "eligible_instance_views": 22,
+          "clean_shared": 8,
+          "conflicting_published_support": 0,
+          "unknown_published_support": 3
+        }
+      }
+    }
+  }
+}

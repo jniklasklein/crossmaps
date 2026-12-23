@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "probe": "simulation/gazebo/probes/paint_contradiction.py",
+  "scope": "Shadow measurement audit. One measurement may be counted in several overlapping columns. A non-veto is not evidence that the measurement is correct.",
+  "stress": "One target camera at a time; original, half red-channel gain, foreground occupying 18.75% of image with nearer depth, and 70% exposure.",
+  "cpu_check_ms_original_median_p95": {"20261124-145751-10174":[2.89,5.58],"20261130-132824-53854":[2.13,4.21]},
+  "recordings": {
+    "20261124-145751-10174": {
+      "original": {"all":49,"flagged_all":22,"outside_same_hold":22,"flagged_outside_same_hold":13,"active":18,"flagged_active":15,"alias_negative":9,"flagged_alias_negative":9,"rendezvous":18,"flagged_rendezvous":0},
+      "color_cast": {"all":49,"flagged_all":25,"outside_same_hold":22,"flagged_outside_same_hold":16,"active":18,"flagged_active":18,"alias_negative":9,"flagged_alias_negative":9,"rendezvous":18,"flagged_rendezvous":0},
+      "foreground": {"all":49,"flagged_all":24,"outside_same_hold":22,"flagged_outside_same_hold":15,"active":18,"flagged_active":18,"alias_negative":9,"flagged_alias_negative":9,"rendezvous":18,"flagged_rendezvous":0},
+      "exposure": {"all":49,"flagged_all":25,"outside_same_hold":22,"flagged_outside_same_hold":16,"active":18,"flagged_active":18,"alias_negative":9,"flagged_alias_negative":9,"rendezvous":18,"flagged_rendezvous":0}
+    },
+    "20261130-132824-53854": {
+      "original": {"all":55,"flagged_all":0,"outside_same_hold":28,"flagged_outside_same_hold":0,"active":23,"flagged_active":0,"transit":7,"flagged_transit":0,"rendezvous":20,"flagged_rendezvous":0},
+      "color_cast": {"all":55,"flagged_all":0,"outside_same_hold":28,"flagged_outside_same_hold":0,"active":23,"flagged_active":0,"transit":7,"flagged_transit":0,"rendezvous":20,"flagged_rendezvous":0},
+      "foreground": {"all":55,"flagged_all":0,"outside_same_hold":28,"flagged_outside_same_hold":0,"active":23,"flagged_active":0,"transit":7,"flagged_transit":0,"rendezvous":20,"flagged_rendezvous":0},
+      "exposure": {"all":55,"flagged_all":0,"outside_same_hold":28,"flagged_outside_same_hold":0,"active":23,"flagged_active":0,"transit":7,"flagged_transit":0,"rendezvous":20,"flagged_rendezvous":0}
+    }
+  }
+}

@@ -68,6 +68,12 @@ def summarize(path):
                    local_surface_boundaries=exp.get('local_surface_boundaries',False),
                    compact_reacquisition=exp.get('compact_reacquisition',False),
                    contrast_witnesses=exp.get('contrast_witnesses',False),
+                   measured_part_recall=exp.get('measured_part_recall',False),
+                   local_object_recovery=exp.get('local_object_recovery',False),
+                   local_part_parents=exp.get('local_part_parents',False),
+                   encounter_local_constraints=exp.get('encounter_local_constraints',False),
+                   material_contradiction_veto=exp.get('material_contradiction_veto',False),
+                   encounter_strict_retry=exp.get('encounter_strict_retry',False),
                    clip_exact_crop_acceleration=exp.get('clip_exact_crop_acceleration',False),
                    scene_identity_repairs=exp.get('scene_identity_repairs',False),
                    object_residual_guard=exp.get('object_residual_guard',False),
@@ -144,7 +150,7 @@ def compare(paths):
         if a.get('structural_walls')!=b.get('structural_walls'):factors.append('structural_walls')
         if a.get('record_camera_ownership')!=b.get('record_camera_ownership'):factors.append('record_camera_ownership')
         if a.get('compact_reacquisition')!=b.get('compact_reacquisition'):factors.append('compact_reacquisition')
-        for key in ('contrast_witnesses','clip_exact_crop_acceleration'):
+        for key in ('contrast_witnesses','clip_exact_crop_acceleration','measured_part_recall','local_object_recovery','local_part_parents','encounter_local_constraints','material_contradiction_veto','encounter_strict_retry'):
             if a.get(key)!=b.get(key):factors.append(key)
         if a.get('scene_identity_repairs')!=b.get('scene_identity_repairs'):factors.append('scene_identity_repairs')
         if a.get('object_residual_guard')!=b.get('object_residual_guard'):factors.append('object_residual_guard')

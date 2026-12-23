@@ -1,0 +1,274 @@
+{
+  "changed_site_judge": {
+    "known_new_sites_by_origin": {
+      "tentative": {
+        "agree": 207
+      }
+    },
+    "note": "Site diagnostic only; exclude this capture when naming the owner, include known generic structure; absence of independent ownership is unjudged.",
+    "top_judged_mixed_surfaces": []
+  },
+  "receipt": {
+    "baseline_predictor_sha256": "4d2655c79e11b7fb3ac8676e85de67634cdda10581b08eecb4cafc506adacaf8",
+    "captures": 72,
+    "cohort": "office_revisit",
+    "control_reference_sha256": "6d61d486e9afae573de1d41db210f012d4ef18ec8122238e5322f5b8ee02b842",
+    "diagnostic_sums": {
+      "changed_sites": 207,
+      "confirmed": 285,
+      "fragments": 3066,
+      "regions": 812,
+      "reserved": 157,
+      "rivals": 13
+    },
+    "input_output": {
+      "native_rasters": {
+        "identical_npz": 72,
+        "ordered_content_sha256": "66862e2c6b694fa8dd2826171237dd130123c8bbc3f918432e7c5d52d472ad21"
+      },
+      "output": {
+        "identical_npz": 72,
+        "ordered_content_sha256": "3a0e45a9728c480c1253870b94d5323614c7ca741023c7b78e91510515850cbb"
+      },
+      "proposals": {
+        "identical_npz": 72,
+        "ordered_content_sha256": "f5829ae183b4c5d8441d736a1779088072dd68d2f25b0eff74dd578a364b5c69"
+      },
+      "rasters": {
+        "identical_npz": 72,
+        "ordered_content_sha256": "1152a6c6962bda307a6ada09a73c7bd57360226aeec7e8bb5984392d82319811"
+      },
+      "sensors": {
+        "identical_npz": 72,
+        "ordered_content_sha256": "686b4ad3af80c02ef0b53fdc48a2e3f99a10656cff18c7146684b6978051f57e"
+      },
+      "shared_inputs": {
+        "identical_npz": 72,
+        "ordered_content_sha256": "29b8b298ffdaf4bd70a39673f9f2d1415fb1680f7753a3ec6c63b2cfcbd44eb3"
+      }
+    },
+    "kernel_ms": {
+      "combined": {
+        "mean": 40.10829097222222,
+        "median": 38.814332500000006,
+        "p95": 49.803266300000004
+      },
+      "control": {
+        "mean": 21.103156208333335,
+        "median": 19.7429375,
+        "p95": 25.0681208
+      },
+      "incremental": {
+        "mean": 19.00513476388889,
+        "median": 18.7134165,
+        "p95": 24.559592
+      }
+    },
+    "manifest_sha256": "497959476eb9f3af277d893cb839b9534086ecab12d1d8891a42e61cfe39fa17",
+    "mapped": 72,
+    "native_record_sha256": "6554f41b3fc1a359ad75683e86ed89e6861c77203d643e1a92e221ab7e807fbb",
+    "newly_positive_sites": {
+      "blank_to_owned": 0,
+      "tentative_confirmed": 207
+    },
+    "opencv_workers": 14,
+    "predictor_sha256": "4ffd42a266ce6dd8d1ebde89f3b684285ca370a5dea014f00c819f58c06ae51e",
+    "schema": 1,
+    "timing_scope": "Per-frame control and incremental CPU estimation on the same host/tape; excludes model inference, rendering and transport."
+  },
+  "score": {
+    "control": {
+      "all_neighbors": {
+        "clean_separate": 409,
+        "clean_separation_rate": 0.10091290402171231,
+        "distinct_but_impure": 470,
+        "missing_dominant_owner": 2415,
+        "pair_views": 4053,
+        "same_dominant_owner": 759
+      },
+      "blind_new_or_fixed_neighbor_joins": [],
+      "changed_view": {
+        "different_clean_id": 1,
+        "same_clean_id": 160,
+        "total": 839,
+        "unscored_ownership": 678
+      },
+      "changed_view_delta": {},
+      "clean": {
+        "all": {
+          "adjacent_visible": 2624,
+          "both_clean": 551,
+          "clean_owned": 618,
+          "clean_switches": 6,
+          "dominant": 1517,
+          "iou50": 549,
+          "one_to_one_iou_sum": 526.275834606803,
+          "reacquired_different_id": 6,
+          "reacquired_same_id": 27,
+          "reacquisitions_after_missing": 33,
+          "same_clean": 545,
+          "visible_frames": 2776
+        },
+        "architecture": {
+          "adjacent_visible": 187,
+          "both_clean": 99,
+          "clean_owned": 112,
+          "clean_switches": 0,
+          "dominant": 118,
+          "iou50": 101,
+          "one_to_one_iou_sum": 104.93133287620901,
+          "reacquired_different_id": 4,
+          "reacquired_same_id": 3,
+          "reacquisitions_after_missing": 7,
+          "same_clean": 99,
+          "visible_frames": 197
+        },
+        "furnishings": {
+          "adjacent_visible": 2437,
+          "both_clean": 452,
+          "clean_owned": 506,
+          "clean_switches": 6,
+          "dominant": 1399,
+          "iou50": 448,
+          "one_to_one_iou_sum": 421.3445017305944,
+          "reacquired_different_id": 2,
+          "reacquired_same_id": 24,
+          "reacquisitions_after_missing": 26,
+          "same_clean": 446,
+          "visible_frames": 2579
+        }
+      },
+      "lifetime": {
+        "macro_iou": 0.1583021187370632,
+        "one_to_one_lifetime_iou50": 19,
+        "scored_furnishing_rover_targets": 93
+      },
+      "losses_of_previously_stable": [],
+      "multiple_target_persistent_local_ids": [
+        {
+          "objects": {
+            "office/bin0": 2,
+            "office/bin1": 27
+          },
+          "owner": "1",
+          "robot": "rover_b"
+        }
+      ],
+      "near_stationary": {
+        "different_clean_id": 6,
+        "same_clean_id": 545,
+        "total": 2624,
+        "unscored_ownership": 2073
+      },
+      "neighbor_state_changes": {},
+      "pot_pairs": {},
+      "pots_same_dominant": 0,
+      "reappearance": {
+        "same_clean_id": 6,
+        "total": 56,
+        "unscored_ownership": 50
+      }
+    },
+    "recovery": {
+      "all_neighbors": {
+        "clean_separate": 413,
+        "clean_separation_rate": 0.10189982728842832,
+        "distinct_but_impure": 471,
+        "missing_dominant_owner": 2410,
+        "pair_views": 4053,
+        "same_dominant_owner": 759
+      },
+      "blind_new_or_fixed_neighbor_joins": [],
+      "changed_view": {
+        "different_clean_id": 1,
+        "same_clean_id": 161,
+        "total": 839,
+        "unscored_ownership": 677
+      },
+      "changed_view_delta": {
+        "unscored_ownership -> same_clean_id": 1
+      },
+      "clean": {
+        "all": {
+          "adjacent_visible": 2624,
+          "both_clean": 554,
+          "clean_owned": 620,
+          "clean_switches": 7,
+          "dominant": 1519,
+          "iou50": 549,
+          "one_to_one_iou_sum": 526.5682547614626,
+          "reacquired_different_id": 5,
+          "reacquired_same_id": 27,
+          "reacquisitions_after_missing": 32,
+          "same_clean": 547,
+          "visible_frames": 2776
+        },
+        "architecture": {
+          "adjacent_visible": 187,
+          "both_clean": 99,
+          "clean_owned": 112,
+          "clean_switches": 0,
+          "dominant": 118,
+          "iou50": 101,
+          "one_to_one_iou_sum": 104.93133287620901,
+          "reacquired_different_id": 4,
+          "reacquired_same_id": 3,
+          "reacquisitions_after_missing": 7,
+          "same_clean": 99,
+          "visible_frames": 197
+        },
+        "furnishings": {
+          "adjacent_visible": 2437,
+          "both_clean": 455,
+          "clean_owned": 508,
+          "clean_switches": 7,
+          "dominant": 1401,
+          "iou50": 448,
+          "one_to_one_iou_sum": 421.6369218852541,
+          "reacquired_different_id": 1,
+          "reacquired_same_id": 24,
+          "reacquisitions_after_missing": 25,
+          "same_clean": 448,
+          "visible_frames": 2579
+        }
+      },
+      "lifetime": {
+        "macro_iou": 0.15837713749175192,
+        "one_to_one_lifetime_iou50": 19,
+        "scored_furnishing_rover_targets": 93
+      },
+      "losses_of_previously_stable": [],
+      "multiple_target_persistent_local_ids": [
+        {
+          "objects": {
+            "office/bin0": 2,
+            "office/bin1": 27
+          },
+          "owner": "1",
+          "robot": "rover_b"
+        }
+      ],
+      "near_stationary": {
+        "different_clean_id": 7,
+        "same_clean_id": 547,
+        "total": 2624,
+        "unscored_ownership": 2070
+      },
+      "neighbor_state_changes": {
+        "clean_separate -> clean_separate": 409,
+        "distinct_but_impure -> distinct_but_impure": 470,
+        "missing_dominant_owner -> clean_separate": 4,
+        "missing_dominant_owner -> distinct_but_impure": 1,
+        "missing_dominant_owner -> missing_dominant_owner": 2410,
+        "same_dominant_owner -> same_dominant_owner": 759
+      },
+      "pot_pairs": {},
+      "pots_same_dominant": 0,
+      "reappearance": {
+        "same_clean_id": 6,
+        "total": 56,
+        "unscored_ownership": 50
+      }
+    }
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "schema": 1,
+  "method": "Offline chronology within fixed terminal direct geometry; never an online detector or ID publisher.",
+  "prediction_sha256": "5e4d340241c46c79cfd3a514601ca3d099a84ad436309bcc084f6e28178298f8",
+  "manifest_sha256": "3aab3256fe5e34b2dc00f9854f06ebfd1b7d0ff224a39179b6fe915c24a3c143",
+  "sensors_sha256": "35ba993bbe97a76b344d4765c3f357d345e0c6de8a404f545ba8a7fb6936adb6",
+  "transforms_sha256": "de10591e22bbb401e2a6ff8e3b477fce645d2bad2f302398e51c7d1938f2fcfb",
+  "reference_sha256": "e3981b914a161757e8216b3c965631472be181732bcef1f17098611c669de2ff",
+  "registered_code_sha256": "e988bbae6cd4d7854b7215a483a20b0b036df8a9bac2d8e883515d50a7c3c22d",
+  "probe_sha256": "32b50e6f84836b607bb5c90a01923422452d99de2152efeb413744331e1d6622",
+  "camera_pairs": 35,
+  "arms": {
+    "native": {
+      "proposals": 7,
+      "proposals_with_future_pairs": 7,
+      "eligible_future_tests": 113,
+      "outcomes": {
+        "no_reciprocal_support": 106,
+        "reciprocal_same": 7
+      },
+      "judge_by_outcome": {
+        "target_below_visibility_threshold": {
+          "no_reciprocal_support": 86
+        },
+        "visible_uncertain_local_id": {
+          "no_reciprocal_support": 2
+        },
+        "visible_both_ids_correct": {
+          "reciprocal_same": 7
+        },
+        "visible_missing_frozen_local_id": {
+          "no_reciprocal_support": 4
+        },
+        "no_unique_training_truth": {
+          "no_reciprocal_support": 14
+        }
+      },
+      "rasters_sha256": "50b8a36116f0c185fff990e5bb8c6fd350d873fc0f745f0aec2d726adab3ada7",
+      "candidates": [
+        {
+          "edge": [
+            "19",
+            "object:local:14"
+          ],
+          "training": [
+            [
+              "rover_a/76000000000.npz",
+              "rover_b/105334000000.npz"
+            ],
+            [
+              "rover_a/120334000000.npz",
+              "rover_b/120334000000.npz"
+            ]
+          ],
+          "training_target": "reading_nook/lamp",
+          "training_judgment": "agree",
+          "future_pairs": 24,
+          "outcomes": {
+            "no_reciprocal_support": 24
+          },
+          "judge_by_outcome": {
+            "target_below_visibility_threshold": {
+              "no_reciprocal_support": 24
+            }
+          }
+        },
+        {
+          "edge": [
+            "23",
+            "17"
+          ],
+          "training": [
+            [
+              "rover_a/75334000000.npz",
+              "rover_b/75334000000.npz"
+            ],
+            [
+              "rover_a/105334000000.npz",
+              "rover_b/90334000000.npz"
+            ]
+          ],
+          "training_target": "reading_nook/returns_table",
+          "training_judgment": "agree",
+          "future_pairs": 26,
+          "outcomes": {
+            "no_reciprocal_support": 26
+          },
+          "judge_by_outcome": {
+            "visible_uncertain_local_id": {
+              "no_reciprocal_support": 2
+            },
+            "target_below_visibility_threshold": {
+              "no_reciprocal_support": 24
+            }
+          }
+        },
+        {
+          "edge": [
+            "59",
+            "68"
+          ],
+          "training": [
+            [
+              "rover_a/225334000000.npz",
+              "rover_b/225334000000.npz"
+            ],
+            [
+              "rover_a/240334000000.npz",
+              "rover_b/255334000000.npz"
+            ]
+          ],
+          "training_target": "pump_gallery/handwheel",
+          "training_judgment": "agree",
+          "future_pairs": 14,
+          "outcomes": {
+            "no_reciprocal_support": 14
+          },
+          "judge_by_outcome": {
+            "target_below_visibility_threshold": {
+              "no_reciprocal_support": 14
+            }
+          }
+        },
+        {
+          "edge": [
+            "72",
+            "88"
+          ],
+          "training": [
+            [
+              "rover_a/360334000000.npz",
+              "rover_b/346000000000.npz"
+            ],
+            [
+              "rover_a/375334000000.npz",
+              "rover_b/360334000000.npz"
+            ]
+          ],
+          "training_target": "tile_atrium/watering_can",
+          "training_judgment": "agree",
+          "future_pairs": 7,
+          "outcomes": {
+            "reciprocal_same": 7
+          },
+          "judge_by_outcome": {
+            "visible_both_ids_correct": {
+              "reciprocal_same": 7
+            }
+          }
+        },
+        {
+          "edge": [
+            "mask:part:contrast:5",
+            "object:local:32"
+          ],
+          "training": [
+            [
+              "rover_a/76000000000.npz",
+              "rover_b/105334000000.npz"
+            ],
+            [
+              "rover_a/120334000000.npz",
+              "rover_b/120334000000.npz"
+            ]
+          ],
+          "training_target": "reading_nook/book_1_2",
+          "training_judgment": "agree",
+          "future_pairs": 24,
+          "outcomes": {
+            "no_reciprocal_support": 24
+          },
+          "judge_by_outcome": {
+            "target_below_visibility_threshold": {
+              "no_reciprocal_support": 24
+            }
+          }
+        },
+        {
+          "edge": [
+            "object:local:156",
+            "mask:part:contrast:139"
+          ],
+          "training": [
+            [
+              "rover_a/375334000000.npz",
+              "rover_b/360334000000.npz"
+            ],
+            [
+              "rover_a/390334000000.npz",
+              "rover_b/375334000000.npz"
+            ]
+          ],
+          "training_target": "tile_atrium/terracotta_1",
+          "training_judgment": "agree",
+          "future_pairs": 4,
+          "outcomes": {
+            "no_reciprocal_support": 4
+          },
+          "judge_by_outcome": {
+            "visible_missing_frozen_local_id": {
+              "no_reciprocal_support": 4
+            }
+          }
+        },
+        {
+          "edge": [
+            "object:local:91",
+            "59"
+          ],
+          "training": [
+            [
+              "rover_a/225334000000.npz",
+              "rover_b/240334000000.npz"
+            ],
+            [
+              "rover_a/255334000000.npz",
+              "rover_b/225334000000.npz"
+            ]
+          ],
+          "training_target": null,
+          "training_judgment": "ambiguous",
+          "future_pairs": 14,
+          "outcomes": {
+            "no_reciprocal_support": 14
+          },
+          "judge_by_outcome": {
+            "no_unique_training_truth": {
+              "no_reciprocal_support": 14
+            }
+          }
+        }
+      ]
+    },
+    "recovered": {
+      "proposals": 7,
+      "proposals_with_future_pairs": 7,
+      "eligible_future_tests": 113,
+      "outcomes": {
+        "no_reciprocal_support": 106,
+        "reciprocal_same": 7
+      },
+      "judge_by_outcome": {
+        "target_below_visibility_threshold": {
+          "no_reciprocal_support": 86
+        },
+        "visible_uncertain_local_id": {
+          "no_reciprocal_support": 2
+        },
+        "visible_both_ids_correct": {
+          "reciprocal_same": 7
+        },
+        "visible_missing_frozen_local_id": {
+          "no_reciprocal_support": 4
+        },
+        "no_unique_training_truth": {
+          "no_reciprocal_support": 14
+        }
+      },
+      "rasters_sha256": "dfefd3f795bab1e716cc81aba6d3aa536d0394f6f81efcda5b0bde16ed76b046",
+      "candidates": [
+        {
+          "edge": [
+            "19",
+            "object:local:14"
+          ],
+          "training": [
+            [
+              "rover_a/76000000000.npz",
+              "rover_b/105334000000.npz"
+            ],
+            [
+              "rover_a/120334000000.npz",
+              "rover_b/120334000000.npz"
+            ]
+          ],
+          "training_target": "reading_nook/lamp",
+          "training_judgment": "agree",
+          "future_pairs": 24,
+          "outcomes": {
+            "no_reciprocal_support": 24
+          },
+          "judge_by_outcome": {
+            "target_below_visibility_threshold": {
+              "no_reciprocal_support": 24
+            }
+          }
+        },
+        {
+          "edge": [
+            "23",
+            "17"
+          ],
+          "training": [
+            [
+              "rover_a/75334000000.npz",
+              "rover_b/75334000000.npz"
+            ],
+            [
+              "rover_a/105334000000.npz",
+              "rover_b/90334000000.npz"
+            ]
+          ],
+          "training_target": "reading_nook/returns_table",
+          "training_judgment": "agree",
+          "future_pairs": 26,
+          "outcomes": {
+            "no_reciprocal_support": 26
+          },
+          "judge_by_outcome": {
+            "visible_uncertain_local_id": {
+              "no_reciprocal_support": 2
+            },
+            "target_below_visibility_threshold": {
+              "no_reciprocal_support": 24
+            }
+          }
+        },
+        {
+          "edge": [
+            "59",
+            "68"
+          ],
+          "training": [
+            [
+              "rover_a/225334000000.npz",
+              "rover_b/225334000000.npz"
+            ],
+            [
+              "rover_a/240334000000.npz",
+              "rover_b/255334000000.npz"
+            ]
+          ],
+          "training_target": "pump_gallery/handwheel",
+          "training_judgment": "agree",
+          "future_pairs": 14,
+          "outcomes": {
+            "no_reciprocal_support": 14
+          },
+          "judge_by_outcome": {
+            "target_below_visibility_threshold": {
+              "no_reciprocal_support": 14
+            }
+          }
+        },
+        {
+          "edge": [
+            "72",
+            "88"
+          ],
+          "training": [
+            [
+              "rover_a/360334000000.npz",
+              "rover_b/346000000000.npz"
+            ],
+            [
+              "rover_a/375334000000.npz",
+              "rover_b/360334000000.npz"
+            ]
+          ],
+          "training_target": "tile_atrium/watering_can",
+          "training_judgment": "agree",
+          "future_pairs": 7,
+          "outcomes": {
+            "reciprocal_same": 7
+          },
+          "judge_by_outcome": {
+            "visible_both_ids_correct": {
+              "reciprocal_same": 7
+            }
+          }
+        },
+        {
+          "edge": [
+            "mask:part:contrast:5",
+            "object:local:32"
+          ],
+          "training": [
+            [
+              "rover_a/76000000000.npz",
+              "rover_b/105334000000.npz"
+            ],
+            [
+              "rover_a/120334000000.npz",
+              "rover_b/120334000000.npz"
+            ]
+          ],
+          "training_target": "reading_nook/book_1_2",
+          "training_judgment": "agree",
+          "future_pairs": 24,
+          "outcomes": {
+            "no_reciprocal_support": 24
+          },
+          "judge_by_outcome": {
+            "target_below_visibility_threshold": {
+              "no_reciprocal_support": 24
+            }
+          }
+        },
+        {
+          "edge": [
+            "object:local:156",
+            "mask:part:contrast:139"
+          ],
+          "training": [
+            [
+              "rover_a/375334000000.npz",
+              "rover_b/360334000000.npz"
+            ],
+            [
+              "rover_a/390334000000.npz",
+              "rover_b/375334000000.npz"
+            ]
+          ],
+          "training_target": "tile_atrium/terracotta_1",
+          "training_judgment": "agree",
+          "future_pairs": 4,
+          "outcomes": {
+            "no_reciprocal_support": 4
+          },
+          "judge_by_outcome": {
+            "visible_missing_frozen_local_id": {
+              "no_reciprocal_support": 4
+            }
+          }
+        },
+        {
+          "edge": [
+            "object:local:91",
+            "59"
+          ],
+          "training": [
+            [
+              "rover_a/225334000000.npz",
+              "rover_b/240334000000.npz"
+            ],
+            [
+              "rover_a/255334000000.npz",
+              "rover_b/225334000000.npz"
+            ]
+          ],
+          "training_target": null,
+          "training_judgment": "ambiguous",
+          "future_pairs": 14,
+          "outcomes": {
+            "no_reciprocal_support": 14
+          },
+          "judge_by_outcome": {
+            "no_unique_training_truth": {
+              "no_reciprocal_support": 14
+            }
+          }
+        }
+      ]
+    }
+  },
+  "evaluated_labels_sha256": "f5fa8e3924166036a7dfad20cd97e9958b04cac13437eccd30eb7f34ab75ec8c",
+  "notes": [
+    "Each proposal freezes at the first two disjoint reciprocal pairs with a distinct estimated viewpoint on at least one rover; no final-graph object uniqueness filter.",
+    "All later direct pairs with both capture stamps greater and distinct viewpoint vs each training pair enter, including zero-return pairs. Counts are candidate \u00d7 camera pair; test pairs need not be independent of each other.",
+    "Judge labels a training target only if all four frozen local masks independently support the same non-generic instance at >=80% known-site purity and >=12 sites. Visibility means >=12 label sites in both future cameras, not guaranteed mutual surface overlap. A different vote need not denote different physical objects.",
+    "A target below threshold in either camera is not a negative association. Zero eligible pairs is not evidence that a proposal failed."
+  ]
+}

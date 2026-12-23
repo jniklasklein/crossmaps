@@ -12,6 +12,25 @@ from run import CONFIG, ROOT
 
 
 class TreatmentTests(unittest.TestCase):
+    def test_experimental_arbitration_only_enables_local_layers(self):
+        args=SimpleNamespace(course='maze',retrieval_mode='multicue')
+        stock=coordinator_config(args,CONFIG)
+        args.arbitrate_local_parts=True;treatment=coordinator_config(args,CONFIG)
+        self.assertTrue(treatment['input']['use_sim_time'])
+        for key in ('local_object_recovery','arbitrate_local_parts'):
+            self.assertIs(treatment['perception'].pop(key),True)
+            self.assertFalse(stock['perception'].pop(key,False))
+        self.assertEqual(treatment,stock)
+
+    def test_local_recovery_only_enables_one_source_layer(self):
+        args=SimpleNamespace(course='maze',retrieval_mode='multicue',measured_part_recall=True)
+        stock=coordinator_config(args,CONFIG)
+        args.local_object_recovery=True
+        treatment=coordinator_config(args,CONFIG)
+        self.assertIs(treatment['perception'].pop('local_object_recovery'),True)
+        self.assertFalse(stock['perception'].pop('local_object_recovery',False))
+        self.assertEqual(treatment,stock)
+
     def test_identity_and_compute_can_be_isolated_without_changing_map_budget(self):
         def cfg(**kw):
             return coordinator_config(SimpleNamespace(course='maze',retrieval_mode='multicue',**kw),CONFIG)
@@ -19,9 +38,29 @@ class TreatmentTests(unittest.TestCase):
         self.assertFalse(stock['perception'].get('contrast_witnesses',False))
         self.assertTrue(treatment['perception']['contrast_witnesses'])
         self.assertEqual(stock['backend'],treatment['backend'])
+        recall=cfg(measured_part_recall=True)
+        self.assertTrue(recall['perception']['contrast_witnesses'])
+        self.assertTrue(recall['perception']['measured_part_recall'])
+        self.assertFalse(stock['perception'].get('measured_part_recall',False))
+        self.assertEqual(stock['backend'],recall['backend'])
         p=cfg(compute_path='crops')['perception']['parameters']
         self.assertTrue(p['clip_exact_crop_acceleration'])
         with self.assertRaises(ValueError):cfg(compute_path='silent-model-skip')
+
+    def test_encounter_repair_is_one_isolated_opt_in(self):
+        base=SimpleNamespace(course='maze',retrieval_mode='multicue')
+        stock=coordinator_config(base,CONFIG)
+        base.encounter_local_constraints=True
+        treated=coordinator_config(base,CONFIG)
+        self.assertFalse(stock['backend'].get('encounter_local_constraints',False))
+        self.assertIs(treated['backend'].pop('encounter_local_constraints'),True)
+        stock['backend'].pop('encounter_local_constraints',None)
+        self.assertEqual(treated,stock)
+        base.encounter_strict_retry=True
+        self.assertTrue(coordinator_config(base,CONFIG)['backend']['encounter_strict_retry'])
+        base.encounter_local_constraints=False
+        with self.assertRaisesRegex(ValueError,'requires'):
+            coordinator_config(base,CONFIG)
 
     def test_parallel_control_stamps_protocol_but_does_not_change_estimator_inputs(self):
         from generate_world import build
